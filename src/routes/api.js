@@ -1773,6 +1773,10 @@ router.post('/whop/checkout', requireAuth, async function (req, res) {
 // POST /api/webhook/whop — Whop webhook (Standard Webhooks, raw body)
 router.post('/webhook/whop', function (req, res) {
   console.log('[whop-webhook] Received event');
+  if (!process.env.WHOP_WEBHOOK_SECRET) {
+    console.error('[whop-webhook] WHOP_WEBHOOK_SECRET is not configured');
+    return res.status(500).json({ error: 'Webhook secret not configured' });
+  }
   var rawBody = req.rawBody || JSON.stringify(req.body);
   var headers = req.headers;
 
@@ -1802,12 +1806,9 @@ router.post('/webhook/whop', function (req, res) {
         return supabase.from('payment_events').insert({ provider: 'whop', event_id: eventId }).then(function () {
           return whop.handleEvent(event).then(function (result) {
             console.log('[whop-webhook] Processed event:', eventName, JSON.stringify(result));
-            if (result && result.handled === false && result.reason) {
-              return supabase.from('payment_events').delete()
-                .eq('provider', 'whop').eq('event_id', eventId)
-                .then(function () {
-                  res.status(502).json({ received: true, handled: false, error: result.reason });
-                });
+            if (result && result.handled === false) {
+              console.warn('[whop-webhook] Event not applied:', eventName, result.reason || result);
+              return res.json({ received: true, handled: false, reason: result.reason || null });
             }
             res.json({ received: true, handled: true, result: result });
           }).catch(function (err) {
