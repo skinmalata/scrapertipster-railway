@@ -1,403 +1,5 @@
 {
   "dates": {
-    "2026-11-28": [
-      {
-        "matchId": "2490811",
-        "home": "Hertha",
-        "away": "Karlsruher SC",
-        "league": "De2",
-        "leagueName": "2. Bundesliga",
-        "country": "Germany",
-        "time": "",
-        "probs": {
-          "home": 64,
-          "draw": 20,
-          "away": 16
-        },
-        "avgGoals": 4,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.762,
-          "margin": 0.66,
-          "firstHalfShare": 0.26,
-          "firstHalfExp": 1.04,
-          "secondHalfExp": 2.96,
-          "p1": 0.102,
-          "p2": 0.762,
-          "tie": 0.136,
-          "fitErr": 0.0154,
-          "totalExp": 4,
-          "referenceFirstHalfProb": 0.44,
-          "referenceDrawProb": 0.37,
-          "referenceSecondHalfProb": 0.19,
-          "reason": "Expected 4.0 goals, split 1.0 in the 1st half vs 3.0 in the 2nd. The 2nd half wins the half race 76% of the time, 66% clear of the other half."
-        }
-      },
-      {
-        "matchId": "2495298",
-        "home": "Real Madrid",
-        "away": "Deportivo Alavés",
-        "league": "Es1",
-        "leagueName": "La Liga",
-        "country": "Spain",
-        "time": "",
-        "probs": {
-          "home": 62,
-          "draw": 28,
-          "away": 11
-        },
-        "avgGoals": 3.4,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.741,
-          "margin": 0.638,
-          "firstHalfShare": 0.25,
-          "firstHalfExp": 0.85,
-          "secondHalfExp": 2.55,
-          "p1": 0.103,
-          "p2": 0.741,
-          "tie": 0.156,
-          "fitErr": 0.01034,
-          "totalExp": 3.4,
-          "referenceFirstHalfProb": 0.4,
-          "referenceDrawProb": 0.54,
-          "referenceSecondHalfProb": 0.06,
-          "reason": "Expected 3.4 goals, split 0.8 in the 1st half vs 2.5 in the 2nd. The 2nd half wins the half race 74% of the time, 64% clear of the other half."
-        }
-      },
-      {
-        "matchId": "2496610",
-        "home": "Torino",
-        "away": "Lazio",
-        "league": "It1",
-        "leagueName": "Serie A",
-        "country": "Italy",
-        "time": "",
-        "probs": {
-          "home": 11,
-          "draw": 24,
-          "away": 64
-        },
-        "avgGoals": 3.31,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.735,
-          "margin": 0.631,
-          "firstHalfShare": 0.25,
-          "firstHalfExp": 0.83,
-          "secondHalfExp": 2.48,
-          "p1": 0.104,
-          "p2": 0.735,
-          "tie": 0.16,
-          "fitErr": 0.00978,
-          "totalExp": 3.31,
-          "referenceFirstHalfProb": 0.14,
-          "referenceDrawProb": 0.44,
-          "referenceSecondHalfProb": 0.42,
-          "reason": "Expected 3.3 goals, split 0.8 in the 1st half vs 2.5 in the 2nd. The 2nd half wins the half race 74% of the time, 63% clear of the other half."
-        }
-      },
-      {
-        "matchId": "2559737",
-        "home": "CC Mariners",
-        "away": "Auckland",
-        "league": "Au1",
-        "leagueName": "A-League",
-        "country": "Australia",
-        "time": "",
-        "probs": {
-          "home": 23,
-          "draw": 56,
-          "away": 21
-        },
-        "avgGoals": 3.2,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.728,
-          "margin": 0.622,
-          "firstHalfShare": 0.25,
-          "firstHalfExp": 0.8,
-          "secondHalfExp": 2.4,
-          "p1": 0.106,
-          "p2": 0.728,
-          "tie": 0.166,
-          "fitErr": 0.00217,
-          "totalExp": 3.2,
-          "referenceFirstHalfProb": 0.22,
-          "referenceDrawProb": 0.53,
-          "referenceSecondHalfProb": 0.26,
-          "reason": "Expected 3.2 goals, split 0.8 in the 1st half vs 2.4 in the 2nd. The 2nd half wins the half race 73% of the time, 62% clear of the other half."
-        }
-      },
-      {
-        "matchId": "2493645",
-        "home": "Vissel Kobe",
-        "away": "JEF United Chiba",
-        "league": "Jp1",
-        "leagueName": "J1 League",
-        "country": "Japan",
-        "time": "",
-        "probs": {
-          "home": 43,
-          "draw": 32,
-          "away": 25
-        },
-        "avgGoals": 3.07,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.719,
-          "margin": 0.611,
-          "firstHalfShare": 0.25,
-          "firstHalfExp": 0.77,
-          "secondHalfExp": 2.3,
-          "p1": 0.108,
-          "p2": 0.719,
-          "tie": 0.173,
-          "fitErr": 0.03836,
-          "totalExp": 3.07,
-          "referenceFirstHalfProb": 0.15,
-          "referenceDrawProb": 0.59,
-          "referenceSecondHalfProb": 0.26,
-          "reason": "Expected 3.1 goals, split 0.8 in the 1st half vs 2.3 in the 2nd. The 2nd half wins the half race 72% of the time, 61% clear of the other half."
-        }
-      },
-      {
-        "matchId": "2566056",
-        "home": "Bayswater City",
-        "away": "Sydney United",
-        "league": "Au2",
-        "leagueName": "Australian Championship",
-        "country": "Australia",
-        "time": "",
-        "probs": {
-          "home": 41,
-          "draw": 32,
-          "away": 28
-        },
-        "avgGoals": 2.88,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.705,
-          "margin": 0.594,
-          "firstHalfShare": 0.25,
-          "firstHalfExp": 0.72,
-          "secondHalfExp": 2.16,
-          "p1": 0.111,
-          "p2": 0.705,
-          "tie": 0.184,
-          "fitErr": 0.00903,
-          "totalExp": 2.88,
-          "referenceFirstHalfProb": 0.2,
-          "referenceDrawProb": 0.57,
-          "referenceSecondHalfProb": 0.23,
-          "reason": "Expected 2.9 goals, split 0.7 in the 1st half vs 2.2 in the 2nd. The 2nd half wins the half race 71% of the time, 59% clear of the other half."
-        }
-      },
-      {
-        "matchId": "2523640",
-        "home": "Köln",
-        "away": "SV Elversberg",
-        "league": "De1",
-        "leagueName": "Bundesliga",
-        "country": "Germany",
-        "time": "",
-        "probs": {
-          "home": 42,
-          "draw": 34,
-          "away": 24
-        },
-        "avgGoals": 2.5,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.673,
-          "margin": 0.557,
-          "firstHalfShare": 0.25,
-          "firstHalfExp": 0.63,
-          "secondHalfExp": 1.88,
-          "p1": 0.116,
-          "p2": 0.673,
-          "tie": 0.21,
-          "fitErr": 0.01647,
-          "totalExp": 2.5,
-          "referenceFirstHalfProb": 0.19,
-          "referenceDrawProb": 0.57,
-          "referenceSecondHalfProb": 0.24,
-          "reason": "Expected 2.5 goals, split 0.6 in the 1st half vs 1.9 in the 2nd. The 2nd half wins the half race 67% of the time, 56% clear of the other half."
-        }
-      },
-      {
-        "matchId": "2521415",
-        "home": "Palermo",
-        "away": "Benevento Calcio",
-        "league": "It2",
-        "leagueName": "Serie B",
-        "country": "Italy",
-        "time": "",
-        "probs": {
-          "home": 55,
-          "draw": 31,
-          "away": 14
-        },
-        "avgGoals": 2.63,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.673,
-          "margin": 0.551,
-          "firstHalfShare": 0.26,
-          "firstHalfExp": 0.68,
-          "secondHalfExp": 1.95,
-          "p1": 0.122,
-          "p2": 0.673,
-          "tie": 0.205,
-          "fitErr": 0.00061,
-          "totalExp": 2.63,
-          "referenceFirstHalfProb": 0.37,
-          "referenceDrawProb": 0.54,
-          "referenceSecondHalfProb": 0.1,
-          "reason": "Expected 2.6 goals, split 0.7 in the 1st half vs 1.9 in the 2nd. The 2nd half wins the half race 67% of the time, 55% clear of the other half."
-        }
-      },
-      {
-        "matchId": "2495660",
-        "home": "Ipswich Town",
-        "away": "Aston Villa",
-        "league": "EPL",
-        "leagueName": "Premier League",
-        "country": "England",
-        "time": "",
-        "probs": {
-          "home": 17,
-          "draw": 45,
-          "away": 38
-        },
-        "avgGoals": 3.32,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.684,
-          "margin": 0.546,
-          "firstHalfShare": 0.29,
-          "firstHalfExp": 0.96,
-          "secondHalfExp": 2.36,
-          "p1": 0.138,
-          "p2": 0.684,
-          "tie": 0.178,
-          "fitErr": 0.01147,
-          "totalExp": 3.32,
-          "referenceFirstHalfProb": 0.06,
-          "referenceDrawProb": 0.49,
-          "referenceSecondHalfProb": 0.45,
-          "reason": "Expected 3.3 goals, split 1.0 in the 1st half vs 2.4 in the 2nd. The 2nd half wins the half race 68% of the time, 55% clear of the other half."
-        }
-      },
-      {
-        "matchId": "2563110",
-        "home": "FC Anyang",
-        "away": "Jeju United",
-        "league": "Kr1",
-        "leagueName": "K League 1",
-        "country": "South Korea",
-        "time": "",
-        "probs": {
-          "home": 30,
-          "draw": 37,
-          "away": 33
-        },
-        "avgGoals": 2.3,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.654,
-          "margin": 0.535,
-          "firstHalfShare": 0.25,
-          "firstHalfExp": 0.57,
-          "secondHalfExp": 1.72,
-          "p1": 0.119,
-          "p2": 0.654,
-          "tie": 0.227,
-          "fitErr": 0.00106,
-          "totalExp": 2.3,
-          "referenceFirstHalfProb": 0.16,
-          "referenceDrawProb": 0.63,
-          "referenceSecondHalfProb": 0.21,
-          "reason": "Expected 2.3 goals, split 0.6 in the 1st half vs 1.7 in the 2nd. The 2nd half wins the half race 65% of the time, 54% clear of the other half."
-        }
-      },
-      {
-        "matchId": "2495302",
-        "home": "Elche",
-        "away": "Atlético Madrid",
-        "league": "Es1",
-        "leagueName": "La Liga",
-        "country": "Spain",
-        "time": "",
-        "probs": {
-          "home": 14,
-          "draw": 11,
-          "away": 76
-        },
-        "avgGoals": 2.34,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.623,
-          "margin": 0.481,
-          "firstHalfShare": 0.28,
-          "firstHalfExp": 0.66,
-          "secondHalfExp": 1.68,
-          "p1": 0.141,
-          "p2": 0.623,
-          "tie": 0.236,
-          "fitErr": 0.00123,
-          "totalExp": 2.34,
-          "referenceFirstHalfProb": 0.03,
-          "referenceDrawProb": 0.56,
-          "referenceSecondHalfProb": 0.41,
-          "reason": "Expected 2.3 goals, split 0.7 in the 1st half vs 1.7 in the 2nd. The 2nd half wins the half race 62% of the time, 48% clear of the other half."
-        }
-      },
-      {
-        "matchId": "2566169",
-        "home": "Liverpool (URU)",
-        "away": "Racing Club (URU)",
-        "league": "Uy1",
-        "leagueName": "Primera Division",
-        "country": "Uruguay",
-        "time": "",
-        "probs": {
-          "home": 31,
-          "draw": 42,
-          "away": 28
-        },
-        "avgGoals": 3,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.637,
-          "margin": 0.477,
-          "firstHalfShare": 0.31,
-          "firstHalfExp": 0.93,
-          "secondHalfExp": 2.07,
-          "p1": 0.16,
-          "p2": 0.637,
-          "tie": 0.203,
-          "fitErr": 0.00676,
-          "totalExp": 3,
-          "referenceFirstHalfProb": 0.33,
-          "referenceDrawProb": 0.49,
-          "referenceSecondHalfProb": 0.18,
-          "reason": "Expected 3.0 goals, split 0.9 in the 1st half vs 2.1 in the 2nd. The 2nd half wins the half race 64% of the time, 48% clear of the other half."
-        }
-      }
-    ],
     "2026-11-29": [
       {
         "matchId": "2477013",
@@ -863,9 +465,277 @@
           "reason": "Expected 2.6 goals, split 0.8 in the 1st half vs 1.8 in the 2nd. The 2nd half wins the half race 61% of the time, 45% clear of the other half."
         }
       }
+    ],
+    "2026-12-01": [
+      {
+        "matchId": "2513352",
+        "home": "Al Bukiryah",
+        "away": "Al Ula",
+        "league": "Sa2",
+        "leagueName": "1st Division",
+        "country": "Saudi Arabia",
+        "time": "",
+        "probs": {
+          "home": 5,
+          "draw": 12,
+          "away": 84
+        },
+        "avgGoals": 3.88,
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.687,
+          "margin": 0.538,
+          "firstHalfShare": 0.31,
+          "firstHalfExp": 1.2,
+          "secondHalfExp": 2.68,
+          "p1": 0.149,
+          "p2": 0.687,
+          "tie": 0.164,
+          "fitErr": 0.01161,
+          "totalExp": 3.88,
+          "referenceFirstHalfProb": 0.11,
+          "referenceDrawProb": 0.28,
+          "referenceSecondHalfProb": 0.61,
+          "reason": "Expected 3.9 goals, split 1.2 in the 1st half vs 2.7 in the 2nd. The 2nd half wins the half race 69% of the time, 54% clear of the other half."
+        }
+      },
+      {
+        "matchId": "2508327",
+        "home": "Gillingham",
+        "away": "Swindon Town",
+        "league": "L2",
+        "leagueName": "League Two",
+        "country": "England",
+        "time": "",
+        "probs": {
+          "home": 46,
+          "draw": 36,
+          "away": 18
+        },
+        "avgGoals": 3.42,
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.663,
+          "margin": 0.507,
+          "firstHalfShare": 0.31,
+          "firstHalfExp": 1.06,
+          "secondHalfExp": 2.36,
+          "p1": 0.155,
+          "p2": 0.663,
+          "tie": 0.182,
+          "fitErr": 0.00494,
+          "totalExp": 3.42,
+          "referenceFirstHalfProb": 0.4,
+          "referenceDrawProb": 0.41,
+          "referenceSecondHalfProb": 0.19,
+          "reason": "Expected 3.4 goals, split 1.1 in the 1st half vs 2.4 in the 2nd. The 2nd half wins the half race 66% of the time, 51% clear of the other half."
+        }
+      },
+      {
+        "matchId": "2508326",
+        "home": "Grimsby Town",
+        "away": "Colchester Utd",
+        "league": "L2",
+        "leagueName": "League Two",
+        "country": "England",
+        "time": "",
+        "probs": {
+          "home": 54,
+          "draw": 24,
+          "away": 22
+        },
+        "avgGoals": 2.84,
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.613,
+          "margin": 0.442,
+          "firstHalfShare": 0.32,
+          "firstHalfExp": 0.91,
+          "secondHalfExp": 1.93,
+          "p1": 0.171,
+          "p2": 0.613,
+          "tie": 0.216,
+          "fitErr": 0.01516,
+          "totalExp": 2.84,
+          "referenceFirstHalfProb": 0.33,
+          "referenceDrawProb": 0.44,
+          "referenceSecondHalfProb": 0.23,
+          "reason": "Expected 2.8 goals, split 0.9 in the 1st half vs 1.9 in the 2nd. The 2nd half wins the half race 61% of the time, 44% clear of the other half."
+        }
+      }
+    ],
+    "2026-12-02": [
+      {
+        "matchId": "2476664",
+        "home": "St Johnstone",
+        "away": "St Mirren",
+        "league": "Sc1",
+        "leagueName": "Premiership",
+        "country": "Scotland",
+        "time": "",
+        "probs": {
+          "home": 55,
+          "draw": 26,
+          "away": 18
+        },
+        "avgGoals": 2.49,
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.624,
+          "margin": 0.476,
+          "firstHalfShare": 0.29,
+          "firstHalfExp": 0.72,
+          "secondHalfExp": 1.77,
+          "p1": 0.148,
+          "p2": 0.624,
+          "tie": 0.228,
+          "fitErr": 0.01007,
+          "totalExp": 2.49,
+          "referenceFirstHalfProb": 0.32,
+          "referenceDrawProb": 0.5,
+          "referenceSecondHalfProb": 0.18,
+          "reason": "Expected 2.5 goals, split 0.7 in the 1st half vs 1.8 in the 2nd. The 2nd half wins the half race 62% of the time, 48% clear of the other half."
+        }
+      },
+      {
+        "matchId": "2495674",
+        "home": "Aston Villa",
+        "away": "Everton",
+        "league": "EPL",
+        "leagueName": "Premier League",
+        "country": "England",
+        "time": "",
+        "probs": {
+          "home": 30,
+          "draw": 44,
+          "away": 27
+        },
+        "avgGoals": 2.29,
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.583,
+          "margin": 0.416,
+          "firstHalfShare": 0.31,
+          "firstHalfExp": 0.71,
+          "secondHalfExp": 1.58,
+          "p1": 0.166,
+          "p2": 0.583,
+          "tie": 0.251,
+          "fitErr": 0.02651,
+          "totalExp": 2.29,
+          "referenceFirstHalfProb": 0.35,
+          "referenceDrawProb": 0.56,
+          "referenceSecondHalfProb": 0.09,
+          "reason": "Expected 2.3 goals, split 0.7 in the 1st half vs 1.6 in the 2nd. The 2nd half wins the half race 58% of the time, 42% clear of the other half."
+        }
+      },
+      {
+        "matchId": "2495673",
+        "home": "Brentford",
+        "away": "Arsenal",
+        "league": "EPL",
+        "leagueName": "Premier League",
+        "country": "England",
+        "time": "",
+        "probs": {
+          "home": 21,
+          "draw": 34,
+          "away": 45
+        },
+        "avgGoals": 2.58,
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.582,
+          "margin": 0.399,
+          "firstHalfShare": 0.33,
+          "firstHalfExp": 0.85,
+          "secondHalfExp": 1.73,
+          "p1": 0.183,
+          "p2": 0.582,
+          "tie": 0.236,
+          "fitErr": 0.00519,
+          "totalExp": 2.58,
+          "referenceFirstHalfProb": 0.2,
+          "referenceDrawProb": 0.48,
+          "referenceSecondHalfProb": 0.32,
+          "reason": "Expected 2.6 goals, split 0.9 in the 1st half vs 1.7 in the 2nd. The 2nd half wins the half race 58% of the time, 40% clear of the other half."
+        }
+      },
+      {
+        "matchId": "2495672",
+        "home": "Chelsea",
+        "away": "Crystal Palace",
+        "league": "EPL",
+        "leagueName": "Premier League",
+        "country": "England",
+        "time": "",
+        "probs": {
+          "home": 68,
+          "draw": 18,
+          "away": 14
+        },
+        "avgGoals": 3.08,
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.56,
+          "margin": 0.34,
+          "firstHalfShare": 0.37,
+          "firstHalfExp": 1.14,
+          "secondHalfExp": 1.94,
+          "p1": 0.22,
+          "p2": 0.56,
+          "tie": 0.22,
+          "fitErr": 0.00003,
+          "totalExp": 3.08,
+          "referenceFirstHalfProb": 0.54,
+          "referenceDrawProb": 0.38,
+          "referenceSecondHalfProb": 0.08,
+          "reason": "Expected 3.1 goals, split 1.1 in the 1st half vs 1.9 in the 2nd. The 2nd half wins the half race 56% of the time, 34% clear of the other half."
+        }
+      },
+      {
+        "matchId": "2495667",
+        "home": "Newcastle United",
+        "away": "Manchester United",
+        "league": "EPL",
+        "leagueName": "Premier League",
+        "country": "England",
+        "time": "",
+        "probs": {
+          "home": 43,
+          "draw": 36,
+          "away": 21
+        },
+        "avgGoals": 2.98,
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.555,
+          "margin": 0.334,
+          "firstHalfShare": 0.37,
+          "firstHalfExp": 1.1,
+          "secondHalfExp": 1.88,
+          "p1": 0.221,
+          "p2": 0.555,
+          "tie": 0.225,
+          "fitErr": 0.01728,
+          "totalExp": 2.98,
+          "referenceFirstHalfProb": 0.34,
+          "referenceDrawProb": 0.39,
+          "referenceSecondHalfProb": 0.27,
+          "reason": "Expected 3.0 goals, split 1.1 in the 1st half vs 1.9 in the 2nd. The 2nd half wins the half race 55% of the time, 33% clear of the other half."
+        }
+      }
     ]
   },
-  "lastFetch": "2026-11-29T11:08:59.337Z",
+  "lastFetch": "2026-11-30T08:20:39.747Z",
   "meta": {
     "minProb": 0.55,
     "maxPicks": 12,
