@@ -380,7 +380,8 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
   text-transform: none;
 }
 .odds-pills,
-.sport-pills {
+.sport-pills,
+.time-pills {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
   gap: 8px;
@@ -390,8 +391,13 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-bottom: 16px;
 }
+.time-pills {
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  margin-bottom: 16px;
+}
 .odds-pill,
-.sport-pill {
+.sport-pill,
+.time-pill {
   background: #111827;
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: #94a3b8;
@@ -404,16 +410,22 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
   text-align: center;
 }
 .odds-pill:hover,
-.sport-pill:hover {
+.sport-pill:hover,
+.time-pill:hover {
   border-color: rgba(228, 30, 49, 0.5);
   color: #ffffff;
 }
 .odds-pill.active,
-.sport-pill.active {
+.sport-pill.active,
+.time-pill.active {
   background: var(--sb-red);
   border-color: var(--sb-red);
   color: #ffffff;
   box-shadow: 0 4px 14px rgba(228, 30, 49, 0.4);
+}
+.time-pill.time-locked {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 .pill-pro-tag {
   display: inline-block;
@@ -1275,6 +1287,18 @@ body > header .hamburger { display: block; }
     </div>
 
     <div class="builder-label">
+      <span>Select Kickoff Window</span>
+      <span class="range-hint">Pro feature</span>
+    </div>
+    <div class="time-pills" role="group" aria-label="Select kickoff time window">
+      <button type="button" class="time-pill pro-pill" data-hours="3">Next 3 Hrs <span class="pill-pro-tag">PRO</span></button>
+      <button type="button" class="time-pill pro-pill" data-hours="6">Next 6 Hrs <span class="pill-pro-tag">PRO</span></button>
+      <button type="button" class="time-pill pro-pill" data-hours="12">Next 12 Hrs <span class="pill-pro-tag">PRO</span></button>
+      <button type="button" class="time-pill pro-pill active" data-hours="24">Next 24 Hrs <span class="pill-pro-tag">PRO</span></button>
+      <button type="button" class="time-pill pro-pill" data-hours="48">Next 48 Hrs <span class="pill-pro-tag">PRO</span></button>
+    </div>
+
+    <div class="builder-label">
       <span>Select Target Odds</span>
       <span class="range-hint">Min 2.0 &bull; Max 50.0</span>
     </div>
@@ -1373,7 +1397,7 @@ body > header .hamburger { display: block; }
         <span>&bull;</span>
         <span>Matches: <strong id="statMatches">0</strong></span>
         <span>&bull;</span>
-        <span>Window: <strong>Next 24 Hours</strong></span>
+        <span>Window: <strong id="statWindow">Next 24 Hours</strong></span>
       </div>
     </div>
 
@@ -1530,6 +1554,9 @@ body > header .hamburger { display: block; }
 
   var pills = document.querySelectorAll('.odds-pill');
   var sportPills = document.querySelectorAll('.sport-pill');
+  var timePills = document.querySelectorAll('.time-pill');
+  var selectedWindow = 24;
+  var statWindow = document.getElementById('statWindow');
   var slider = document.getElementById('oddsSlider');
   var display = document.getElementById('oddsValueDisplay');
   var btnGen = document.getElementById('btnGenerate');
@@ -1726,6 +1753,51 @@ body > header .hamburger { display: block; }
     });
   });
 
+  function windowLabel(hours) {
+    return 'Next ' + hours + (hours === 1 ? ' Hour' : ' Hours');
+  }
+
+  function setSelectedWindow(hours) {
+    selectedWindow = hours;
+    timePills.forEach(function(p) {
+      p.classList.toggle('active', parseInt(p.getAttribute('data-hours'), 10) === hours);
+    });
+    if (statWindow) statWindow.textContent = windowLabel(hours);
+  }
+
+  function updateTimePillAccess() {
+    var pro = isUserPro();
+    timePills.forEach(function(p) {
+      var tag = p.querySelector('.pill-pro-tag');
+      p.setAttribute('aria-disabled', pro ? 'false' : 'true');
+      if (pro) {
+        p.classList.remove('time-locked');
+        if (tag) tag.style.opacity = '0.35';
+        p.title = 'Pro feature unlocked';
+      } else {
+        p.classList.add('time-locked');
+        if (tag) tag.style.opacity = '1';
+        p.title = 'WinFulltime Pro feature (kickoff window)';
+      }
+    });
+    if (!pro) {
+      timePills.forEach(function(p) { p.classList.remove('active'); });
+    } else {
+      setSelectedWindow(selectedWindow);
+    }
+  }
+
+  timePills.forEach(function(pill) {
+    pill.addEventListener('click', function() {
+      if (!isUserPro()) {
+        showProBanner();
+        return;
+      }
+      hideProBanner();
+      setSelectedWindow(parseInt(this.getAttribute('data-hours'), 10) || 24);
+    });
+  });
+
   function setOdds(val, updatePill) {
     var requested = parseFloat(val) || 3.0;
     var pro = isUserPro();
@@ -1802,6 +1874,7 @@ body > header .hamburger { display: block; }
     });
     slider.max = pro ? PRO_ODDS_LIMIT : FREE_ODDS_LIMIT;
     if (pro) hideProBanner();
+    updateTimePillAccess();
     updateChatAccess();
   }
 
@@ -1860,6 +1933,7 @@ body > header .hamburger { display: block; }
       maxOddsPerLeg: activeFilters.maxOddsPerLeg != null ? activeFilters.maxOddsPerLeg : undefined,
       numLegs: activeFilters.numLegs != null ? activeFilters.numLegs : undefined,
       straightWinsOnly: !!activeFilters.straightWinsOnly,
+      windowHours: isUserPro() ? selectedWindow : undefined,
       avoidMatches: shuffle ? previousMatches : []
     };
 
@@ -1965,6 +2039,9 @@ body > header .hamburger { display: block; }
     codeText.textContent = data.code || 'N/A';
     statOdds.textContent = (data.totalOdds || 0).toFixed(2);
     statMatches.textContent = (data.legs ? data.legs.length : 0);
+    if (statWindow && data.filters && data.filters.windowHours) {
+      statWindow.textContent = windowLabel(data.filters.windowHours);
+    }
 
     // Render matches
     matchesList.innerHTML = '';

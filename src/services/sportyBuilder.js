@@ -22,6 +22,8 @@ const MIN_FILTER_ODDS = 1.06;
 const MAX_FILTER_ODDS = 20;
 const MAX_FILTER_ITEMS = 8;
 const MAX_LEAGUE_LENGTH = 60;
+const SPORTYBUILDER_WINDOW_OPTIONS = Object.freeze([3, 6, 12, 24, 48]);
+const DEFAULT_WINDOW_HOURS = 36;
 
 function estimatedOdds(prob) {
   const p = Math.max(0.01, Math.min(0.95, prob));
@@ -202,6 +204,16 @@ function validateSportyFilters(input) {
     if (!Number.isInteger(numLegs) || numLegs < 2 || numLegs > 20) errors.push('Number of matches must be a whole number between 2 and 20.');
   }
 
+  let windowHours = null;
+  if (options.windowHours !== undefined && options.windowHours !== null && options.windowHours !== '') {
+    const requestedWindow = Number(options.windowHours);
+    if (!Number.isInteger(requestedWindow) || !SPORTYBUILDER_WINDOW_OPTIONS.includes(requestedWindow)) {
+      errors.push(`Time window must be one of: ${SPORTYBUILDER_WINDOW_OPTIONS.join(', ')} hours.`);
+    } else {
+      windowHours = requestedWindow;
+    }
+  }
+
   const straightWinsOnly = options.straightWinsOnly === true;
 
   if (sport === 'football' && markets.includes('basketball-total')) {
@@ -222,7 +234,7 @@ function validateSportyFilters(input) {
   return {
     ok: errors.length === 0,
     errors,
-    filters: { sport, markets, leagues, minOddsPerLeg, maxOddsPerLeg, numLegs, straightWinsOnly }
+    filters: { sport, markets, leagues, minOddsPerLeg, maxOddsPerLeg, numLegs, straightWinsOnly, windowHours }
   };
 }
 
@@ -384,6 +396,10 @@ function findSportyMatch(sportyByKey, home, away) {
 async function buildSportyCandidatePool(options = {}) {
   const today = options.date || watDate();
   const filters = validateSportyFilters(options).filters;
+  const windowHours = filters.windowHours === null ? DEFAULT_WINDOW_HOURS : filters.windowHours;
+  const hshWindowHours = filters.windowHours === null
+    ? HSH_LOOKAHEAD_HOURS
+    : Math.min(HSH_LOOKAHEAD_HOURS, filters.windowHours);
   const sportFilter = filters.sport;
   const wantFootball = sportFilter === 'all' || sportFilter === 'football';
   const wantBasketball = sportFilter === 'all' || sportFilter === 'basketball';
@@ -411,8 +427,8 @@ async function buildSportyCandidatePool(options = {}) {
     if (hasKickedOff(m.date, m.time)) continue;
 
     const key = matchKey(m.home, m.away);
-    if (withinTargetWindow(m.date, m.time)) sportyByKey.set(key, m);
-    if (withinTargetWindow(m.date, m.time, HSH_LOOKAHEAD_HOURS)) hshSportyByKey.set(key, m);
+    if (withinTargetWindow(m.date, m.time, windowHours)) sportyByKey.set(key, m);
+    if (withinTargetWindow(m.date, m.time, hshWindowHours)) hshSportyByKey.set(key, m);
   }
 
   const h2hStreaks = await fetchTodayStreaks().catch(() => []);
@@ -1143,7 +1159,7 @@ async function buildSportyCandidatePool(options = {}) {
   const allowHigherBasketballOdds = minLegOdds > 1.30;
   const basketballPool = basketballMatches.filter(function (m) {
     return m && m.home && m.away && !isInvalidFixture(m.home, m.away) &&
-      !hasKickedOff(m.date, m.time) && withinTargetWindow(m.date, m.time);
+      !hasKickedOff(m.date, m.time) && withinTargetWindow(m.date, m.time, windowHours);
   });
   for (const sm of basketballPool) {
     const matchName = `${sm.home} - ${sm.away}`;
@@ -1383,16 +1399,17 @@ async function generateSportyTicket(options = {}) {
     date: options.date, targetOdds: targetOdds, sport: sport,
     markets: filters.markets, leagues: filters.leagues,
     minOddsPerLeg: filters.minOddsPerLeg, maxOddsPerLeg: filters.maxOddsPerLeg,
-    straightWinsOnly: filters.straightWinsOnly
+    straightWinsOnly: filters.straightWinsOnly, windowHours: filters.windowHours
   });
 
   const requestedLegs = filters.numLegs;
   const scopeLabel = filters.markets.length ? filters.markets.join(', ') : sport;
+  const windowLabel = (filters.windowHours === null ? DEFAULT_WINDOW_HOURS : filters.windowHours) + '-hour window';
   const poolError = requestedLegs
     ? `Not enough upcoming ${scopeLabel} matches to build ${requestedLegs} legs. Try fewer matches or wider filters.`
     : sport === 'all'
-      ? 'Not enough upcoming matches found in the 24-hour window. Please try again shortly as more matches are priced.'
-      : `Not enough upcoming ${sport} matches found in the 24-hour window. Please try again shortly as more matches are priced.`;
+      ? `Not enough upcoming matches found in the ${windowLabel}. Please try again shortly as more matches are priced.`
+      : `Not enough upcoming ${sport} matches found in the ${windowLabel}. Please try again shortly as more matches are priced.`;
   if (allCandidates.length < 2) {
     throw new Error(poolError);
   }
@@ -1507,7 +1524,8 @@ async function generateSportyTicket(options = {}) {
       minOddsPerLeg: filters.minOddsPerLeg,
       maxOddsPerLeg: filters.maxOddsPerLeg,
       numLegs: requestedLegs,
-      straightWinsOnly: filters.straightWinsOnly
+      straightWinsOnly: filters.straightWinsOnly,
+      windowHours: filters.windowHours
     },
     legCount: chosenLegs.length,
     legs: chosenLegs.map(l => ({
@@ -1537,5 +1555,6 @@ module.exports = {
   matchesSportyFilters,
   withinTargetWindow,
   HSH_LOOKAHEAD_HOURS,
-  SPORTYBUILDER_MARKETS
+  SPORTYBUILDER_MARKETS,
+  SPORTYBUILDER_WINDOW_OPTIONS
 };

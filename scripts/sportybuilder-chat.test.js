@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const chat = require('../public/sportybuilder-chat.js');
-const { validateSportyFilters, matchesSportyFilters, withinTargetWindow, HSH_LOOKAHEAD_HOURS } = require('../src/services/sportyBuilder.js');
+const { validateSportyFilters, matchesSportyFilters, withinTargetWindow, HSH_LOOKAHEAD_HOURS, SPORTYBUILDER_WINDOW_OPTIONS } = require('../src/services/sportyBuilder.js');
 
 test('parses winning basketball request with minimum odds', () => {
   const result = chat.parseIntent('book 10 winning basketball matches with at least 2 odds each');
@@ -199,6 +199,32 @@ test('matchesSportyFilters enforces straight wins and minimum odds', () => {
   assert.equal(matchesSportyFilters(homeWin, filters), true);
   assert.equal(matchesSportyFilters(doubleChance, filters), false);
   assert.equal(matchesSportyFilters(lowOdds, filters), false);
+});
+
+test('backend accepts only the supported Pro kickoff windows', () => {
+  assert.deepEqual([...SPORTYBUILDER_WINDOW_OPTIONS], [3, 6, 12, 24, 48]);
+
+  for (const hours of SPORTYBUILDER_WINDOW_OPTIONS) {
+    const result = validateSportyFilters({ windowHours: hours });
+    assert.equal(result.ok, true);
+    assert.equal(result.filters.windowHours, hours);
+  }
+
+  assert.equal(validateSportyFilters({}).filters.windowHours, null);
+
+  const invalid = validateSportyFilters({ windowHours: 5 });
+  assert.equal(invalid.ok, false);
+  assert.match(invalid.errors.join(' '), /Time window must be one of/);
+});
+
+test('sporty builder pages expose the Pro kickoff window controls', () => {
+  for (const file of ['public/index.html', 'public/ticket-builder.html']) {
+    const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+    for (const hours of SPORTYBUILDER_WINDOW_OPTIONS) {
+      assert.match(html, new RegExp('data-hours="' + hours + '"'));
+    }
+    assert.match(html, /windowHours/);
+  }
 });
 
 test('sporty builder pages wait for slow generation and retry network failures', () => {

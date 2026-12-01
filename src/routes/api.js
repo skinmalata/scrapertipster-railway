@@ -2050,7 +2050,8 @@ router.post('/sportybuilder/generate', optionalAuth, codeBuilderLimiter, async f
       minOddsPerLeg: body.minOddsPerLeg,
       maxOddsPerLeg: body.maxOddsPerLeg,
       numLegs: body.numLegs,
-      straightWinsOnly: body.straightWinsOnly
+      straightWinsOnly: body.straightWinsOnly,
+      windowHours: body.windowHours
     });
     if (!validation.ok) {
       return res.status(400).json({ success: false, error: validation.errors.join(' '), code: 'INVALID_FILTERS' });
@@ -2059,8 +2060,18 @@ router.post('/sportybuilder/generate', optionalAuth, codeBuilderLimiter, async f
     var targetOdds = Math.min(50.0, Math.max(2.0, parseFloat(body.targetOdds) || 3.0));
     var avoidMatches = Array.isArray(body.avoidMatches) ? body.avoidMatches.slice(0, 20) : [];
 
-    // Gating: Only Pro / VIP members can select more than 5 odds
+    // Gating: Only Pro / VIP members can select more than 5 odds or choose a
+    // custom kickoff time window.
     var isPro = await resolveIsPro(req);
+    if (filters.windowHours !== null && !isPro) {
+      return res.status(403).json({
+        success: false,
+        error: 'Choosing the kickoff time window is an exclusive Pro feature. Upgrade to Pro to build tickets for the next 3, 6, 12, 24 or 48 hours.',
+        code: 'PRO_REQUIRED',
+        isPro: false,
+        upgradeUrl: '/pricing.html'
+      });
+    }
     if (targetOdds > FREE_CODE_BUILDER_MAX_ODDS && !isPro) {
       return res.status(403).json({
         success: false,
@@ -2080,7 +2091,8 @@ router.post('/sportybuilder/generate', optionalAuth, codeBuilderLimiter, async f
       minOddsPerLeg: filters.minOddsPerLeg,
       maxOddsPerLeg: filters.maxOddsPerLeg,
       numLegs: filters.numLegs,
-      straightWinsOnly: filters.straightWinsOnly
+      straightWinsOnly: filters.straightWinsOnly,
+      windowHours: filters.windowHours
     });
     result.isPro = isPro;
     res.json(result);
