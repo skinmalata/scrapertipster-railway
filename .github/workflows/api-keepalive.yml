@@ -1,8 +1,15 @@
 name: API Keepalive
 
 on:
-  schedule:
-    - cron: '*/10 * * * *'
+  # The every-10-minutes keepalive was keeping the free Render API awake 24/7
+  # and consuming the 750 free instance-hour budget. Render spins a free web
+  # service down after 15 minutes without inbound traffic, so the automatic
+  # schedule is intentionally removed and the service is allowed to sleep.
+  #
+  # Run this workflow manually (workflow_dispatch) only to warm the API ahead
+  # of a known busy period. Do not re-add a cron schedule: any interval under
+  # 15 minutes keeps it awake permanently, and any interval over 15 minutes
+  # still burns ~15 minutes of instance time on every wake.
   workflow_dispatch:
 
 permissions:
