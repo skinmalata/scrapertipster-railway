@@ -31,6 +31,7 @@ const { optionalAuth, requireAuth, requirePro: requireProMiddleware, requireAdmi
 const payment = require('../services/payment');
 const whop = require('../services/whop');
 const paypal = require('../services/paypal');
+const nowpayments = require('../services/nowpayments');
 const welcomeEmail = require('../services/welcomeEmail');
 const { sendSiteEnquiry } = require('../services/siteEnquiryEmail');
 const enquiryRateLimit = require('express-rate-limit');
@@ -131,6 +132,7 @@ async function providerForPaymentId(paymentId) {
       if (pay.data && pay.data.payment_method === 'whop') return whop;
       if (pay.data && pay.data.payment_method === 'lemonsqueezy') return payment;
       if (pay.data && pay.data.payment_method === 'paypal') return paypal;
+      if (pay.data && pay.data.payment_method === 'nowpayments') return nowpayments;
     }
   } catch (e) {}
   return activePayment();
@@ -1464,8 +1466,75 @@ router.post('/paypal/register-checkout', async function (req, res) {
   }
 });
 
+// GET /api/nowpayments/config — public crypto checkout settings (no secrets)
+router.get('/nowpayments/config', function (req, res) {
+  res.json(nowpayments.publicConfig());
+});
+
+// POST /api/nowpayments/register-checkout — paywall-first signup via crypto.
+// Same pending-registration token flow as the other providers; the token and
+// plan ride in the invoice order_id and the IPN creates the account after the
+// payment reaches the "finished" state.
+router.post('/nowpayments/register-checkout', async function (req, res) {
+  try {
+    if (!nowpayments.isEnabled()) {
+      return res.status(503).json({ error: 'Crypto payments are temporarily unavailable. Please use another payment method.', code: 'NOWPAYMENTS_DISABLED' });
+    }
+    var email = String(req.body.email || '').trim().toLowerCase();
+    var fullName = String(req.body.fullName || '').trim();
+    var planType = req.body.planType;
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ error: 'Invalid email format' });
+    }
+    if (isDisposableEmail(email)) {
+      return res.status(400).json({ error: 'Temporary email addresses are not allowed' });
+    }
+    if (!fullName) {
+      return res.status(400).json({ error: 'Full name is required' });
+    }
+    if (!nowpayments.PLANS[planType]) {
+      return res.status(400).json({ error: 'Invalid plan. Choose: ' + Object.keys(nowpayments.PLANS).join(', ') });
+    }
+    if (!supabase) {
+      return res.status(503).json({ error: 'Database not configured' });
+    }
+
+    var existing = await supabase.from('profiles').select('id').eq('email', email).maybeSingle();
+    if (existing.data) {
+      return res.status(409).json({ error: 'An account with this email already exists. Please sign in instead.', code: 'EMAIL_EXISTS' });
+    }
+
+    var regToken = crypto.randomBytes(24).toString('hex');
+    var inserted = await supabase.from('pending_registrations').insert({
+      reg_token: regToken,
+      email: email,
+      full_name: fullName,
+      plan_type: planType,
+      status: 'pending'
+    });
+    if (inserted.error) {
+      console.error('[nowpayments-register-checkout] Pending insert failed:', inserted.error.message);
+      return res.status(500).json({ error: 'Failed to start registration. Please try again.' });
+    }
+
+    var result = await nowpayments.createCheckout({
+      userId: null,
+      email: email,
+      fullName: fullName,
+      planType: planType,
+      returnUrl: 'https://winfulltime.com/api/auth/welcome-redirect?token=' + regToken,
+      regToken: regToken
+    });
+    res.json(result);
+  } catch (e) {
+    console.error('[nowpayments-register-checkout] Failed:', e.message);
+    res.status(500).json({ error: 'Failed to create checkout. ' + e.message });
+  }
+});
+
 // GET /api/auth/welcome-redirect?token=<reg_token>
-// Called from the Whop/PayPal return URL after a paywall-first registration.
+// Called from the Whop/PayPal/NowPayments return URL after a paywall-first registration.
 // Looks up the completed registration, generates a Supabase magic link that
 // lands the buyer on /account.html?welcome=1 (already logged-in), and redirects.
 // Polls up to 6 seconds for the webhook to mark the registration completed
@@ -1587,6 +1656,30 @@ router.post('/paypal/checkout', requireAuth, async function (req, res) {
   }
 });
 
+// POST /api/nowpayments/checkout — create a hosted crypto invoice for a Pro plan
+router.post('/nowpayments/checkout', requireAuth, async function (req, res) {
+  try {
+    if (!nowpayments.isEnabled()) {
+      return res.status(503).json({ error: 'Crypto payments are temporarily unavailable. Please use another payment method.', code: 'NOWPAYMENTS_DISABLED' });
+    }
+    var planType = req.body.planType;
+    var returnUrl = req.body.returnUrl || 'https://winfulltime.com/account.html';
+    if (!nowpayments.PLANS[planType]) {
+      return res.status(400).json({ error: 'Invalid plan. Choose: ' + Object.keys(nowpayments.PLANS).join(', ') });
+    }
+    var result = await nowpayments.createCheckout({
+      userId: req.user.id,
+      email: req.user.email,
+      planType: planType,
+      returnUrl: returnUrl
+    });
+    res.json(result);
+  } catch (e) {
+    console.error('[nowpayments-checkout] Failed:', e.message);
+    res.status(500).json({ error: 'Failed to create crypto checkout. ' + e.message });
+  }
+});
+
 // POST /api/webhook/paypal — PayPal webhook (verify-webhook-signature, raw body)
 router.post('/webhook/paypal', function (req, res) {
   console.log('[paypal-webhook] Received event');
@@ -1641,6 +1734,81 @@ router.post('/webhook/paypal', function (req, res) {
       });
   }).catch(function (err) {
     console.error('[paypal-webhook] Verification error:', err.message);
+    res.status(400).json({ error: 'Webhook verification failed' });
+  });
+});
+
+// POST /api/webhook/nowpayments — NOWPayments IPN (HMAC SHA-512, raw body)
+router.post('/webhook/nowpayments', function (req, res) {
+  console.log('[nowpayments-webhook] Received event');
+  if (!nowpayments.hasWebhookSecret()) {
+    console.error('[nowpayments-webhook] NOWPAYMENTS_IPN_SECRET is not configured');
+    return res.status(500).json({ error: 'Webhook secret not configured' });
+  }
+
+  var rawBody = req.rawBody || JSON.stringify(req.body);
+  nowpayments.verifyWebhook({ rawBody: rawBody, headers: req.headers }).then(function (verified) {
+    if (!verified) {
+      console.warn('[nowpayments-webhook] Signature verification failed');
+      return res.status(400).json({ error: 'Invalid signature' });
+    }
+    if (!supabase) return res.status(503).json({ error: 'Database not configured' });
+
+    var event;
+    try {
+      event = typeof req.body === 'object' && req.body ? req.body : JSON.parse(rawBody);
+    } catch (e) {
+      return res.status(400).json({ error: 'Invalid JSON' });
+    }
+
+    var paymentId = event && event.payment_id !== undefined && event.payment_id !== null ? String(event.payment_id) : '';
+    var paymentStatus = event && event.payment_status ? String(event.payment_status).toLowerCase() : '';
+    if (!paymentId || !paymentStatus) {
+      return res.status(400).json({ error: 'Missing payment id or status' });
+    }
+
+    var eventId = paymentId + ':' + paymentStatus;
+    supabase.from('payment_events').select('provider, event_id').eq('provider', 'nowpayments').eq('event_id', eventId).single()
+      .then(function (existing) {
+        if (existing.data) {
+          console.log('[nowpayments-webhook] Duplicate event ignored:', eventId);
+          return res.json({ received: true, duplicate: true });
+        }
+
+        return supabase.from('payment_events').insert({ provider: 'nowpayments', event_id: eventId }).then(function (claim) {
+          if (claim.error) {
+            if (claim.error.code === '23505') {
+              console.log('[nowpayments-webhook] Duplicate event ignored:', eventId);
+              return res.json({ received: true, duplicate: true });
+            }
+            throw new Error(claim.error.message);
+          }
+
+          return nowpayments.handleEvent(event).then(function (result) {
+            console.log('[nowpayments-webhook] Processed event:', paymentStatus, JSON.stringify(result));
+            if (result && result.handled === false && !result.skipped) {
+              return supabase.from('payment_events').delete()
+                .eq('provider', 'nowpayments').eq('event_id', eventId)
+                .then(function () {
+                  res.status(502).json({ received: true, handled: false, error: result.reason || 'Processing failed' });
+                });
+            }
+            res.json({ received: true, handled: !!(result && result.handled), skipped: !!(result && result.skipped), result: result });
+          }).catch(function (err) {
+            console.error('[nowpayments-webhook] Handler failed:', err.message);
+            supabase.from('payment_events').delete()
+              .eq('provider', 'nowpayments').eq('event_id', eventId)
+              .then(function () {
+                res.status(502).json({ received: true, handled: false, error: 'Payment processing failed' });
+              });
+          });
+        });
+      }).catch(function (err) {
+        console.error('[nowpayments-webhook] Error:', err.message);
+        res.status(500).json({ error: 'Webhook processing failed' });
+      });
+  }).catch(function (err) {
+    console.error('[nowpayments-webhook] Verification error:', err.message);
     res.status(400).json({ error: 'Webhook verification failed' });
   });
 });
@@ -2751,7 +2919,7 @@ router.get('/me/subscription', requireAuth, async function (req, res) {
     // third Supabase Auth request is needed here.
     var results = await Promise.all([
       supabase.from('profiles').select('vip_status, vip_expires_at, created_at').eq('id', req.user.id).single(),
-      supabase.from('subscriptions').select('plan_type, payment_status, expires_at, started_at, payment_id')
+      supabase.from('subscriptions').select('plan_type, payment_status, expires_at, started_at, payment_id, payment_method')
         .eq('user_id', req.user.id).order('created_at', { ascending: false }).limit(1).maybeSingle()
     ]);
     var profile = results[0].data;
@@ -2768,7 +2936,8 @@ router.get('/me/subscription', requireAuth, async function (req, res) {
       status: subscription ? subscription.payment_status : null,
       expiresAt: subscription && subscription.expires_at ? subscription.expires_at : null,
       memberSince: profile ? profile.created_at : null,
-      paymentId: subscription ? subscription.payment_id : null
+      paymentId: subscription ? subscription.payment_id : null,
+      paymentMethod: subscription ? subscription.payment_method : null
     });
   } catch (e) {
     console.error('[me/subscription] Error:', e.message);

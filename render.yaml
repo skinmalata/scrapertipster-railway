@@ -55,6 +55,12 @@ services:
         sync: false
       - key: WHOP_PRODUCT_LIFETIME
         sync: false
+      - key: NOWPAYMENTS_ENABLED
+        sync: false
+      - key: NOWPAYMENTS_API_KEY
+        sync: false
+      - key: NOWPAYMENTS_IPN_SECRET
+        sync: false
       # Payment notification email to the site owner (Resend HTTP API).
       - key: RESEND_API_KEY
         sync: false

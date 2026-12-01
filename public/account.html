@@ -349,8 +349,9 @@ function renderMembership(user, data) {
     badge.className = 'badge badge-free';
   }
 
+  var canManage = isPro && !isAdmin && (!data || data.paymentMethod !== 'nowpayments');
   if (upgradeBtn) upgradeBtn.style.display = isPro ? 'none' : '';
-  if (portalBtn) portalBtn.style.display = isPro && !isAdmin ? '' : 'none';
+  if (portalBtn) portalBtn.style.display = canManage ? '' : 'none';
 
   var expiry = data && data.expiresAt ? data.expiresAt : (user && user.expiresAt);
   if (expiresRow && expiresAt) {
