@@ -2203,7 +2203,8 @@ router.post('/sportybuilder/generate', optionalAuth, codeBuilderLimiter, async f
   }
   try {
     var body = req.body || {};
-    if (!SPORTY_CHAT_ENABLED && isSportyChatRequest(body)) {
+    var chatRequest = isSportyChatRequest(body);
+    if (!SPORTY_CHAT_ENABLED && chatRequest) {
       return res.status(403).json({
         success: false,
         error: 'Chat ticket booking is temporarily unavailable. Use the controls above to build a ticket.',
@@ -2228,9 +2229,18 @@ router.post('/sportybuilder/generate', optionalAuth, codeBuilderLimiter, async f
     var targetOdds = Math.min(50.0, Math.max(2.0, parseFloat(body.targetOdds) || 3.0));
     var avoidMatches = Array.isArray(body.avoidMatches) ? body.avoidMatches.slice(0, 20) : [];
 
-    // Gating: Only Pro / VIP members can select more than 5 odds or choose a
-    // custom kickoff time window.
+    // Gating: Only Pro / VIP members can select more than 5 odds, choose a
+    // custom kickoff time window, or use chat/advanced filters.
     var isPro = await resolveIsPro(req);
+    if (chatRequest && !isPro) {
+      return res.status(403).json({
+        success: false,
+        error: 'Chat ticket booking and advanced filters are exclusive Pro features. Upgrade to Pro to describe your ticket in plain English.',
+        code: 'PRO_REQUIRED',
+        isPro: false,
+        upgradeUrl: '/pricing.html'
+      });
+    }
     if (filters.windowHours !== null && !isPro) {
       return res.status(403).json({
         success: false,
@@ -2260,7 +2270,8 @@ router.post('/sportybuilder/generate', optionalAuth, codeBuilderLimiter, async f
       maxOddsPerLeg: filters.maxOddsPerLeg,
       numLegs: filters.numLegs,
       straightWinsOnly: filters.straightWinsOnly,
-      windowHours: filters.windowHours
+      windowHours: filters.windowHours,
+      isPro: isPro
     });
     result.isPro = isPro;
     res.json(result);

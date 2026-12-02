@@ -238,3 +238,17 @@ test('sporty builder pages wait for slow generation and retry network failures',
     assert.match(html, /temporarily unavailable/i);
   }
 });
+
+test('builders expose a Become VIP CTA for non-Pro users', () => {
+  for (const file of ['public/ticket-builder.html', 'public/betpawa-builder.html', 'public/1xbet-builder.html']) {
+    const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+    assert.match(html, /class="builder-vip-cta wft-auth-upgrade"/);
+    assert.match(html, /href="\/pricing.html"[^>]*>Become VIP/);
+  }
+});
+
+test('shared layout exposes Become VIP in the main nav', () => {
+  const { applyLayoutToHtml } = require('../src/templates/layout');
+  const html = applyLayoutToHtml('<html><head></head><body><header><nav id="nav"></nav></header></body></html>', '/ticket-builder');
+  assert.match(html, /<a href="\/pricing.html"[^>]*>Become VIP<\/a>/);
+});

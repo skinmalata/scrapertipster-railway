@@ -455,6 +455,7 @@ async function buildSportyCandidatePool(options = {}) {
   const seenPicks = new Set();
 
   const targetOddsNum = parseFloat(options.targetOdds) || 2.0;
+  const isPro = options.isPro === true;
   const explicitMarkets = filters.markets || [];
   const hasExplicitMarkets = explicitMarkets.length > 0;
   const hasMinOdds = filters.minOddsPerLeg !== null;
@@ -464,6 +465,7 @@ async function buildSportyCandidatePool(options = {}) {
     ? Math.min(Math.max(defaultMaxLegOdds, minLegOdds), filters.maxOddsPerLeg)
     : Math.max(defaultMaxLegOdds, hasMinOdds ? Math.min(MAX_FILTER_ODDS, minLegOdds + 1.5) : defaultMaxLegOdds);
   const relaxedMaxLegOdds = Math.max(maxLegOdds, 2.60);
+  const allowHigherOddsMarkets = isPro && (targetOddsNum > 5.0 || explicitMarkets.some(m => HIGHER_ODDS_MARKETS.includes(m)));
 
   function addCandidate(c) {
     if (!c || !c.match || !c.tip || !c.odds) return;
@@ -1054,7 +1056,7 @@ async function buildSportyCandidatePool(options = {}) {
   }
 
   // Higher-odds-only additions: Over 3.5, Highest Scoring Half and Corners.
-  if (targetOddsNum >= 5.0 || explicitMarkets.some(m => HIGHER_ODDS_MARKETS.includes(m))) {
+  if (allowHigherOddsMarkets) {
     const over35List = predictions.gg2PlusMatches || [];
     for (const p of over35List) {
       if (!p || !p.match) continue;

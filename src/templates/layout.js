@@ -26,7 +26,8 @@ const NAV_LINKS = [
       { href: '/code-analyzer.html', label: 'AI Code Analyzer', match: (p) => p.startsWith('/code-analyzer') }
     ]
   },
-  { href: '/blog/', label: 'Blog', match: (p) => p.startsWith('/blog') }
+  { href: '/blog/', label: 'Blog', match: (p) => p.startsWith('/blog') },
+  { href: '/pricing.html', label: 'Become VIP', match: (p) => p.startsWith('/pricing') }
 ];
 
 const AUTH_BTN_STYLE = 'background:linear-gradient(135deg,#ff2448,#d41a38);color:#fff;padding:8px 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;';
