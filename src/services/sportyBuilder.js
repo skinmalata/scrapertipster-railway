@@ -382,15 +382,107 @@ function findSportyMatch(sportyByKey, home, away) {
   return null;
 }
 
+function parseRecentForm(value) {
+  const form = String(value || '').toUpperCase().replace(/[^WDL]/g, '').slice(-5);
+  if (!form) return null;
+
+  let wins = 0;
+  let draws = 0;
+  let losses = 0;
+  for (const result of form) {
+    if (result === 'W') wins++;
+    else if (result === 'D') draws++;
+    else if (result === 'L') losses++;
+  }
+
+  return {
+    form: form,
+    games: form.length,
+    wins: wins,
+    draws: draws,
+    losses: losses,
+    perfect: form.length >= 4 && wins === form.length,
+    nearPerfect: form.length >= 4 && wins >= 4,
+    unbeaten: losses === 0
+  };
+}
+
+function h2hRecordFor(h2h, side) {
+  if (!h2h || !h2h.wins) return null;
+  const wins = Number(h2h.wins[side]) || 0;
+  const meets = Number(h2h.meets) || 0;
+  if (meets < 3) return null;
+  return { wins: wins, meets: meets, share: wins / meets };
+}
+
+function recordSignalFor(side, formValue, h2h) {
+  const form = parseRecentForm(formValue);
+  if (!form) return null;
+
+  const dominance = h2hRecordFor(h2h, side);
+  const dominant = !!(dominance && dominance.share >= 0.8);
+  if (!(form.perfect || form.nearPerfect || (dominant && form.wins >= 3))) return null;
+
+  const qualityScore = form.perfect && dominant ? 99
+    : form.perfect ? 98
+      : form.nearPerfect && dominant ? 97
+        : form.nearPerfect ? 96
+          : 94;
+
+  return {
+    side: side,
+    form: form,
+    dominance: dominance,
+    dominant: dominant,
+    qualityScore: qualityScore,
+    confidence: Math.min(99, qualityScore)
+  };
+}
+
+function chooseRecordSignal(form, h2h, preferredSide) {
+  const homeForm = form && (form.home || form.homeForm);
+  const awayForm = form && (form.away || form.awayForm);
+  const home = recordSignalFor('home', homeForm, h2h);
+  const away = recordSignalFor('away', awayForm, h2h);
+
+  if (preferredSide === 'home' && home) return home;
+  if (preferredSide === 'away' && away) return away;
+
+  const homeScore = home ? home.qualityScore + home.form.wins * 2 + (home.dominant ? 10 : 0) : 0;
+  const awayScore = away ? away.qualityScore + away.form.wins * 2 + (away.dominant ? 10 : 0) : 0;
+  if (homeScore === 0 && awayScore === 0) return null;
+  return homeScore >= awayScore ? home : away;
+}
+
+function loadForebetVipRows() {
+  const cachePath = path.join(process.cwd(), 'forebet-vip-cache.json');
+  try {
+    if (!fs.existsSync(cachePath)) return [];
+    const data = JSON.parse(fs.readFileSync(cachePath, 'utf8')) || {};
+    const rows = [];
+    for (const date of Object.keys(data.dates || {})) {
+      const list = data.dates[date];
+      if (!Array.isArray(list)) continue;
+      for (const row of list) {
+        if (row && row.home && row.away) rows.push(row);
+      }
+    }
+    return rows;
+  } catch (e) {
+    return [];
+  }
+}
+
 /**
  * Builds candidate pool combining:
- * 1. Unbeaten streaks & form (Double Chance 1X / X2)
- * 2. Convincing H2H records (Domination converted to safe Double Chance or heavy favorites)
- * 3. Website 1X2 predictions (Double Chance 1X / X2 to cover draw & ultra-heavy favorites)
- * 4. Website Over 1.5 Goals (Strictly from the website's Over 1.5 tab/page)
- * 5. Website Over 2.5 Goals (Strictly from the website's Over 2.5 tab/page with high confidence)
- * 6. Winning streaks / form (Double Chance 1X / X2)
- * 7. Basketball moneyline (1X2) and points Over/Under — only short-price,
+ * 1. Perfect, near-perfect and dominant recent-form records
+ * 2. Unbeaten streaks & form (Double Chance 1X / X2)
+ * 3. Convincing H2H records (Domination converted to safe Double Chance or heavy favorites)
+ * 4. Website 1X2 predictions (Double Chance 1X / X2 to cover draw & ultra-heavy favorites)
+ * 5. Website Over 1.5 Goals (Strictly from the website's Over 1.5 tab/page)
+ * 6. Website Over 2.5 Goals (Strictly from the website's Over 2.5 tab/page with high confidence)
+ * 7. Winning streaks / form (Double Chance 1X / X2)
+ * 8. Basketball moneyline (1X2) and points Over/Under — only short-price,
  *    high-implied-probability selections are admitted to the pool.
  */
 async function buildSportyCandidatePool(options = {}) {
@@ -452,7 +544,7 @@ async function buildSportyCandidatePool(options = {}) {
 
   const predictions = loadPredictionsCache();
   const candidates = [];
-  const seenPicks = new Set();
+  const seenPicks = new Map();
 
   const targetOddsNum = parseFloat(options.targetOdds) || 2.0;
   const isPro = options.isPro === true;
@@ -473,9 +565,95 @@ async function buildSportyCandidatePool(options = {}) {
     const ceiling = relaxHigherMarket ? relaxedMaxLegOdds : maxLegOdds;
     if (c.odds < minLegOdds || c.odds > ceiling) return;
     const uid = `${matchKey(c.home, c.away)}|${c.category}|${c.tip}`;
-    if (seenPicks.has(uid)) return;
-    seenPicks.add(uid);
+    const existing = seenPicks.get(uid);
+    if (existing !== undefined) {
+      if ((c.qualityScore || 0) > (candidates[existing].qualityScore || 0)) {
+        candidates[existing] = c;
+      }
+      return;
+    }
+    seenPicks.set(uid, candidates.length);
     candidates.push(c);
+  }
+
+  function addRecordCandidate(sm, signal) {
+    if (!sm || !signal || !sm.odds) return;
+
+    const straightTip = signal.side === 'home' ? '1' : '2';
+    const dcTip = signal.side === 'home' ? '1X' : 'X2';
+    const straightOdds = Number(sm.odds[straightTip]);
+    const dcOdds = Number(calculateDoubleChanceOdds(sm.odds, dcTip));
+    const useStraight = Number.isFinite(straightOdds) && straightOdds >= minLegOdds &&
+      (straightOdds <= 1.65 || !Number.isFinite(dcOdds) || dcOdds < minLegOdds);
+    const tip = useStraight ? straightTip : dcTip;
+    const odds = useStraight ? straightOdds : dcOdds;
+    if (!Number.isFinite(odds)) return;
+
+    const team = signal.side === 'home' ? sm.home : sm.away;
+    const recordLabel = signal.form.perfect ? 'Perfect record'
+      : signal.form.nearPerfect ? 'Near-perfect record'
+        : 'Dominant record';
+    const h2hLabel = signal.dominance
+      ? `, H2H ${signal.dominance.wins}/${signal.dominance.meets}`
+      : '';
+
+    addCandidate({
+      match: `${sm.home} - ${sm.away}`,
+      home: sm.home,
+      away: sm.away,
+      league: sm.league,
+      date: sm.date,
+      time: sm.time,
+      category: '1x2',
+      tip: tip,
+      odds: odds,
+      confidence: signal.confidence,
+      qualityScore: signal.qualityScore,
+      reason: `${recordLabel}: ${team} ${signal.form.wins}/${signal.form.games} recent wins (${signal.form.form})${h2hLabel}`,
+      marketLabel: useStraight
+        ? (signal.side === 'home' ? 'Home Win (1)' : 'Away Win (2)')
+        : `Double Chance (${dcTip})`
+    });
+  }
+
+  const vipRows = loadForebetVipRows();
+  for (const row of vipRows) {
+    const sm = findSportyMatch(sportyByKey, row.home, row.away);
+    if (!sm) continue;
+
+    const form = row.form || (row.detail && row.detail.form) || null;
+    const h2h = row.h2h || (row.detail && row.detail.h2h) || null;
+    const preferred = row.market === 'match-winner'
+      ? (row.pick === 'home' || row.pick === '1' ? 'home' : row.pick === 'away' || row.pick === '2' ? 'away' : null)
+      : null;
+    const signal = preferred
+      ? recordSignalFor(preferred, form && (preferred === 'home' ? (form.home || form.homeForm) : (form.away || form.awayForm)), h2h)
+      : chooseRecordSignal(form, h2h, null);
+    addRecordCandidate(sm, signal);
+  }
+
+  const perfectRecords = Array.isArray(predictions.perfectRecordMatches) ? predictions.perfectRecordMatches : [];
+  for (const row of perfectRecords) {
+    if (!row || !row.match) continue;
+    const sides = String(row.match).split(/\s+(?:-|vs)\s+/i);
+    if (sides.length !== 2) continue;
+    const sm = findSportyMatch(sportyByKey, sides[0], sides[1]);
+    if (!sm) continue;
+
+    const entries = [];
+    if (row.perfectTeam) entries.push({ team: row.perfectTeam, form: row.perfectForm });
+    if (Array.isArray(row.perfectTeams)) {
+      for (const item of row.perfectTeams) {
+        if (item && item.team) entries.push({ team: item.team, form: item.form || row.perfectForm });
+      }
+    }
+
+    for (const entry of entries) {
+      const side = normaliseTeam(entry.team) === normaliseTeam(sm.home) ? 'home'
+        : normaliseTeam(entry.team) === normaliseTeam(sm.away) ? 'away' : null;
+      if (!side) continue;
+      addRecordCandidate(sm, recordSignalFor(side, entry.form, null));
+    }
   }
 
   // 1 & 2: Process SportyBet live fixtures for Unbeaten streaks, H2H records & live market odds
@@ -537,7 +715,7 @@ async function buildSportyCandidatePool(options = {}) {
           match: matchName, home: sm.home, away: sm.away, league: sm.league,
           date: sm.date, time: sm.time,
           category: '1x2', tip: '1', odds: hOdds,
-          confidence: 86, qualityScore: 92,
+          confidence: 88, qualityScore: 94,
           reason: `${sm.home} dominates H2H (${h2hHomeWins} wins / ${h2hHomeUnbeaten} unbeaten)`,
           marketLabel: 'Home Win (1)'
         });
@@ -548,7 +726,7 @@ async function buildSportyCandidatePool(options = {}) {
             match: matchName, home: sm.home, away: sm.away, league: sm.league,
             date: sm.date, time: sm.time,
             category: '1x2', tip: '1X', odds: dcOdds,
-            confidence: 90, qualityScore: 95,
+            confidence: 92, qualityScore: 97,
             reason: `${sm.home} H2H dominance — 1X cover`,
             marketLabel: 'Double Chance (1X)'
           });
@@ -561,7 +739,7 @@ async function buildSportyCandidatePool(options = {}) {
           match: matchName, home: sm.home, away: sm.away, league: sm.league,
           date: sm.date, time: sm.time,
           category: '1x2', tip: 'X2', odds: dcOdds,
-          confidence: 88, qualityScore: 93,
+          confidence: 90, qualityScore: 95,
           reason: `${sm.away} dominates H2H (away) — X2 cover`,
           marketLabel: 'Double Chance (X2)'
         });
@@ -1556,6 +1734,9 @@ module.exports = {
   validateSportyFilters,
   matchesSportyFilters,
   withinTargetWindow,
+  parseRecentForm,
+  recordSignalFor,
+  chooseRecordSignal,
   HSH_LOOKAHEAD_HOURS,
   SPORTYBUILDER_MARKETS,
   SPORTYBUILDER_WINDOW_OPTIONS

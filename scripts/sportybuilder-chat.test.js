@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const chat = require('../public/sportybuilder-chat.js');
-const { validateSportyFilters, matchesSportyFilters, withinTargetWindow, HSH_LOOKAHEAD_HOURS, SPORTYBUILDER_WINDOW_OPTIONS } = require('../src/services/sportyBuilder.js');
+const { validateSportyFilters, matchesSportyFilters, withinTargetWindow, parseRecentForm, recordSignalFor, chooseRecordSignal, HSH_LOOKAHEAD_HOURS, SPORTYBUILDER_WINDOW_OPTIONS } = require('../src/services/sportyBuilder.js');
 
 test('parses winning basketball request with minimum odds', () => {
   const result = chat.parseIntent('book 10 winning basketball matches with at least 2 odds each');
@@ -183,6 +183,44 @@ test('backend rejects impossible leg count at minimum odds', () => {
 
   assert.equal(result.ok, false);
   assert.match(result.errors.join(' '), /exceed the 50x ticket limit/);
+});
+
+test('parses perfect, near-perfect and dominant recent-form records', () => {
+  const perfect = parseRecentForm('WWWWW');
+  assert.equal(perfect.perfect, true);
+  assert.equal(perfect.nearPerfect, true);
+  assert.equal(perfect.wins, 5);
+
+  const near = parseRecentForm('WWWLW');
+  assert.equal(near.perfect, false);
+  assert.equal(near.nearPerfect, true);
+
+  const signal = recordSignalFor('home', 'WWWWW', {
+    wins: { home: 4, away: 1 },
+    meets: 5
+  });
+  assert.equal(signal.side, 'home');
+  assert.equal(signal.dominant, true);
+  assert.equal(signal.qualityScore, 99);
+  assert.equal(signal.dominance.share, 0.8);
+});
+
+test('chooses the stronger perfect or dominant side for the builder', () => {
+  const selected = chooseRecordSignal(
+    { home: 'WWWWW', away: 'LWWWWW' },
+    { wins: { home: 4, away: 1 }, meets: 5 },
+    null
+  );
+  assert.equal(selected.side, 'home');
+  assert.equal(selected.qualityScore, 99);
+
+  const dominantAway = chooseRecordSignal(
+    { home: 'WWLDL', away: 'WWWWW' },
+    { wins: { home: 0, away: 4 }, meets: 5 },
+    'away'
+  );
+  assert.equal(dominantAway.side, 'away');
+  assert.equal(dominantAway.dominant, true);
 });
 
 test('matchesSportyFilters enforces straight wins and minimum odds', () => {
