@@ -1976,6 +1976,19 @@ router.post('/webhook/whop', function (req, res) {
             console.log('[whop-webhook] Processed event:', eventName, JSON.stringify(result));
             if (result && result.handled === false) {
               console.warn('[whop-webhook] Event not applied:', eventName, result.reason || result);
+              // Unhandled event types are acknowledged so Whop does not keep
+              // retrying them. A paid event that could not be applied is
+              // released for retry instead; otherwise a transient failure
+              // (e.g. pending registration not committed yet) becomes a paid
+              // customer with no account.
+              var mustApply = eventName === 'payment.succeeded' || eventName === 'membership.activated' || eventName === 'refund.created';
+              if (mustApply && !result.skipped) {
+                return supabase.from('payment_events').delete()
+                  .eq('provider', 'whop').eq('event_id', eventId)
+                  .then(function () {
+                    res.status(502).json({ received: true, handled: false, error: result.reason || 'Event not applied' });
+                  });
+              }
               return res.json({ received: true, handled: false, reason: result.reason || null });
             }
             res.json({ received: true, handled: true, result: result });

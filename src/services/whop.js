@@ -188,6 +188,32 @@ function acceptableProductIds(planType) {
   return ids;
 }
 
+// Whop reports amounts either as bare numbers (legacy webhooks) or as Money
+// objects such as { amount: "40.00", currency: "usd", decimals: 2 } (current
+// payments API). Support both so a valid payment is not rejected as "amount
+// missing" after an API version change.
+function amountValue(value) {
+  if (value && typeof value === 'object' && !Array.isArray(value)) {
+    return paymentValidation.parseAmount(value.amount);
+  }
+  return paymentValidation.parseAmount(value);
+}
+
+function currencyValue(data) {
+  if (!data) return null;
+  if (data.currency) return data.currency;
+  if (data.total && typeof data.total === 'object' && data.total.currency) return data.total.currency;
+  if (data.settlement_amount && typeof data.settlement_amount === 'object' && data.settlement_amount.currency) {
+    return data.settlement_amount.currency;
+  }
+  return null;
+}
+
+function productIdFor(data) {
+  if (!data) return '';
+  return String(data.product_id || (data.product && data.product.id) || '');
+}
+
 // Whop reports a payment's price under several fields that differ by taxes
 // and fees: "total" excludes buyer fees, "settlement_amount" is what the
 // customer was charged. The largest reported figure is the closest to what
@@ -197,7 +223,7 @@ function collectedAmount(data) {
   var fields = [data && data.total, data && data.settlement_amount];
   var candidates = [];
   for (var i = 0; i < fields.length; i++) {
-    var parsed = paymentValidation.parseAmount(fields[i]);
+    var parsed = amountValue(fields[i]);
     if (parsed !== null) candidates.push(parsed);
   }
   if (!candidates.length) return null;
@@ -258,27 +284,29 @@ function validatePayment(data, planType) {
   return paymentValidation.validatePayment({
     planType: planType,
     amount: amount,
-    currency: (data && data.currency) || null
+    currency: currencyValue(data)
   });
 }
 
 // A membership grants Pro only when it is active, for one of our products
 // and when the price the member paid covers the plan. Whop reports that
-// price as a formatted string ("$20.00") and the recurring price as
-// "$20.00 / month".
+// price in legacy formatted strings ("$20.00") and, on current memberships,
+// as Money objects.
 function validateMembership(data, planType) {
   var status = String((data && data.status) || '').toLowerCase();
   if (!status) return { valid: false, reason: 'Membership status missing' };
   if (status !== 'active') {
     return { valid: false, reason: 'Membership status "' + status + '" is not an active membership' };
   }
-  var amount = paymentValidation.parseAmount(data && data.initial_price_paid);
-  if (amount === null || amount <= 0) amount = paymentValidation.parseAmount(data && data.formatted_renewal_price);
+  var amount = amountValue(data && data.initial_price_paid);
+  if (amount === null || amount <= 0) amount = amountValue(data && data.formatted_renewal_price);
+  if (amount === null || amount <= 0) amount = amountValue(data && (data.renewal_price || (data.plan && data.plan.renewal_price)));
   if (amount === null) return { valid: false, reason: 'Membership price missing' };
+  var currency = (data && data.currency) || (data && data.plan && data.plan.currency) || null;
   return paymentValidation.validatePayment({
     planType: planType,
     amount: amount,
-    currency: (data && data.currency) || null
+    currency: currency
   });
 }
 
@@ -286,7 +314,9 @@ function validateMembership(data, planType) {
 function membershipExpiry(data, planType) {
   var periodEnd = data && data.renewal_period_end;
   if (periodEnd) {
-    var fromUnix = new Date(Number(periodEnd) * 1000);
+    var fromUnix = /^\d+$/.test(String(periodEnd))
+      ? new Date(Number(periodEnd) * 1000)
+      : new Date(periodEnd);
     if (!isNaN(fromUnix.getTime()) && fromUnix.getTime() > Date.now()) return fromUnix;
   }
   var legacy = data && (data.expires_at || data.expires || data.end_at);
@@ -307,7 +337,7 @@ function onPaymentSucceeded(data, event) {
 
   // The plan comes from the product Whop charged for. The checkout metadata
   // is only a fallback for payloads that do not name the product.
-  var productId = data && data.product && data.product.id ? String(data.product.id) : '';
+  var productId = productIdFor(data);
   var planType = planForProduct(productId);
   if (productId && !planType) {
     return Promise.resolve({ handled: false, skipped: true, reason: 'Unknown Whop product ' + productId });
@@ -348,7 +378,7 @@ function onMembershipActivated(data, event) {
   var paymentId = String(data.payment_id || (data.payment && data.payment.id) || '');
   if (!membershipId) return Promise.resolve({ handled: false, skipped: true, reason: 'Missing membership id' });
 
-  var productId = data && data.product && data.product.id ? String(data.product.id) : '';
+  var productId = productIdFor(data);
   var planType = planForProduct(productId);
   if (productId && !planType) {
     return Promise.resolve({ handled: false, skipped: true, reason: 'Unknown Whop product ' + productId });
@@ -682,5 +712,6 @@ function cancelSubscription(subscriptionId) {
 module.exports = {
   createCheckout, verifyWebhook, handleEvent,
   createCustomerPortal, cancelSubscription,
-  PLANS, VARIANT_IDS
+  PLANS, VARIANT_IDS,
+  _test: { amountValue, collectedAmount, currencyValue, productIdFor, planForProduct, validatePayment, validateMembership }
 };
