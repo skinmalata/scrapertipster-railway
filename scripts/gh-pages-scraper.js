@@ -41,8 +41,16 @@ function formLastFive(value) {
   return String(value || '').replace(/[^WDL]/gi, '').toUpperCase().slice(-5);
 }
 
+function formWins(value) {
+  return (formLastFive(value).match(/W/g) || []).length;
+}
+
 function isPerfectForm(value) {
   return formLastFive(value) === 'WWWWW';
+}
+
+function isNearPerfectForm(value) {
+  return formWins(value) >= 4;
 }
 
 function trailingFormCount(value, letter) {
@@ -57,7 +65,7 @@ function perfectRowKey(row) {
 }
 
 function addPerfectRow(rows, row, overwrite) {
-  if (!row || !row.date || !row.match || !isPerfectForm(row.perfectForm)) return;
+  if (!row || !row.date || !row.match || !isNearPerfectForm(row.perfectForm)) return;
   const key = perfectRowKey(row);
   const index = rows.findIndex(function (existing) { return perfectRowKey(existing) === key; });
   if (index >= 0) {
@@ -82,11 +90,35 @@ function loadCuratedPerfectRows() {
   return (curated.matches || []).map(function (entry) {
     const home = String(entry.home || '').trim();
     const away = String(entry.away || '').trim();
-    const perfectTeam = String(entry.perfectTeam || '').trim();
-    const form = formLastFive(entry.form || 'WWWWW');
-    const homeMatch = normalizeTeam(home) === normalizeTeam(perfectTeam);
-    const awayMatch = normalizeTeam(away) === normalizeTeam(perfectTeam);
-    if (!entry.date || !home || !away || !perfectTeam || !isPerfectForm(form) || (!homeMatch && !awayMatch)) return null;
+    if (!entry.date || !home || !away) return null;
+
+    const declaredTeams = Array.isArray(entry.perfectTeams) && entry.perfectTeams.length
+      ? entry.perfectTeams
+      : [{ team: entry.perfectTeam, form: entry.form }];
+    const perfectTeams = declaredTeams.map(function (declared) {
+      const team = String((declared && declared.team) || '').trim();
+      const form = formLastFive((declared && declared.form) || entry.form || 'WWWWW');
+      const homeMatch = normalizeTeam(home) === normalizeTeam(team);
+      const awayMatch = normalizeTeam(away) === normalizeTeam(team);
+      if (!team || !isNearPerfectForm(form) || (!homeMatch && !awayMatch)) return null;
+      return {
+        side: (declared && declared.side) || (homeMatch ? 'home' : 'away'),
+        team: team,
+        form: form
+      };
+    }).filter(Boolean);
+    if (!perfectTeams.length) return null;
+
+    const best = perfectTeams.slice().sort(function (a, b) { return formWins(b.form) - formWins(a.form); })[0];
+    const perfectTeam = best.team;
+    const form = best.form;
+    const perfectLevel = isPerfectForm(form) ? 'perfect' : 'near';
+    const names = perfectTeams.map(function (team) { return team.team; });
+    const description = entry.description || perfectTeams.map(function (team) {
+      return team.team + (isPerfectForm(team.form)
+        ? ' won all 5 of its last 5 matches (' + team.form + ').'
+        : ' won 4 of its last 5 matches (' + team.form + ').');
+    }).join(' ');
 
     return {
       id: entry.id || 'perfect-' + String(entry.date + '-' + home + '-' + away).replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
@@ -95,12 +127,13 @@ function loadCuratedPerfectRows() {
       league: entry.league || '',
       country: entry.country || '',
       match: home + ' - ' + away,
-      tip: 'Perfect Record: ' + perfectTeam,
-      probability: 100,
-      description: entry.description || (perfectTeam + ' won all 5 of its last 5 matches (' + form + ').'),
+      tip: names.join(' & '),
+      probability: perfectLevel === 'perfect' ? 100 : 80,
+      description: description,
       perfectTeam: perfectTeam,
       perfectForm: form,
-      perfectTeams: [{ side: homeMatch ? 'home' : 'away', team: perfectTeam, form: form }],
+      perfectTeams: perfectTeams,
+      perfectLevel: perfectLevel,
       sources: entry.sources || [],
       market: 'perfect-record'
     };

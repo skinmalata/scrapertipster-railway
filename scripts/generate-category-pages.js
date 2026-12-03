@@ -132,15 +132,9 @@ ${faqBlock({ heading: 'About These Predictions', intro, faqs })}
 }
 
 function todayStr() {
-  const now = new Date();
-  const parts = new Intl.DateTimeFormat('en-CA', {
+  return new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Africa/Lagos', year: 'numeric', month: '2-digit', day: '2-digit'
-  }).formatToParts(now);
-  return new Date(
-    parseInt(parts.find(p => p.type === 'year').value),
-    parseInt(parts.find(p => p.type === 'month').value) - 1,
-    parseInt(parts.find(p => p.type === 'day').value)
-  ).toISOString().slice(0, 10);
+  }).format(new Date());
 }
 
 function generateNoscriptFallback(slug, catConfig) {
@@ -156,7 +150,9 @@ function generateNoscriptFallback(slug, catConfig) {
       const todays = todaysMatches.slice(0, 25);
       if (todays.length > 0) {
         rows = todays.map((m) => {
-          const label = m.tip || (m.streaks && m.streaks.length ? m.streaks[0].count + ' unbeaten' : '');
+          const label = catConfig.dataKey === 'perfectRecordMatches'
+            ? perfectRecordLabel(m)
+            : (m.tip || (m.streaks && m.streaks.length ? m.streaks[0].count + ' unbeaten' : ''));
           return `<tr><td>${escapeHtml(m.league || '')}</td><td>${escapeHtml(m.match || '')}</td><td>${escapeHtml(m.time || '')}</td><td>${escapeHtml(String(label || ''))}</td>${catConfig.dataKey === 'bttsNoMatches' || !m.probability ? '' : `<td>${escapeHtml(String(m.probability || ''))}%</td>`}</tr>`;
         }).join('');
       }
@@ -343,6 +339,15 @@ const CATEGORIES = {
 function escapeHtml(str) {
   if (!str) return '';
   return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function perfectRecordLabel(row) {
+  const teams = Array.isArray(row && row.perfectTeams)
+    ? row.perfectTeams.map(function (team) { return team && team.team ? team.team : ''; }).filter(Boolean)
+    : [];
+  if (teams.length) return teams.join(' & ');
+  if (row && row.perfectTeam) return String(row.perfectTeam);
+  return String((row && row.tip) || '').replace(/^Perfect Record:\s*/i, '');
 }
 
 const EXTRA_TABS = [
@@ -709,6 +714,23 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
     return (allData && allData.freeVisible) ? Number(allData.freeVisible) : 3;
   }
 
+  function perfectRecordLabel(match) {
+    var names = (match && Array.isArray(match.perfectTeams) ? match.perfectTeams : []).map(function (team) {
+      return team && team.team ? team.team : '';
+    }).filter(Boolean);
+    if (!names.length && match && match.perfectTeam) names.push(match.perfectTeam);
+    if (names.length) return names.join(' & ');
+    return String((match && match.tip) || '').replace('Perfect Record: ', '').trim();
+  }
+
+  function perfectRecordForm(match) {
+    var forms = (match && Array.isArray(match.perfectTeams) ? match.perfectTeams : []).map(function (team) {
+      return team && team.form ? team.form : '';
+    }).filter(Boolean);
+    if (!forms.length && match && match.perfectForm) forms.push(match.perfectForm);
+    return forms.join(' / ') || 'WWWWW';
+  }
+
   function lockedCardHtml(i) {
     return '<div class="match-card locked-card fade-in" style="animation-delay:' + (i * 50) + 'ms" aria-label="Locked prediction, upgrade to view">' +
       '<div class="match-header"><span class="locked-bar" style="width:38%"></span><span class="locked-bar" style="width:16%"></span></div>' +
@@ -827,13 +849,17 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
           '<span class="tip-badge">' + streakLabel + '</span>' +
           '<div class="probability">' + match.probability + '%</div></div></div>';
       } else {
+        var tipLabel = CATEGORY_SLUG === 'perfect-record' ? perfectRecordLabel(match) : match.tip;
+        var probabilityHtml = CATEGORY_SLUG === 'perfect-record'
+          ? '<div class="probability">' + perfectRecordForm(match) + '</div>'
+          : '<div class="probability">' + match.probability + '%</div>';
         var reasonHtml = match.description ? '<div class="match-reason">' + match.description + '</div>' : '';
         cardContent = '<div class="match-teams"><span class="team team-home">' + home + '</span>' +
           (hasScore ? '<span class="vs-score score-display">' + displayScore.home + ' - ' + displayScore.away + '</span>' : '<span class="vs-score">vs</span>') +
           '<span class="team team-away">' + away + '</span></div>' +
           '<div class="match-footer"><div style="text-align:center;display:flex;flex-direction:column;align-items:center;">' +
-          '<span class="tip-badge">' + match.tip + '</span>' +
-          ((CATEGORY_SLUG === 'btts-no' || CATEGORY_SLUG === 'corners') ? '' : '<div class="probability">' + match.probability + '%</div>') +
+          '<span class="tip-badge">' + tipLabel + '</span>' +
+          ((CATEGORY_SLUG === 'btts-no' || CATEGORY_SLUG === 'corners') ? '' : probabilityHtml) +
           reasonHtml + '</div></div>';
       }
 
