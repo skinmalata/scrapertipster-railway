@@ -27,6 +27,7 @@ const NAV_LINKS = [
     ]
   },
   { href: '/blog/', label: 'Blog', match: (p) => p.startsWith('/blog') },
+  { href: '/contact.html', label: 'Contact Us', match: (p) => p.startsWith('/contact') },
   { href: '/pricing.html', label: 'Become VIP', match: (p) => p.startsWith('/pricing') }
 ];
 
