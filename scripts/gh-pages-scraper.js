@@ -4,6 +4,7 @@ const { scrapeBttsNo } = require('./scrape-btts-no');
 const { generateAllPages } = require('./generate-category-pages');
 const buildAnalysis = require('./build-analysis');
 const { applyLimits, FREE_VISIBLE } = require('../src/utils/limits');
+const { lagosDate } = require('../src/utils/dates');
 const fs = require('fs');
 const path = require('path');
 
@@ -62,17 +63,6 @@ function trailingFormCount(value, letter) {
 
 function perfectRowKey(row) {
   return String((row && row.date) || '') + '|' + String((row && row.match) || '').toLowerCase().replace(/\s+/g, ' ').trim();
-}
-
-function addPerfectRow(rows, row, overwrite) {
-  if (!row || !row.date || !row.match || !isNearPerfectForm(row.perfectForm)) return;
-  const key = perfectRowKey(row);
-  const index = rows.findIndex(function (existing) { return perfectRowKey(existing) === key; });
-  if (index >= 0) {
-    if (overwrite) rows[index] = row;
-    return;
-  }
-  rows.push(row);
 }
 
 function loadCuratedPerfectRows() {
@@ -140,15 +130,61 @@ function loadCuratedPerfectRows() {
   }).filter(Boolean);
 }
 
+function vipPerfectRowsForDate(date, picks) {
+  const rows = [];
+  (picks || []).forEach(function (pick) {
+    if (!pick) return;
+    const form = pick.form || ((pick.detail && pick.detail.form) || {});
+    const home = String(pick.home || '').trim();
+    const away = String(pick.away || '').trim();
+    const candidates = [
+      { side: 'home', team: home, form: form.homeForm || form.home },
+      { side: 'away', team: away, form: form.awayForm || form.away }
+    ].filter(function (c) { return c.team && isPerfectForm(c.form); });
+    if (!candidates.length || !home || !away) return;
+
+    const best = candidates[0];
+    const lastFive = formLastFive(best.form);
+    rows.push({
+      id: 'perfect-' + String(pick.matchId || (date + '|' + home + '|' + away).replace(/[^a-z0-9]+/gi, '-')),
+      date: date,
+      time: pick.time || '',
+      league: pick.leagueName || pick.league || '',
+      country: pick.country || '',
+      match: home + ' - ' + away,
+      tip: 'Perfect Record: ' + best.team,
+      probability: 100,
+      description: best.team + ' won all 5 of its last 5 matches (' + lastFive + ').',
+      perfectTeam: best.team,
+      perfectForm: lastFive,
+      perfectTeams: candidates.map(function (c) {
+        return { side: c.side, team: c.team, form: formLastFive(c.form) };
+      }),
+      sources: ['Forebet VIP'],
+      market: 'perfect-record'
+    });
+  });
+  return rows;
+}
+
 function buildPerfectRecordMatches(dataDir) {
   const vipFile = path.join(process.cwd(), 'forebet-vip-cache.json');
   const predFile = path.join(dataDir, 'predictions.json');
   if (!fs.existsSync(predFile)) return 0;
 
   const predictions = JSON.parse(fs.readFileSync(predFile, 'utf8'));
-  const rows = [];
   const curatedRows = loadCuratedPerfectRows();
+  if (!curatedRows.length) {
+    console.warn('[perfect-record] Curated source has no valid matches; keeping existing rows');
+    return 0;
+  }
+
   const curatedDates = new Set(curatedRows.map(function (row) { return row.date; }));
+  const rowsByKey = new Map();
+  curatedRows.forEach(function (row) {
+    rowsByKey.set(perfectRowKey(row), row);
+  });
+
   let vip = null;
   if (fs.existsSync(vipFile)) {
     try {
@@ -158,51 +194,20 @@ function buildPerfectRecordMatches(dataDir) {
     }
   }
 
-  if (!vip || !vip.perfectDates) {
-    (predictions.perfectRecordMatches || []).forEach(function (row) {
-      if (curatedDates.has(row.date)) return;
-      addPerfectRow(rows, row, false);
-    });
-  } else {
-    Object.keys(vip.perfectDates).forEach(function (date) {
-      if (curatedDates.has(date)) return;
-      (vip.perfectDates[date] || []).forEach(function (pick) {
-        if (!pick) return;
-        const form = pick.form || ((pick.detail && pick.detail.form) || {});
-        const home = String(pick.home || '').trim();
-        const away = String(pick.away || '').trim();
-        const candidates = [
-          { side: 'home', team: home, form: form.homeForm || form.home },
-          { side: 'away', team: away, form: form.awayForm || form.away }
-        ].filter(function (c) { return c.team && isPerfectForm(c.form); });
-        if (!candidates.length || !home || !away) return;
-
-        const best = candidates[0];
-        const lastFive = formLastFive(best.form);
-        addPerfectRow(rows, {
-          id: 'perfect-' + String(pick.matchId || (date + '|' + home + '|' + away).replace(/[^a-z0-9]+/gi, '-')),
-          date: date,
-          time: pick.time || '',
-          league: pick.leagueName || pick.league || '',
-          country: pick.country || '',
-          match: home + ' - ' + away,
-          tip: 'Perfect Record: ' + best.team,
-          probability: 100,
-          description: best.team + ' won all 5 of its last 5 matches (' + lastFive + ').',
-          perfectTeam: best.team,
-          perfectForm: lastFive,
-          perfectTeams: candidates.map(function (c) {
-            return { side: c.side, team: c.team, form: formLastFive(c.form) };
-          }),
-          market: 'perfect-record'
-        }, false);
+  [lagosDate(0), lagosDate(1)].forEach(function (date) {
+    if (curatedDates.has(date)) return;
+    if (vip && vip.perfectDates && Object.prototype.hasOwnProperty.call(vip.perfectDates, date)) {
+      vipPerfectRowsForDate(date, vip.perfectDates[date]).forEach(function (row) {
+        rowsByKey.set(perfectRowKey(row), row);
       });
+      return;
+    }
+    (predictions.perfectRecordMatches || []).forEach(function (row) {
+      if (row && row.date === date) rowsByKey.set(perfectRowKey(row), row);
     });
-  }
-
-  curatedRows.forEach(function (row) {
-    addPerfectRow(rows, row, true);
   });
+
+  const rows = Array.from(rowsByKey.values());
 
   rows.sort(function (a, b) {
     const dateCompare = String(a.date).localeCompare(String(b.date));
