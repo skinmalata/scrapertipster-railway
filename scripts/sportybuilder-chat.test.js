@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const chat = require('../public/sportybuilder-chat.js');
-const { validateSportyFilters, matchesSportyFilters, withinTargetWindow, parseRecentForm, recordSignalFor, chooseRecordSignal, HSH_LOOKAHEAD_HOURS, SPORTYBUILDER_WINDOW_OPTIONS } = require('../src/services/sportyBuilder.js');
+const { validateSportyFilters, matchesSportyFilters, withinTargetWindow, parseRecentForm, recordSignalFor, chooseRecordSignal, selectionAccuracyScore, HSH_LOOKAHEAD_HOURS, SPORTYBUILDER_WINDOW_OPTIONS } = require('../src/services/sportyBuilder.js');
 
 test('parses winning basketball request with minimum odds', () => {
   const result = chat.parseIntent('book 10 winning basketball matches with at least 2 odds each');
@@ -298,4 +298,16 @@ test('shared layout exposes Become VIP in the main nav', () => {
   const { applyLayoutToHtml } = require('../src/templates/layout');
   const html = applyLayoutToHtml('<html><head></head><body><header><nav id="nav"></nav></header></body></html>', '/ticket-builder');
   assert.match(html, /<a href="\/pricing.html"[^>]*>Become VIP<\/a>/);
+});
+
+test('accuracy scoring prefers shorter prices over perfect long-shot records', () => {
+  const safe = selectionAccuracyScore({ odds: 1.25, qualityScore: 82, confidence: 86 });
+  const risky = selectionAccuracyScore({ odds: 1.60, qualityScore: 99, confidence: 99 });
+
+  assert.ok(safe > risky);
+});
+
+test('accuracy scoring handles missing and invalid candidates', () => {
+  assert.equal(selectionAccuracyScore(null), 0);
+  assert.equal(selectionAccuracyScore({ odds: 0, qualityScore: 90, confidence: 90 }) > 0, true);
 });

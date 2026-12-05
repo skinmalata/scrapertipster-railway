@@ -30,6 +30,20 @@ function estimatedOdds(prob) {
   return Number((1 / p * 0.95).toFixed(2));
 }
 
+function impliedProbability(odds) {
+  const n = Number(odds);
+  return Number.isFinite(n) && n > 1 ? 1 / n : 0;
+}
+
+function selectionAccuracyScore(candidate) {
+  if (!candidate) return 0;
+  const quality = Math.max(0, Math.min(99, Number(candidate.qualityScore) || 80));
+  const confidence = Math.max(0, Math.min(99, Number(candidate.confidence) || quality));
+  const modelScore = quality * 0.65 + confidence * 0.35;
+  const priceScore = Math.max(0, Math.min(99, impliedProbability(candidate.odds) * 100));
+  return Number((priceScore * 0.62 + modelScore * 0.38).toFixed(2));
+}
+
 // Calculate fair/vig-adjusted Double Chance odds from 1X2 prices
 function calculateDoubleChanceOdds(odds, tip) {
   if (!odds) return null;
@@ -552,11 +566,11 @@ async function buildSportyCandidatePool(options = {}) {
   const hasExplicitMarkets = explicitMarkets.length > 0;
   const hasMinOdds = filters.minOddsPerLeg !== null;
   const minLegOdds = hasMinOdds ? Math.max(MIN_LEG_ODDS, filters.minOddsPerLeg) : MIN_LEG_ODDS;
-  const defaultMaxLegOdds = targetOddsNum >= 20 ? 2.80 : targetOddsNum >= 10 ? 2.40 : targetOddsNum >= 5 ? 2.10 : 1.80;
+  const defaultMaxLegOdds = targetOddsNum >= 20 ? 2.20 : targetOddsNum >= 10 ? 2.00 : targetOddsNum >= 5 ? 1.80 : 1.55;
   const maxLegOdds = filters.maxOddsPerLeg !== null
     ? Math.min(Math.max(defaultMaxLegOdds, minLegOdds), filters.maxOddsPerLeg)
-    : Math.max(defaultMaxLegOdds, hasMinOdds ? Math.min(MAX_FILTER_ODDS, minLegOdds + 1.5) : defaultMaxLegOdds);
-  const relaxedMaxLegOdds = Math.max(maxLegOdds, 2.60);
+    : Math.max(defaultMaxLegOdds, hasMinOdds ? Math.min(MAX_FILTER_ODDS, minLegOdds + 1.2) : defaultMaxLegOdds);
+  const relaxedMaxLegOdds = Math.max(maxLegOdds, 2.30);
   const allowHigherOddsMarkets = isPro && (targetOddsNum > 5.0 || explicitMarkets.some(m => HIGHER_ODDS_MARKETS.includes(m)));
 
   function addCandidate(c) {
@@ -584,7 +598,7 @@ async function buildSportyCandidatePool(options = {}) {
     const straightOdds = Number(sm.odds[straightTip]);
     const dcOdds = Number(calculateDoubleChanceOdds(sm.odds, dcTip));
     const useStraight = Number.isFinite(straightOdds) && straightOdds >= minLegOdds &&
-      (straightOdds <= 1.65 || !Number.isFinite(dcOdds) || dcOdds < minLegOdds);
+      (filters.straightWinsOnly || straightOdds <= 1.45 || !Number.isFinite(dcOdds) || dcOdds < minLegOdds);
     const tip = useStraight ? straightTip : dcTip;
     const odds = useStraight ? straightOdds : dcOdds;
     if (!Number.isFinite(odds)) return;
@@ -691,7 +705,7 @@ async function buildSportyCandidatePool(options = {}) {
       if (isHome || isAway) {
         const tip = isHome ? '1X' : 'X2';
         const dcOdds = calculateDoubleChanceOdds(sm.odds, tip);
-        if (dcOdds && dcOdds >= 1.08 && dcOdds <= 1.75) {
+        if (dcOdds && dcOdds >= 1.08 && dcOdds <= 1.60) {
           addCandidate({
             match: matchName,
             home: sm.home, away: sm.away, league: sm.league,
@@ -721,7 +735,7 @@ async function buildSportyCandidatePool(options = {}) {
         });
       } else {
         const dcOdds = calculateDoubleChanceOdds(sm.odds, '1X');
-        if (dcOdds && dcOdds >= 1.08 && dcOdds <= 1.75) {
+        if (dcOdds && dcOdds >= 1.08 && dcOdds <= 1.60) {
           addCandidate({
             match: matchName, home: sm.home, away: sm.away, league: sm.league,
             date: sm.date, time: sm.time,
@@ -734,7 +748,7 @@ async function buildSportyCandidatePool(options = {}) {
       }
     } else if (h2hAwayWins >= 2 || h2hAwayUnbeaten >= 3) {
       const dcOdds = calculateDoubleChanceOdds(sm.odds, 'X2');
-      if (dcOdds && dcOdds >= 1.08 && dcOdds <= 1.75) {
+      if (dcOdds && dcOdds >= 1.08 && dcOdds <= 1.60) {
         addCandidate({
           match: matchName, home: sm.home, away: sm.away, league: sm.league,
           date: sm.date, time: sm.time,
@@ -752,7 +766,7 @@ async function buildSportyCandidatePool(options = {}) {
       const aOdds = Number(sm.odds['2']);
 
       // Solid home favourites: straight win
-      if (hOdds && hOdds >= 1.12 && hOdds <= 1.55) {
+      if (hOdds && hOdds >= 1.12 && hOdds <= 1.48) {
         addCandidate({
           match: matchName, home: sm.home, away: sm.away, league: sm.league,
           date: sm.date, time: sm.time,
@@ -765,7 +779,7 @@ async function buildSportyCandidatePool(options = {}) {
       }
 
       // Solid away favourites: straight win
-      if (aOdds && aOdds >= 1.15 && aOdds <= 1.60) {
+      if (aOdds && aOdds >= 1.15 && aOdds <= 1.52) {
         addCandidate({
           match: matchName, home: sm.home, away: sm.away, league: sm.league,
           date: sm.date, time: sm.time,
@@ -778,9 +792,9 @@ async function buildSportyCandidatePool(options = {}) {
       }
 
       // Home favourites: DC 1X (covers win + draw)
-      if (hOdds && hOdds >= 1.20 && hOdds <= 1.85) {
+      if (hOdds && hOdds >= 1.20 && hOdds <= 1.80) {
         const dcOdds = calculateDoubleChanceOdds(sm.odds, '1X');
-        if (dcOdds && dcOdds >= 1.08 && dcOdds <= 1.70) {
+        if (dcOdds && dcOdds >= 1.08 && dcOdds <= 1.58) {
           addCandidate({
             match: matchName, home: sm.home, away: sm.away, league: sm.league,
             date: sm.date, time: sm.time,
@@ -794,9 +808,9 @@ async function buildSportyCandidatePool(options = {}) {
       }
 
       // Away favourites: DC X2 (covers win + draw)
-      if (aOdds && aOdds >= 1.25 && aOdds <= 1.85) {
+      if (aOdds && aOdds >= 1.25 && aOdds <= 1.80) {
         const dcOdds = calculateDoubleChanceOdds(sm.odds, 'X2');
-        if (dcOdds && dcOdds >= 1.08 && dcOdds <= 1.70) {
+        if (dcOdds && dcOdds >= 1.08 && dcOdds <= 1.58) {
           addCandidate({
             match: matchName, home: sm.home, away: sm.away, league: sm.league,
             date: sm.date, time: sm.time,
@@ -813,7 +827,7 @@ async function buildSportyCandidatePool(options = {}) {
     // 3b. Live schedule Over 1.5 Goals
     if (sm.goals && sm.goals.over15) {
       const o15 = Number(sm.goals.over15);
-      if (o15 >= 1.10 && o15 <= 1.50) {
+      if (o15 >= 1.10 && o15 <= 1.42) {
         addCandidate({
           match: matchName, home: sm.home, away: sm.away, league: sm.league,
           date: sm.date, time: sm.time,
@@ -828,7 +842,7 @@ async function buildSportyCandidatePool(options = {}) {
     // 3c. Live schedule Over 2.5 Goals
     if (sm.goals && sm.goals.over25) {
       const o25 = Number(sm.goals.over25);
-      if (o25 >= 1.28 && o25 <= 1.85) {
+      if (o25 >= 1.30 && o25 <= 1.62) {
         addCandidate({
           match: matchName, home: sm.home, away: sm.away, league: sm.league,
           date: sm.date, time: sm.time,
@@ -876,7 +890,7 @@ async function buildSportyCandidatePool(options = {}) {
       } else {
         // Use Double Chance 1X to cover draw and make it almost certain to win
         const dcOdds = calculateDoubleChanceOdds(sm.odds, '1X') || estimatedOdds(Math.min(0.92, (prob + 18) / 100));
-        if (dcOdds >= 1.08 && dcOdds <= 1.75) {
+        if (dcOdds >= 1.08 && dcOdds <= 1.60) {
           addCandidate({
             match: matchName,
             home: sm.home,
@@ -897,7 +911,7 @@ async function buildSportyCandidatePool(options = {}) {
     } else if (p.tip === '2') {
       // Away favorite: always use Double Chance X2 for safety
       const dcOdds = calculateDoubleChanceOdds(sm.odds, 'X2') || estimatedOdds(Math.min(0.90, (prob + 18) / 100));
-      if (dcOdds >= 1.08 && dcOdds <= 1.75) {
+      if (dcOdds >= 1.08 && dcOdds <= 1.60) {
         addCandidate({
           match: matchName,
           home: sm.home,
@@ -916,7 +930,7 @@ async function buildSportyCandidatePool(options = {}) {
       }
     } else if (p.tip === '1X' || p.tip === 'X2') {
       const dcOdds = calculateDoubleChanceOdds(sm.odds, p.tip) || estimatedOdds(Math.min(0.92, (prob + 10) / 100));
-      if (dcOdds >= 1.08 && dcOdds <= 1.75) {
+      if (dcOdds >= 1.08 && dcOdds <= 1.60) {
         addCandidate({
           match: matchName,
           home: sm.home,
@@ -949,7 +963,7 @@ async function buildSportyCandidatePool(options = {}) {
     if (prob < 72) continue;
     const odds = Number((sm.goals && sm.goals.over15) || estimatedOdds(prob / 100));
     // Safe odds window for Over 1.5 (1.10 to 1.55)
-    if (odds >= 1.10 && odds <= 1.55) {
+    if (odds >= 1.10 && odds <= 1.42) {
       addCandidate({
         match: `${sm.home} - ${sm.away}`,
         home: sm.home,
@@ -982,7 +996,7 @@ async function buildSportyCandidatePool(options = {}) {
     if (prob < 74) continue;
     const odds = Number((sm.goals && sm.goals.over25) || estimatedOdds(prob / 100));
     // Must be in safe range, not wild 1.80-2.20 coin tosses
-    if (odds >= 1.25 && odds <= 1.75) {
+    if (odds >= 1.30 && odds <= 1.60) {
       addCandidate({
         match: `${sm.home} - ${sm.away}`,
         home: sm.home,
@@ -1015,7 +1029,7 @@ async function buildSportyCandidatePool(options = {}) {
     const isHome = normaliseTeam(w.match) === normaliseTeam(sm.home) || w.isHome === true;
     const tip = isHome ? '1X' : 'X2';
     const dcOdds = calculateDoubleChanceOdds(sm.odds, tip) || (isHome ? 1.18 : 1.22);
-    if (dcOdds >= 1.08 && dcOdds <= 1.75) {
+    if (dcOdds >= 1.08 && dcOdds <= 1.60) {
       addCandidate({
         match: `${sm.home} - ${sm.away}`,
         home: sm.home,
@@ -1049,7 +1063,7 @@ async function buildSportyCandidatePool(options = {}) {
     if (!sm) continue;
 
     const odds = estimatedOdds(prob / 100);
-    if (odds >= 1.45 && odds <= 2.10) {
+    if (odds >= 1.55 && odds <= 1.85) {
       addCandidate({
         match: `${sm.home} - ${sm.away}`,
         home: sm.home,
@@ -1080,7 +1094,7 @@ async function buildSportyCandidatePool(options = {}) {
     if (!sm) continue;
 
     const odds = Number(b.odds) || estimatedOdds(prob / 100);
-    if (odds >= 1.15 && odds <= 2.00) {
+    if (odds >= 1.20 && odds <= 1.75) {
       addCandidate({
         match: `${sm.home} - ${sm.away}`,
         home: sm.home,
@@ -1111,7 +1125,7 @@ async function buildSportyCandidatePool(options = {}) {
     if (!sm) continue;
 
     const odds = Number(p.odds) || estimatedOdds(prob / 100);
-    if (odds >= 1.10 && odds <= 1.75) {
+    if (odds >= 1.10 && odds <= 1.60) {
       addCandidate({
         match: `${sm.home} - ${sm.away}`,
         home: sm.home,
@@ -1142,7 +1156,7 @@ async function buildSportyCandidatePool(options = {}) {
     if (!sm) continue;
 
     const odds = estimatedOdds(prob / 100);
-    if (odds >= 1.10 && odds <= 1.60) {
+    if (odds >= 1.10 && odds <= 1.45) {
       addCandidate({
         match: `${sm.home} - ${sm.away}`,
         home: sm.home,
@@ -1167,7 +1181,7 @@ async function buildSportyCandidatePool(options = {}) {
     const aOdds = Number(sm.odds['2']);
     if (!hOdds || !aOdds || hOdds > 2.10 || aOdds > 2.10) continue;
     const dc12Odds = calculateDoubleChanceOdds(sm.odds, '12');
-    if (dc12Odds && dc12Odds >= 1.20 && dc12Odds <= 1.85) {
+    if (dc12Odds && dc12Odds >= 1.20 && dc12Odds <= 1.60) {
       addCandidate({
         match: `${sm.home} - ${sm.away}`,
         home: sm.home,
@@ -1194,7 +1208,7 @@ async function buildSportyCandidatePool(options = {}) {
 
     if (hOdds && dOdds && hOdds >= 1.40 && hOdds <= 1.95) {
       const dnbHome = Number((hOdds * (1 - 1 / dOdds)).toFixed(2));
-      if (dnbHome >= 1.20 && dnbHome <= 1.85) {
+      if (dnbHome >= 1.20 && dnbHome <= 1.70) {
         addCandidate({
           match: `${sm.home} - ${sm.away}`,
           home: sm.home,
@@ -1213,7 +1227,7 @@ async function buildSportyCandidatePool(options = {}) {
       }
     } else if (aOdds && dOdds && aOdds >= 1.45 && aOdds <= 2.05) {
       const dnbAway = Number((aOdds * (1 - 1 / dOdds)).toFixed(2));
-      if (dnbAway >= 1.20 && dnbAway <= 1.90) {
+      if (dnbAway >= 1.20 && dnbAway <= 1.72) {
         addCandidate({
           match: `${sm.home} - ${sm.away}`,
           home: sm.home,
@@ -1239,7 +1253,7 @@ async function buildSportyCandidatePool(options = {}) {
     for (const p of over35List) {
       if (!p || !p.match) continue;
       const prob = Number(p.probabilities && p.probabilities.over35) || 0;
-      if (prob < 55) continue;
+      if (prob < 62) continue;
 
       const sides = p.match.split(/\s+(?:-|vs)\s+/i);
       if (sides.length !== 2) continue;
@@ -1247,7 +1261,7 @@ async function buildSportyCandidatePool(options = {}) {
       if (!sm) continue;
 
       const odds = estimatedOdds(prob / 100);
-      if (odds >= 1.45 && odds <= 2.30) {
+      if (odds >= 1.55 && odds <= 2.10) {
         addCandidate({
           match: `${sm.home} - ${sm.away}`,
           home: sm.home,
@@ -1270,14 +1284,14 @@ async function buildSportyCandidatePool(options = {}) {
     for (const h of hshList) {
       if (!h || !h.home || !h.away || !h.hsh) continue;
       const prob = Math.round((h.hsh.prob || 0) * 100);
-      if (prob < 60) continue;
+      if (prob < 68) continue;
 
       const sm = findSportyMatch(hshSportyByKey, h.home, h.away);
       if (!sm) continue;
 
       const tip = h.hsh.pick === '2H' ? '2nd Half' : '1st Half';
       const odds = estimatedOdds(h.hsh.prob);
-      if (odds >= 1.20 && odds <= 2.30) {
+      if (odds >= 1.30 && odds <= 2.00) {
         addCandidate({
           match: `${sm.home} - ${sm.away}`,
           home: sm.home,
@@ -1300,7 +1314,7 @@ async function buildSportyCandidatePool(options = {}) {
     for (const c of cornersList) {
       if (!c || !c.match || !c.tip) continue;
       const prob = Number(c.probability) || 75;
-      if (prob < 72) continue;
+      if (prob < 78) continue;
 
       const sides = c.match.split(/\s+(?:vs|-)\s+/i);
       if (sides.length !== 2) continue;
@@ -1308,7 +1322,7 @@ async function buildSportyCandidatePool(options = {}) {
       if (!sm) continue;
 
       const odds = Number(c.odds) || estimatedOdds(prob / 100);
-      if (odds >= 1.30 && odds <= 2.10) {
+      if (odds >= 1.40 && odds <= 1.95) {
         addCandidate({
           match: `${sm.home} - ${sm.away}`,
           home: sm.home,
@@ -1335,8 +1349,8 @@ async function buildSportyCandidatePool(options = {}) {
   // Sportradar selection ids are carried through so the booking code is minted
   // on the very same line the tip was scored against.
   const BASKETBALL_MIN_ODDS = Math.max(1.20, minLegOdds);
-  const BASKETBALL_MAX_ODDS = Math.min(MAX_FILTER_ODDS, Math.max(1.30, maxLegOdds));
   const allowHigherBasketballOdds = minLegOdds > 1.30;
+  const BASKETBALL_MAX_ODDS = Math.min(MAX_FILTER_ODDS, Math.max(1.30, allowHigherBasketballOdds ? Math.min(2.20, maxLegOdds) : Math.min(1.65, maxLegOdds)));
   const basketballPool = basketballMatches.filter(function (m) {
     return m && m.home && m.away && !isInvalidFixture(m.home, m.away) &&
       !hasKickedOff(m.date, m.time) && withinTargetWindow(m.date, m.time, windowHours);
@@ -1431,7 +1445,7 @@ function findOptimalCombination(candidates, targetOdds, options = {}) {
 
   // Score and jitter candidates so multiple generation clicks yield varied tickets
   const scored = candidates.map(c => {
-    let score = c.qualityScore || 80;
+    let score = selectionAccuracyScore(c);
 
     // If this match was in the previous generation, penalize it heavily so completely fresh matches are picked
     if (isAvoided(c)) {
@@ -1439,7 +1453,7 @@ function findOptimalCombination(candidates, targetOdds, options = {}) {
     }
 
     // Dynamic jitter introduces variation on every click while keeping high-confidence games at the top
-    const jitter = (Math.random() - 0.5) * 8;
+    const jitter = (Math.random() - 0.5) * 3;
     return {
       candidate: c,
       sortKey: score + jitter,
@@ -1731,6 +1745,7 @@ module.exports = {
   generateSportyTicket,
   buildSportyCandidatePool,
   findOptimalCombination,
+  selectionAccuracyScore,
   validateSportyFilters,
   matchesSportyFilters,
   withinTargetWindow,
