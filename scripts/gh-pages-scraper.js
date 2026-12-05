@@ -65,6 +65,12 @@ function perfectRowKey(row) {
   return String((row && row.date) || '') + '|' + String((row && row.match) || '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
+function fixtureKeyFromMatch(match) {
+  const parts = splitMatch(match);
+  if (parts.length !== 2) return '';
+  return normalizeTeam(parts[0]) + '|' + normalizeTeam(parts[1]);
+}
+
 function loadCuratedPerfectRows() {
   const curatedFile = path.join(__dirname, 'perfect-record-curated.json');
   if (!fs.existsSync(curatedFile)) return [];
@@ -180,6 +186,11 @@ function buildPerfectRecordMatches(dataDir) {
   }
 
   const curatedDates = new Set(curatedRows.map(function (row) { return row.date; }));
+  // A fixture can only be played once across the date window. If the curated
+  // source already pins a fixture to a Lagos date, never re-add it from the VIP
+  // cache under another date (Forebet can file a late kickoff under the
+  // previous day in its own timezone).
+  const curatedFixtureKeys = new Set(curatedRows.map(function (row) { return fixtureKeyFromMatch(row.match); }));
   const rowsByKey = new Map();
   curatedRows.forEach(function (row) {
     rowsByKey.set(perfectRowKey(row), row);
@@ -198,12 +209,15 @@ function buildPerfectRecordMatches(dataDir) {
     if (curatedDates.has(date)) return;
     if (vip && vip.perfectDates && Object.prototype.hasOwnProperty.call(vip.perfectDates, date)) {
       vipPerfectRowsForDate(date, vip.perfectDates[date]).forEach(function (row) {
+        if (curatedFixtureKeys.has(fixtureKeyFromMatch(row.match))) return;
         rowsByKey.set(perfectRowKey(row), row);
       });
       return;
     }
     (predictions.perfectRecordMatches || []).forEach(function (row) {
-      if (row && row.date === date) rowsByKey.set(perfectRowKey(row), row);
+      if (!row || row.date !== date) return;
+      if (curatedFixtureKeys.has(fixtureKeyFromMatch(row.match))) return;
+      rowsByKey.set(perfectRowKey(row), row);
     });
   });
 
