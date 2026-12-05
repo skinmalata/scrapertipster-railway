@@ -263,9 +263,9 @@
    <a href="/code-merger.html">AI Code Merger</a>
    <a href="/code-splitter.html">AI Code Splitter</a>
    <a href="/predictions/in-play">In-Play</a>
-   <a href="/ticket-builder.html">AI SportyBet Code Builder</a>
-   <a href="/betpawa-builder.html">AI betPawa Code Builder</a>
-   <a href="/1xbet-builder.html">AI 1xBet Code Builder</a>
+   <a href="/ticket-builder.html">Auto SportyBet Code Builder</a>
+   <a href="/betpawa-builder.html">Auto betPawa Code Builder</a>
+   <a href="/1xbet-builder.html">Auto 1xBet Code Builder</a>
    <a href="/code-analyzer.html">AI Code Analyzer</a>
   </div>
  </details>
@@ -364,20 +364,11 @@
   <div class="htb-header">
     <div style="display:flex;align-items:center;gap:8px;">
       <span style="background:rgba(228,30,49,0.15);color:#ff5466;border:1px solid rgba(228,30,49,0.3);padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase;">⚡ Instant</span>
-      <h2>AI SportyBet Code Builder</h2>
+      <h2>Auto SportyBet Code Builder</h2>
     </div>
     <a href="/ticket-builder.html" class="htb-full-link">Full Builder &rarr;</a>
   </div>
   <p class="htb-desc">Generate verified SportyBet booking codes (2 to 50 odds) from today's top statistical models for the next 24 hours.</p>
-
-  <div class="shb-time-label">Kickoff window <span class="shb-pro-tag">PRO</span></div>
-  <div class="shb-time-pills" role="group" aria-label="Select kickoff time window">
-    <button type="button" class="shb-time-pill" data-hours="3">3h</button>
-    <button type="button" class="shb-time-pill" data-hours="6">6h</button>
-    <button type="button" class="shb-time-pill" data-hours="12">12h</button>
-    <button type="button" class="shb-time-pill active" data-hours="24">24h</button>
-    <button type="button" class="shb-time-pill" data-hours="48">48h</button>
-  </div>
 
   <div class="shb-pills">
     <button type="button" class="shb-pill" data-odds="2">2.0</button>
@@ -418,10 +409,7 @@
 .htb-desc { font-size: 13px; color: var(--text-muted, #94a3b8); margin: 0 0 16px; line-height: 1.5; }
 
 .shb-pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(75px, 1fr)); gap: 6px; margin-bottom: 16px; }
-.shb-time-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted, #94a3b8); margin: 0 0 6px; }
-.shb-time-pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); gap: 6px; margin-bottom: 16px; }
-.shb-pill,
-.shb-time-pill {
+.shb-pill {
   background: var(--bg, #0d1120);
   border: 1px solid var(--border, rgba(255,255,255,0.1));
   color: var(--text-muted, #94a3b8);
@@ -433,16 +421,13 @@
   transition: all 0.2s ease;
   text-align: center;
 }
-.shb-pill:hover,
-.shb-time-pill:hover { border-color: rgba(228,30,49,0.5); color: #ffffff; }
-.shb-pill.active,
-.shb-time-pill.active {
+.shb-pill:hover { border-color: rgba(228,30,49,0.5); color: #ffffff; }
+.shb-pill.active {
   background: #e41e31;
   border-color: #e41e31;
   color: #ffffff;
   box-shadow: 0 2px 10px rgba(228,30,49,0.4);
 }
-.shb-time-pill.shb-time-locked { opacity: 0.6; cursor: not-allowed; }
 .shb-pro-tag {
   display: inline-block;
   font-size: 9px;
@@ -609,9 +594,7 @@
 
 /* High-contrast copy for the home SportyBuilder widget. */
 .htb-desc,
-.shb-time-label,
 .shb-pill,
-.shb-time-pill,
 .shb-pro-callout-desc,
 .shb-btn-secondary,
 .shb-code-label,
@@ -632,8 +615,6 @@
   var clickAuthorized = false;
 
   var pills = document.querySelectorAll('.shb-pill');
-  var timePills = document.querySelectorAll('.shb-time-pill');
-  var selectedWindow = 24;
   var btnGen = document.getElementById('shbGenerate');
   var btnShuf = document.getElementById('shbShuffle');
   var resBox = document.getElementById('shbResult');
@@ -642,7 +623,7 @@
     if (btnGen) btnGen.disabled = true;
     if (btnShuf) btnShuf.disabled = true;
     if (resBox) {
-      resBox.innerHTML = '<div style="padding:12px;background:rgba(251,191,36,0.10);border:1px solid rgba(251,191,36,0.35);border-radius:8px;font-size:13px;color:#fde68a;text-align:center;">The AI SportyBet Code Builder is temporarily unavailable while we investigate a service issue.</div>';
+      resBox.innerHTML = '<div style="padding:12px;background:rgba(251,191,36,0.10);border:1px solid rgba(251,191,36,0.35);border-radius:8px;font-size:13px;color:#fde68a;text-align:center;">The Auto SportyBet Code Builder is temporarily unavailable while we investigate a service issue.</div>';
     }
   }
 
@@ -657,18 +638,6 @@
   function isRetriableSportyError(err) {
     var message = err && err.message ? String(err.message) : '';
     return !!(err && (err.name === 'AbortError' || /timeout|timed out|aborted|failed to fetch|fetch failed|network|load failed|service updating|temporarily unavailable/i.test(message)));
-  }
-
-  function showTimeProNotice() {
-    resBox.innerHTML =
-      '<div class="shb-pro-callout">' +
-        '<div class="shb-pro-callout-header">' +
-          '<span class="shb-pro-callout-badge">👑 PRO EXCLUSIVE</span>' +
-          '<strong>Kickoff Window is Exclusive to Pro</strong>' +
-        '</div>' +
-        '<p class="shb-pro-callout-desc">Choosing a kickoff window (next 3, 6, 12, 24 or 48 hours) is reserved for WinFulltime Pro members.</p>' +
-        '<a href="/pricing.html" class="shb-pro-callout-btn">⭐ Upgrade to Pro &rarr;</a>' +
-      '</div>';
   }
 
   function showProNotice(odds) {
@@ -711,35 +680,8 @@
         }
       }
     });
-    timePills.forEach(function(pill) {
-      pill.setAttribute('aria-disabled', pro ? 'false' : 'true');
-      if (pro) {
-        pill.classList.remove('shb-time-locked');
-        pill.title = 'Pro feature unlocked';
-      } else {
-        pill.classList.add('shb-time-locked');
-        pill.classList.remove('active');
-        pill.title = 'WinFulltime Pro feature (kickoff window)';
-      }
-    });
-    if (pro) {
-      timePills.forEach(function(pill) {
-        pill.classList.toggle('active', parseInt(pill.getAttribute('data-hours'), 10) === selectedWindow);
-      });
-    }
   }
 
-  timePills.forEach(function(pill) {
-    pill.addEventListener('click', function() {
-      if (!isUserPro()) {
-        showTimeProNotice();
-        return;
-      }
-      timePills.forEach(function(p) { p.classList.remove('active'); });
-      this.classList.add('active');
-      selectedWindow = parseInt(this.getAttribute('data-hours'), 10) || 24;
-    });
-  });
   document.addEventListener('wft-pro-status', updateProPillUI);
   if (window.WFT && typeof window.WFT.onAuthReady === 'function') {
     window.WFT.onAuthReady(updateProPillUI);
@@ -766,7 +708,6 @@
       var data;
       var requestBody = JSON.stringify({
         targetOdds: selectedOdds,
-        windowHours: isUserPro() ? selectedWindow : undefined,
         avoidMatches: shuffle ? prevMatches : []
       });
       var requestTicket = function () {
@@ -809,8 +750,7 @@
       }
 
       if (data && (data.code === 'PRO_REQUIRED' || data.__status === 403)) {
-        if (/window/i.test((data && data.error) || '')) showTimeProNotice();
-        else showProNotice(selectedOdds);
+        showProNotice(selectedOdds);
         return;
       }
 
@@ -824,7 +764,7 @@
       }
 
     } catch (err) {
-      console.error('Home AI SportyBet Code Builder error:', err);
+      console.error('Home Auto SportyBet Code Builder error:', err);
       if (err.message && err.message.toLowerCase().includes('pro')) {
         showProNotice(selectedOdds);
       } else {
@@ -955,9 +895,9 @@
  <a class="streak-btn tool-merger" href="/code-merger.html"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">AI Code Merger</span></a>
  <a class="streak-btn tool-splitter" href="/code-splitter.html"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">AI Code Splitter</span></a>
  <a class="streak-btn tool-inplay" href="/predictions/in-play"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">In-Play</span></a>
- <a class="streak-btn tool-ticket" href="/ticket-builder.html"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">AI SportyBet Code Builder</span></a>
-  <a class="streak-btn tool-betpawa" href="/betpawa-builder.html"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">AI betPawa Code Builder</span></a>
-  <a class="streak-btn tool-1xbet" href="/1xbet-builder.html" style="background:linear-gradient(135deg,#1e3a8a,#60a5fa);color:#fff;"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">AI 1xBet Code Builder</span></a>
+ <a class="streak-btn tool-ticket" href="/ticket-builder.html"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">Auto SportyBet Code Builder</span></a>
+  <a class="streak-btn tool-betpawa" href="/betpawa-builder.html"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">Auto betPawa Code Builder</span></a>
+  <a class="streak-btn tool-1xbet" href="/1xbet-builder.html" style="background:linear-gradient(135deg,#1e3a8a,#60a5fa);color:#fff;"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">Auto 1xBet Code Builder</span></a>
   <a class="streak-btn tool-analyzer" href="/code-analyzer.html"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">AI Code Analyzer</span></a>
  </nav>
 
@@ -2093,9 +2033,9 @@
     <li><a href="/best-picks.html">Best Picks</a></li>
     <li><a href="/2-odds-of-the-day.html">2 Odds</a></li>
     <li><a href="/author-picks.html">H2H Picks</a></li>
-    <li><a href="/ticket-builder.html">AI SportyBet Code Builder</a></li>
-    <li><a href="/betpawa-builder.html">AI betPawa Code Builder</a></li>
-    <li><a href="/1xbet-builder.html">AI 1xBet Code Builder</a></li>
+    <li><a href="/ticket-builder.html">Auto SportyBet Code Builder</a></li>
+    <li><a href="/betpawa-builder.html">Auto betPawa Code Builder</a></li>
+    <li><a href="/1xbet-builder.html">Auto 1xBet Code Builder</a></li>
     <li><a href="/converter.html">AI Code Converter</a></li>
     <li><a href="/code-splitter.html">AI Code Splitter</a></li>
     <li><a href="/code-merger.html">AI Code Merger</a></li>

@@ -255,13 +255,22 @@ test('backend accepts only the supported Pro kickoff windows', () => {
   assert.match(invalid.errors.join(' '), /Time window must be one of/);
 });
 
-test('sporty builder pages expose the Pro kickoff window controls', () => {
+test('sporty builder pages no longer expose kickoff window controls', () => {
   for (const file of ['public/index.html', 'public/ticket-builder.html']) {
     const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
-    for (const hours of SPORTYBUILDER_WINDOW_OPTIONS) {
-      assert.match(html, new RegExp('data-hours="' + hours + '"'));
-    }
-    assert.match(html, /windowHours/);
+    assert.doesNotMatch(html, /data-hours="/);
+    assert.doesNotMatch(html, /windowHours/);
+    assert.doesNotMatch(html, /Select Kickoff Window/i);
+    assert.doesNotMatch(html, /Kickoff window/i);
+  }
+});
+
+test('builder pages use Auto branding instead of AI', () => {
+  for (const file of ['public/index.html', 'public/ticket-builder.html', 'public/betpawa-builder.html', 'public/1xbet-builder.html']) {
+    const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+    assert.doesNotMatch(html, /AI (SportyBet|betPawa|1xBet) Code Builder/);
+    assert.doesNotMatch(html, /AI-powered/);
+    assert.match(html, /Auto (SportyBet|betPawa|1xBet) Code Builder/);
   }
 });
 

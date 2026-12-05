@@ -8,8 +8,8 @@ const path = require('path');
 
 // Shared "More football tools" strip button. Pages bake their own copy of the
 // strip, so the layout pass adds this link when it is missing.
-const BETPAWA_TOOL_BUTTON = '<a class="streak-btn tool-betpawa" href="/betpawa-builder.html" style="background:linear-gradient(135deg,#b45309,#fbbf24);color:#111827;"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">AI betPawa Code Builder</span></a>';
-const ONEXBET_TOOL_BUTTON = '<a class="streak-btn tool-1xbet" href="/1xbet-builder.html" style="background:linear-gradient(135deg,#1e3a8a,#60a5fa);color:#fff;"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">AI 1xBet Code Builder</span></a>';
+const BETPAWA_TOOL_BUTTON = '<a class="streak-btn tool-betpawa" href="/betpawa-builder.html" style="background:linear-gradient(135deg,#b45309,#fbbf24);color:#111827;"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">Auto betPawa Code Builder</span></a>';
+const ONEXBET_TOOL_BUTTON = '<a class="streak-btn tool-1xbet" href="/1xbet-builder.html" style="background:linear-gradient(135deg,#1e3a8a,#60a5fa);color:#fff;"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">Auto 1xBet Code Builder</span></a>';
 
 const NAV_LINKS = [
   { href: '/', label: 'Home', match: (p) => p === '/' || p === '/index.html' },
@@ -20,9 +20,9 @@ const NAV_LINKS = [
       { href: '/code-merger.html', label: 'AI Code Merger', match: (p) => p.startsWith('/code-merger') },
       { href: '/code-splitter.html', label: 'AI Code Splitter', match: (p) => p.startsWith('/code-splitter') },
       { href: '/predictions/in-play', label: 'In-Play', match: (p) => p.startsWith('/predictions/in-play') },
-      { href: '/ticket-builder.html', label: 'AI SportyBet Code Builder', match: (p) => p.startsWith('/ticket-builder') },
-      { href: '/betpawa-builder.html', label: 'AI betPawa Code Builder', match: (p) => p.startsWith('/betpawa-builder') },
-      { href: '/1xbet-builder.html', label: 'AI 1xBet Code Builder', match: (p) => p.startsWith('/1xbet-builder') },
+      { href: '/ticket-builder.html', label: 'Auto SportyBet Code Builder', match: (p) => p.startsWith('/ticket-builder') },
+      { href: '/betpawa-builder.html', label: 'Auto betPawa Code Builder', match: (p) => p.startsWith('/betpawa-builder') },
+      { href: '/1xbet-builder.html', label: 'Auto 1xBet Code Builder', match: (p) => p.startsWith('/1xbet-builder') },
       { href: '/code-analyzer.html', label: 'AI Code Analyzer', match: (p) => p.startsWith('/code-analyzer') }
     ]
   },
@@ -101,9 +101,9 @@ const FOOTER_HTML = `
     <li><a href="/best-picks.html">Best Picks</a></li>
     <li><a href="/2-odds-of-the-day.html">2 Odds</a></li>
     <li><a href="/author-picks.html">H2H Picks</a></li>
-    <li><a href="/ticket-builder.html">AI SportyBet Code Builder</a></li>
-    <li><a href="/betpawa-builder.html">AI betPawa Code Builder</a></li>
-    <li><a href="/1xbet-builder.html">AI 1xBet Code Builder</a></li>
+    <li><a href="/ticket-builder.html">Auto SportyBet Code Builder</a></li>
+    <li><a href="/betpawa-builder.html">Auto betPawa Code Builder</a></li>
+    <li><a href="/1xbet-builder.html">Auto 1xBet Code Builder</a></li>
     <li><a href="/converter.html">AI Code Converter</a></li>
     <li><a href="/code-splitter.html">AI Code Splitter</a></li>
     <li><a href="/code-merger.html">AI Code Merger</a></li>
@@ -457,7 +457,7 @@ function applyLayoutToHtml(html, activePath) {
 
 
   // 1d. Keep the shared "More football tools" strip in sync with the main nav.
-  //     Pages bake their own copy of the strip, so add the AI betPawa Code Builder
+  //     Pages bake their own copy of the strip, so add the Auto betPawa Code Builder
   //     button during the layout pass too; this is a no-op once present.
   html = html.replace(/<nav\b[^>]*\bprediction-tools\b[^>]*>[\s\S]*?<\/nav>/gi, (nav) => {
     let updated = nav;
