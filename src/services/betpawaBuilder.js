@@ -6,7 +6,7 @@ const { getAvailableMatches } = require('./bookingCodes/resolver');
 const { createCodeFromLegs } = require('./bookingCodes/converter');
 const { getPawaIndex, normaliseTeam: normalisePawaTeam } = require('./bookingCodes/betpawa');
 const { loadUnbeatenCacheForToday } = require('./h2hWinningStreaks');
-const { findOptimalCombination } = require('./sportyBuilder');
+const { findOptimalCombination, validateSportyFilters } = require('./sportyBuilder');
 
 // betPawa booking-code creation supports 1X2 selections only, so this builder
 // generates straight home/away win legs. The betPawa schedule is the source of
@@ -149,10 +149,11 @@ function findPawaMatch(pawaEvents, pawaByKey, home, away) {
 
 async function buildBetpawaCandidatePool(options = {}) {
   const targetOdds = parseFloat(options.targetOdds) || 3.0;
+  const sport = options.sport === 'basketball' ? 'basketball' : 'football';
 
   let pawaEvents;
   try {
-    pawaEvents = await getPawaIndex();
+    pawaEvents = await getPawaIndex(sport);
   } catch (e) {
     throw new Error('The betPawa schedule is currently unavailable. Please check back in a few moments.');
   }
@@ -203,10 +204,14 @@ async function buildBetpawaCandidatePool(options = {}) {
   const seenPicks = new Set();
   const seenFixtures = new Set();
 
-  // Straight 1X2 legs: minimum 1.10, and a higher ceiling for bigger targets so
-  // the combination engine has enough priced selections to reach 10x-50x.
-  const minLegOdds = 1.10;
-  const maxLegOdds = targetOdds >= 10 ? 3.20 : targetOdds >= 5 ? 2.80 : 2.40;
+  // Straight 1X2 legs: minimum 1.50 and a higher ceiling for bigger targets so
+  // the combination engine has enough priced selections (including bigger odds) to reach 10x-50x.
+  const minLegOdds = 1.50;
+  let maxLegOdds = 2.5;
+  if (targetOdds >= 50) maxLegOdds = 6.0;
+  else if (targetOdds >= 20) maxLegOdds = 5.0;
+  else if (targetOdds >= 10) maxLegOdds = 4.0;
+  else if (targetOdds >= 5) maxLegOdds = 3.0;
 
   function addCandidate(c) {
     if (!c || !c.match || !c.tip || !c.odds) return;
@@ -216,7 +221,7 @@ async function buildBetpawaCandidatePool(options = {}) {
     if (seenPicks.has(uid)) return;
     seenPicks.add(uid);
     seenFixtures.add(pawaKey(c.home, c.away));
-    candidates.push(c);
+    candidates.push(Object.assign({}, c, { sport: sport }));
   }
 
   function addPawaCandidate(ev, tip, prob, confidence, qualityScore, reason) {
@@ -230,16 +235,16 @@ async function buildBetpawaCandidatePool(options = {}) {
       match: `${ev.home} - ${ev.away}`,
       home: ev.home,
       away: ev.away,
-      league: ev.competition || '',
+      league: ev.competition || (sport === 'basketball' ? 'Basketball' : 'Football'),
       date: kickoff ? kickoff.date : '',
       time: kickoff ? kickoff.time : '',
       category: '1x2',
       tip: tip,
       odds: Number(priceOdds.toFixed(2)),
       confidence: confidence,
-      qualityScore: qualityScore + leagueBoost(ev.competition),
+      qualityScore: qualityScore + (sport === 'basketball' ? 0 : leagueBoost(ev.competition)),
       reason: reason,
-      marketLabel: tip === '1' ? 'Home Win (1)' : 'Away Win (2)'
+      marketLabel: sport === 'basketball' ? (tip === '1' ? 'Home Win (1)' : 'Away Win (2)') : (tip === '1' ? 'Home Win (1)' : 'Away Win (2)')
     });
   }
 
@@ -249,113 +254,143 @@ async function buildBetpawaCandidatePool(options = {}) {
     addPawaCandidate(ev, tip, prob, confidence, qualityScore, reason);
   }
 
-  // 1 & 2: Unbeaten runs and convincing H2H dominance, as straight wins.
-  for (const [key, sm] of sportyByKey.entries()) {
-    const summary = sm.h2h || {};
-    const h2hHomeWins = summary.homeWin || 0;
-    const h2hAwayWins = summary.awayWin || 0;
-    const h2hHomeUnbeaten = summary.homeUnbeaten || 0;
-    const h2hAwayUnbeaten = summary.awayUnbeaten || 0;
+  if (sport === 'basketball') {
+    for (const sm of sportyMatches) {
+      if (!sm || !sm.home || !sm.away || sm.sport !== 'basketball') continue;
+      if (hasKickedOff(sm.date, sm.time)) continue;
+      if (!withinNext24Hours(sm.date, sm.time)) continue;
+      const ev = findPawaMatch(upcoming, pawaByKey, sm.home, sm.away);
+      if (!ev) continue;
+      const hOdds = sm.odds ? Number(sm.odds['1']) : null;
+      const aOdds = sm.odds ? Number(sm.odds['2']) : null;
+      if (Number.isFinite(hOdds) && hOdds >= 1.50 && hOdds <= 4.5) {
+        addPawaCandidate(ev, '1', Math.min(90, (1 / hOdds) * 100 + 8), Math.round(Math.min(88, (1 / hOdds) * 100 + 10)), 70, `Basketball favourite at ${hOdds.toFixed(2)}`);
+      }
+      if (Number.isFinite(aOdds) && aOdds >= 1.50 && aOdds <= 4.5) {
+        addPawaCandidate(ev, '2', Math.min(90, (1 / aOdds) * 100 + 8), Math.round(Math.min(88, (1 / aOdds) * 100 + 10)), 70, `Basketball underdog/favourite at ${aOdds.toFixed(2)}`);
+      }
+    }
+    // Fallback: any betPawa basketball game not matched via SportyBet context
+    for (const ev of upcoming) {
+      if (seenFixtures.has(pawaKey(ev.home, ev.away))) continue;
+      const o1 = ev.prices && ev.prices['1'] ? Number(ev.prices['1'].odds) : null;
+      const o2 = ev.prices && ev.prices['2'] ? Number(ev.prices['2'].odds) : null;
+      let tip = null;
+      let odds = null;
+      if (Number.isFinite(o1) && Number.isFinite(o2)) {
+        if (o1 <= o2) { tip = '1'; odds = o1; } else { tip = '2'; odds = o2; }
+      } else if (Number.isFinite(o1)) {
+        tip = '1'; odds = o1;
+      } else if (Number.isFinite(o2)) {
+        tip = '2'; odds = o2;
+      }
+      if (!tip || !odds || odds < minLegOdds) continue;
+      addPawaCandidate(ev, tip, Math.min(90, (1 / odds) * 100 + 8), Math.round(Math.min(88, (1 / odds) * 100 + 10)), 66, `BetPawa basketball pick at ${odds.toFixed(2)}`);
+    }
+  } else {
+    // 1 & 2: Unbeaten runs and convincing H2H dominance, as straight wins.
+    for (const [key, sm] of sportyByKey.entries()) {
+      const summary = sm.h2h || {};
+      const h2hHomeWins = summary.homeWin || 0;
+      const h2hAwayWins = summary.awayWin || 0;
+      const h2hHomeUnbeaten = summary.homeUnbeaten || 0;
+      const h2hAwayUnbeaten = summary.awayUnbeaten || 0;
 
-    const unbeaten = unbeatenMap.get(key);
-    if (unbeaten && unbeaten.streaks && Array.isArray(unbeaten.streaks.all)) {
-      let best = null;
-      for (const rec of unbeaten.streaks.all) {
-        if (!rec || !rec.count) continue;
-        const side = rec.normal === unbeaten.homeNormal ? 'home'
-          : rec.normal === unbeaten.awayNormal ? 'away' : null;
-        if (!side) continue;
-        if (!best || rec.count > best.count) {
-          best = { count: rec.count, team: rec.team || '', side: side };
+      const unbeaten = unbeatenMap.get(key);
+      if (unbeaten && unbeaten.streaks && Array.isArray(unbeaten.streaks.all)) {
+        let best = null;
+        for (const rec of unbeaten.streaks.all) {
+          if (!rec || !rec.count) continue;
+          const side = rec.normal === unbeaten.homeNormal ? 'home'
+            : rec.normal === unbeaten.awayNormal ? 'away' : null;
+          if (!side) continue;
+          if (!best || rec.count > best.count) {
+            best = { count: rec.count, team: rec.team || '', side: side };
+          }
+        }
+        if (best) {
+          const count = best.count;
+          if (best.side === 'home') {
+            addStraightWin(sm, '1', Math.min(90, 78 + count * 2), Math.min(93, 80 + count * 2), 92,
+              `${best.team} unbeaten in ${count} matches`);
+          } else {
+            addStraightWin(sm, '2', Math.min(88, 76 + count * 2), Math.min(91, 78 + count * 2), 90,
+              `${best.team} unbeaten in ${count} matches`);
+          }
         }
       }
-      if (best) {
-        const count = best.count;
-        if (best.side === 'home') {
-          addStraightWin(sm, '1', Math.min(90, 78 + count * 2), Math.min(93, 80 + count * 2), 92,
-            `${best.team} unbeaten in ${count} matches`);
-        } else {
-          addStraightWin(sm, '2', Math.min(88, 76 + count * 2), Math.min(91, 78 + count * 2), 90,
-            `${best.team} unbeaten in ${count} matches`);
+
+      if (h2hHomeWins >= 2 || h2hHomeUnbeaten >= 3) {
+        addStraightWin(sm, '1', 86, 86, 91,
+          `${sm.home} dominates H2H (${h2hHomeWins} wins / ${h2hHomeUnbeaten} unbeaten)`);
+      } else if (h2hAwayWins >= 2 || h2hAwayUnbeaten >= 3) {
+        addStraightWin(sm, '2', 84, 84, 89,
+          `${sm.away} dominates H2H (${h2hAwayWins} wins / ${h2hAwayUnbeaten} unbeaten)`);
+      }
+
+      if (sm.odds) {
+        const hOdds = Number(sm.odds['1']);
+        const aOdds = Number(sm.odds['2']);
+        if (hOdds && hOdds >= 1.50 && hOdds <= 3.00) {
+          addStraightWin(sm, '1', Math.min(92, (1 / hOdds) * 100 + 12), Math.round(Math.min(90, (1 / hOdds) * 100 + 15)), hOdds <= 1.95 ? 88 : 82,
+            `Home pick at ${hOdds.toFixed(2)}`);
+        }
+        if (aOdds && aOdds >= 1.50 && aOdds <= 3.10) {
+          addStraightWin(sm, '2', Math.min(90, (1 / aOdds) * 100 + 12), Math.round(Math.min(88, (1 / aOdds) * 100 + 15)), aOdds <= 2.00 ? 86 : 80,
+            `Away pick at ${aOdds.toFixed(2)}`);
         }
       }
     }
 
-    if (h2hHomeWins >= 2 || h2hHomeUnbeaten >= 3) {
-      addStraightWin(sm, '1', 86, 86, 91,
-        `${sm.home} dominates H2H (${h2hHomeWins} wins / ${h2hHomeUnbeaten} unbeaten)`);
-    } else if (h2hAwayWins >= 2 || h2hAwayUnbeaten >= 3) {
-      addStraightWin(sm, '2', 84, 84, 89,
-        `${sm.away} dominates H2H (${h2hAwayWins} wins / ${h2hAwayUnbeaten} unbeaten)`);
+    const predMatches = predictions.matches || [];
+    for (const p of predMatches) {
+      if (!p || !p.match) continue;
+      if (p.tip !== '1' && p.tip !== '2') continue;
+      const sides = p.match.split(/\s+(?:-|vs)\s+/i);
+      if (sides.length !== 2) continue;
+      const sm = findSportyMatch(sportyByKey, sides[0], sides[1]);
+      if (!sm) continue;
+
+      const prob = Number(p.probability) || 0;
+      if (prob < 65) continue;
+      const tip = p.tip;
+      addStraightWin(sm, tip, prob, Math.min(94, prob + 8), 90,
+        `Site model gives the ${tip === '1' ? 'home side' : 'away side'} a ${prob}% win probability`);
     }
 
-    // 3. Strong 1X2 favourites straight from the live price feed.
-    if (sm.odds) {
-      const hOdds = Number(sm.odds['1']);
-      const aOdds = Number(sm.odds['2']);
-      if (hOdds && hOdds >= 1.12 && hOdds <= 1.95) {
-        addStraightWin(sm, '1', Math.min(92, (1 / hOdds) * 100 + 12), Math.round(Math.min(90, (1 / hOdds) * 100 + 15)), 88,
-          `Home favourite at ${hOdds.toFixed(2)}`);
+    const winstreaks = predictions.winstreakMatches || [];
+    for (const w of winstreaks) {
+      if (!w || !w.streak || w.streak < 3) continue;
+      const nextMatch = w.nextMatch || w.match;
+      if (!nextMatch) continue;
+      const sides = nextMatch.split(/\s+(?:-|vs)\s+/i);
+      if (sides.length !== 2) continue;
+      const sm = findSportyMatch(sportyByKey, sides[0], sides[1]);
+      if (!sm) continue;
+
+      const isHome = normaliseTeam(w.match) === normaliseTeam(sm.home) || w.isHome === true;
+      addStraightWin(sm, isHome ? '1' : '2', Math.min(92, 78 + w.streak), Math.min(94, 82 + w.streak), 90,
+        `${w.match} on a ${w.streak}-match winning streak`);
+    }
+
+    for (const ev of upcoming) {
+      if (seenFixtures.has(pawaKey(ev.home, ev.away))) continue;
+      const o1 = ev.prices && ev.prices['1'] ? Number(ev.prices['1'].odds) : null;
+      const o2 = ev.prices && ev.prices['2'] ? Number(ev.prices['2'].odds) : null;
+      let tip = null;
+      let odds = null;
+      if (Number.isFinite(o1) && Number.isFinite(o2)) {
+        if (o1 <= o2) { tip = '1'; odds = o1; } else { tip = '2'; odds = o2; }
+      } else if (Number.isFinite(o1)) {
+        tip = '1'; odds = o1;
+      } else if (Number.isFinite(o2)) {
+        tip = '2'; odds = o2;
       }
-      if (aOdds && aOdds >= 1.15 && aOdds <= 2.00) {
-        addStraightWin(sm, '2', Math.min(90, (1 / aOdds) * 100 + 12), Math.round(Math.min(88, (1 / aOdds) * 100 + 15)), 86,
-          `Away favourite at ${aOdds.toFixed(2)}`);
-      }
+      if (!tip || !odds || odds < minLegOdds) continue;
+
+      addPawaCandidate(ev, tip, Math.min(90, (1 / odds) * 100 + 8), Math.round(Math.min(88, (1 / odds) * 100 + 10)), 66,
+        `betPawa favourite at ${odds.toFixed(2)}`);
     }
-  }
-
-  // 4. Website 1X2 model picks (straight home/away wins only).
-  const predMatches = predictions.matches || [];
-  for (const p of predMatches) {
-    if (!p || !p.match) continue;
-    if (p.tip !== '1' && p.tip !== '2') continue;
-    const sides = p.match.split(/\s+(?:-|vs)\s+/i);
-    if (sides.length !== 2) continue;
-    const sm = findSportyMatch(sportyByKey, sides[0], sides[1]);
-    if (!sm) continue;
-
-    const prob = Number(p.probability) || 0;
-    if (prob < 65) continue;
-    const tip = p.tip;
-    addStraightWin(sm, tip, prob, Math.min(94, prob + 8), 90,
-      `Site model gives the ${tip === '1' ? 'home side' : 'away side'} a ${prob}% win probability`);
-  }
-
-  // 5. Teams on convincing winning runs, mapped to the side they play next.
-  const winstreaks = predictions.winstreakMatches || [];
-  for (const w of winstreaks) {
-    if (!w || !w.streak || w.streak < 3) continue;
-    const nextMatch = w.nextMatch || w.match;
-    if (!nextMatch) continue;
-    const sides = nextMatch.split(/\s+(?:-|vs)\s+/i);
-    if (sides.length !== 2) continue;
-    const sm = findSportyMatch(sportyByKey, sides[0], sides[1]);
-    if (!sm) continue;
-
-    const isHome = normaliseTeam(w.match) === normaliseTeam(sm.home) || w.isHome === true;
-    addStraightWin(sm, isHome ? '1' : '2', Math.min(92, 78 + w.streak), Math.min(94, 82 + w.streak), 90,
-      `${w.match} on a ${w.streak}-match winning streak`);
-  }
-
-  // 6. Fallback: one favourite per betPawa fixture that had no model signal, so
-  // the builder still works when the SportyBet schedule or caches are unavailable.
-  for (const ev of upcoming) {
-    if (seenFixtures.has(pawaKey(ev.home, ev.away))) continue;
-    const o1 = ev.prices && ev.prices['1'] ? Number(ev.prices['1'].odds) : null;
-    const o2 = ev.prices && ev.prices['2'] ? Number(ev.prices['2'].odds) : null;
-    let tip = null;
-    let odds = null;
-    if (Number.isFinite(o1) && Number.isFinite(o2)) {
-      if (o1 <= o2) { tip = '1'; odds = o1; } else { tip = '2'; odds = o2; }
-    } else if (Number.isFinite(o1)) {
-      tip = '1'; odds = o1;
-    } else if (Number.isFinite(o2)) {
-      tip = '2'; odds = o2;
-    }
-    if (!tip || !odds) continue;
-
-    addPawaCandidate(ev, tip, Math.min(90, (1 / odds) * 100 + 8), Math.round(Math.min(88, (1 / odds) * 100 + 10)), 66,
-      `betPawa favourite at ${odds.toFixed(2)}`);
   }
 
   return candidates;
@@ -363,11 +398,12 @@ async function buildBetpawaCandidatePool(options = {}) {
 
 async function generateBetpawaTicket(options = {}) {
   let targetOdds = parseFloat(options.targetOdds);
-  if (!Number.isFinite(targetOdds) || targetOdds < 2.0) targetOdds = 2.0;
+  if (!Number.isFinite(targetOdds) || targetOdds < 1.5) targetOdds = 1.6;
   if (targetOdds > 50.0) targetOdds = 50.0;
+  const sport = options.sport === 'basketball' ? 'basketball' : 'football';
 
   const avoidMatches = Array.isArray(options.avoidMatches) ? options.avoidMatches : [];
-  const allCandidates = await buildBetpawaCandidatePool({ date: options.date, targetOdds: targetOdds });
+  const allCandidates = await buildBetpawaCandidatePool({ date: options.date, targetOdds: targetOdds, sport: sport });
 
   if (allCandidates.length < 2) {
     throw new Error('Not enough upcoming matches found in the 24-hour window. Please try again shortly as more matches are priced.');
@@ -444,7 +480,11 @@ async function generateBetpawaTicket(options = {}) {
     throw new Error(lastError ? lastError.message : 'Could not generate a betPawa booking code for the selected odds. Please try another odds range (e.g. 2 to 5 odds).');
   }
 
-  const finalTotalOdds = Number(chosenLegs.reduce((acc, l) => acc * l.odds, 1.0).toFixed(2));
+  const filteredLegs = chosenLegs.filter(l => typeof l.odds === 'number' && l.odds >= 1.50);
+  if (filteredLegs.length < 2 || filteredLegs.length !== chosenLegs.length) {
+    throw new Error('Could not generate a betPawa booking code where every selection is >= 1.50 odds. Please try another odds range.');
+  }
+  const finalTotalOdds = Number(filteredLegs.reduce((acc, l) => acc * l.odds, 1.0).toFixed(2));
 
   return {
     success: true,
@@ -453,12 +493,15 @@ async function generateBetpawaTicket(options = {}) {
     bookmakerName: 'betPawa',
     totalOdds: finalTotalOdds,
     targetOdds: targetOdds,
-    legCount: chosenLegs.length,
-    legs: chosenLegs.map(l => ({
+    sport: sport,
+    sportLabel: sport === 'basketball' ? 'Basketball' : 'Football',
+    legCount: filteredLegs.length,
+    legs: filteredLegs.map(l => ({
       match: l.match,
       home: l.home,
       away: l.away,
-      league: l.league || 'Football',
+      league: l.league || (sport === 'basketball' ? 'Basketball' : 'Football'),
+      sport: l.sport || sport,
       date: l.date,
       time: l.time || 'Today',
       category: l.category,

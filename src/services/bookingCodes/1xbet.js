@@ -358,6 +358,7 @@ async function resolveXbetLeg(leg) {
   if (pair.length !== 2) throw missingEventError(leg.match);
   const category = String(leg.category || '').toLowerCase();
   const tip = String(leg.tip || '').trim();
+  const sport = String(leg.sport || 'football').toLowerCase();
   if (category && category !== '1x2') {
     throw unsupportedMarketError(leg, '1xBet booking codes support 1X2 selections only. This leg is "' + (leg.match || '') + ' ' + tip + '", so the code was not created.');
   }

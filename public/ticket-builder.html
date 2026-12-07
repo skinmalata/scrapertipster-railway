@@ -306,6 +306,18 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
     gap: 12px;
     z-index: 1000;
   }
+  body > header nav.active { display: flex !important; }
+  main.container { display: flex; flex-direction: column; }
+  main.container > .tabs-container { order: 1; }
+  main.container > .wft-ad-slot { order: 0; }
+  main.container > .sporty-hero { order: 20; }
+  main.container > .builder-card { order: 21; }
+  main.container > #resultsSection { order: 22; }
+  main.container > .seo-content { order: 30; }
+  main.container > .disclaimer { order: 31; }
+  main.container > .prediction-tools { order: 32; }
+  main.container > nav.breadcrumbs { order: 2; }
+}
   body > header nav.open { display: flex !important; }
 }
 

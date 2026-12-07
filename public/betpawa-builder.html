@@ -114,7 +114,7 @@
       "name": "What odds range can I generate?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Auto betPawa Code Builder generates accumulator tickets from 2.0 up to 50.0 odds using straight home and away win selections. Odds up to 5.0 are available to all users for free, while selecting above 5 odds (10.0, 20.0 and 50.0 odds) is an exclusive WinFulltime Pro feature."
+        "text": "Auto betPawa Code Builder generates accumulator tickets from above 1.50 up to 50.0 odds using straight home and away win selections. Odds up to 5.0 are available to all users for free, while selecting above 5 odds (10.0, 20.0 and 50.0 odds) is an exclusive WinFulltime Pro feature."
       }
     },
     {
@@ -165,7 +165,7 @@
       "@type": "HowToStep",
       "position": 1,
       "name": "Choose your target odds",
-      "text": "Pick a target odds value from 2.0 to 50.0 using the quick buttons or the slider."
+      "text": "Pick a target odds value from above 1.50 up to 50.0 using the quick buttons or the slider."
     },
     {
       "@type": "HowToStep",
@@ -1254,14 +1254,21 @@ body > header .hamburger { display: block; }
   <div class="sporty-hero">
     <div class="sporty-badge">Auto betPawa codes</div>
     <h1>Auto betPawa <span>Code Builder</span></h1>
-    <p>Build high-confidence Auto betPawa accumulator codes in Nigeria from games starting in the next 24 hours, using today’s top unbeaten records, H2H dominance and 1X2 probabilities.</p>
+    <p>Build Auto betPawa accumulator codes in Nigeria from games starting in the next 24 hours (football or basketball), mixing confident picks with higher-odds value legs when you target big totals.</p>
     <a href="/pricing.html" class="builder-vip-cta wft-auth-upgrade">Become VIP for 10x, 20x &amp; 50x odds</a>
   </div>
 
   <div class="builder-card">
     <div class="builder-label">
+      <span>Sport</span>
+    </div>
+    <div class="odds-pills" id="sportPills" style="margin-bottom:16px;">
+      <button type="button" class="odds-pill active" data-sport="football">Football</button>
+      <button type="button" class="odds-pill" data-sport="basketball">Basketball</button>
+    </div>
+    <div class="builder-label">
       <span>Select Target Odds</span>
-      <span class="range-hint">Min 2.0 &bull; Max 50.0</span>
+      <span class="range-hint">Above 1.50 &bull; up to 50.0</span>
     </div>
 
     <!-- Quick Odds Pills -->
@@ -1276,7 +1283,7 @@ body > header .hamburger { display: block; }
 
     <!-- Slider for fine control -->
     <div class="odds-slider-container">
-      <input type="range" id="oddsSlider" class="odds-slider" min="2.0" max="5.0" step="0.5" value="3.0">
+      <input type="range" id="oddsSlider" class="odds-slider" min="1.6" max="5.0" step="0.1" value="3.0">
       <div class="slider-value"><span id="oddsValueDisplay">3.0</span>x</div>
     </div>
 
@@ -1338,12 +1345,12 @@ body > header .hamburger { display: block; }
 
   <section class="seo-content" style="max-width: 720px; margin: 40px auto 0;">
     <h2>Free betPawa Booking Code Generator</h2>
-    <p>Auto betPawa Code Builder turns today's strongest 1X2 football predictions into a ready-to-use betPawa booking code. Choose a target odds value from 2.0 to 50.0 and the builder selects a combination of home and away wins that matches your target, then registers the ticket directly on betPawa. No sign-up is needed for standard odds.</p>
+    <p>Auto betPawa Code Builder turns today's strongest 1X2 football predictions into a ready-to-use betPawa booking code. Choose a target odds value above 1.50 up to 50.0 and the builder selects a combination of home and away wins that matches your target, then registers the ticket directly on betPawa. No sign-up is needed for standard odds.</p>
 
     <h3>How the betPawa code builder works</h3>
     <p>Every code is built from fixtures kicking off within the next 24 hours. The builder blends WinFulltime's 1X2 probability model, unbeaten-streak data and head-to-head records, then filters out weak or duplicate fixtures. The result is a real betPawa booking number you can load in the betPawa app or website in one tap.</p>
 
-    <h3>betPawa codes from 2.0 to 50.0 odds</h3>
+    <h3>betPawa codes from above 1.50 up to 50.0 odds</h3>
     <p>Use the quick odds buttons or the slider to set your target. Free users can build tickets up to 5.0 odds, while 10.0, 20.0 and 50.0 odds accumulators are available to WinFulltime Pro members. Tap Generate again or Shuffle to get a different combination for the same target.</p>
 
     <h3>Convert a betPawa code to SportyBet</h3>
@@ -1359,7 +1366,7 @@ body > header .hamburger { display: block; }
       </details>
       <details class="faq-item">
         <summary>What odds range can I generate?</summary>
-        <p>Auto betPawa Code Builder generates accumulator tickets from 2.0 up to 50.0 odds using straight home and away win selections. Odds up to 5.0 are available to all users for free, while selecting above 5 odds (10.0, 20.0 and 50.0) is an exclusive WinFulltime Pro feature.</p>
+        <p>Auto betPawa Code Builder generates accumulator tickets from above 1.50 up to 50.0 odds using straight home and away win selections. Odds up to 5.0 are available to all users for free, while selecting above 5 odds (10.0, 20.0 and 50.0) is an exclusive WinFulltime Pro feature.</p>
       </details>
       <details class="faq-item">
         <summary>Will I get the same matches every time I generate?</summary>
@@ -1488,12 +1495,15 @@ body > header .hamburger { display: block; }
 (function() {
   var FREE_ODDS_LIMIT = 5.0;
   var PRO_ODDS_LIMIT = 50.0;
+  var MIN_TARGET_ODDS = 1.6;
   var currentOdds = 3.0;
+  var currentSport = 'football';
   var previousMatches = [];
   var isGenerating = false;
   var currentCode = '';
 
-  var pills = document.querySelectorAll('.odds-pill');
+  var pills = document.querySelectorAll('.odds-pill[data-odds]');
+  var sportPills = document.querySelectorAll('#sportPills .odds-pill[data-sport]');
   var slider = document.getElementById('oddsSlider');
   var display = document.getElementById('oddsValueDisplay');
   var btnGen = document.getElementById('btnGenerate');
@@ -1544,7 +1554,7 @@ body > header .hamburger { display: block; }
       val = FREE_ODDS_LIMIT;
     } else {
       var maxAllowed = pro ? PRO_ODDS_LIMIT : FREE_ODDS_LIMIT;
-      val = Math.min(maxAllowed, Math.max(2.0, requested));
+      val = Math.min(maxAllowed, Math.max(MIN_TARGET_ODDS, requested));
     }
 
     currentOdds = val;
@@ -1560,6 +1570,16 @@ body > header .hamburger { display: block; }
         }
       });
     }
+  }
+
+  if (sportPills && sportPills.length) {
+    sportPills.forEach(function(pill) {
+      pill.addEventListener('click', function() {
+        currentSport = this.getAttribute('data-sport') === 'basketball' ? 'basketball' : 'football';
+        sportPills.forEach(function(p) { p.classList.toggle('active', p.getAttribute('data-sport') === currentSport); });
+        previousMatches = [];
+      });
+    });
   }
 
   pills.forEach(function(pill) {
@@ -1640,7 +1660,8 @@ body > header .hamburger { display: block; }
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             targetOdds: currentOdds,
-            avoidMatches: shuffle ? previousMatches : []
+            avoidMatches: shuffle ? previousMatches : [],
+            sport: currentSport
           })
         });
       } else {
@@ -1650,7 +1671,8 @@ body > header .hamburger { display: block; }
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             targetOdds: currentOdds,
-            avoidMatches: shuffle ? previousMatches : []
+            avoidMatches: shuffle ? previousMatches : [],
+            sport: currentSport
           })
         });
         var text = await resp.text();

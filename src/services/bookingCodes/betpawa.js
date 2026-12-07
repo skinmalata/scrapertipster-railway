@@ -19,19 +19,21 @@ const { betpawaHeaders, getJson, postJson } = require('./http');
 
 const BASE = 'https://www.betpawa.ng';
 const BRAND = 'betpawa-nigeria';
-const EVENTS_URL = BASE + '/api/sportsbook/v4/events/lists/by-queries';
+const EVENTS_URL = BASE + '/api/sportsbook/v4/events/lists/by-queries?q=';
 const BOOKING_NUMBER = BASE + '/api/sportsbook/v3/booking-number';
 const MARKET_1X2_TYPE = '3743';
 const CATEGORY_FOOTBALL = '2';
+const CATEGORY_BASKETBALL = '3';
 
 const INDEX_TTL_MS = 5 * 60 * 1000;
 const PAGE_TAKE = 100;
 const MAX_PAGES = 20;
 const INDEX_MAX_EVENTS = 3000;
 
-let indexCache = null;
-let indexAt = 0;
-let indexBuildPromise = null;
+const indexState = {
+  football: { cache: null, at: 0, promise: null },
+  basketball: { cache: null, at: 0, promise: null }
+};
 
 function errorWithCode(message, code) {
   const err = new Error(message || 'The code is invalid or has expired.');
@@ -63,10 +65,10 @@ function splitMatchName(match) {
 
 // --- event index ---
 
-function eventsQuery(skip, take) {
+function eventsQuery(skip, take, categoryId) {
   return {
     queries: [{
-      query: { eventType: 'UPCOMING', categories: [CATEGORY_FOOTBALL], hasOdds: true },
+      query: { eventType: 'UPCOMING', categories: [String(categoryId)], hasOdds: true },
       view: {},
       skip: skip,
       take: take
@@ -74,9 +76,7 @@ function eventsQuery(skip, take) {
   };
 }
 
-// Extract team names from the event (participants win; fall back to the "Home -
-// Away" name) and the 1X2 prices with their price ids and odds.
-function parsePawaEvent(ev) {
+function parsePawaEvent(ev, sport) {
   const participants = Array.isArray(ev.participants) ? ev.participants : [];
   const home = (participants.find(function (p) { return p.position === 1; }) || {}).name || '';
   const away = (participants.find(function (p) { return p.position === 2; }) || {}).name || '';
@@ -99,6 +99,7 @@ function parsePawaEvent(ev) {
     }
   }
   return {
+    sport: sport === 'basketball' ? 'basketball' : 'football',
     betpawaId: String(ev.id || ''),
     srId: srId,
     home: home,
@@ -110,18 +111,18 @@ function parsePawaEvent(ev) {
   };
 }
 
-function fetchPage(skip) {
-  const q = encodeURIComponent(JSON.stringify(eventsQuery(skip, PAGE_TAKE)));
+function fetchPage(skip, categoryId) {
+  const q = encodeURIComponent(JSON.stringify(eventsQuery(skip, PAGE_TAKE, categoryId)));
   return getJson(EVENTS_URL + '?q=' + q, betpawaHeaders(BRAND), 20000);
 }
 
-function flattenEvents(data) {
+function flattenEvents(data, sport) {
   const out = [];
   const responses = (data && data.responses) || [];
   for (const r of responses) {
     const inner = (r && r.responses) || [];
     for (const ev of inner) {
-      const parsed = parsePawaEvent(ev);
+      const parsed = parsePawaEvent(ev, sport);
       if (parsed.betpawaId && parsed.key && Object.keys(parsed.prices).length) {
         out.push(parsed);
       }
@@ -130,16 +131,18 @@ function flattenEvents(data) {
   return out;
 }
 
-async function buildIndex() {
+async function buildIndex(sport) {
+  const sportKey = sport === 'basketball' ? 'basketball' : 'football';
+  const categoryId = sportKey === 'basketball' ? CATEGORY_BASKETBALL : CATEGORY_FOOTBALL;
   const events = [];
   for (let skip = 0; skip < INDEX_MAX_EVENTS; skip += PAGE_TAKE) {
     let data;
     try {
-      data = await fetchPage(skip);
+      data = await fetchPage(skip, categoryId);
     } catch (err) {
       throw upstreamError(err.message);
     }
-    const page = flattenEvents(data);
+    const page = flattenEvents(data, sportKey);
     if (!page.length) break;
     events.push.apply(events, page);
     if (page.length < PAGE_TAKE || events.length >= INDEX_MAX_EVENTS) break;
@@ -150,25 +153,21 @@ async function buildIndex() {
     err.code = 'NETWORK_ERROR';
     throw err;
   }
-  indexCache = events;
-  indexAt = Date.now();
+  indexState[sportKey].cache = events;
+  indexState[sportKey].at = Date.now();
   return events;
 }
 
-async function getIndex() {
-  if (indexCache && Date.now() - indexAt < INDEX_TTL_MS) return indexCache;
-  if (indexBuildPromise) {
-    return indexCache || indexBuildPromise;
-  }
-  indexBuildPromise = buildIndex();
-  if (indexCache) {
-    indexBuildPromise.catch(function () {}).finally(function () { indexBuildPromise = null; });
-    return indexCache;
-  }
+async function getIndex(sport) {
+  const sportKey = sport === 'basketball' ? 'basketball' : 'football';
+  const state = indexState[sportKey];
+  if (state.cache && Date.now() - state.at < INDEX_TTL_MS) return state.cache;
+  if (state.promise) return state.promise;
+  state.promise = buildIndex(sportKey);
   try {
-    return await indexBuildPromise;
+    return await state.promise;
   } finally {
-    indexBuildPromise = null;
+    state.promise = null;
   }
 }
 
@@ -219,24 +218,25 @@ async function resolvePawaLeg(leg) {
   if (pair.length !== 2) throw missingEventError(leg.match);
   const category = String(leg.category || '').toLowerCase();
   const tip = String(leg.tip || '').trim();
+  const sport = String(leg.sport || 'football').toLowerCase();
   if (category !== '1x2') {
     throw unsupportedMarketError(leg, 'betPawa booking codes support 1X2 selections only. This leg is "' + (leg.match || '') + ' ' + tip + '", so the code was not created.');
   }
   const sign = signFromTip(tip);
-  if (!sign) throw unsupportedMarketError(leg);
+  if (!sign || (sport === 'basketball' && sign === 'X')) throw unsupportedMarketError(leg);
 
-  const events = await getIndex();
+  const events = await getIndex(sport === 'basketball' ? 'basketball' : 'football');
   const event = findEvent(events, pair[0], pair[1]);
   if (!event) throw missingEventError(leg.match);
   const price = event.prices[sign];
   if (!price) {
-    throw unsupportedMarketError(leg, 'The 1X2 market is not offered for "' + (leg.match || '') + '", so the code was not created.');
+    throw unsupportedMarketError(leg, 'The 1X2/moneyline market is not offered for "' + (leg.match || '') + '", so the code was not created.');
   }
   return {
     priceId: price.priceId,
     odds: price.odds,
     eventName: leg.match,
-    marketName: '1X2',
+    marketName: sport === 'basketball' ? 'Moneyline' : '1X2',
     outcomeName: sign
   };
 }
