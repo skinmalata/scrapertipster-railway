@@ -1654,32 +1654,45 @@ body > header .hamburger { display: block; }
 
     try {
       var data;
-      if (window.WFT && typeof window.WFT.apiFetch === 'function') {
-        data = await window.WFT.apiFetch('/api/betpawabuilder/generate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            targetOdds: currentOdds,
-            avoidMatches: shuffle ? previousMatches : [],
-            sport: currentSport
-          })
-        });
-      } else {
+      var requestBody = JSON.stringify({
+        targetOdds: currentOdds,
+        avoidMatches: shuffle ? previousMatches : [],
+        sport: currentSport
+      });
+      var requestTicket = function () {
+        if (window.WFT && typeof window.WFT.apiFetch === 'function') {
+          return window.WFT.apiFetch('/api/betpawabuilder/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: requestBody,
+            timeoutMs: 45000
+          });
+        }
         var apiBase = window.WFT_API || 'https://winfulltime-api.onrender.com';
-        var resp = await fetch(apiBase + '/api/betpawabuilder/generate', {
+        var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 45000) : null;
+        return fetch(apiBase + '/api/betpawabuilder/generate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            targetOdds: currentOdds,
-            avoidMatches: shuffle ? previousMatches : [],
-            sport: currentSport
-          })
-        });
-        var text = await resp.text();
+          body: requestBody,
+          signal: ctrl ? ctrl.signal : undefined
+        }).then(function (resp) {
+          if (timer) clearTimeout(timer);
+          return resp.text().then(function (text) {
+            try { return JSON.parse(text); } catch (parseErr) {
+              throw new Error('API server is updating. Please try again in a few moments.');
+            }
+          });
+        }, function(err){ if (timer) clearTimeout(timer); throw err; });
+      };
+      for (var attempt = 0; attempt < 2; attempt++) {
         try {
-          data = JSON.parse(text);
-        } catch (parseErr) {
-          throw new Error('API server is updating. Please try again in a few moments.');
+          data = await requestTicket();
+          if (data && Number(data.__status) >= 500) throw new Error('Builder service is temporarily unavailable');
+          break;
+        } catch (requestErr) {
+          if (attempt === 0 && /aborted|timeout|timed out|temporarily unavailable|network/i.test(String(requestErr && requestErr.message || requestErr))) continue;
+          throw requestErr;
         }
       }
 
@@ -1704,10 +1717,12 @@ body > header .hamburger { display: block; }
 
     } catch (err) {
       console.error('Auto betPawa Code Builder error:', err);
-      if (err.message && err.message.toLowerCase().includes('pro')) {
+      var msg = (err && err.message) ? err.message : 'Unknown error';
+      if (/aborted|timeout|timed out/i.test(msg)) msg = 'The builder took too long to respond. Please try again.';
+      if (msg.toLowerCase().includes('pro')) {
         showProBanner();
       } else {
-        alert('Failed to generate ticket: ' + err.message + '. Please try again.');
+        alert('Failed to generate ticket: ' + msg + '. Please try again.');
       }
     } finally {
       isGenerating = false;

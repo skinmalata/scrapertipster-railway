@@ -71,7 +71,10 @@
       if (Object.prototype.hasOwnProperty.call(opts, key)) requestOpts[key] = opts[key];
     }
     requestOpts.signal = controller.signal;
-    var timer = setTimeout(function () { controller.abort(); }, timeoutMs || API_TIMEOUT_MS);
+    var timer = setTimeout(function () {
+      try { controller.abort(new DOMException('Request timed out', 'TimeoutError')); }
+      catch (e) { try { controller.abort(); } catch (e2) {} }
+    }, timeoutMs || API_TIMEOUT_MS);
     function clear() { clearTimeout(timer); }
     return fetch(url, requestOpts).then(function (res) { clear(); return res; }, function (err) { clear(); throw err; });
   }
