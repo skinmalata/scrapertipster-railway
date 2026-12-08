@@ -48,7 +48,8 @@
     style.textContent = [
       '.wft-ad-slot{display:block;width:100%;max-width:960px;margin:16px auto;padding:0 16px;box-sizing:border-box;}',
       '.wft-ad-slot[data-ad-position="global_leaderboard"]{min-height:90px;}',
-      '@media (max-width:639px){.wft-ad-slot[data-ad-position="global_leaderboard"]{min-height:90px;}}',
+      '.wft-ad-slot[data-ad-position="global_leaderboard"]:empty{min-height:0;padding-top:0;padding-bottom:0;margin:0;}',
+      '@media (max-width:639px){.wft-ad-slot[data-ad-position="global_leaderboard"]{min-height:0;} .wft-ad-slot[data-ad-position="global_leaderboard"]:not(:empty){min-height:50px;}}',
       '.wft-ad-slot[data-ad-position="sponsored_match_card"]{max-width:100%;padding:0;grid-column:1/-1;min-height:250px;}',
       '.wft-sponsor{grid-column:1/-1;}',
       '.wft-ad-fill{display:block;text-decoration:none;color:inherit;}',

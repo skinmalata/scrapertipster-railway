@@ -660,8 +660,18 @@ app.get('/api/youtube-videos', async (req, res) => {
 });
 
 // Frontend Routes
+// Serve the homepage through the shared layout too, so global injections
+// (nav, footer, floating Telegram support button) are present at runtime
+// instead of only on the statically baked pages.
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  const filePath = path.join(__dirname, 'public', 'index.html');
+  try {
+    const html = fs.readFileSync(filePath, 'utf8');
+    res.setHeader('Cache-Control', 'no-cache');
+    return res.type('html').send(applyLayout(html, req));
+  } catch (err) {
+    return res.sendFile(filePath);
+  }
 });
 
 // Handle blog posts - try both with and without .html extension
