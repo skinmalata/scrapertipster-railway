@@ -411,11 +411,12 @@ function renderSubscriptionError(status) {
   var badge = document.getElementById('plan-badge');
   var portalBtn = document.getElementById('portal-btn');
   if (badge) {
-    badge.textContent = 'Error';
+    badge.textContent = 'Unavailable';
     badge.className = 'badge badge-free';
+    badge.title = 'Could not verify subscription right now. Please refresh.';
   }
   if (portalBtn) portalBtn.style.display = 'none';
-  console.warn('[account] Could not load subscription (status ' + status + '). Showing error instead of assuming Free.');
+  console.warn('[account] Could not load subscription (status ' + status + ').');
 }
 
 function handlePasswordChange() {
