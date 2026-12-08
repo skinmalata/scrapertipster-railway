@@ -20,17 +20,17 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="WinFulltime">
 <title>Perfect Record Predictions Today | WinFulltime</title>
-<meta name="description" content="Football predictions for teams with five wins in their last five matches, compiled from recent form data across multiple football sources. Browse every qualifying fixture for today and upcoming dates.">
-<meta name="keywords" content="perfect record predictions, 5 wins in last 5, WWWWW form, perfect recent form football tips, winning form predictions">
+<meta name="description" content="Football predictions for teams with five wins (5/5) or four wins (4/5) in their last five matches, compiled from recent form data across multiple football sources. Browse every qualifying fixture for today and upcoming dates.">
+<meta name="keywords" content="perfect record predictions, 5/5 form, 4/5 form, WWWWW, 5 wins in last 5, 4 wins in last 5, recent form football tips">
 <meta property="og:title" content="Perfect Record Predictions Today | WinFulltime">
 <meta property="og:url" content="https://winfulltime.com/predictions/perfect-record">
-<meta property="og:description" content="Football predictions for teams with five wins in their last five matches, compiled from recent form data across multiple football sources. Browse every qualifying fixture for today and upcoming dates.">
+<meta property="og:description" content="Football predictions for teams with 5/5 or 4/5 wins in their last five matches, compiled from recent form data across multiple football sources. Browse every qualifying fixture for today and upcoming dates.">
 <meta property="og:image" content="https://winfulltime.com/winfulltimelogo.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 
 <meta name="twitter:title" content="Perfect Record Predictions Today | WinFulltime">
-<meta name="twitter:description" content="Football predictions for teams with five wins in their last five matches, compiled from recent form data across multiple football sources. Browse every qualifying fixture for today and upcoming dates.">
+<meta name="twitter:description" content="Football predictions for teams with 5/5 or 4/5 wins in their last five matches, compiled from recent form data across multiple football sources. Browse every qualifying fixture for today and upcoming dates.">
 <meta name="twitter:image" content="https://winfulltime.com/winfulltimelogo.png">
 <link rel="canonical" href="https://winfulltime.com/predictions/perfect-record">
 
@@ -39,7 +39,7 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Perfect Record Predictions Today",
-  "description": "Football predictions for teams with five wins in their last five matches, compiled from recent form data across multiple football sources. Browse every qualifying fixture for today and upcoming dates.",
+    "description": "Football predictions for teams with 5/5 or 4/5 wins in their last five matches, compiled from recent form data across multiple football sources. Browse every qualifying fixture for today and upcoming dates.",
   "url": "https://winfulltime.com/predictions/perfect-record",
   "publisher": {
     "@type": "Organization",
@@ -58,7 +58,7 @@
       "name": "What is a perfect record prediction?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A perfect record pick highlights a fixture where at least one team won all of its last five matches. The form string must be W-W-W-W-W; draws or losses do not qualify."
+        "text": "A perfect record pick highlights a fixture where at least one team won all 5 of its last 5 matches (5/5, WWWWW). A near-perfect pick shows 4 wins in the last 5 (4/5). Draws or losses break a perfect 5/5 run."
       }
     },
     {
@@ -392,7 +392,7 @@
 <section class="seo-content">
 <h2>About These Predictions</h2>
 <div class="faq-list">
-<details class="faq-item"><summary>What is a perfect record prediction?</summary><p>A perfect record pick highlights a fixture where at least one team won all of its last five matches. The form string must be W-W-W-W-W; draws or losses do not qualify.</p></details>
+      <details class="faq-item"><summary>What is a perfect record prediction?</summary><p>A perfect record pick highlights a fixture where at least one team won all 5 of its last 5 matches (5/5, WWWWW). Near-perfect picks show 4 wins in the last 5 (4/5).</p></details>
 <details class="faq-item"><summary>How is perfect record different from unbeaten or winning streak?</summary><p>Unbeaten includes draws and winning streak can count any run of consecutive wins. Perfect record is stricter: the last five results must all be wins.</p></details>
 <details class="faq-item"><summary>Do both teams need five wins?</summary><p>No. A match qualifies when either side has five wins in its last five matches. When both teams qualify, the card shows each qualifying team.</p></details>
 <details class="faq-item"><summary>Can perfect record picks lose?</summary><p>Yes. Recent form is a snapshot, not a guarantee. Injuries, rotation, motivation and opponent strength can all end a winning run, so use these picks as form signals rather than certainties.</p></details>
@@ -730,8 +730,11 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
           '<div class="probability">' + match.probability + '%</div></div></div>';
       } else {
         var tipLabel = CATEGORY_SLUG === 'perfect-record' ? perfectRecordLabel(match) : match.tip;
+        var prForm = perfectRecordForm(match);
+        var prWins = (prForm.match(/W/g) || []).length;
+        var prBadge = prWins >= 5 ? '5/5' : (prWins === 4 ? '4/5' : (prWins + '/5'));
         var probabilityHtml = CATEGORY_SLUG === 'perfect-record'
-          ? '<div class="probability">' + perfectRecordForm(match) + '</div>'
+          ? '<div class="probability">' + prBadge + ' &bull; ' + prForm + '</div>'
           : '<div class="probability">' + match.probability + '%</div>';
         var reasonHtml = match.description ? '<div class="match-reason">' + match.description + '</div>' : '';
         cardContent = '<div class="match-teams"><span class="team team-home">' + home + '</span>' +
