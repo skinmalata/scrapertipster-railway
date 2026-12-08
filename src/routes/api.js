@@ -2936,19 +2936,35 @@ router.get('/author-picks/history', optionalAuth, async function (req, res) {
 // GET /api/me/subscription — caller's subscription info
 router.get('/me/subscription', requireAuth, async function (req, res) {
   try {
-    if (!supabase) return res.json({ isPro: false, error: 'Service unavailable' });
+    if (!supabase) return res.status(503).json({ isPro: false, error: 'Service unavailable' });
 
     // Profile and subscription are independent reads: run them in parallel
     // instead of serialising two Supabase round trips. The caller's email
     // confirmation status already came from requireAuth/optionalAuth, so no
     // third Supabase Auth request is needed here.
     var results = await Promise.all([
-      supabase.from('profiles').select('vip_status, vip_expires_at, created_at').eq('id', req.user.id).single(),
+      supabase.from('profiles').select('id, vip_status, vip_expires_at, created_at').eq('id', req.user.id).maybeSingle(),
       supabase.from('subscriptions').select('plan_type, payment_status, expires_at, started_at, payment_id, payment_method')
         .eq('user_id', req.user.id).order('created_at', { ascending: false }).limit(1).maybeSingle()
     ]);
     var profile = results[0].data;
     var subscription = results[1].data;
+
+    // Fallback for rare auth/profile id mismatches: trust authenticated email.
+    if (!profile && req.user.email) {
+      var byEmail = await supabase.from('profiles').select('id, vip_status, vip_expires_at, created_at')
+        .ilike('email', String(req.user.email)).maybeSingle();
+      if (byEmail.data) {
+        profile = byEmail.data;
+        if (!subscription && profile.id) {
+          var subByProfile = await supabase.from('subscriptions')
+            .select('plan_type, payment_status, expires_at, started_at, payment_id, payment_method')
+            .eq('user_id', profile.id).order('created_at', { ascending: false }).limit(1).maybeSingle();
+          subscription = subByProfile.data || null;
+        }
+      }
+    }
+
     var isAdmin = profile && profile.vip_status === 'admin';
     var isPro = isAdmin || (profile && profile.vip_status === 'vip' && (!profile.vip_expires_at || new Date(profile.vip_expires_at) > new Date()));
 
@@ -2966,7 +2982,7 @@ router.get('/me/subscription', requireAuth, async function (req, res) {
     });
   } catch (e) {
     console.error('[me/subscription] Error:', e.message);
-    res.json({ isPro: false, error: 'Failed to load subscription' });
+    res.status(503).json({ isPro: false, error: 'Failed to load subscription' });
   }
 });
 

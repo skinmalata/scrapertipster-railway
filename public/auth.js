@@ -35,6 +35,32 @@
   var proStatusResolved = false;
   var API_TIMEOUT_MS = 12000;
   var PROFILE_TIMEOUT_MS = 8000;
+  var PRO_CACHE_KEY = 'wft-pro-cache-v1';
+
+  function readProCache(userId) {
+    try {
+      var raw = localStorage.getItem(PRO_CACHE_KEY);
+      if (!raw) return null;
+      var c = JSON.parse(raw);
+      if (!c || c.userId !== userId) return null;
+      if (c.expiresAt && new Date(c.expiresAt) <= new Date()) return { isPro: false, isAdmin: false, expiresAt: c.expiresAt, stale: true };
+      return c;
+    } catch (e) { return null; }
+  }
+
+  function writeProCache(user) {
+    if (!user || !user.id || typeof user.isPro === 'undefined') return;
+    try {
+      localStorage.setItem(PRO_CACHE_KEY, JSON.stringify({
+        userId: user.id,
+        isPro: !!user.isPro,
+        isAdmin: !!user.isAdmin,
+        expiresAt: user.expiresAt || null,
+        plan: user.plan || null,
+        at: Date.now()
+      }));
+    } catch (e) {}
+  }
 
   function fetchWithTimeout(url, opts, timeoutMs) {
     opts = opts || {};
@@ -59,11 +85,21 @@
         email: user.email,
         displayName: user.user_metadata?.full_name || user.email?.split('@')[0] || 'User'
       };
+      var cachedPro = readProCache(user.id);
+      if (cachedPro) {
+        userState.user.isPro = !!cachedPro.isPro;
+        userState.user.isAdmin = !!cachedPro.isAdmin;
+        if (cachedPro.expiresAt) userState.user.expiresAt = cachedPro.expiresAt;
+        if (cachedPro.plan) userState.user.plan = cachedPro.plan;
+      }
       userState.session = session;
       userState.loading = false;
-      // Show account/logout immediately; the Pro badge fills in when the
-      // membership check below finishes.
+      // Show account/logout immediately; use cached Pro state instantly, then verify.
       updateUI(userState.user);
+      if (cachedPro && !cachedPro.stale) {
+        proStatusResolved = true;
+        document.dispatchEvent(new CustomEvent('wft-pro-status'));
+      }
       scheduleProFetch();
     } else {
       _proFetchScheduledFor = null;
@@ -91,6 +127,7 @@
     function finish() {
       if (!isCurrent()) return;
       proStatusResolved = true;
+      writeProCache(userState.user);
       console.log('[scheduleProFetch] Dispatching wft-pro-status, isPro:', userState.user.isPro);
       document.dispatchEvent(new CustomEvent('wft-pro-status'));
       if (_proFetchScheduledFor === user.id) {
@@ -117,8 +154,7 @@
     var headers = { 'Authorization': 'Bearer ' + tok, 'apikey': ANON_KEY };
 
     function verifyWithBackendFallback() {
-      // This endpoint reads the same profile tier. Keep it as an error fallback,
-      // but don't hold the UI on a possibly sleeping Render instance.
+      // Authoritative backend check (also does email-based profile fallback).
       fetchWithTimeout(window.WFT_API + '/api/me/subscription', {
         headers: { 'Authorization': 'Bearer ' + tok }
       }, PROFILE_TIMEOUT_MS).then(function(r) {
@@ -126,6 +162,7 @@
         return r.json();
       }).then(function(d) {
         if (!isCurrent() || !d) return;
+        if (d.error && typeof d.isPro === 'undefined') throw new Error(d.error);
         userState.user.isPro = d.isPro === true;
         userState.user.isAdmin = d.isAdmin === true;
         if (d.expiresAt) userState.user.expiresAt = d.expiresAt;
@@ -173,18 +210,32 @@
           });
         }
       } else {
-        console.log('[scheduleProFetch] No profile found, setting isPro=false');
-        userState.user.isPro = false;
-        userState.user.isAdmin = false;
-        updateUI(userState.user);
-        finish();
+        console.log('[scheduleProFetch] No profile row found, verifying via backend');
         verifyWithBackendFallback();
+        // If backend also can't confirm, keep any cached Pro state rather than downgrading.
+        setTimeout(function () {
+          if (!isCurrent()) return;
+          if (typeof userState.user.isPro === 'undefined') {
+            userState.user.isPro = false;
+            userState.user.isAdmin = false;
+            updateUI(userState.user);
+          }
+          finish();
+        }, PROFILE_TIMEOUT_MS + 500);
       }
     }).catch(function(e) {
       console.warn('[scheduleProFetch] Error:', e);
       if (isCurrent()) {
-        userState.user.isPro = false;
-        userState.user.isAdmin = false;
+        // Do not downgrade a known/cached Pro on transient network errors.
+        if (typeof userState.user.isPro === 'undefined') {
+          var cached = readProCache(user.id);
+          if (cached) {
+            userState.user.isPro = !!cached.isPro;
+            userState.user.isAdmin = !!cached.isAdmin;
+            if (cached.expiresAt) userState.user.expiresAt = cached.expiresAt;
+            if (cached.plan) userState.user.plan = cached.plan;
+          }
+        }
         updateUI(userState.user);
         finish();
         verifyWithBackendFallback();
@@ -290,6 +341,7 @@
   };
 
   window.WFT.signOut = function () {
+    try { localStorage.removeItem(PRO_CACHE_KEY); } catch (e) {}
     if (window.WFT.supabase) {
       window.WFT.supabase.auth.signOut().then(function () {
         window.location.href = '/';

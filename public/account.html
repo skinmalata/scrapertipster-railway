@@ -390,12 +390,31 @@ function loadAccount() {
 
     window.WFT.apiFetch('/api/me/subscription').then(function (data) {
       if (data && data.__status && data.__status >= 400) {
+        var current = window.WFT.getUser();
+        if (current && (current.isPro || current.isAdmin)) { renderMembership(current, null); return; }
+        if (window.WFT.onProStatusReady && !(current && typeof current.isPro !== 'undefined')) {
+          window.WFT.onProStatusReady(function () {
+            var u = window.WFT.getUser();
+            if (u && (u.isPro || u.isAdmin)) renderMembership(u, null);
+            else renderSubscriptionError(data.__status);
+          });
+          return;
+        }
         renderSubscriptionError(data.__status);
         return;
       }
       renderMembership(window.WFT.getUser(), data);
     }).catch(function (err) {
       var current = window.WFT.getUser();
+      if (current && (current.isPro || current.isAdmin)) return;
+      if (window.WFT.onProStatusReady && !(current && typeof current.isPro !== 'undefined')) {
+        window.WFT.onProStatusReady(function () {
+          var u = window.WFT.getUser();
+          if (u && (u.isPro || u.isAdmin)) renderMembership(u, null);
+          else renderSubscriptionError(0);
+        });
+        return;
+      }
       if (!current || (typeof current.isPro === 'undefined' && typeof current.isAdmin === 'undefined')) {
         renderSubscriptionError(0);
       } else if (!current.isPro && !current.isAdmin) {
