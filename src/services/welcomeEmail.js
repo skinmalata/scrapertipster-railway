@@ -76,10 +76,28 @@ function escapeHtml(value) {
 function sendLoginLinkViaResend(email, link, password, log) {
   var key = process.env.RESEND_API_KEY;
   if (!key || !link) return Promise.resolve({ sent: false });
-  var message = password
-    ? 'Your Pro account is active. Use this secure link to set your password and sign in.'
-    : 'Use this secure, one-time link to sign in to your WinFulltime account.';
   var safeLink = escapeHtml(link);
+  var safeEmail = escapeHtml(email);
+  var safePassword = password ? escapeHtml(password) : '';
+  var message = password
+    ? 'Your Pro account is active. Use the credentials below to sign in. You can change your password after signing in.'
+    : 'Use this secure, one-time link to sign in to your WinFulltime account.';
+
+  var text = message + '\n\n';
+  if (password) {
+    text += 'Username: ' + email + '\n';
+    text += 'Password: ' + password + '\n\n';
+  }
+  text += 'Sign in link: ' + link + '\n\nThis link is private and can only be used once.';
+
+  var credentialsHtml = password
+    ? '<div style="margin:18px 0;padding:14px 16px;border-radius:10px;background:#0e1117;border:1px solid #2a3147">' +
+        '<p style="margin:0 0 8px;font-size:13px;color:#aab4c4">Your login details</p>' +
+        '<p style="margin:0 0 6px"><strong>Username:</strong> ' + safeEmail + '</p>' +
+        '<p style="margin:0"><strong>Password:</strong> <span style="font-family:Consolas,monospace;font-size:16px">' + safePassword + '</span></p>' +
+      '</div>'
+    : '';
+
   return fetch(RESEND_API, {
     method: 'POST',
     headers: { 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' },
@@ -87,13 +105,14 @@ function sendLoginLinkViaResend(email, link, password, log) {
       from: process.env.WELCOME_EMAIL_FROM || process.env.ADMIN_NOTIFICATION_FROM || DEFAULT_FROM,
       to: [email],
       subject: password ? 'Your WinFulltime Pro account is ready' : 'Your WinFulltime sign-in link',
-      text: message + '\n\n' + link + '\n\nThis link is private and can only be used once.',
+      text: text,
       html: '<!doctype html><html><body style="margin:0;padding:32px 16px;background:#0e1117;color:#e8edf5;font-family:Arial,sans-serif">' +
         '<main style="max-width:520px;margin:auto;padding:28px;border-radius:14px;background:#151a2c">' +
-        '<h1 style="font-size:22px">WinFulltime Pro</h1><p>' + message + '</p>' +
+        '<h1 style="font-size:22px;margin-top:0">WinFulltime Pro</h1><p>' + message + '</p>' +
+        credentialsHtml +
         '<p><a href="' + safeLink + '" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#ff2448;color:#fff;text-decoration:none;font-weight:bold">' +
-        (password ? 'Set password and sign in' : 'Sign in securely') + '</a></p>' +
-        '<p style="font-size:12px;color:#aab4c4">This link is private and can only be used once. If you did not make this purchase, contact support.</p>' +
+        (password ? 'Sign in to your account' : 'Sign in securely') + '</a></p>' +
+        '<p style="font-size:12px;color:#aab4c4">Keep these details private. This link can only be used once. If you did not make this purchase, contact support.</p>' +
         '</main></body></html>'
     })
   }).then(function (res) {

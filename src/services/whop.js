@@ -172,6 +172,29 @@ function extractMeta(data, event) {
   return (data && data.metadata) || (event && event.metadata) || {};
 }
 
+function findPendingRegistration(email, planType) {
+  if (!supabase || !email) return Promise.resolve(null);
+  var normalized = String(email).trim().toLowerCase();
+  if (!normalized) return Promise.resolve(null);
+  var q = supabase.from('pending_registrations')
+    .select('*')
+    .eq('email', normalized)
+    .eq('status', 'pending')
+    .order('created_at', { ascending: false })
+    .limit(5);
+  if (planType) q = q.eq('plan_type', planType);
+  return q.then(function (r) {
+    if (r.error || !Array.isArray(r.data) || !r.data.length) return null;
+    var cutoff = Date.now() - 24 * 60 * 60 * 1000;
+    for (var i = 0; i < r.data.length; i++) {
+      var row = r.data[i];
+      var created = row && row.created_at ? new Date(row.created_at).getTime() : 0;
+      if (created && created >= cutoff) return row;
+    }
+    return null;
+  }).catch(function () { return null; });
+}
+
 function computeExpiry(planType, fromDate) {
   return paymentValidation.computeExpiry(planType, fromDate);
 }
@@ -366,7 +389,24 @@ function onPaymentSucceeded(data, event) {
     });
   }
 
-  if (!userId) return Promise.resolve({ handled: false, skipped: true, reason: 'Missing user_id or reg_token' });
+  if (!userId) {
+    return findPendingRegistration(email, planType).then(function (reg) {
+      if (reg && reg.reg_token) {
+        console.log('[whop] Recovering paid checkout via pending registration for', reg.email);
+        return completeRegistration({
+          regToken: reg.reg_token,
+          email: reg.email || email || '',
+          fullName: reg.full_name || '',
+          planType: reg.plan_type || planType,
+          paymentId: paymentId,
+          membershipId: membershipId,
+          expiresAt: computeExpiry(reg.plan_type || planType),
+          amount: check.amount
+        });
+      }
+      return { handled: false, skipped: true, reason: 'Missing user_id or reg_token' };
+    });
+  }
   return recordPayment(userId, email, planType, paymentId, computeExpiry(planType), check.amount, { membershipId: membershipId });
 }
 
@@ -407,7 +447,24 @@ function onMembershipActivated(data, event) {
     });
   }
 
-  if (!userId) return Promise.resolve({ handled: false, skipped: true, reason: 'Missing user_id or reg_token' });
+  if (!userId) {
+    return findPendingRegistration(email, planType).then(function (reg) {
+      if (reg && reg.reg_token) {
+        console.log('[whop] Recovering paid membership via pending registration for', reg.email);
+        return completeRegistration({
+          regToken: reg.reg_token,
+          email: reg.email || email || '',
+          fullName: reg.full_name || '',
+          planType: reg.plan_type || planType,
+          paymentId: paymentId,
+          membershipId: membershipId,
+          expiresAt: expiresAt,
+          amount: check.amount
+        });
+      }
+      return { handled: false, skipped: true, reason: 'Missing user_id or reg_token' };
+    });
+  }
   return recordMembership(userId, email, planType, membershipId, paymentId, expiresAt, check.amount);
 }
 
