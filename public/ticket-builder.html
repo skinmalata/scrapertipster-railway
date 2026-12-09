@@ -12,14 +12,14 @@
 
 <meta property="og:title" content="Auto SportyBet Code Builder — Free Booking Code Generator in Nigeria | WinFulltime">
 <meta property="og:url" content="https://winfulltime.com/ticket-builder.html">
-<meta property="og:description" content="Build free Auto SportyBet codes from today’s highest-confidence football and basketball picks, including moneyline and points Over/Under tips.">
+<meta property="og:description" content="Build SportyBet codes using football and basketball selections based on available match data and prices, including moneyline and points Over/Under tips.">
 <meta property="og:image" content="https://winfulltime.com/winfulltimelogo.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_NG">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Auto SportyBet Code Builder — Free Booking Code Generator in Nigeria | WinFulltime">
-<meta name="twitter:description" content="Build free Auto SportyBet codes from today’s highest-confidence football and basketball picks, including moneyline and points Over/Under tips.">
+<meta name="twitter:description" content="Build SportyBet codes using football and basketball selections based on available match data and prices, including moneyline and points Over/Under tips.">
 <meta name="twitter:image" content="https://winfulltime.com/winfulltimelogo.png">
 
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -39,7 +39,7 @@
   "@type": "WebApplication",
   "name": "Auto SportyBet Code Builder - Free Booking Code Generator in Nigeria",
   "url": "https://winfulltime.com/ticket-builder.html",
-  "description": "Generate verified SportyBet booking codes instantly from today's top data-driven football predictions and high-confidence basketball moneyline (1X2) and points Over/Under tips, plus Over 1.5/2.5 and H2H markets.",
+  "description": "Generate SportyBet booking codes using football and basketball selections based on available match data and prices, with moneyline, points Over/Under, goals and H2H markets.",
   "applicationCategory": "SportsApplication",
   "operatingSystem": "Web",
   "inLanguage": "en-NG",
@@ -50,12 +50,12 @@
   },
   "isAccessibleForFree": true,
   "featureList": [
-    "Auto-powered SportyBet code generation from today’s highest-confidence football and basketball picks in Nigeria",
-    "2 to 50 odds targeting with high-confidence selections (free up to 5 odds)",
+    "Auto SportyBet code generation from football and basketball selections in Nigeria",
+    "2 to 50 odds targeting (free up to 5 odds)",
     "Today's verified upcoming fixtures only (next 24 hours)",
     "Unbeaten streaks, Over 1.5, Over 2.5, and 1X2 market pooling",
-    "High-confidence basketball moneyline (1X2) and points Over/Under tips, with at least one basketball leg when available",
-    "Dynamic variation engine for varied multi-ticket generation"
+    "Basketball moneyline (1X2) and points Over/Under selections, with at least one basketball leg when available",
+    "Repeatable ticket selection with explicit target-odds matching"
   ],
   "publisher": {
     "@type": "Organization",
@@ -1430,6 +1430,7 @@ body > header .hamburger { display: block; }
         <span>&bull;</span>
         <span>Matches: <strong id="statMatches">0</strong></span>
       </div>
+      <p id="ticketOddsNote" style="margin:10px 0 0;font-size:.82rem;line-height:1.5;color:#cbd5e1"></p>
     </div>
 
     <!-- Matches Container -->
@@ -2020,6 +2021,8 @@ body > header .hamburger { display: block; }
     codeText.textContent = data.code || 'N/A';
     statOdds.textContent = (data.totalOdds || 0).toFixed(2);
     statMatches.textContent = (data.legs ? data.legs.length : 0);
+    var oddsNote = document.getElementById('ticketOddsNote');
+    if (oddsNote) oddsNote.textContent = 'Odds are indicative prices, not calibrated win probabilities. Higher combined odds generally mean a lower chance that every selection wins.';
 
     // Render matches
     matchesList.innerHTML = '';
@@ -2043,7 +2046,7 @@ body > header .hamburger { display: block; }
           '</div>' +
           '<div class="match-bottom">' +
             '<span class="reason-dot"></span>' +
-            '<span>' + escapeHtml(leg.reason || 'Strong statistical probability') + '</span>' +
+            '<span>' + escapeHtml(leg.reason || 'Selection based on available match data and price') + '</span>' +
           '</div>';
         matchesList.appendChild(card);
       });

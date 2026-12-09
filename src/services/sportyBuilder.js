@@ -37,11 +37,13 @@ function impliedProbability(odds) {
 
 function selectionAccuracyScore(candidate) {
   if (!candidate) return 0;
-  const quality = Math.max(0, Math.min(99, Number(candidate.qualityScore) || 80));
-  const confidence = Math.max(0, Math.min(99, Number(candidate.confidence) || quality));
-  const modelScore = quality * 0.65 + confidence * 0.35;
-  const priceScore = Math.max(0, Math.min(99, impliedProbability(candidate.odds) * 100));
-  return Number((priceScore * 0.62 + modelScore * 0.38).toFixed(2));
+  // Historical outcomes have not been calibrated by market/source, so heuristic
+  // quality and confidence fields must not be presented as accuracy estimates.
+  // Use the only consistently comparable signal available here: the raw price.
+  const priceProbability = impliedProbability(candidate.odds);
+  // Keep malformed/missing prices behind every valid price while retaining a
+  // positive score for callers that use this helper as a candidate sentinel.
+  return priceProbability || 1e-9;
 }
 
 // Calculate fair/vig-adjusted Double Chance odds from 1X2 prices
@@ -1364,7 +1366,7 @@ async function buildSportyCandidatePool(options = {}) {
     ];
 
     // Only back a clear favourite: a short price on both sides would mean a
-    // pick'em game, which is exactly what a high-confidence ticket must avoid.
+    // pick'em game with no clear market favourite.
     for (const side of sides) {
       const price = side.price && Number(side.price.odds);
       if (!price || price < BASKETBALL_MIN_ODDS || price > BASKETBALL_MAX_ODDS) continue;
@@ -1426,9 +1428,9 @@ async function buildSportyCandidatePool(options = {}) {
 }
 
 /**
- * Finds the optimal combination of candidates closest to targetOdds.
- * Supports avoidMatches, an exact requested leg count, and stochastic sampling
- * so multiple generations give varied tickets.
+ * Finds a deterministic combination of candidates close to targetOdds.
+ * strictTarget prevents SportyBuilder from silently returning a ticket outside
+ * its requested odds range when no qualifying combination exists.
  */
 function findOptimalCombination(candidates, targetOdds, options = {}) {
   // Auto SportyBet Code Builder asks for at least one basketball leg whenever the pool has
@@ -1443,7 +1445,8 @@ function findOptimalCombination(candidates, targetOdds, options = {}) {
     return avoidList.some(a => a === nm || a === nh || a === na || nm.includes(a) || (a.length > 3 && nh.includes(a)));
   };
 
-  // Score and jitter candidates so multiple generation clicks yield varied tickets
+  // Prefer lower priced selections, which represent higher raw market-implied
+  // probabilities. Stable tie breaking makes the same inputs reproducible.
   const scored = candidates.map(c => {
     let score = selectionAccuracyScore(c);
 
@@ -1452,16 +1455,16 @@ function findOptimalCombination(candidates, targetOdds, options = {}) {
       score -= 200;
     }
 
-    // Dynamic jitter introduces variation on every click while keeping high-confidence games at the top
-    const jitter = (Math.random() - 0.5) * 3;
     return {
       candidate: c,
-      sortKey: score + jitter,
+      sortKey: score,
       fixtureKey: matchKey(c.home, c.away)
     };
   });
 
-  scored.sort((a, b) => b.sortKey - a.sortKey);
+  scored.sort((a, b) => b.sortKey - a.sortKey ||
+    String(a.candidate.match || '').localeCompare(String(b.candidate.match || '')) ||
+    String(a.candidate.tip || '').localeCompare(String(b.candidate.tip || '')));
 
   // Deduplicate by fixture so we only ever have ONE bet per match
   const uniquePerFixture = [];
@@ -1473,8 +1476,8 @@ function findOptimalCombination(candidates, targetOdds, options = {}) {
     }
   }
 
-  const minAcceptable = Math.max(1.80, targetOdds * 0.82);
-  const maxAcceptable = Math.min(60.00, targetOdds * 1.22);
+  const minAcceptable = Math.max(1.80, targetOdds * 0.90);
+  const maxAcceptable = Math.min(60.00, targetOdds * 1.10);
   const requestedLegs = Number.isInteger(options.numLegs) && options.numLegs >= 2 && options.numLegs <= 20 ? options.numLegs : null;
   const minLegs = requestedLegs || 2;
   const maxLegs = requestedLegs || (targetOdds <= 3.0 ? 5 : targetOdds <= 5.0 ? 7 : targetOdds <= 10.0 ? 10 : targetOdds <= 25.0 ? 15 : 20);
@@ -1522,7 +1525,7 @@ function findOptimalCombination(candidates, targetOdds, options = {}) {
   backtrack(0, [], 1.0, false);
 
   // If backtracking didn't find within tight tolerance, greedy approach geared towards selection
-  if (!bestCombo || bestCombo.length < 2) {
+  if ((!bestCombo || bestCombo.length < 2) && !options.strictTarget) {
     let accum = 1.0;
     const greedy = [];
     if (requireBasketball) {
@@ -1554,13 +1557,13 @@ function findOptimalCombination(candidates, targetOdds, options = {}) {
   }
 
   // Whatever is available: if still null, return the closest valid candidate set
-  if ((!bestCombo || bestCombo.length < 2) && closestAnywhere && closestAnywhere.length >= 2 &&
+  if (!options.strictTarget && (!bestCombo || bestCombo.length < 2) && closestAnywhere && closestAnywhere.length >= 2 &&
       (!requestedLegs || closestAnywhere.length === requestedLegs)) {
     bestCombo = closestAnywhere;
   }
 
   // Fallback: take the leading fixtures, honouring an exact leg count when requested
-  if (!bestCombo || bestCombo.length < 2) {
+  if (!options.strictTarget && (!bestCombo || bestCombo.length < 2)) {
     if (uniquePerFixture.length >= 2) {
       let pool = uniquePerFixture;
       if (requireBasketball) {
@@ -1655,7 +1658,8 @@ async function generateSportyTicket(options = {}) {
     chosenLegs = findOptimalCombination(candidates, targetOdds, {
       avoidMatches: rejectedLegs,
       requireBasketball: requireBasketball,
-      numLegs: requestedLegs
+      numLegs: requestedLegs,
+      strictTarget: true
     });
 
     if (!chosenLegs || chosenLegs.length < 2) {
@@ -1664,7 +1668,8 @@ async function generateSportyTicket(options = {}) {
         chosenLegs = findOptimalCombination(allCandidates, targetOdds, {
           avoidMatches: rejectedLegs,
           requireBasketball: requireBasketball,
-          numLegs: requestedLegs
+          numLegs: requestedLegs,
+          strictTarget: true
         });
       }
     }
@@ -1695,6 +1700,10 @@ async function generateSportyTicket(options = {}) {
         rejectedLegs.push(chosenLegs[0].match);
       }
     }
+  }
+
+  if ((!chosenLegs || chosenLegs.length < 2) && !lastError) {
+    throw new Error(`No available combination currently meets the ${targetOdds.toFixed(2)} odds target within 10%. Try a nearby target or change the filters.`);
   }
 
   if (!codeResult || !codeResult.code) {
@@ -1734,7 +1743,6 @@ async function generateSportyTicket(options = {}) {
       tip: l.tip,
       marketLabel: l.marketLabel,
       odds: l.odds,
-      confidence: l.confidence,
       reason: l.reason
     })),
     generatedAt: new Date().toISOString()

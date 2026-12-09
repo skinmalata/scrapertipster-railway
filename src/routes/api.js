@@ -2328,7 +2328,7 @@ router.post('/sportybuilder/generate', optionalAuth, codeBuilderLimiter, async f
     console.error('[sportybuilder] Error:', e.message);
     console.error('[sportybuilder] Stack:', e.stack);
     var message = e.message || '';
-    var clientError = /^(Unsupported market|League names|Minimum odds per leg|Maximum odds per leg|Number of matches|Basketball points totals|Football markets|Straight wins|.*would exceed the 50x|Not enough upcoming|Only \d+ distinct)/.test(message);
+    var clientError = /^(Unsupported market|League names|Minimum odds per leg|Maximum odds per leg|Number of matches|Basketball points totals|Football markets|Straight wins|.*would exceed the 50x|Not enough upcoming|Only \d+ distinct|No available combination currently meets)/.test(message);
     res.status(clientError ? 400 : 500).json({ success: false, error: message || 'Failed to generate SportyBet ticket' });
   }
 });
