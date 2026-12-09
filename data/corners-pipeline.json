@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-09",
   "season": "2627",
-  "generatedAt": "2026-12-09T17:19:22.454Z",
+  "generatedAt": "2026-12-09T17:37:49.290Z",
   "source": "football-data+espn",
   "fixturesCount": 22,
   "matchedCount": 17,
@@ -340,19 +340,6 @@
       "score": 0.595
     },
     {
-      "match": "Rayo Vallecano vs Athletic Club",
-      "league": "La Liga",
-      "time": "20:00",
-      "matched": false,
-      "homeTeam": "vallecano",
-      "awayTeam": null,
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
       "match": "Arezzo vs Cesena",
       "league": "Serie B",
       "time": "20:00",
@@ -429,6 +416,19 @@
       "score": 0.455
     },
     {
+      "match": "Rayo Vallecano vs Athletic Club",
+      "league": "La Liga",
+      "time": "20:00",
+      "matched": false,
+      "homeTeam": "vallecano",
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
       "match": "Derby County vs Bristol City",
       "league": "Championship",
       "time": "20:45",
@@ -503,63 +503,6 @@
         "away": 70
       },
       "score": 0.638
-    },
-    {
-      "match": "Castellón vs Eibar",
-      "league": "La Liga 2",
-      "time": "21:00",
-      "matched": true,
-      "homeTeam": "Castellon",
-      "awayTeam": "Eibar",
-      "expectedCorners": 9.07,
-      "modelProb": 55,
-      "over85Season": {
-        "home": 56,
-        "away": 50
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 50
-      },
-      "score": 0.532
-    },
-    {
-      "match": "FC Andorra vs Mallorca",
-      "league": "La Liga 2",
-      "time": "21:00",
-      "matched": true,
-      "homeTeam": "Andorra",
-      "awayTeam": "Mallorca",
-      "expectedCorners": 10.19,
-      "modelProb": 69,
-      "over85Season": {
-        "home": 44,
-        "away": 63
-      },
-      "over85Last10": {
-        "home": 50,
-        "away": 80
-      },
-      "score": 0.578
-    },
-    {
-      "match": "Granada vs Tenerife",
-      "league": "La Liga 2",
-      "time": "21:00",
-      "matched": true,
-      "homeTeam": "Granada",
-      "awayTeam": "Tenerife",
-      "expectedCorners": 9.14,
-      "modelProb": 56,
-      "over85Season": {
-        "home": 50,
-        "away": 56
-      },
-      "over85Last10": {
-        "home": 50,
-        "away": 70
-      },
-      "score": 0.542
     },
     {
       "match": "Arsenal vs Real Madrid",
@@ -675,6 +618,63 @@
         "away": 70
       },
       "score": 0.701
+    },
+    {
+      "match": "Castellón vs Eibar",
+      "league": "La Liga 2",
+      "time": "21:00",
+      "matched": true,
+      "homeTeam": "Castellon",
+      "awayTeam": "Eibar",
+      "expectedCorners": 9.07,
+      "modelProb": 55,
+      "over85Season": {
+        "home": 56,
+        "away": 50
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 50
+      },
+      "score": 0.532
+    },
+    {
+      "match": "FC Andorra vs Mallorca",
+      "league": "La Liga 2",
+      "time": "21:00",
+      "matched": true,
+      "homeTeam": "Andorra",
+      "awayTeam": "Mallorca",
+      "expectedCorners": 10.19,
+      "modelProb": 69,
+      "over85Season": {
+        "home": 44,
+        "away": 63
+      },
+      "over85Last10": {
+        "home": 50,
+        "away": 80
+      },
+      "score": 0.578
+    },
+    {
+      "match": "Granada vs Tenerife",
+      "league": "La Liga 2",
+      "time": "21:00",
+      "matched": true,
+      "homeTeam": "Granada",
+      "awayTeam": "Tenerife",
+      "expectedCorners": 9.14,
+      "modelProb": 56,
+      "over85Season": {
+        "home": 50,
+        "away": 56
+      },
+      "over85Last10": {
+        "home": 50,
+        "away": 70
+      },
+      "score": 0.542
     }
   ],
   "unmatched": [
