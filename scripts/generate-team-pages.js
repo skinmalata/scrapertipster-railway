@@ -2,7 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { escapeHtml, slugifyTeam, matchupSlug, generateFaqSchema, wrapPage } = require('./lib/layout');
+const { escapeHtml, slugifyTeam, matchupSlug, wrapPage } = require('./lib/layout');
 const { canonicalName, aliasVariantSlugs, deprecatePage } = require('./lib/team-aliases');
 
 const PREDICTIONS_FILE = path.join(__dirname, '..', 'predictions-cache.json');
@@ -13,6 +13,44 @@ const H2H_OUTPUT_DIR = path.join(__dirname, '..', 'public', 'h2h');
 const ANALYSIS_LINKS_FILE = path.join(__dirname, '..', 'public', 'data', 'analysis-links.json');
 const TEAM_STATS_FILE = path.join(__dirname, '..', 'team-stats-cache.json');
 const TEAM_REGISTRY_FILE = path.join(__dirname, '..', 'data', 'team-registry.json');
+const MAX_TEAM_STATS_AGE_DAYS = 30;
+const RECENT_STREAK_DAYS = 7;
+
+function isRecentMatchDate(dateKey, now = new Date()) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateKey || ''))) return false;
+  const date = Date.parse(dateKey + 'T00:00:00Z');
+  if (!Number.isFinite(date)) return false;
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const daysOld = Math.round((today - date) / 86400000);
+  return daysOld >= -2 && daysOld <= RECENT_STREAK_DAYS;
+}
+
+function isUpcomingMatchDate(dateKey, now = new Date()) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateKey || ''))) return false;
+  const date = Date.parse(dateKey + 'T00:00:00Z');
+  if (!Number.isFinite(date)) return false;
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const daysAhead = Math.round((date - today) / 86400000);
+  return daysAhead >= 0 && daysAhead <= 45;
+}
+
+function addVote(votes, value) {
+  const key = String(value || '').trim();
+  if (!key) return;
+  votes.set(key, (votes.get(key) || 0) + 1);
+}
+
+function consensus(votes, minimumShare = 0.75) {
+  if (!votes || votes.size === 0) return '';
+  const ranked = [...votes.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const total = ranked.reduce((sum, item) => sum + item[1], 0);
+  if (total < 2 || ranked[0][1] / total < minimumShare) return '';
+  return ranked[0][0];
+}
+
+function normalizeLabel(value) {
+  return String(value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
 
 // Accumulates every team name ever seen so team profile pages survive a full
 // GitHub Pages redeploy (which replaces the entire site each run). Without this
@@ -89,6 +127,12 @@ function loadTeamStatsMap() {
   try {
     if (fs.existsSync(TEAM_STATS_FILE)) {
       const data = JSON.parse(fs.readFileSync(TEAM_STATS_FILE, 'utf8'));
+      const cacheTime = Date.parse(data.cacheTime || '');
+      const ageDays = (Date.now() - cacheTime) / 86400000;
+      if (!Number.isFinite(cacheTime) || ageDays < -2 || ageDays > MAX_TEAM_STATS_AGE_DAYS) {
+        console.warn(`[team-pages] Ignoring team statistics cache older than ${MAX_TEAM_STATS_AGE_DAYS} days or with an invalid timestamp`);
+        return map;
+      }
       const teams = (data && data.teams) || {};
       Object.keys(teams).forEach(slug => map.set(slug, teams[slug]));
     }
@@ -109,6 +153,21 @@ function listDirSlugs(dir) {
     }
   } catch (e) {}
   return set;
+}
+
+const h2hIndexability = new Map();
+function isIndexableH2h(slug) {
+  if (h2hIndexability.has(slug)) return h2hIndexability.get(slug);
+  const file = path.join(H2H_OUTPUT_DIR, slug, 'index.html');
+  let indexable = false;
+  try {
+    if (fs.existsSync(file)) {
+      const html = fs.readFileSync(file, 'utf8');
+      indexable = !/<meta\s+name=["']robots["'][^>]*noindex/i.test(html);
+    }
+  } catch (e) {}
+  h2hIndexability.set(slug, indexable);
+  return indexable;
 }
 
 function slugifyLeague(name) {
@@ -172,7 +231,7 @@ function generateTeamPage(teamName, teamSlug, teamData, ctx) {
   ctx = ctx || {};
   const canonicalUrl = `https://winfulltime.com/teams/${teamSlug}/`;
   const leagueSlug = slugifyLeague(teamData.league || '');
-  const leagueName = teamData.league || 'Football';
+  const leagueName = teamData.league || '';
   const countryLabel = teamData.country ? ` \u2022 ${teamData.country}` : '';
 
   const metaTitle = `${teamName} Betting Tips, Stats & Predictions | WinFulltime`;
@@ -180,8 +239,10 @@ function generateTeamPage(teamName, teamSlug, teamData, ctx) {
   const streakCount = (teamData.streaks || []).length;
   const hasStats = !!(teamData.stats && (teamData.stats.table || teamData.stats.recent || teamData.stats.form));
   const metaDesc = upcomingCount > 0
-    ? `${teamName} next match prediction, recent form, and ${leagueName} betting statistics.${hasStats ? ` ${teamData.stats.table && teamData.stats.table.position ? `Currently ${teamData.stats.table.position}${teamData.stats.table.position === 1 ? 'st' : teamData.stats.table.position === 2 ? 'nd' : teamData.stats.table.position === 3 ? 'rd' : 'th'} in ${leagueName}.` : ''} ${teamData.stats.form ? `Recent form: ${teamData.stats.form}.` : ''}` : ''} ${upcomingCount} upcoming fixture${upcomingCount !== 1 ? 's' : ''} with statistical tips and probability scores.${streakCount > 0 ? ` ${streakCount} active streak${streakCount !== 1 ? 's' : ''} tracked.` : ''}`
-    : `${teamName} form history, head-to-head records, and ${leagueName} statistics. Data-driven prediction model covering 1X2, Over 2.5, BTTS, and corner markets.`;
+    ? `${teamName} upcoming football fixtures and WinFulltime prediction picks.${teamData.league ? ` Competition: ${teamData.league}.` : ''}${hasStats && teamData.stats.form ? ` Recent form: ${teamData.stats.form}.` : ''} ${upcomingCount} upcoming fixture${upcomingCount !== 1 ? 's' : ''}.${streakCount > 0 ? ` ${streakCount} current streak${streakCount !== 1 ? 's' : ''} tracked.` : ''}`
+    : hasStats
+      ? `${teamName} recent football form and team statistics${teamData.league ? ` for ${teamData.league}` : ''}.`
+      : `${teamName} team page with current matchup signals when available.`;
 
   const upcomingCardsHtml = (teamData.upcoming || []).map(m => {
     const homeSlug = slugifyTeam(m.home);
@@ -193,9 +254,10 @@ function generateTeamPage(teamName, teamSlug, teamData, ctx) {
       ? `<a href="/teams/${awaySlug}/" style="color:var(--text-primary);text-decoration:none;">${escapeHtml(m.away)}</a>`
       : escapeHtml(m.away);
     const analysisUrl = ctx.analysisUrl ? ctx.analysisUrl(m.home, m.away) : '';
+    const competitionLabel = m.leagueLabel ? ` | ${escapeHtml(m.leagueLabel)}` : '';
     return `
     <div class="match-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px;">
-      <div style="font-size:12px;color:var(--text-secondary);margin-bottom:6px;">\u23f1 ${escapeHtml(m.time || 'TBD')} | ${escapeHtml(m.league || 'Football')}</div>
+      <div style="font-size:12px;color:var(--text-secondary);margin-bottom:6px;">\u23f1 ${escapeHtml(m.time || 'TBD')}${competitionLabel}</div>
       <div style="font-weight:700;font-size:16px;">
         ${homeTeamLink}
          vs
@@ -227,36 +289,21 @@ function generateTeamPage(teamName, teamSlug, teamData, ctx) {
     name: teamName,
     sport: 'Soccer',
     url: canonicalUrl,
-    memberOf: { '@type': 'SportsOrganization', name: leagueName }
+    ...(teamData.league ? { memberOf: { '@type': 'SportsOrganization', name: teamData.league } } : {})
   }, null, 2);
 
-  const faqJson = generateFaqSchema([
-    {
-      q: `How accurate are WinFulltime ${teamName} predictions?`,
-      a: `Our statistical model evaluates ${teamName}'s recent form, goal scoring rates, defensive efficiency, head-to-head records, and home/away splits to generate probability scores across 1X2, Over 2.5, BTTS, and corner markets.`
-    },
-    {
-      q: `When is ${teamName}'s next match?`,
-      a: upcomingCount > 0
-        ? `${teamName}'s next fixture is ${escapeHtml(teamData.upcoming[0].home)} vs ${escapeHtml(teamData.upcoming[0].away)}${teamData.upcoming[0].time ? ` at ${escapeHtml(teamData.upcoming[0].time)}` : ''}. Check this page for the latest prediction and probability score.`
-        : `There are no upcoming ${teamName} fixtures scheduled at this time. This page updates automatically when new matches are added to the schedule.`
-    },
-    {
-      q: `Does ${teamName} perform better at home or away?`,
-      a: `Our prediction model factors in ${teamName}'s home and away form splits, including scoring output, defensive solidity, and clean sheet rates across all competitive fixtures.`
-    }
-  ]);
 
   const pageCss = `.team-hero{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:32px 24px;text-align:center;margin-bottom:32px}`;
 
-  const leagueLink = leagueSlug
+  const leagueLink = !leagueName ? ''
+    : leagueSlug
     ? `<a href="/predictions/league/${leagueSlug}/" style="color:var(--accent);text-decoration:none;font-weight:600;">${escapeHtml(leagueName)}</a>`
     : escapeHtml(leagueName);
 
   const body = `
 <div class="team-hero">
 <h1 style="font-size:28px;font-weight:800;margin-bottom:8px;">${escapeHtml(teamName)}</h1>
-<p style="color:var(--text-secondary);margin:0;font-size:14px;">${leagueLink}${countryLabel}</p>
+${leagueLink || countryLabel ? `<p style="color:var(--text-secondary);margin:0;font-size:14px;">${leagueLink}${countryLabel}</p>` : ''}
 </div>
 
 ${streaksHtml ? `<h2 style="font-size:20px;font-weight:700;margin-bottom:16px;">Active Streaks &amp; Form</h2>${streaksHtml}` : ''}
@@ -269,31 +316,9 @@ ${teamStatsHtml(teamData.stats, ctx)}
 </div>
 
 ${h2hRecordsHtml ? `<h2 style="font-size:20px;font-weight:700;margin:24px 0 16px;">Head-to-Head Records</h2>\n<div>\n  ${h2hRecordsHtml}\n</div>` : ''}
+`;
 
-<section class="seo-content">
-<h2>About ${escapeHtml(teamName)} Predictions</h2>
-<p style="color:var(--text-secondary);line-height:1.7;margin-bottom:20px;">
-WinFulltime tracks ${escapeHtml(teamName)} across all competitive fixtures to generate probability models for 1X2, Over 2.5 goals, Both Teams to Score (BTTS), and corner lines. Our statistical engine evaluates form trends, offensive output, defensive solidity, and head-to-head matchup data to produce data-driven betting recommendations.
-</p>
-
-<h2>Frequently Asked Questions</h2>
-<div class="faq-list">
-  <details class="faq-item">
-    <summary>How accurate are WinFulltime ${escapeHtml(teamName)} predictions?</summary>
-    <p>Our statistical model evaluates ${escapeHtml(teamName)}'s recent form, goal scoring rates, defensive efficiency, head-to-head records, and home/away splits to generate probability scores across 1X2, Over 2.5, BTTS, and corner markets.</p>
-  </details>
-  <details class="faq-item">
-    <summary>When is ${escapeHtml(teamName)}'s next match?</summary>
-    <p>${upcomingCount > 0 ? `${escapeHtml(teamName)}'s next fixture is ${escapeHtml(teamData.upcoming[0].home)} vs ${escapeHtml(teamData.upcoming[0].away)}${teamData.upcoming[0].time ? ` at ${escapeHtml(teamData.upcoming[0].time)}` : ''}. Check this page for the latest prediction and probability score.` : `There are no upcoming ${escapeHtml(teamName)} fixtures scheduled at this time. This page updates automatically when new matches are added to the schedule.`}</p>
-  </details>
-  <details class="faq-item">
-    <summary>Does ${escapeHtml(teamName)} perform better at home or away?</summary>
-    <p>Our prediction model factors in ${escapeHtml(teamName)}'s home and away form splits, including scoring output, defensive solidity, and clean sheet rates across all competitive fixtures.</p>
-  </details>
-</div>
-</section>`;
-
-  return wrapPage({
+  const html = wrapPage({
     title: metaTitle,
     description: metaDesc,
     keywords: `${escapeHtml(teamName)} betting tips, ${escapeHtml(teamName)} stats, ${escapeHtml(teamName)} predictions, ${escapeHtml(leagueName)} ${escapeHtml(teamName)}`,
@@ -307,6 +332,8 @@ WinFulltime tracks ${escapeHtml(teamName)} across all competitive fixtures to ge
     ],
     body
   });
+  const hasSubstantiveData = upcomingCount > 0 || hasStats || streakCount > 0;
+  return hasSubstantiveData ? html : html.replace('</head>', '<meta name="robots" content="noindex,follow">\n</head>');
 }
 
 function main() {
@@ -323,6 +350,8 @@ function main() {
         slug,
         league: '',
         country: '',
+        leagueVotes: new Map(),
+        countryVotes: new Map(),
         upcoming: [],
         streaks: [],
         h2hRecords: []
@@ -337,7 +366,8 @@ function main() {
     const opp = canonicalName(opponent);
     const s1 = matchupSlug(t.name, opp);
     const s2 = matchupSlug(opp, t.name);
-    const href = s1 && h2hSlugs.has(s1) ? `/h2h/${s1}/` : s2 && h2hSlugs.has(s2) ? `/h2h/${s2}/` : '';
+    const href = s1 && h2hSlugs.has(s1) && isIndexableH2h(s1) ? `/h2h/${s1}/`
+      : s2 && h2hSlugs.has(s2) && isIndexableH2h(s2) ? `/h2h/${s2}/` : '';
     if (!href) return;
     const key = opp.toLowerCase();
     if (!t.h2hRecords.some(r => r.opponent.toLowerCase() === key)) {
@@ -351,14 +381,15 @@ function main() {
       const predData = JSON.parse(fs.readFileSync(PREDICTIONS_FILE, 'utf8'));
       const matches = predData.matches || [];
       matches.forEach(m => {
+        if (!isUpcomingMatchDate(m.date)) return;
         const homeName = (m.home || (m.match ? m.match.split('-')[0] : '')).trim();
         const awayName = (m.away || (m.match ? m.match.split('-')[1] : '')).trim();
 
         if (homeName) {
           const t = getOrCreateTeam(homeName);
           if (t) {
-            if (m.league && !t.league) t.league = m.league;
-            if (m.country && !t.country) t.country = m.country;
+            addVote(t.leagueVotes, m.league);
+            addVote(t.countryVotes, m.country);
             t.upcoming.push({ home: homeName, away: awayName, time: m.time, tip: m.tip, league: m.league, date: m.date });
           }
           addH2hRecord(homeName, awayName);
@@ -366,8 +397,8 @@ function main() {
         if (awayName) {
           const t = getOrCreateTeam(awayName);
           if (t) {
-            if (m.league && !t.league) t.league = m.league;
-            if (m.country && !t.country) t.country = m.country;
+            addVote(t.leagueVotes, m.league);
+            addVote(t.countryVotes, m.country);
             t.upcoming.push({ home: homeName, away: awayName, time: m.time, tip: m.tip, league: m.league, date: m.date });
           }
           addH2hRecord(awayName, homeName);
@@ -383,7 +414,8 @@ function main() {
     try {
       const h2hData = JSON.parse(fs.readFileSync(H2H_CACHE_FILE, 'utf8'));
       const datesObj = h2hData.dates || {};
-      Object.keys(datesObj).forEach(d => {
+      const latestTeamStreaks = new Map();
+      Object.keys(datesObj).sort().reverse().forEach(d => {
         (datesObj[d] || []).forEach(m => {
           const homeName = (m.home || '').trim();
           const awayName = (m.away || '').trim();
@@ -391,15 +423,16 @@ function main() {
             addH2hRecord(homeName, awayName);
             addH2hRecord(awayName, homeName);
           }
-          (m.streaks || []).forEach(s => {
-            if (s.team) {
-              const t = getOrCreateTeam(s.team);
-              if (t && !t.streaks.some(x => x.text === s.text)) {
-                t.streaks.push(s);
-              }
-            }
+          if (isRecentMatchDate(d)) (m.streaks || []).forEach(s => {
+            if (!s.team) return;
+            const key = slugifyTeam(canonicalName(s.team)) + '|' + normalizeLabel(s.location || 'overall');
+            if (!latestTeamStreaks.has(key)) latestTeamStreaks.set(key, s);
           });
         });
+      });
+      latestTeamStreaks.forEach(s => {
+        const t = getOrCreateTeam(s.team);
+        if (t) t.streaks.push(s);
       });
     } catch (e) {
       console.warn('[team-pages] Error reading H2H cache:', e.message);
@@ -413,6 +446,27 @@ function main() {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
   const analysisLinks = loadAnalysisLinksMap();
   const teamStats = loadTeamStatsMap();
+  teamsMap.forEach(tData => {
+    const fixtureLeague = consensus(tData.leagueVotes);
+    const fixtureCountry = consensus(tData.countryVotes);
+    const stats = teamStats.get(tData.slug) || null;
+    const statsLeague = stats && stats.table && stats.table.league ? stats.table.league : '';
+    const conflict = fixtureLeague && statsLeague && normalizeLabel(fixtureLeague) !== normalizeLabel(statsLeague);
+    tData.competitionConflict = !!conflict;
+    tData.league = conflict ? '' : (fixtureLeague || statsLeague || (stats && stats.league) || '');
+    tData.country = conflict ? '' : (fixtureCountry || (stats && stats.country) || '');
+    tData.stats = conflict ? null : stats;
+  });
+  const fixtureLabel = match => {
+    const league = String(match.league || '').trim();
+    if (!league) return '';
+    const home = teamsMap.get(slugifyTeam(canonicalName(match.home)));
+    const away = teamsMap.get(slugifyTeam(canonicalName(match.away)));
+    return home && away && home.league && away.league &&
+      normalizeLabel(home.league) === normalizeLabel(league) &&
+      normalizeLabel(away.league) === normalizeLabel(league) ? league : '';
+  };
+  teamsMap.forEach(tData => tData.upcoming.forEach(m => { m.leagueLabel = fixtureLabel(m); }));
   const existingTeamSlugs = listDirSlugs(OUTPUT_DIR);
   // teamExists must include every slug in teamsMap because all of them get a
   // page written this run, even if the on-disk snapshot (from the last commit
@@ -425,8 +479,6 @@ function main() {
   let generated = 0;
 
   teamsMap.forEach(tData => {
-    const stats = teamStats.get(tData.slug) || null;
-    tData.stats = stats;
     const html = generateTeamPage(tData.name, tData.slug, tData, ctx);
     const dirPath = path.join(OUTPUT_DIR, tData.slug);
     fs.mkdirSync(dirPath, { recursive: true });

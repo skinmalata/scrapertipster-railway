@@ -120,33 +120,6 @@ function matchupSlug(home, away) {
   return h + '-vs-' + a;
 }
 
-function generateH2hFaqSchema(home, away) {
-  const faqs = [
-    {
-      q: `What is the head-to-head record between ${home} and ${away}?`,
-      a: `Head-to-head performance tracks historical wins, draws, scoring averages, and active unbeaten streaks between ${home} and ${away} across recent competitive meetings.`
-    },
-    {
-      q: `Where can I view match analysis for ${home} vs ${away}?`,
-      a: `WinFulltime provides match predictions, probability metrics, team form, and head-to-head statistics for ${home} vs ${away} fixtures.`
-    },
-    {
-      q: `Which team has the stronger form between ${home} and ${away}?`,
-      a: `Form analysis combines recent league results, goal scoring rates, defensive clean sheets, and venue performance (home vs away) to calculate overall win probability.`
-    }
-  ];
-
-  return JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map(f => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a }
-    }))
-  }, null, 2);
-}
-
 function generateH2hBreadcrumbSchema(home, away) {
   return JSON.stringify({
     '@context': 'https://schema.org',
@@ -176,15 +149,19 @@ function generateH2hBreadcrumbSchema(home, away) {
 function generateH2hPage(home, away, slug, streaks, league, country, links) {
   links = links || {};
   const canonicalUrl = `https://winfulltime.com/h2h/${slug}/`;
-  const metaTitle = `${home} vs ${away} Head to Head Stats & History | WinFulltime`;
-  const metaDesc = `Head-to-head statistics, unbeaten streaks, win records, and match predictions for ${home} vs ${away}. Data-driven football analysis.`;
+  const activeStreaks = (streaks || []).filter(s => Number(s.count) > 0 && String(s.text || '').trim());
+  const hasMatchupData = activeStreaks.length > 0;
+  const metaTitle = `${home} vs ${away} Matchup Streaks | WinFulltime`;
+  const metaDesc = hasMatchupData
+    ? `Current recorded matchup streaks for ${home} vs ${away}, with links to team information and match analysis.`
+    : `Matchup page for ${home} vs ${away}. Current matchup-specific streak data is not available.`;
 
-  const streakItemsHtml = (streaks || []).map(s => `
+  const streakItemsHtml = activeStreaks.map(s => `
     <div class="streak-badge" style="background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin-bottom:10px;">
       <span style="font-weight:700;color:var(--accent);font-size:16px;">🔥 ${s.count || 'Long'} Streak</span>
       <p style="margin:4px 0 0;font-size:14px;color:var(--text-secondary);">${escapeHtml(s.text || 'Unbeaten streak recorded in competitive matches.')}</p>
     </div>
-  `).join('\n') || '<p style="color:var(--text-secondary);">No active long streaks recorded for this specific matchup.</p>';
+  `).join('\n') || '<p style="color:var(--text-secondary);">No current matchup-specific streak data is available.</p>';
 
   const relatedItems = [];
   if (links.homeTeam) relatedItems.push(`<a href="${links.homeTeam}">${escapeHtml(home)} Team Stats</a>`);
@@ -209,6 +186,7 @@ function generateH2hPage(home, away, slug, streaks, league, country, links) {
 <meta property="og:title" content="${escapeHtml(metaTitle)}">
 <meta property="og:url" content="${canonicalUrl}">
 <meta property="og:description" content="${escapeHtml(metaDesc)}">
+${hasMatchupData ? '' : '<meta name="robots" content="noindex,follow">'}
 <meta property="og:image" content="https://winfulltime.com/winfulltimelogo.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -226,9 +204,6 @@ function generateH2hPage(home, away, slug, streaks, league, country, links) {
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/app.css?v=11">
-<script type="application/ld+json">
-${generateH2hFaqSchema(home, away)}
-</script>
 <script type="application/ld+json">
 ${generateH2hBreadcrumbSchema(home, away)}
 </script>
@@ -276,44 +251,28 @@ ${generateH2hBreadcrumbSchema(home, away)}
 </nav>
 
 <div class="matchup-header">
-  <div style="font-size:13px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px;font-weight:600;">Head to Head Statistics</div>
+<div style="font-size:13px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px;font-weight:600;">Matchup Information</div>
   <h1 class="team-names" style="margin:0;">
     <div>${links.homeTeam ? `<a href="${links.homeTeam}" style="color:var(--text-primary);text-decoration:none;">${escapeHtml(home)}</a>` : escapeHtml(home)}</div>
     <div class="vs-badge">VS</div>
     <div>${links.awayTeam ? `<a href="${links.awayTeam}" style="color:var(--text-primary);text-decoration:none;">${escapeHtml(away)}</a>` : escapeHtml(away)}</div>
   </h1>
-  <p style="color:var(--text-secondary);margin:0;font-size:14px;">${links.league ? `<a href="${links.league}" style="color:var(--accent);text-decoration:none;">${escapeHtml(league || 'Football')}</a>` : escapeHtml(league || 'Football')} ${country ? `(${escapeHtml(country)})` : ''}</p>
+  ${links.league && league ? `<p style="color:var(--text-secondary);margin:0;font-size:14px;"><a href="${links.league}" style="color:var(--accent);text-decoration:none;">${escapeHtml(league)}</a></p>` : ''}
   ${links.analysis ? `<a href="${links.analysis}" style="display:inline-block;margin-top:16px;background:var(--accent);color:#fff;padding:10px 24px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none;">View Full Match Analysis &rarr;</a>` : ''}
 </div>
 
-<h2 style="font-size:20px;font-weight:700;margin-bottom:16px;">Active Streaks &amp; H2H Performance</h2>
+<h2 style="font-size:20px;font-weight:700;margin-bottom:16px;">Currently Recorded Streaks</h2>
 <div class="streaks-list" style="margin-bottom:32px;">
   ${streakItemsHtml}
 </div>
 
 <section class="seo-content">
-<h2>About ${escapeHtml(home)} vs ${escapeHtml(away)} Matchup</h2>
+<h2>About this matchup page</h2>
 <p style="color:var(--text-secondary);line-height:1.7;margin-bottom:20px;">
-This head-to-head page tracks historic statistics, unbeaten streaks, and competitive performance trends between ${escapeHtml(home)} and ${escapeHtml(away)}. Our statistical model processes team records to identify value betting opportunities across match outcome (1X2), goal lines, and team form indicators.
+This page shows matchup-specific streaks available in WinFulltime's current fixture data. It does not provide a complete historical head-to-head record. ${links.analysis ? `For this fixture's available prediction and match analysis, use the link above.` : 'A match analysis page is not currently available for this fixture.'}
 </p>
 
 ${relatedHtml}
-
-<h2>Frequently Asked Questions</h2>
-<div class="faq-list">
-  <details class="faq-item">
-    <summary>What is the head-to-head record between ${escapeHtml(home)} and ${escapeHtml(away)}?</summary>
-    <p>Head-to-head performance tracks historical wins, draws, scoring averages, and active unbeaten streaks between ${escapeHtml(home)} and ${escapeHtml(away)} across recent competitive meetings.</p>
-  </details>
-  <details class="faq-item">
-    <summary>Where can I view match analysis for ${escapeHtml(home)} vs ${escapeHtml(away)}?</summary>
-    <p>WinFulltime provides match predictions, probability metrics, team form, and head-to-head statistics for ${escapeHtml(home)} vs ${escapeHtml(away)} fixtures.</p>
-  </details>
-  <details class="faq-item">
-    <summary>Which team has the stronger form between ${escapeHtml(home)} and ${escapeHtml(away)}?</summary>
-    <p>Form analysis combines recent league results, goal scoring rates, defensive clean sheets, and venue performance (home vs away) to calculate overall win probability.</p>
-  </details>
-</div>
 </section>
 </main>
 <footer>
@@ -370,6 +329,15 @@ function findAnalysisLink(home, away, analysisLinks) {
   return analysisLinks.normMap.get(analysisSlugifyTeam(away) + '|' + analysisSlugifyTeam(home)) || '';
 }
 
+function isRecentH2hDate(dateKey, now = new Date()) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateKey || ''))) return false;
+  const date = Date.parse(dateKey + 'T00:00:00Z');
+  if (!Number.isFinite(date)) return false;
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const daysOld = Math.round((today - date) / 86400000);
+  return daysOld >= -2 && daysOld <= 7;
+}
+
 function scanMatrixMarkets() {
   const map = new Map();
   try {
@@ -410,7 +378,7 @@ function main() {
       const h2hData = JSON.parse(raw);
       const datesObj = h2hData.dates || {};
 
-      Object.keys(datesObj).forEach(dateKey => {
+      Object.keys(datesObj).sort().reverse().forEach(dateKey => {
         const matchesArr = datesObj[dateKey] || [];
         matchesArr.forEach(m => {
           const home = (m.home || '').trim();
@@ -426,7 +394,9 @@ function main() {
               home: ch,
               away: ca,
               slug,
-              streaks: m.streaks || [],
+              // The cache is historical. Only treat recent snapshots as active
+              // so expired fixture streaks do not remain presented as current.
+              streaks: isRecentH2hDate(dateKey) ? (m.streaks || []) : [],
               league: m.league || '',
               country: m.country || ''
             });
@@ -531,13 +501,13 @@ function main() {
   finalMatchups.forEach(item => {
     const teamHomeSlug = slugifyTeam(item.home);
     const teamAwaySlug = slugifyTeam(item.away);
-    const leagueSlug = slugifyLeague(item.league);
+    const leagueSlug = '';
     const links = {
       homeTeam: teamHomeSlug && teamSlugs.has(teamHomeSlug) ? `/teams/${teamHomeSlug}/` : '',
       awayTeam: teamAwaySlug && teamSlugs.has(teamAwaySlug) ? `/teams/${teamAwaySlug}/` : '',
       analysis: findAnalysisLink(item.home, item.away, analysisLinks),
-      league: leagueSlug && leagueHubSlugs.has(leagueSlug) ? `/predictions/league/${leagueSlug}/` : '',
-      categories: buildCategoryLinks(leagueSlug, matrixMarkets)
+      league: '',
+      categories: []
     };
     const pageHtml = generateH2hPage(item.home, item.away, item.slug, item.streaks, item.league, item.country, links);
     const dir = path.join(OUTPUT_DIR, item.slug);
