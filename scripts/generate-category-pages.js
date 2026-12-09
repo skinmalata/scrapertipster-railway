@@ -400,7 +400,7 @@ function generateCategoryPage(slug, catConfig, ctx) {
   const baseTabs = allSlugs.map(s => {
     const c = CATEGORIES[s];
     const active = s === slug ? ' active' : '';
-    if (s === 'corners' || s === 'cards') {
+    if (s === 'cards') {
       return `<span id="tab-${s}" class="tab-btn disabled" aria-disabled="true" title="Temporarily unavailable">${escapeHtml(c.label)}</span>`;
     }
     return `<a href="/predictions/${s}" id="tab-${s}" class="tab-btn${active}">${escapeHtml(c.label)}</a>`;

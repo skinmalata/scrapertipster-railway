@@ -92,7 +92,7 @@ for (const file of files) {
   const containerId = (block.match(/id="(category(?:Links|Tabs))"/) || [])[1];
 
   const rendered = wanted.map(([href, id, label]) => {
-    if (href === '/predictions/corners' || href === '/predictions/cards') {
+    if (href === '/predictions/cards') {
       return `${indent}<span id="${id}" class="tab-btn disabled" aria-disabled="true" title="Temporarily unavailable">${label}</span>`;
     }
     const cls = href === activeHref ? 'tab-btn active' : 'tab-btn';
@@ -108,7 +108,7 @@ for (const file of files) {
 
   // Safety guard: never lose a tab that was already on the page.
   const afterHrefs = new Set([...next.matchAll(ITEM_RE)].map((x) => x[1]));
-  const intentionallyRemoved = new Set(['/predictions/under-2-5', '/predictions/corners', '/predictions/cards']);
+  const intentionallyRemoved = new Set(['/predictions/under-2-5', '/predictions/cards']);
   const lost = [...present].filter((h) => !intentionallyRemoved.has(h) && !afterHrefs.has(h));
   if (lost.length) {
     console.error(`ABORT ${path.relative(ROOT, file)}: would drop ${lost.join(', ')}`);

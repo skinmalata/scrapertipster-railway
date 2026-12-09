@@ -13,7 +13,8 @@
     "post-pins": "node scripts/post-to-pinterest.js",
     "generate:thumbnail": "node scripts/generate-thumbnail.js",
     "generate:blog-index": "node scripts/generate-blog-index.js",
-    "update:sitemap": "node scripts/update-sitemap.js"
+    "update:sitemap": "node scripts/update-sitemap.js",
+    "scrape:corners": "node scripts/scrape-corners-pipeline.js"
   },
   "dependencies": {
     "@lemonsqueezy/lemonsqueezy.js": "^4.0.0",

@@ -1,81 +1,289 @@
 {
   "success": true,
-  "date": "2026-11-11",
-  "totalMatches": 5,
+  "source": "football-data+espn",
+  "generatedAt": "2026-12-09T17:14:50.195Z",
+  "season": "2627",
+  "date": "2026-12-09",
+  "totalMatches": 10,
   "matches": [
     {
       "id": 0,
-      "match": "Cameroon vs Namibia",
+      "match": "Derby County vs Bristol City",
       "tip": "Over 8.5 Corners",
-      "league": "Africa Cup of Nations Qualifications",
-      "date": "2026-11-12",
-      "time": "20:00",
-      "odds": 1.55,
+      "league": "Championship",
+      "date": "2026-12-09",
+      "time": "20:45",
+      "odds": null,
       "probability": 80,
+      "expectedCorners": 11.2,
+      "over85": {
+        "season": {
+          "home": 89,
+          "away": 74
+        },
+        "last10": {
+          "home": 80,
+          "away": 80
+        }
+      },
+      "modelScore": 0.789,
       "insights": [
-        "Hit rate: 80%",
-        "Odds: 1.55",
-        "Africa Cup of Nations Qualifications"
+        "Expected 11.2 corners",
+        "Derby: 89% over 8.5 season, 80% last 10",
+        "Bristol City: 74% over 8.5 season, 80% last 10",
+        "Championship"
       ]
     },
     {
       "id": 1,
-      "match": "Moldova vs Kazakhstan",
+      "match": "Real Betis vs Como",
       "tip": "Over 8.5 Corners",
-      "league": "UEFA Nations League",
-      "date": "2026-11-13",
-      "time": "18:00",
-      "odds": 1.57,
-      "probability": 80,
+      "league": "UEFA Champions League",
+      "date": "2026-12-09",
+      "time": "18:45",
+      "odds": null,
+      "probability": 72,
+      "expectedCorners": 10.5,
+      "over85": {
+        "season": {
+          "home": 80,
+          "away": 71
+        },
+        "last10": {
+          "home": 70,
+          "away": 60
+        }
+      },
+      "modelScore": 0.708,
       "insights": [
-        "Hit rate: 80%",
-        "Odds: 1.57",
-        "UEFA Nations League"
+        "Expected 10.5 corners",
+        "Betis: 80% over 8.5 season, 70% last 10",
+        "Como: 71% over 8.5 season, 60% last 10",
+        "UEFA Champions League"
       ]
     },
     {
       "id": 2,
-      "match": "Slovakia vs Faroe Islands",
+      "match": "VfB Stuttgart vs Lille",
       "tip": "Over 8.5 Corners",
-      "league": "UEFA Nations League",
-      "date": "2026-11-13",
-      "time": "20:45",
-      "odds": 1.52,
-      "probability": 80,
+      "league": "UEFA Champions League",
+      "date": "2026-12-09",
+      "time": "21:00",
+      "odds": null,
+      "probability": 72,
+      "expectedCorners": 10.4,
+      "over85": {
+        "season": {
+          "home": 83,
+          "away": 62
+        },
+        "last10": {
+          "home": 80,
+          "away": 70
+        }
+      },
+      "modelScore": 0.701,
       "insights": [
-        "Hit rate: 80%",
-        "Odds: 1.52",
-        "UEFA Nations League"
+        "Expected 10.4 corners",
+        "Stuttgart: 83% over 8.5 season, 80% last 10",
+        "Lille: 62% over 8.5 season, 70% last 10",
+        "UEFA Champions League"
       ]
     },
     {
       "id": 3,
-      "match": "Londrina vs Náutico",
-      "tip": "Over 9.5 Corners",
-      "league": "Serie B",
-      "date": "2026-11-11",
-      "time": "23:00",
-      "odds": 1.34,
-      "probability": 75,
+      "match": "Lincoln City vs Stoke City",
+      "tip": "Over 8.5 Corners",
+      "league": "Championship",
+      "date": "2026-12-09",
+      "time": "20:45",
+      "odds": null,
+      "probability": 68,
+      "expectedCorners": 10,
+      "over85": {
+        "season": {
+          "home": 74,
+          "away": 63
+        },
+        "last10": {
+          "home": 70,
+          "away": 70
+        }
+      },
+      "modelScore": 0.673,
       "insights": [
-        "Hit rate: 75%",
-        "Odds: 1.34",
-        "Serie B"
+        "Expected 10.0 corners",
+        "Lincoln: 74% over 8.5 season, 70% last 10",
+        "Stoke: 63% over 8.5 season, 70% last 10",
+        "Championship"
       ]
     },
     {
       "id": 4,
-      "match": "Armenia vs Cyprus",
+      "match": "Preston North End vs Portsmouth",
       "tip": "Over 8.5 Corners",
-      "league": "UEFA Nations League",
-      "date": "2026-11-12",
-      "time": "18:00",
-      "odds": 1.67,
-      "probability": 75,
+      "league": "Championship",
+      "date": "2026-12-09",
+      "time": "20:45",
+      "odds": null,
+      "probability": 69,
+      "expectedCorners": 10.1,
+      "over85": {
+        "season": {
+          "home": 74,
+          "away": 68
+        },
+        "last10": {
+          "home": 90,
+          "away": 50
+        }
+      },
+      "modelScore": 0.671,
       "insights": [
-        "Hit rate: 75%",
-        "Odds: 1.67",
-        "UEFA Nations League"
+        "Expected 10.1 corners",
+        "Preston: 74% over 8.5 season, 90% last 10",
+        "Portsmouth: 68% over 8.5 season, 50% last 10",
+        "Championship"
+      ]
+    },
+    {
+      "id": 5,
+      "match": "Liverpool vs FC Porto",
+      "tip": "Over 8.5 Corners",
+      "league": "UEFA Champions League",
+      "date": "2026-12-09",
+      "time": "21:00",
+      "odds": null,
+      "probability": 71,
+      "expectedCorners": 11.1,
+      "over85": {
+        "season": {
+          "home": 64,
+          "away": 62
+        },
+        "last10": {
+          "home": 80,
+          "away": 50
+        }
+      },
+      "modelScore": 0.663,
+      "insights": [
+        "Expected 11.1 corners",
+        "Liverpool: 64% over 8.5 season, 80% last 10",
+        "Porto: 62% over 8.5 season, 50% last 10",
+        "UEFA Champions League"
+      ]
+    },
+    {
+      "id": 6,
+      "match": "Arsenal vs Real Madrid",
+      "tip": "Over 8.5 Corners",
+      "league": "UEFA Champions League",
+      "date": "2026-12-09",
+      "time": "21:00",
+      "odds": null,
+      "probability": 66,
+      "expectedCorners": 10,
+      "over85": {
+        "season": {
+          "home": 57,
+          "away": 69
+        },
+        "last10": {
+          "home": 70,
+          "away": 70
+        }
+      },
+      "modelScore": 0.649,
+      "insights": [
+        "Expected 10.0 corners",
+        "Arsenal: 57% over 8.5 season, 70% last 10",
+        "Real Madrid: 69% over 8.5 season, 70% last 10",
+        "UEFA Champions League"
+      ]
+    },
+    {
+      "id": 7,
+      "match": "Southampton vs Burnley",
+      "tip": "Over 8.5 Corners",
+      "league": "Championship",
+      "date": "2026-12-09",
+      "time": "21:00",
+      "odds": null,
+      "probability": 65,
+      "expectedCorners": 10.1,
+      "over85": {
+        "season": {
+          "home": 58,
+          "away": 58
+        },
+        "last10": {
+          "home": 70,
+          "away": 70
+        }
+      },
+      "modelScore": 0.638,
+      "insights": [
+        "Expected 10.1 corners",
+        "Southampton: 58% over 8.5 season, 70% last 10",
+        "Burnley: 58% over 8.5 season, 70% last 10",
+        "Championship"
+      ]
+    },
+    {
+      "id": 8,
+      "match": "Arezzo vs Cesena",
+      "tip": "Over 8.5 Corners",
+      "league": "Serie B",
+      "date": "2026-12-09",
+      "time": "20:00",
+      "odds": null,
+      "probability": 62,
+      "expectedCorners": 9.2,
+      "over85": {
+        "season": {
+          "home": 53,
+          "away": 73
+        },
+        "last10": {
+          "home": 60,
+          "away": 80
+        }
+      },
+      "modelScore": 0.602,
+      "insights": [
+        "Expected 9.2 corners",
+        "Arezzo: 53% over 8.5 season, 60% last 10",
+        "Cesena: 73% over 8.5 season, 80% last 10",
+        "Serie B"
+      ]
+    },
+    {
+      "id": 9,
+      "match": "PSV Eindhoven vs Atlético Madrid",
+      "tip": "Over 8.5 Corners",
+      "league": "UEFA Champions League",
+      "date": "2026-12-09",
+      "time": "21:00",
+      "odds": null,
+      "probability": 67,
+      "expectedCorners": 10.9,
+      "over85": {
+        "season": {
+          "home": 67,
+          "away": 44
+        },
+        "last10": {
+          "home": 70,
+          "away": 50
+        }
+      },
+      "modelScore": 0.6,
+      "insights": [
+        "Expected 10.9 corners",
+        "PSV Eindhoven: 67% over 8.5 season, 70% last 10",
+        "Ath Madrid: 44% over 8.5 season, 50% last 10",
+        "UEFA Champions League"
       ]
     }
   ]

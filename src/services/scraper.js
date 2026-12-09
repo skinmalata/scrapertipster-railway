@@ -1788,7 +1788,7 @@ async function getTeamAnalysis(homeTeam, awayTeam) {
   return result;
 }
 
-async function scrapeCorners() {
+async function scrapeCornersStatsbet() {
   const CORNERS_URL = 'https://statsbet.org/football/predictions/corners';
   const cornersCacheFile = path.join(process.cwd(), 'corners-cache.json');
   
@@ -1971,6 +1971,26 @@ async function scrapeCorners() {
     } catch (e) {}
     return { success: true, totalMatches: 0, matches: [], message: 'Corners data unavailable' };
   }
+}
+
+// Preferred corner source: the daily football-data + The Odds API pipeline,
+// which returns a full slate of "Over 8.5 Corners" picks built from real
+// per-match corner history. Falls back to the StatsBet scrape (which is
+// premium-gated to ~5 rows) if the pipeline cannot run (e.g. no API key,
+// no fixtures, network failure).
+async function scrapeCorners() {
+  try {
+    const { runCornersPipeline } = require('./cornersPipeline');
+    const { cache } = await runCornersPipeline({});
+    if (cache && Array.isArray(cache.matches) && cache.matches.length >= 3) {
+      console.log('[Corners] Pipeline produced ' + cache.matches.length + ' picks');
+      return cache;
+    }
+    console.warn('[Corners] Pipeline produced too few picks (' + (cache && cache.matches ? cache.matches.length : 0) + '), falling back to StatsBet');
+  } catch (e) {
+    console.warn('[Corners] Pipeline unavailable (' + e.message + '), falling back to StatsBet');
+  }
+  return scrapeCornersStatsbet();
 }
 
 function loadCornersCache() {
