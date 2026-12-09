@@ -113,7 +113,7 @@ function parsePawaEvent(ev, sport) {
 
 function fetchPage(skip, categoryId) {
   const q = encodeURIComponent(JSON.stringify(eventsQuery(skip, PAGE_TAKE, categoryId)));
-  return getJson(EVENTS_URL + '?q=' + q, betpawaHeaders(BRAND), 20000);
+  return getJson(EVENTS_URL + q, betpawaHeaders(BRAND), 20000);
 }
 
 function flattenEvents(data, sport) {
