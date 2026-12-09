@@ -57,6 +57,7 @@ const SPORTS = {
 };
 const SPORT_NAMES = ['football', 'basketball'];
 const DETAIL_MARKET_GROUPS = Object.freeze(['Main']);
+const CORNER_DETAIL_MARKET_GROUPS = Object.freeze(['Main', 'Corners']);
 const HSH_DETAIL_MARKET_GROUPS = Object.freeze(['Half']);
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
@@ -458,6 +459,7 @@ function findEvent(events, home, away, sport) {
 function parseEventMarkets(html, sport) {
   const $ = cheerio.load(html);
   const overUnder = {};
+  const corners = {};
   const moneyline = {};
   const doubleChance = {};
   const btts = {};
@@ -466,7 +468,8 @@ function parseEventMarkets(html, sport) {
 
   $('.m-market-item').each(function () {
     const title = $(this).find('.m-market-item-title').first().text().trim().toLowerCase();
-    if (title.indexOf('over/under') === 0) {
+    const isCornerTotal = title.includes('corner') && (title.includes('over/under') || title.includes('over under') || title.includes('total'));
+    if (title.indexOf('over/under') === 0 || title.indexOf('over under') === 0 || isCornerTotal) {
       $(this).find('a.m-outcome').each(function () {
         const href = $(this).attr('href') || '';
         const mMarket = /marketId=(\d+)/.exec(href);
@@ -477,7 +480,8 @@ function parseEventMarkets(html, sport) {
         const total = mSpec[1];
         const isOver = mOut[1] === '12'; // 12 = Over, 13 = Under
         const specifier = 'total=' + total;
-        overUnder[specifier] = overUnder[specifier] || {};
+        const target = isCornerTotal ? corners : overUnder;
+        target[specifier] = target[specifier] || {};
         const row = {
           marketId: mMarket[1],
           outcomeId: mOut[1],
@@ -485,10 +489,10 @@ function parseEventMarkets(html, sport) {
           odds: mOdds ? Number(mOdds[1]) : null
         };
         const key = isOver ? 'over' : 'under';
-        const existing = overUnder[specifier][key];
+        const existing = target[specifier][key];
         // Prefer the main market (18) over alternate totals markets (e.g. 225).
         if (!existing || (existing.marketId !== '18' && row.marketId === '18')) {
-          overUnder[specifier][key] = row;
+          target[specifier][key] = row;
         }
       });
       return;
@@ -569,7 +573,7 @@ function parseEventMarkets(html, sport) {
       return;
     }
   });
-  return { overUnder, moneyline, doubleChance, btts, highestScoringHalf, drawNoBet };
+  return { overUnder, corners, moneyline, doubleChance, btts, highestScoringHalf, drawNoBet };
 }
 
 function doubleChanceSign(desc) {
@@ -581,7 +585,7 @@ function doubleChanceSign(desc) {
 }
 
 function mergeEventMarkets(target, source) {
-  ['overUnder', 'moneyline', 'doubleChance', 'btts', 'highestScoringHalf', 'drawNoBet'].forEach(function (name) {
+  ['overUnder', 'corners', 'moneyline', 'doubleChance', 'btts', 'highestScoringHalf', 'drawNoBet'].forEach(function (name) {
     Object.assign(target[name], source[name]);
   });
   return target;
@@ -603,6 +607,17 @@ async function getEventMarkets(eventId, sport, groups) {
   return markets;
 }
 
+async function getSportybetCornerMarkets(eventId) {
+  const markets = await getEventMarkets(eventId, 'football', DETAIL_MARKET_GROUPS);
+  if (Object.keys(markets.corners || {}).length) return markets.corners;
+  try {
+    const cornerGroup = await getEventMarkets(eventId, 'football', ['Corners']);
+    return cornerGroup.corners || {};
+  } catch (e) {
+    return {};
+  }
+}
+
 // --- native selection builders ---
 
 const SR_OUTCOME = { '1': '1', X: '2', '2': '3' };
@@ -618,6 +633,15 @@ const TOTAL_BY_CATEGORY = {
 async function sportybetSelection(event, leg) {
   const category = String(leg.category || '').toLowerCase();
   const tip = String(leg.tip || '').trim();
+
+  if (category === 'corners' && leg.selection && leg.selection.marketId && leg.selection.outcomeId) {
+    return {
+      eventId: event.eventId,
+      marketId: String(leg.selection.marketId),
+      outcomeId: String(leg.selection.outcomeId),
+      specifier: leg.selection.specifier || null
+    };
+  }
 
   if (event.sport === 'basketball') {
     // Auto SportyBet Code Builder carries the exact ids read off the bookmaker's detail page,
@@ -687,6 +711,17 @@ async function sportybetSelection(event, leg) {
     if (!row) {
       throw unsupportedMarketError(leg, totalRule.side + ' ' + totalRule.total + ' is not offered for "' + leg.match + '", so the code was not created.');
     }
+    return { eventId: event.eventId, marketId: row.marketId, outcomeId: row.outcomeId, specifier: row.specifier };
+  }
+
+  if (category === 'corners') {
+    const totalMatch = /\b(over|under)\s+(\d+(?:\.\d+)?)\s+corners?\b/i.exec(tip);
+    if (!totalMatch) throw unsupportedMarketError(leg, 'A corner selection must specify Over or Under and its total line.');
+    const side = totalMatch[1].toLowerCase();
+    const specifier = 'total=' + totalMatch[2];
+    const markets = await getEventMarkets(event.eventId, event.sport, CORNER_DETAIL_MARKET_GROUPS);
+    const row = markets.corners && markets.corners[specifier] && markets.corners[specifier][side];
+    if (!row) throw unsupportedMarketError(leg, side + ' ' + totalMatch[2] + ' corners is not offered for "' + leg.match + '", so the code was not created.');
     return { eventId: event.eventId, marketId: row.marketId, outcomeId: row.outcomeId, specifier: row.specifier };
   }
 
@@ -803,7 +838,7 @@ async function getAvailableMatches(sport) {
   return selected.map(function (e) {
     const entry = h2hIndex[normaliseName(e.home) + '|' + normaliseName(e.away)];
     return {
-      home: e.home, away: e.away, time: e.time, date: e.date || '', league: e.league || '',
+      eventId: e.eventId, home: e.home, away: e.away, time: e.time, date: e.date || '', league: e.league || '',
       sport: e.sport || 'football',
       odds: e.odds || {}, goals: e.goals || {},
       totals: e.totals || {}, moneyline: e.moneyline || null,
@@ -846,4 +881,4 @@ function hasEventIndex() {
   return !!eventIndexCache;
 }
 
-module.exports = { resolveLeg, getAvailableMatches, getEventIndex, warmEventIndex, hasEventIndex };
+module.exports = { resolveLeg, getAvailableMatches, getEventIndex, getSportybetCornerMarkets, warmEventIndex, hasEventIndex };

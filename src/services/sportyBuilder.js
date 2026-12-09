@@ -2,7 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { getAvailableMatches } = require('./bookingCodes/resolver');
+const { getAvailableMatches, getSportybetCornerMarkets } = require('./bookingCodes/resolver');
 const { createCodeFromLegs } = require('./bookingCodes/converter');
 const { fetchTodayStreaks } = require('./h2hWinningStreaks');
 const { watDate } = require('./twoOddsOfDay');
@@ -577,7 +577,7 @@ async function buildSportyCandidatePool(options = {}) {
 
   function addCandidate(c) {
     if (!c || !c.match || !c.tip || !c.odds) return;
-    const relaxHigherMarket = hasExplicitMarkets && explicitMarkets.includes(c.category) && HIGHER_ODDS_MARKETS.includes(c.category);
+    const relaxHigherMarket = allowHigherOddsMarkets && HIGHER_ODDS_MARKETS.includes(c.category);
     const ceiling = relaxHigherMarket ? relaxedMaxLegOdds : maxLegOdds;
     if (c.odds < minLegOdds || c.odds > ceiling) return;
     const uid = `${matchKey(c.home, c.away)}|${c.category}|${c.tip}`;
@@ -1313,34 +1313,62 @@ async function buildSportyCandidatePool(options = {}) {
     }
 
     const cornersList = loadCornersCache();
+    const cornerRows = [];
     for (const c of cornersList) {
       if (!c || !c.match || !c.tip) continue;
-      const prob = Number(c.probability) || 75;
-      if (prob < 78) continue;
-
+      const prob = Number(c.probability);
+      if (!Number.isFinite(prob) || prob < 68) continue;
       const sides = c.match.split(/\s+(?:vs|-)\s+/i);
       if (sides.length !== 2) continue;
       const sm = findSportyMatch(sportyByKey, sides[0], sides[1]);
-      if (!sm) continue;
+      if (!sm || !sm.eventId || (c.date && sm.date && c.date !== sm.date)) continue;
+      cornerRows.push({ prediction: c, probability: prob, match: sm });
+    }
 
-      const odds = Number(c.odds) || estimatedOdds(prob / 100);
-      if (odds >= 1.40 && odds <= 1.95) {
-        addCandidate({
-          match: `${sm.home} - ${sm.away}`,
-          home: sm.home,
-          away: sm.away,
-          league: sm.league || c.league,
-          date: sm.date,
-          time: sm.time,
-          category: 'corners',
-          tip: c.tip,
-          odds: odds,
-          confidence: prob,
-          qualityScore: 78,
-          reason: `Corners statistical pick: ${c.tip} (${prob}% confidence)`,
-          marketLabel: c.tip
-        });
-      }
+    // Only add corners backed by a live SportyBet line. The site cache is a
+    // forecast source and often has no bookmaker price of its own.
+    const cornerMarketsByEvent = new Map();
+    const cornerEventIds = Array.from(new Set(cornerRows.map(row => row.match.eventId)));
+    for (let i = 0; i < cornerEventIds.length; i += 4) {
+      await Promise.all(cornerEventIds.slice(i, i + 4).map(async eventId => {
+        try {
+          cornerMarketsByEvent.set(eventId, await getSportybetCornerMarkets(eventId));
+        } catch (e) {
+          cornerMarketsByEvent.set(eventId, {});
+        }
+      }));
+    }
+
+    for (const row of cornerRows) {
+      const c = row.prediction;
+      const sm = row.match;
+      const totalMatch = /\b(over|under)\s+(\d+(?:\.\d+)?)\s+corners?\b/i.exec(c.tip);
+      if (!totalMatch) continue;
+      const side = totalMatch[1].toLowerCase();
+      const specifier = 'total=' + totalMatch[2];
+      const lines = cornerMarketsByEvent.get(sm.eventId);
+      const selection = lines && lines[specifier] && lines[specifier][side];
+      const odds = Number(selection && selection.odds);
+      if (!selection || !selection.marketId || !selection.outcomeId || !Number.isFinite(odds) || odds < 1.40 || odds > MAX_FILTER_ODDS) continue;
+      const expectedCorners = Number(c.expectedCorners);
+      addCandidate({
+        match: `${sm.home} - ${sm.away}`,
+        home: sm.home,
+        away: sm.away,
+        league: sm.league || c.league,
+        date: sm.date,
+        time: sm.time,
+        category: 'corners',
+        tip: c.tip,
+        odds: odds,
+        selection: { marketId: selection.marketId, outcomeId: selection.outcomeId, specifier: selection.specifier || specifier },
+        confidence: row.probability,
+        qualityScore: 78,
+        reason: Number.isFinite(expectedCorners)
+          ? `Corner forecast: ${c.tip}; ${expectedCorners.toFixed(1)} expected total corners`
+          : `Corner forecast: ${c.tip}`,
+        marketLabel: c.tip
+      });
     }
   }
 
