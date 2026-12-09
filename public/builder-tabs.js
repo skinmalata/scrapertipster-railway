@@ -14,7 +14,10 @@
     var path = window.location.pathname.replace(/\/+$/, '');
     containers.forEach(function (container) {
       if (!container) return;
-      TABS.forEach(function (tab) {
+      var tabs = container.id === 'categoryTabs'
+        ? TABS.filter(function (tab) { return tab.id === 'tab-sportybuilder'; })
+        : TABS;
+      tabs.forEach(function (tab) {
         if (container.querySelector('#' + tab.id)) return;
         var link = document.createElement('a');
         link.href = tab.href;
