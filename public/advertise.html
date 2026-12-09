@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Advertise on WinFulltime | Advert Contact Form</title>
-  <meta name="description" content="Advertise on WinFulltime. Submit your advert enquiry with preferred placement, budget and details.">
-  <meta property="og:title" content="Advertise on WinFulltime - Contact Form">
-  <meta property="og:description" content="Reach real football bettors across Africa. Submit your advert enquiry today.">
+  <title>Advertise on WinFulltime | USD Rate Card &amp; Enquiry</title>
+  <meta name="description" content="Review WinFulltime's USD advertising rates for display placements, sponsored football content and affiliate partnerships.">
+  <meta property="og:title" content="Advertise on WinFulltime - USD Rate Card">
+  <meta property="og:description" content="View USD rates for football audience advertising, sponsored articles and affiliate listings on WinFulltime.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://winfulltime.com/winfulltimelogo.png">
   <meta property="og:url" content="https://winfulltime.com/advertise.html">
@@ -36,6 +36,17 @@
     h1 { font-size: 36px; margin-bottom: 12px; font-weight: 800; letter-spacing: -0.5px; text-align: center; }
     .subtitle { font-size: 17px; color: #94a3b8; margin-bottom: 40px; line-height: 1.7; text-align: center; max-width: 720px; margin-left: auto; margin-right: auto; }
     .form-card { background: rgba(13,17,32,0.95); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 40px; box-shadow: 0 40px 60px -40px rgba(255,36,72,0.25); }
+    .rate-card { margin: 0 auto 36px; background: rgba(13,17,32,0.82); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; }
+    .rate-card h2 { font-size: 22px; margin-bottom: 8px; }
+    .rate-card-intro, .rate-card-note { color: #94a3b8; font-size: 13px; line-height: 1.65; }
+    .rate-table-wrap { overflow-x: auto; margin: 18px 0 14px; }
+    .rate-table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    .rate-table th, .rate-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .rate-table th { color: #94a3b8; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+    .rate-table td { font-size: 14px; }
+    .rate-table td:last-child { color: #fff; font-weight: 700; white-space: nowrap; }
+    .rate-card-link { display: inline-flex; margin-top: 14px; color: #ff7e7e; font-weight: 700; text-decoration: none; }
+    .rate-card-link:hover { text-decoration: underline; }
     .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .form-group { display: flex; flex-direction: column; gap: 10px; }
     .form-group.full { grid-column: 1 / -1; }
@@ -314,7 +325,28 @@ body > header .hamburger { display: block; }
 <div class="wft-ad-slot" data-ad-position="global_leaderboard" aria-label="Advertisement"></div>
 <main class="container">
     <h1>Advertise on WinFulltime</h1>
-    <p class="subtitle">Tell us about your campaign and preferred ad placement. We'll review your enquiry and get back to you with availability, rates and next steps within 24-48 hours.</p>
+    <p class="subtitle">Reach football fans with display advertising, sponsored content and affiliate partnerships. All listed prices are in USD; availability and campaign details are confirmed before booking.</p>
+
+    <section class="rate-card" aria-labelledby="rate-card-heading">
+      <h2 id="rate-card-heading">Advertising rates</h2>
+      <p class="rate-card-intro">Introductory direct-booking rates. Display placements run for 30 days unless stated otherwise.</p>
+      <div class="rate-table-wrap">
+        <table class="rate-table">
+          <thead><tr><th scope="col">Placement</th><th scope="col">Includes</th><th scope="col">Rate (USD)</th></tr></thead>
+          <tbody>
+            <tr><td>Global leaderboard</td><td>728 × 90 sitewide placement, 30 days</td><td>$150</td></tr>
+            <tr><td>In-content banner</td><td>728 × 90 placement within eligible content, 30 days</td><td>$175</td></tr>
+            <tr><td>Sponsored match card</td><td>Sponsored placement in match-prediction feeds, 30 days</td><td>$200</td></tr>
+            <tr><td>Sponsored post, supplied copy</td><td>One advertiser-supplied article, clearly labelled sponsored</td><td>$250</td></tr>
+            <tr><td>Sponsored feature, written by WinFulltime</td><td>One original sponsored article, subject to editorial review</td><td>$400</td></tr>
+            <tr><td>Existing blog-post listing</td><td>Brand listing in one relevant article, 30 days</td><td>$100</td></tr>
+            <tr><td>Affiliate partnership listing</td><td>One-time onboarding and listing fee; commission agreed separately</td><td>$250</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="rate-card-note">Multi-month display bookings: 10% off for 3 months, 15% off for 6 months, or 20% off for 12 months. Rates are for placement, not guaranteed impressions, clicks or conversions. Paid and affiliate links are disclosed and qualified. Advertisers must meet applicable licensing and advertising requirements for each target market.</p>
+      <a class="rate-card-link" href="/downloads/winfulltime-advertising-rate-card.pdf" download>Download the USD rate card (PDF) &rarr;</a>
+    </section>
 
     <div class="form-card">
       <form id="advertiseForm">
@@ -346,15 +378,17 @@ body > header .hamburger { display: block; }
             <label for="placement">Desired Ad Placement Position <span class="required">*</span></label>
             <select id="placement" name="Ad Placement" required>
               <option value="" disabled selected>Select a placement</option>
-              <option value="Homepage Carousel Slot">Homepage Carousel Slot</option>
-              <option value="Homepage Featured Banner">Homepage Featured Banner (728x90)</option>
-              <option value="Global Leaderboard">Global Leaderboard (728x90)</option>
-              <option value="In-Content Banner">In-Content Banner (728x90)</option>
-              <option value="Global Rectangle">Global Rectangle (300x250)</option>
-              <option value="Global Skyscraper">Global Skyscraper (160x600)</option>
-              <option value="Sponsored Match Card">Sponsored Match Card (800x800)</option>
-              <option value="Editorial Sponsored Post">Editorial Sponsored Post</option>
-              <option value="Brand Mention">Brand Mention</option>
+              <option value="Global Leaderboard">Global Leaderboard (728x90) - $150 / 30 days</option>
+              <option value="In-Content Banner">In-Content Banner (728x90) - $175 / 30 days</option>
+              <option value="Sponsored Match Card">Sponsored Match Card - $200 / 30 days</option>
+              <option value="Advertiser-Supplied Sponsored Post">Sponsored Post (supplied copy) - $250</option>
+              <option value="WinFulltime-Written Sponsored Feature">Sponsored Feature (written by WinFulltime) - $400</option>
+              <option value="Existing Blog Post Listing">Existing Blog Post Listing - $100 / article / 30 days</option>
+              <option value="Affiliate Partnership Listing">Affiliate Partnership Listing - $250 setup + commission</option>
+              <option value="Homepage Carousel Slot (Coming Soon)" disabled>Homepage Carousel Slot (Coming Soon)</option>
+              <option value="Homepage Featured Banner (Coming Soon)" disabled>Homepage Featured Banner (Coming Soon)</option>
+              <option value="Global Rectangle (Coming Soon)" disabled>Global Rectangle (Coming Soon)</option>
+              <option value="Global Skyscraper (Coming Soon)" disabled>Global Skyscraper (Coming Soon)</option>
               <option value="Custom / Other">Custom / Other (Quote Required)</option>
             </select>
           </div>
@@ -366,7 +400,7 @@ body > header .hamburger { display: block; }
               <option value="2 Months">2 Months</option>
               <option value="3 Months (10% Discount)">3 Months (10% Discount)</option>
               <option value="6 Months (15% Discount)">6 Months (15% Discount)</option>
-              <option value="12 Months (25% Discount)">12 Months (25% Discount)</option>
+              <option value="12 Months (20% Discount)">12 Months (20% Discount)</option>
               <option value="One-Time">One-Time</option>
               <option value="Ongoing / To be discussed">Ongoing / To be discussed</option>
             </select>
