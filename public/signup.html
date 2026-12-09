@@ -269,6 +269,11 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
         <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
         <div class="error" id="email-error"></div>
       </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="At least 8 characters" autocomplete="new-password">
+        <div class="error" id="password-error"></div>
+      </div>
       <button class="btn-primary" id="signup-btn" onclick="handleSignUp()">Sign up with Credit Card</button>
       <button class="btn-primary" id="signup-btn-paypal" onclick="handleSignUpPayPal()" style="background:#0070ba;margin-top:8px;display:none">Sign up with PayPal</button>
       <button class="btn-primary" id="signup-btn-crypto" onclick="handleSignUpCrypto()" style="background:#f7931a;margin-top:8px;display:none">Sign up with Crypto</button>
@@ -312,10 +317,12 @@ function handleSignUp() {
 
   var fullName = document.getElementById('fullName').value.trim();
   var email = document.getElementById('email').value.trim();
+  var password = document.getElementById('password').value;
   var planType = document.getElementById('plan').value;
 
   if (!fullName) { document.getElementById('name-error').textContent = 'Name is required'; document.getElementById('name-error').style.display = 'block'; return; }
   if (!email) { document.getElementById('email-error').textContent = 'Email is required'; document.getElementById('email-error').style.display = 'block'; return; }
+  if (password.length < 8) { document.getElementById('password-error').textContent = 'Password must be at least 8 characters'; document.getElementById('password-error').style.display = 'block'; return; }
 
   setLoading(true);
   SUBMIT_TIMEOUT = setTimeout(function() { SUBMIT_TIMEOUT = null; }, 15000);
@@ -323,7 +330,7 @@ function handleSignUp() {
   fetch(window.WFT_API + '/api/register-checkout', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: email, fullName: fullName, planType: planType })
+    body: JSON.stringify({ email: email, fullName: fullName, password: password, planType: planType })
   }).then(function (r) {
     return r.json().then(function (data) { return { ok: r.ok, status: r.status, data: data }; });
   }).then(function (res) {
@@ -351,10 +358,12 @@ function handleSignUpPayPal() {
 
   var fullName = document.getElementById('fullName').value.trim();
   var email = document.getElementById('email').value.trim();
+  var password = document.getElementById('password').value;
   var planType = document.getElementById('plan').value;
 
   if (!fullName) { document.getElementById('name-error').textContent = 'Name is required'; document.getElementById('name-error').style.display = 'block'; return; }
   if (!email) { document.getElementById('email-error').textContent = 'Email is required'; document.getElementById('email-error').style.display = 'block'; return; }
+  if (password.length < 8) { document.getElementById('password-error').textContent = 'Password must be at least 8 characters'; document.getElementById('password-error').style.display = 'block'; return; }
 
   var btn = document.getElementById('signup-btn-paypal');
   var primary = document.getElementById('signup-btn');
@@ -372,7 +381,7 @@ function handleSignUpPayPal() {
   fetch(window.WFT_API + '/api/paypal/register-checkout', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: email, fullName: fullName, planType: planType })
+    body: JSON.stringify({ email: email, fullName: fullName, password: password, planType: planType })
   }).then(function (r) {
     return r.json().then(function (data) { return { ok: r.ok, data: data }; });
   }).then(function (res) {
@@ -401,10 +410,12 @@ function handleSignUpCrypto() {
 
   var fullName = document.getElementById('fullName').value.trim();
   var email = document.getElementById('email').value.trim();
+  var password = document.getElementById('password').value;
   var planType = document.getElementById('plan').value;
 
   if (!fullName) { document.getElementById('name-error').textContent = 'Name is required'; document.getElementById('name-error').style.display = 'block'; return; }
   if (!email) { document.getElementById('email-error').textContent = 'Email is required'; document.getElementById('email-error').style.display = 'block'; return; }
+  if (password.length < 8) { document.getElementById('password-error').textContent = 'Password must be at least 8 characters'; document.getElementById('password-error').style.display = 'block'; return; }
 
   var btn = document.getElementById('signup-btn-crypto');
   var primary = document.getElementById('signup-btn');
@@ -425,7 +436,7 @@ function handleSignUpCrypto() {
   fetch(window.WFT_API + '/api/nowpayments/register-checkout', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: email, fullName: fullName, planType: planType })
+    body: JSON.stringify({ email: email, fullName: fullName, password: password, planType: planType })
   }).then(function (r) {
     return r.json().then(function (data) { return { ok: r.ok, data: data }; });
   }).then(function (res) {

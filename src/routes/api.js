@@ -1353,6 +1353,7 @@ router.post('/register-checkout', async function (req, res) {
   try {
     var email = String(req.body.email || '').trim().toLowerCase();
     var fullName = String(req.body.fullName || '').trim();
+    var password = String(req.body.password || '');
     var planType = req.body.planType;
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -1364,6 +1365,9 @@ router.post('/register-checkout', async function (req, res) {
     if (!fullName) {
       return res.status(400).json({ error: 'Full name is required' });
     }
+    if (password.length < 8) {
+      return res.status(400).json({ error: 'Password must be at least 8 characters' });
+    }
     if (!whop.PLANS[planType]) {
       return res.status(400).json({ error: 'Invalid plan. Choose: ' + Object.keys(whop.PLANS).join(', ') });
     }
@@ -1374,6 +1378,22 @@ router.post('/register-checkout', async function (req, res) {
     var existing = await supabase.from('profiles').select('id').eq('email', email).maybeSingle();
     if (existing.data) {
       return res.status(409).json({ error: 'An account with this email already exists. Please sign in instead.', code: 'EMAIL_EXISTS' });
+    }
+
+    // Create the Supabase identity now using the password supplied over HTTPS.
+    // The password is never written to pending_registrations or payment metadata.
+    var account = await supabase.auth.admin.createUser({
+      email: email,
+      password: password,
+      email_confirm: true,
+      user_metadata: { full_name: fullName }
+    });
+    if (account.error) {
+      if (/already/i.test(account.error.message || '')) {
+        return res.status(409).json({ error: 'An account with this email already exists. Please sign in instead.', code: 'EMAIL_EXISTS' });
+      }
+      console.error('[register-checkout] Account creation failed:', account.error.message);
+      return res.status(500).json({ error: 'Failed to create account. Please try again.' });
     }
 
     var regToken = crypto.randomBytes(24).toString('hex');
@@ -1394,7 +1414,7 @@ router.post('/register-checkout', async function (req, res) {
       email: email,
       fullName: fullName,
       planType: planType,
-      returnUrl: 'https://winfulltime.com/api/auth/welcome-redirect?token=' + regToken,
+      returnUrl: 'https://winfulltime-api.onrender.com/api/auth/welcome-redirect?token=' + regToken,
       regToken: regToken
     });
     res.json(result);
@@ -1438,6 +1458,14 @@ router.post('/paypal/register-checkout', async function (req, res) {
       return res.status(409).json({ error: 'An account with this email already exists. Please sign in instead.', code: 'EMAIL_EXISTS' });
     }
 
+    var password = String(req.body.password || '');
+    if (password.length < 8) return res.status(400).json({ error: 'Password must be at least 8 characters' });
+    var account = await supabase.auth.admin.createUser({ email: email, password: password, email_confirm: true, user_metadata: { full_name: fullName } });
+    if (account.error) {
+      console.error('[paypal-register-checkout] Account creation failed:', account.error.message);
+      return res.status(500).json({ error: 'Failed to create account. Please try again.' });
+    }
+
     var regToken = crypto.randomBytes(24).toString('hex');
     var inserted = await supabase.from('pending_registrations').insert({
       reg_token: regToken,
@@ -1456,7 +1484,7 @@ router.post('/paypal/register-checkout', async function (req, res) {
       email: email,
       fullName: fullName,
       planType: planType,
-      returnUrl: 'https://winfulltime.com/api/auth/welcome-redirect?token=' + regToken,
+      returnUrl: 'https://winfulltime-api.onrender.com/api/auth/welcome-redirect?token=' + regToken,
       regToken: regToken
     });
     res.json(result);
@@ -1505,6 +1533,14 @@ router.post('/nowpayments/register-checkout', async function (req, res) {
       return res.status(409).json({ error: 'An account with this email already exists. Please sign in instead.', code: 'EMAIL_EXISTS' });
     }
 
+    var password = String(req.body.password || '');
+    if (password.length < 8) return res.status(400).json({ error: 'Password must be at least 8 characters' });
+    var account = await supabase.auth.admin.createUser({ email: email, password: password, email_confirm: true, user_metadata: { full_name: fullName } });
+    if (account.error) {
+      console.error('[nowpayments-register-checkout] Account creation failed:', account.error.message);
+      return res.status(500).json({ error: 'Failed to create account. Please try again.' });
+    }
+
     var regToken = crypto.randomBytes(24).toString('hex');
     var inserted = await supabase.from('pending_registrations').insert({
       reg_token: regToken,
@@ -1523,7 +1559,7 @@ router.post('/nowpayments/register-checkout', async function (req, res) {
       email: email,
       fullName: fullName,
       planType: planType,
-      returnUrl: 'https://winfulltime.com/api/auth/welcome-redirect?token=' + regToken,
+      returnUrl: 'https://winfulltime-api.onrender.com/api/auth/welcome-redirect?token=' + regToken,
       regToken: regToken
     });
     res.json(result);
@@ -1537,8 +1573,8 @@ router.post('/nowpayments/register-checkout', async function (req, res) {
 // Called from the Whop/PayPal/NowPayments return URL after a paywall-first registration.
 // Looks up the completed registration, generates a Supabase magic link that
 // lands the buyer on /account.html?welcome=1 (already logged-in), and redirects.
-// Polls up to 6 seconds for the webhook to mark the registration completed
-// (Whop may redirect the buyer before the webhook fires). Falls back to
+// Polls up to 30 seconds for the webhook to mark the registration completed
+// (including a Render cold start). Falls back to
 // /account.html?welcome=1 so the user at least lands on the right page and
 // can sign in with the magic link from their welcome email.
 router.get('/auth/welcome-redirect', async function (req, res) {
@@ -1547,9 +1583,9 @@ router.get('/auth/welcome-redirect', async function (req, res) {
   if (!token || !supabase) return res.redirect(302, fallback);
 
   try {
-    // Poll for up to 6 s (6 × 1 s) waiting for the webhook to complete registration.
+    // Poll for up to 30 s waiting for the webhook to complete registration.
     var email = null;
-    for (var attempt = 0; attempt < 6; attempt++) {
+    for (var attempt = 0; attempt < 30; attempt++) {
       if (attempt > 0) await new Promise(function(r) { setTimeout(r, 1000); });
       var reg = await supabase.from('pending_registrations')
         .select('email, status')
