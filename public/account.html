@@ -458,12 +458,25 @@ function handleSignOut() {
 }
 
 function handlePortal() {
-  window.WFT.apiFetch('/api/portal').then(function (data) {
+  window.WFT.supabase.auth.getSession().then(function (result) {
+    var token = result.data && result.data.session && result.data.session.access_token;
+    if (!token) throw new Error('Please sign in again to manage your subscription.');
+    return fetch(window.WFT_PAYMENTS_API + '?action=portal', {
+      headers: { 'Authorization': 'Bearer ' + token }
+    }).then(function (response) {
+      return response.json().then(function (data) {
+        if (!response.ok) throw new Error(data.error || 'Failed to open billing portal');
+        return data;
+      });
+    });
+  }).then(function (data) {
     if (data.url) {
       window.location.href = data.url;
     } else {
       showAlert(data.error || 'Failed to open billing portal', 'error');
     }
+  }).catch(function (err) {
+    showAlert(err.message || 'Failed to open billing portal', 'error');
   });
 }
 

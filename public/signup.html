@@ -274,7 +274,7 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
         <input type="password" id="password" placeholder="At least 8 characters" autocomplete="new-password">
         <div class="error" id="password-error"></div>
       </div>
-      <button class="btn-primary" id="signup-btn" onclick="handleSignUp()">Sign up with Credit Card</button>
+      <button class="btn-primary" id="signup-btn" onclick="handleSignUp()">Continue with Whop</button>
       <button class="btn-primary" id="signup-btn-paypal" onclick="handleSignUpPayPal()" style="background:#0070ba;margin-top:8px;display:none">Sign up with PayPal</button>
       <button class="btn-primary" id="signup-btn-crypto" onclick="handleSignUpCrypto()" style="background:#f7931a;margin-top:8px;display:none">Sign up with Crypto</button>
       <p class="auth-note">No free accounts. Your account is created only after your payment is confirmed.</p>
@@ -307,7 +307,7 @@ function setLoading(loading) {
     btn.innerHTML = '<span class="spinner"></span>Creating checkout...';
   } else {
     btn.disabled = false;
-    btn.innerHTML = 'Sign up with Credit Card';
+    btn.innerHTML = 'Continue with Whop';
   }
 }
 
@@ -327,7 +327,7 @@ function handleSignUp() {
   setLoading(true);
   SUBMIT_TIMEOUT = setTimeout(function() { SUBMIT_TIMEOUT = null; }, 15000);
 
-  fetch(window.WFT_API + '/api/register-checkout', {
+  fetch(window.WFT_PAYMENTS_API + '?action=signup', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email: email, fullName: fullName, password: password, planType: planType })
