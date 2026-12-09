@@ -304,7 +304,7 @@ app.use(rateLimiter);
 // pin the instance's memory; anything past the cap is rejected with 413.
 const MAX_WEBHOOK_BYTES = 256 * 1024;
 app.use(function (req, res, next) {
-  if (req.path === '/api/webhook/payment' || req.path === '/api/webhook/whop' || req.path === '/api/webhook/paypal' || req.path === '/api/webhook/nowpayments') {
+  if (req.path === '/api/webhook/payment' || req.path === '/api/webhook/whop' || req.path === '/api/webhook/paypal' || req.path === '/api/webhook/nowpayments' || req.path === '/api/webhook/telegram') {
     var declared = Number(req.headers['content-length']);
     if (isFinite(declared) && declared > MAX_WEBHOOK_BYTES) {
       return res.status(413).json({ error: 'Payload too large' });

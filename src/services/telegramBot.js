@@ -127,6 +127,50 @@ async function sendMessage(botToken, chatId, text) {
   return sendToChannel(botToken, chatId, text);
 }
 
+async function callTelegramApi(botToken, method, payload) {
+  if (!botToken) return { ok: false, description: 'not configured' };
+  var url = TELEGRAM_API + '/bot' + botToken + '/' + method;
+  return httpPost(url, payload || {});
+}
+
+async function sendTelegramMessage(botToken, chatId, text, options) {
+  if (!botToken || !chatId || !text) return { ok: false, description: 'not configured' };
+  var opts = options || {};
+  var chunks = splitTelegramText(text, opts.maxLength || MAX_MESSAGE_LENGTH);
+  var last = null;
+  for (var i = 0; i < chunks.length; i++) {
+    var payload = {
+      chat_id: chatId,
+      text: chunks[i],
+      disable_web_page_preview: opts.disableWebPagePreview !== false
+    };
+    if (opts.parseMode) payload.parse_mode = opts.parseMode;
+    if (opts.replyMarkup) payload.reply_markup = opts.replyMarkup;
+    last = await callTelegramApi(botToken, 'sendMessage', payload);
+    if (!last || !last.ok) {
+      console.warn('[telegram] Send failed:', (last && (last.description || last.error)) || 'unknown');
+    }
+  }
+  return last;
+}
+
+function splitTelegramText(text, maxLen) {
+  var limit = maxLen || MAX_MESSAGE_LENGTH;
+  var raw = String(text || '');
+  if (raw.length <= limit) return [raw];
+  var parts = [];
+  var remaining = raw;
+  while (remaining.length > limit) {
+    var cut = remaining.lastIndexOf('\n', limit);
+    if (cut < Math.floor(limit * 0.5)) cut = remaining.lastIndexOf(' ', limit);
+    if (cut < Math.floor(limit * 0.5)) cut = limit;
+    parts.push(remaining.slice(0, cut).trim());
+    remaining = remaining.slice(cut).trim();
+  }
+  if (remaining) parts.push(remaining);
+  return parts.length ? parts : [''];
+}
+
 function startTelegramBot(getLiveTips, botToken, chatId) {
   if (!botToken || !chatId) {
     console.log('[telegram] Bot not configured (missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID)');
@@ -154,4 +198,4 @@ function startTelegramBot(getLiveTips, botToken, chatId) {
   }, POST_INTERVAL_MS);
 }
 
-module.exports = { postNewTips, startTelegramBot, sendMessage };
+module.exports = { postNewTips, startTelegramBot, sendMessage, sendTelegramMessage, callTelegramApi, splitTelegramText };

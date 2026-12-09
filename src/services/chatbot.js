@@ -13,7 +13,7 @@ const knowledge = {
     free: 'There is a Free plan ($0, forever). Free members get the full daily picks in the core markets (1X2, Over 1.5/2.5, Under 2.5, BTTS), a 3-pick preview of the other markets each day, live scores, match analysis and daily match results and form stats. Create it free at /signup.html — no payment needed.',
     proMonthly: 'Pro Monthly is $40/month. It unlocks the full daily pick list in every other market (Corners, Cards, HT/FT, GG2+, streaks, Team-to-Score, Highest Scoring Half and In-Play tips), complete Daily Best Picks & H2H Picks, golden in-play tips and live opportunities, full win/loss/draw streak analysis, Team To Score record-cert tips, and priority support.',
     proYearly: 'Pro Yearly is $200/year (save 58%). It includes everything in Pro Monthly.',
-    billing: 'Payments are processed securely through Whop. Subscriptions auto-renew unless cancelled. You can upgrade or downgrade at any time (changes apply from the next billing cycle). All plans come with a 7-day money-back guarantee. See /pricing.html.'
+    billing: 'Payments are processed securely through Whop, PayPal, or crypto via NOWPayments (see /pricing.html). Whop subscriptions auto-renew unless cancelled; PayPal and crypto are one-time payments for the chosen period and must be renewed manually when they end. Crypto payments are credited automatically after network confirmation. You can upgrade or downgrade at any time (changes apply from the next billing cycle where applicable).'
   },
   features: {
     free: 'WinFulltime has a Free plan ($0 forever) and paid Pro plans. Subscribe at /pricing.html and pay at /signup.html. After payment is confirmed your Pro access is activated automatically.',
@@ -77,9 +77,9 @@ const knowledge = {
 };
 
 const faq = [
-  { keywords: ['free', 'cost', 'price', 'pricing', 'pay', 'payment', 'vip', 'plan', 'plans', 'how much', 'subscribe', 'billing', 'membership', 'pro monthly', 'pro yearly', 'pro'], response: `WinFulltime is freemium:\n\n- Free plan: $0 forever — full daily picks in the core markets (1X2, Over 1.5/2.5, Under 2.5, BTTS), a 3-pick preview of the other markets each day, live scores, match analysis and daily results.\n- Pro Monthly: $40/month — the full daily pick list in every market (Corners, Cards, HT/FT, GG2+, streaks, Team-to-Score, Highest Scoring Half, In-Play), complete Best Picks & H2H Picks, Team To Score record-cert tips, priority support.\n- Pro Yearly: $200/year (save 58%).\n\nPayments go through Whop, subscriptions auto-renew unless cancelled, and all plans have a 7-day money-back guarantee.\n\n${knowledge.pages.pricing}` },
+  { keywords: ['free', 'cost', 'price', 'pricing', 'pay', 'payment', 'vip', 'plan', 'plans', 'how much', 'subscribe', 'billing', 'membership', 'pro monthly', 'pro yearly', 'pro'], response: `WinFulltime is freemium:\n\n- Free plan: $0 forever — full daily picks in the core markets (1X2, Over 1.5/2.5, Under 2.5, BTTS), a 3-pick preview of the other markets each day, live scores, match analysis and daily results.\n- Pro Monthly: $40/month — the full daily pick list in every market (Corners, Cards, HT/FT, GG2+, streaks, Team-to-Score, Highest Scoring Half, In-Play), complete Best Picks & H2H Picks, Team To Score record-cert tips, priority support.\n- Pro Yearly: $200/year (save 58%).\n\nPayments are via Whop, PayPal, or crypto (NOWPayments). Whop auto-renews unless cancelled; PayPal/crypto are one-time for the chosen period.\n\n${knowledge.pages.pricing}` },
   { keywords: ['refund', 'money back', 'guarantee', 'cancel', 'unsubscribe', 'cancel subscription', 'switch plans', 'upgrade', 'downgrade', 'subscription', 'renew'], response: knowledge.plans.billing },
-  { keywords: ['whop', 'checkout', 'payment method', 'payments', 'payment', 'payments work', 'how do payments', 'card payment', 'paystack', 'flutterwave'], response: 'Payments are processed securely through Whop. Subscriptions auto-renew unless cancelled, changes apply from the next billing cycle, and a 7-day money-back guarantee covers all plans. See /pricing.html for details.' },
+  { keywords: ['whop', 'checkout', 'payment method', 'payments', 'payment', 'payments work', 'how do payments', 'card payment', 'paystack', 'flutterwave', 'paypal', 'crypto', 'nowpayments', 'bitcoin', 'usdt'], response: 'Payments are processed securely through Whop, PayPal, or crypto via NOWPayments. Whop subscriptions auto-renew unless cancelled; PayPal and crypto are one-time payments for the chosen period and must be renewed manually when they end. Crypto payments are credited automatically after network confirmation. Upgrade/downgrade anytime (changes apply next billing cycle where applicable). See /pricing.html.' },
   { keywords: ['contact', 'email', 'reach', 'message', 'support', 'help'], response: `Contact: ${knowledge.business.email} or visit ${knowledge.pages.contact}` },
   { keywords: ['what is winfulltime', 'who are', 'tell me about', 'company', 'about us', 'organization', 'who is'], response: knowledge.business.description },
   { keywords: ['prediction', 'tip', 'pick', 'bet', 'picks'], response: knowledge.features.predictions },
@@ -176,14 +176,21 @@ function findBestResponse(message) {
   return null;
 }
 
-async function getChatResponse(message) {
+async function getChatResponse(message, options) {
+  const opts = options || {};
   const faqResponse = findBestResponse(message);
-  if (faqResponse) return { response: faqResponse, source: 'knowledge' };
+  if (faqResponse) return { response: faqResponse, source: 'knowledge', confident: true };
 
   const geminiKey = process.env.GEMINI_API_KEY;
   if (geminiKey && geminiKey !== 'YOUR_NEW_API_KEY_HERE') {
     try {
       const axios = require('axios');
+      const history = Array.isArray(opts.history) ? opts.history.slice(-10) : [];
+      const historyText = history.map(function (m) {
+        var role = m.role === 'assistant' ? 'Assistant' : 'User';
+        return role + ': ' + String(m.content || '').replace(/\s+/g, ' ').trim();
+      }).filter(Boolean).join('\n');
+      const dynamicContext = opts.dynamicContext ? String(opts.dynamicContext) : '';
       const context = `You are the WinFulltime assistant for winfulltime.com, a football predictions and betting-analysis website.
 
 SITE OVERVIEW:
@@ -197,7 +204,7 @@ PLANS:
 - Free: $0 forever — full daily picks in the core markets (1X2, Over 1.5/2.5, Under 2.5, BTTS), a 3-pick preview of the other markets each day, live scores, match analysis and daily match results and form stats
 - Pro Monthly: $40/month — full daily pick list in every market (Corners, Cards, HT/FT, GG2+, streaks, Team-to-Score, Highest Scoring Half, In-Play tips), complete Daily Best Picks & H2H Picks, Team To Score record-cert tips, priority support
 - Pro Yearly: $200/year (save 58%)
-- Payments via Whop, auto-renew unless cancelled, upgrade/downgrade anytime, 7-day money-back guarantee. See /pricing.html
+- Payments via Whop, PayPal, or crypto (NOWPayments). Whop auto-renews unless cancelled; PayPal/crypto are one-time for the chosen period. See /pricing.html
 
 PREDICTION MARKETS:
 - 1X2 (match winner), Over 2.5 Goals, Over 1.5 Goals
@@ -227,14 +234,16 @@ KEY PAGES:
 - In-Play: /predictions/in-play
 - Blog: /blog/ | Analysis: /analysis.html | Betting Sites: /options.html
 
-Answer concisely and helpfully. Give specific links to pages when relevant. Always promote responsible gambling. Be friendly and professional. Respond in the same language as the user's question.`;
+${dynamicContext ? 'CURRENT OPERATIONAL FACTS (use these over older assumptions):\n' + dynamicContext + '\n' : ''}
+${historyText ? 'Conversation so far:\n' + historyText + '\n' : ''}
+Answer concisely and helpfully. Give specific links to pages when relevant. Use the conversation context to answer follow-up questions. If the user asks about a specific account/payment that you cannot verify (no access to their account), explain that clearly and tell them to email officialwinfulltime@gmail.com with their account email and payment reference. Never invent payment status, passwords, or personal data. Always promote responsible gambling. Be friendly and professional. Respond in the same language as the user's question.`;
 
       const response = await axios.post(`https://generativelanguage.googleapis.com/v1beta/models/${process.env.GEMINI_MODEL || 'gemini-3.5-flash'}:generateContent?key=${geminiKey}`, {
         contents: [{ parts: [{ text: `${context}\n\nUser question: ${message}` }] }]
       }, { timeout: 15000, headers: { 'Content-Type': 'application/json' } });
 
       const text = response.data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (text) return { response: text, source: 'gemini' };
+      if (text) return { response: text, source: 'gemini', confident: true };
     } catch (e) {
       console.error('Gemini API error:', e.message);
     }
@@ -242,7 +251,9 @@ Answer concisely and helpfully. Give specific links to pages when relevant. Alwa
 
   return {
     response: `I'm not sure about that. Try asking about:\n- Today's predictions (1X2, Over 2.5, BTTS, Corners, Cards)\n- Plans and pricing (Free vs Pro)\n- The free Ticket Builder or booking code converter\n- Leagues and markets you can follow\n- In-play tips, Best Picks or H2H Picks\n- Betting sites we review\n- The blog or betting terms\n\nOr visit ${knowledge.business.website} for more info.`,
-    source: 'fallback'
+    source: 'fallback',
+    confident: false,
+    reason: 'no confident answer'
   };
 }
 

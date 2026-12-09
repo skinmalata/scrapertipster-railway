@@ -4149,4 +4149,67 @@ router.delete('/admin/ads/:id', requireAdmin, async function (req, res) {
   }
 });
 
+// POST /api/webhook/telegram - Telegram Bot API updates (private support chat)
+router.post('/webhook/telegram', function (req, res) {
+  var secret = process.env.TELEGRAM_WEBHOOK_SECRET;
+  if (secret) {
+    var header = req.headers['x-telegram-bot-api-secret-token'];
+    if (String(header || '') !== String(secret)) {
+      return res.status(401).json({ error: 'Invalid webhook secret' });
+    }
+  }
+
+  var update = req.body && typeof req.body === 'object' ? req.body : {};
+  res.status(200).json({ ok: true });
+
+  setImmediate(function () {
+    try {
+      var telegramSupport = require('../services/telegramSupport');
+      Promise.resolve(telegramSupport.handleTelegramUpdate(update)).catch(function (e) {
+        console.error('[telegram-webhook] handler error:', e && e.message);
+      });
+    } catch (e) {
+      console.error('[telegram-webhook] handler load error:', e && e.message);
+    }
+  });
+});
+
+// POST /api/admin/telegram/webhook - set Telegram webhook to this deployment (admin only)
+router.post('/admin/telegram/webhook', requireAdmin, async function (req, res) {
+  try {
+    var token = process.env.TELEGRAM_BOT_TOKEN;
+    if (!token) return res.status(400).json({ error: 'TELEGRAM_BOT_TOKEN not configured' });
+    var base = String((req.body && req.body.baseUrl) || process.env.BASE_URL || process.env.RENDER_EXTERNAL_URL || 'https://winfulltime-api.onrender.com').replace(/\/+$/, '');
+    var webhookUrl = base + '/api/webhook/telegram';
+    var payload = {
+      url: webhookUrl,
+      allowed_updates: ['message', 'edited_message'],
+      drop_pending_updates: !!(req.body && req.body.dropPendingUpdates)
+    };
+    if (process.env.TELEGRAM_WEBHOOK_SECRET) payload.secret_token = process.env.TELEGRAM_WEBHOOK_SECRET;
+
+    var tg = require('../services/telegramBot');
+    var result = await tg.callTelegramApi(token, 'setWebhook', payload);
+    if (!result || !result.ok) {
+      return res.status(502).json({ error: 'Telegram setWebhook failed', details: result });
+    }
+    res.json({ success: true, webhookUrl: webhookUrl, result: result });
+  } catch (e) {
+    console.error('[admin/telegram/webhook] Error:', e.message);
+    res.status(500).json({ error: 'Failed to set Telegram webhook' });
+  }
+});
+
+router.get('/admin/telegram/webhook', requireAdmin, async function (req, res) {
+  try {
+    var token = process.env.TELEGRAM_BOT_TOKEN;
+    if (!token) return res.status(400).json({ error: 'TELEGRAM_BOT_TOKEN not configured' });
+    var tg = require('../services/telegramBot');
+    var result = await tg.callTelegramApi(token, 'getWebhookInfo', {});
+    res.json({ success: !!(result && result.ok), result: result });
+  } catch (e) {
+    res.status(500).json({ error: 'Failed to get Telegram webhook info' });
+  }
+});
+
 module.exports = router;
