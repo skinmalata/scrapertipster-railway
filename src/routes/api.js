@@ -2241,7 +2241,7 @@ var codeBuilderLimiter = enquiryRateLimit({
   message: { success: false, error: 'Too many code requests. Please slow down.' }
 });
 
-// POST /api/sportybuilder/generate — AI SportyBet Code Builder: auto SportyBet code for 2–50 odds
+// POST /api/sportybuilder/generate — Auto SportyBet Code Builder: auto SportyBet code for 2–50 odds
 router.post('/sportybuilder/generate', optionalAuth, codeBuilderLimiter, async function (req, res) {
   if (!SPORTYBUILDER_ENABLED) {
     return res.status(503).json({
@@ -2341,7 +2341,7 @@ router.post('/betpawabuilder/generate', optionalAuth, async function (req, res) 
     var avoidMatches = Array.isArray(body.avoidMatches) ? body.avoidMatches.slice(0, 20) : [];
     var sport = String(body.sport || 'football').toLowerCase() === 'basketball' ? 'basketball' : 'football';
 
-    // Same Pro gate as AI SportyBet Code Builder: more than 5 odds needs a Pro account.
+    // Same Pro gate as Auto SportyBet Code Builder: more than 5 odds needs a Pro account.
     var isPro = await resolveIsPro(req);
     if (targetOdds > FREE_CODE_BUILDER_MAX_ODDS && !isPro) {
       return res.status(403).json({
