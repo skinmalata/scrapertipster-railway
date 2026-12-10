@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-10",
   "season": "2627",
-  "generatedAt": "2026-12-10T05:27:22.550Z",
+  "generatedAt": "2026-12-10T10:41:35.796Z",
   "source": "football-data+espn",
   "fixturesCount": 37,
   "matchedCount": 12,
@@ -510,6 +510,25 @@
       "score": null
     },
     {
+      "match": "Leicester City vs Sheffield Wednesday",
+      "league": "League One",
+      "time": "21:00",
+      "matched": true,
+      "homeTeam": "Leicester",
+      "awayTeam": "Sheffield United",
+      "expectedCorners": 11.35,
+      "modelProb": 80,
+      "over85Season": {
+        "home": 71,
+        "away": 65
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 40
+      },
+      "score": 0.666
+    },
+    {
       "match": "AC Milan vs Sunderland",
       "league": "UEFA Europa League",
       "time": "21:00",
@@ -655,25 +674,6 @@
       "over85Season": null,
       "over85Last10": null,
       "score": null
-    },
-    {
-      "match": "Leicester City vs Sheffield Wednesday",
-      "league": "League One",
-      "time": "21:00",
-      "matched": true,
-      "homeTeam": "Leicester",
-      "awayTeam": "Sheffield United",
-      "expectedCorners": 11.35,
-      "modelProb": 80,
-      "over85Season": {
-        "home": 71,
-        "away": 65
-      },
-      "over85Last10": {
-        "home": 70,
-        "away": 40
-      },
-      "score": 0.666
     },
     {
       "match": "AGF vs FC Twente",
