@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-10",
   "season": "2627",
-  "generatedAt": "2026-12-10T10:41:35.796Z",
+  "generatedAt": "2026-12-10T10:45:42.018Z",
   "source": "football-data+espn",
   "fixturesCount": 37,
   "matchedCount": 12,
@@ -92,6 +92,34 @@
     },
     {
       "id": 3,
+      "match": "Lyon vs Union St.-Gilloise",
+      "tip": "Over 8.5 Corners",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "21:00",
+      "odds": null,
+      "probability": 62,
+      "expectedCorners": 8.8,
+      "over85": {
+        "season": {
+          "home": 69,
+          "away": 77
+        },
+        "last10": {
+          "home": 60,
+          "away": 80
+        }
+      },
+      "modelScore": 0.64,
+      "insights": [
+        "Expected 8.8 corners",
+        "Lyon: 69% over 8.5 season, 60% last 10",
+        "St. Gilloise: 77% over 8.5 season, 80% last 10",
+        "UEFA Europa League"
+      ]
+    },
+    {
+      "id": 4,
       "match": "Benfica vs OFI Crete",
       "tip": "Over 8.5 Corners",
       "league": "UEFA Europa League",
@@ -119,7 +147,7 @@
       ]
     },
     {
-      "id": 4,
+      "id": 5,
       "match": "Bayer Leverkusen vs Besiktas",
       "tip": "Over 8.5 Corners",
       "league": "UEFA Europa League",
@@ -147,7 +175,7 @@
       ]
     },
     {
-      "id": 5,
+      "id": 6,
       "match": "SK Brann vs Braga",
       "tip": "Over 8.5 Corners",
       "league": "UEFA Conference League",
@@ -175,7 +203,7 @@
       ]
     },
     {
-      "id": 6,
+      "id": 7,
       "match": "Getafe vs Inter D'Escaldes",
       "tip": "Over 8.5 Corners",
       "league": "UEFA Conference League",
@@ -203,7 +231,7 @@
       ]
     },
     {
-      "id": 7,
+      "id": 8,
       "match": "Brighton & Hove Albion vs AS Monaco",
       "tip": "Over 8.5 Corners",
       "league": "UEFA Conference League",
@@ -229,6 +257,34 @@
         "Monaco: 46% over 8.5 season, 40% last 10",
         "UEFA Conference League"
       ]
+    },
+    {
+      "id": 9,
+      "match": "AC Milan vs Sunderland",
+      "tip": "Over 8.5 Corners",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "21:00",
+      "odds": null,
+      "probability": 49,
+      "expectedCorners": 8.9,
+      "over85": {
+        "season": {
+          "home": 36,
+          "away": 43
+        },
+        "last10": {
+          "home": 50,
+          "away": 60
+        }
+      },
+      "modelScore": 0.462,
+      "insights": [
+        "Expected 8.9 corners",
+        "Milan: 36% over 8.5 season, 50% last 10",
+        "Sunderland: 43% over 8.5 season, 60% last 10",
+        "UEFA Europa League"
+      ]
     }
   ],
   "scored": [
@@ -236,135 +292,6 @@
       "match": "Kairat Almaty vs Universitatea Craiova",
       "league": "UEFA Conference League",
       "time": "16:30",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": null,
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "Anderlecht vs TSG Hoffenheim",
-      "league": "UEFA Europa League",
-      "time": "18:45",
-      "matched": true,
-      "homeTeam": "Anderlecht",
-      "awayTeam": "Hoffenheim",
-      "expectedCorners": 10.08,
-      "modelProb": 68,
-      "over85Season": {
-        "home": 77,
-        "away": 83
-      },
-      "over85Last10": {
-        "home": 80,
-        "away": 80
-      },
-      "score": 0.755
-    },
-    {
-      "match": "Ararat-Armenia vs NEC Nijmegen",
-      "league": "UEFA Europa League",
-      "time": "18:45",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "nijmegen",
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "AZ Alkmaar vs SK Sturm Graz",
-      "league": "UEFA Europa League",
-      "time": "18:45",
-      "matched": false,
-      "homeTeam": "az alkmaar",
-      "awayTeam": null,
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "Hapoel Be'er vs Juventus",
-      "league": "UEFA Europa League",
-      "time": "18:45",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "juventus",
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "Jagiellonia Bialystok vs Crystal Palace",
-      "league": "UEFA Europa League",
-      "time": "18:45",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "crystal palace",
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "Marseille vs Celta Vigo",
-      "league": "UEFA Europa League",
-      "time": "18:45",
-      "matched": true,
-      "homeTeam": "Marseille",
-      "awayTeam": "Celta",
-      "expectedCorners": 8.07,
-      "modelProb": 42,
-      "over85Season": {
-        "home": 54,
-        "away": 20
-      },
-      "over85Last10": {
-        "home": 50,
-        "away": 10
-      },
-      "score": 0.318
-    },
-    {
-      "match": "NK Celje vs Olympiacos",
-      "league": "UEFA Europa League",
-      "time": "18:45",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": null,
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "Omonia Nicosia vs Celtic",
-      "league": "UEFA Europa League",
-      "time": "18:45",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "celtic",
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "Stade Rennais vs Dinamo Zagreb",
-      "league": "UEFA Europa League",
-      "time": "18:45",
       "matched": false,
       "homeTeam": null,
       "awayTeam": null,
@@ -503,6 +430,245 @@
       "matched": false,
       "homeTeam": "trabzonspor",
       "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Anderlecht vs TSG Hoffenheim",
+      "league": "UEFA Europa League",
+      "time": "18:45",
+      "matched": true,
+      "homeTeam": "Anderlecht",
+      "awayTeam": "Hoffenheim",
+      "expectedCorners": 10.08,
+      "modelProb": 68,
+      "over85Season": {
+        "home": 77,
+        "away": 83
+      },
+      "over85Last10": {
+        "home": 80,
+        "away": 80
+      },
+      "score": 0.755
+    },
+    {
+      "match": "Ararat-Armenia vs NEC Nijmegen",
+      "league": "UEFA Europa League",
+      "time": "18:45",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "nijmegen",
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "AZ Alkmaar vs SK Sturm Graz",
+      "league": "UEFA Europa League",
+      "time": "18:45",
+      "matched": false,
+      "homeTeam": "az alkmaar",
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Hapoel Be'er vs Juventus",
+      "league": "UEFA Europa League",
+      "time": "18:45",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "juventus",
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Jagiellonia Bialystok vs Crystal Palace",
+      "league": "UEFA Europa League",
+      "time": "18:45",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "crystal palace",
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Marseille vs Celta Vigo",
+      "league": "UEFA Europa League",
+      "time": "18:45",
+      "matched": true,
+      "homeTeam": "Marseille",
+      "awayTeam": "Celta",
+      "expectedCorners": 8.07,
+      "modelProb": 42,
+      "over85Season": {
+        "home": 54,
+        "away": 20
+      },
+      "over85Last10": {
+        "home": 50,
+        "away": 10
+      },
+      "score": 0.318
+    },
+    {
+      "match": "NK Celje vs Olympiacos",
+      "league": "UEFA Europa League",
+      "time": "18:45",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Omonia Nicosia vs Celtic",
+      "league": "UEFA Europa League",
+      "time": "18:45",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "celtic",
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Stade Rennais vs Dinamo Zagreb",
+      "league": "UEFA Europa League",
+      "time": "18:45",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "AGF vs FC Twente",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "twente",
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Brighton & Hove Albion vs AS Monaco",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": true,
+      "homeTeam": "Brighton",
+      "awayTeam": "Monaco",
+      "expectedCorners": 9.24,
+      "modelProb": 58,
+      "over85Season": {
+        "home": 57,
+        "away": 46
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 40
+      },
+      "score": 0.511
+    },
+    {
+      "match": "Egnatia vs Kauno Zalgiris",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "FC Thun vs KAA Gent",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "gent",
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Hajduk Split vs FC Nordsjælland",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Heart of Midlothian vs Borac Banja Luka",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Mjällby AIF vs Pafos",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Sint-Truidense vs Ajax Amsterdam",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "ajax",
       "expectedCorners": null,
       "modelProb": null,
       "over85Season": null,
@@ -674,120 +840,16 @@
       "over85Season": null,
       "over85Last10": null,
       "score": null
-    },
-    {
-      "match": "AGF vs FC Twente",
-      "league": "UEFA Conference League",
-      "time": "21:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "twente",
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "Brighton & Hove Albion vs AS Monaco",
-      "league": "UEFA Conference League",
-      "time": "21:00",
-      "matched": true,
-      "homeTeam": "Brighton",
-      "awayTeam": "Monaco",
-      "expectedCorners": 9.24,
-      "modelProb": 58,
-      "over85Season": {
-        "home": 57,
-        "away": 46
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 40
-      },
-      "score": 0.511
-    },
-    {
-      "match": "Egnatia vs Kauno Zalgiris",
-      "league": "UEFA Conference League",
-      "time": "21:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": null,
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "FC Thun vs KAA Gent",
-      "league": "UEFA Conference League",
-      "time": "21:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "gent",
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "Hajduk Split vs FC Nordsjælland",
-      "league": "UEFA Conference League",
-      "time": "21:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": null,
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "Heart of Midlothian vs Borac Banja Luka",
-      "league": "UEFA Conference League",
-      "time": "21:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": null,
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "Mjällby AIF vs Pafos",
-      "league": "UEFA Conference League",
-      "time": "21:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": null,
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "Sint-Truidense vs Ajax Amsterdam",
-      "league": "UEFA Conference League",
-      "time": "21:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "ajax",
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
     }
   ],
   "unmatched": [
     "Kairat Almaty vs Universitatea Craiova",
+    "F.C. København vs FC Lugano",
+    "Iberia 1999 vs Red Star Belgrade",
+    "KuPS Kuopio vs CSKA Sofia",
+    "Lincoln Red Imps vs FC Midtjylland",
+    "Riga FC vs Atalanta",
+    "Trabzonspor vs Jablonec",
     "Ararat-Armenia vs NEC Nijmegen",
     "AZ Alkmaar vs SK Sturm Graz",
     "Hapoel Be'er vs Juventus",
@@ -795,131 +857,125 @@
     "NK Celje vs Olympiacos",
     "Omonia Nicosia vs Celtic",
     "Stade Rennais vs Dinamo Zagreb",
-    "F.C. København vs FC Lugano",
-    "Iberia 1999 vs Red Star Belgrade",
-    "KuPS Kuopio vs CSKA Sofia",
-    "Lincoln Red Imps vs FC Midtjylland",
-    "Riga FC vs Atalanta",
-    "Trabzonspor vs Jablonec",
-    "AFC Bournemouth vs Viktoria Plzen",
-    "Lech Poznan vs Ferencvaros",
-    "Levski Sofia vs Lillestrom",
-    "Real Sociedad vs Torreense",
     "AGF vs FC Twente",
     "Egnatia vs Kauno Zalgiris",
     "FC Thun vs KAA Gent",
     "Hajduk Split vs FC Nordsjælland",
     "Heart of Midlothian vs Borac Banja Luka",
     "Mjällby AIF vs Pafos",
-    "Sint-Truidense vs Ajax Amsterdam"
+    "Sint-Truidense vs Ajax Amsterdam",
+    "AFC Bournemouth vs Viktoria Plzen",
+    "Lech Poznan vs Ferencvaros",
+    "Levski Sofia vs Lillestrom",
+    "Real Sociedad vs Torreense"
   ],
   "sportErrors": [],
   "csv": [
     {
       "code": "E0",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "E1",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "E2",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "E3",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "D1",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "D2",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "I1",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "I2",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "SP1",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "SP2",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "F1",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "F2",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "N1",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "B1",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "P1",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "T1",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "G1",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "SC0",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     }

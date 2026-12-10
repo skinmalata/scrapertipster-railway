@@ -105,7 +105,7 @@ const DEFAULTS = {
   fixturesSource: 'espn',
   limit: 10,
   minExpectedCorners: 8.5,
-  minModelProb: 0.55,
+  minModelProb: 0.5,
   minMatchScore: 0.55,
   minPicksToWrite: 3,
   fdMaxAgeMs: 12 * 60 * 60 * 1000,

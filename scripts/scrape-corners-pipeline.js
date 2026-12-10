@@ -16,7 +16,7 @@
 //   --source NAME         Fixtures source: espn (default) or odds
 //   --fixtures FILE       Use a local fixtures JSON instead of ESPN/Odds
 //   --timezone TZ         IANA timezone (default: Africa/Lagos)
-//   --min-prob N          Minimum model P(over 8.5) 0-1 (default: 0.55)
+//   --min-prob N          Minimum model P(over 8.5) 0-1 (default: 0.5)
 //   --min-exp N           Minimum expected total corners (default: 8.5)
 //   --dry-run             Score and log only; do not write caches
 //   --help                Show this help
