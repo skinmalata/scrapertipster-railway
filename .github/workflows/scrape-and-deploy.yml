@@ -81,6 +81,12 @@ jobs:
           restore-keys: |
             generated-pages-
 
+      # The cache restore runs after checkout and can overwrite committed
+      # top-level market pages (cards, 1x2, ...) with stale copies. Restore the
+      # committed versions so tab/menu fixes actually reach the deploy.
+      - name: Restore committed prediction pages over cache
+        run: git checkout -- public/predictions
+
       - name: Install system deps for Puppeteer
         run: |
           sudo apt-get update
