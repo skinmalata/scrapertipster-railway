@@ -93,8 +93,8 @@ const FAQ_SCHEMA = {
   ],
   'cards': [
     { q: 'What do cards predictions cover?', a: 'Our cards predictions identify matches likely to produce a high number of yellow cards. We analyze team discipline records, historical booking trends, and referee tendencies to highlight fixtures with the strongest card-count patterns.' },
-    { q: 'How are cards predictions calculated?', a: 'Each prediction is based on recent booking data. We track how often a team or match has gone over specific card thresholds (Over 8.5, Over 9.5 cards) and only show fixtures where the historical pattern is consistent.' },
-    { q: 'What does "Over 9.5 cards" mean?', a: 'Over 9.5 cards means the total yellow and red cards shown by the referee in a match should be 10 or more. If the match finishes with 10, 11, or 12 cards, the Over 9.5 prediction wins.' },
+{ q: 'How are cards predictions calculated?', a: 'Each prediction is based on recent booking data. We track how often a team or match has gone over 4.5 cards and only show fixtures where the historical pattern is consistent.' },
+{ q: 'What does "Over 4.5 cards" mean?', a: 'Over 4.5 cards means the total yellow and red cards shown in a match should be 5 or more. If the match finishes with 5, 6, or more cards, the Over 4.5 prediction wins.' },
     { q: 'Which factors influence card predictions?', a: 'Key factors include a team average cards per game, derby or rivalry intensity, referee strictness, league discipline norms, and tactical style. Teams that press aggressively or play physically tend to accumulate more bookings.' },
     { q: 'Can I combine cards picks with other markets?', a: 'Yes. Cards picks pair well with 1X2 and Under 2.5 goals in accumulators. Physical, low-scoring matches often produce both fewer goals and more cards, making them natural combination candidates.' },
     { q: 'When are cards predictions updated?', a: 'Cards predictions update daily alongside all other markets. The primary refresh runs at 1:00 AM WAT with a secondary update at 6:00 AM WAT to capture late-appearing fixtures with strong booking trends.' }
@@ -400,9 +400,6 @@ function generateCategoryPage(slug, catConfig, ctx) {
   const baseTabs = allSlugs.map(s => {
     const c = CATEGORIES[s];
     const active = s === slug ? ' active' : '';
-    if (s === 'cards') {
-      return `<span id="tab-${s}" class="tab-btn disabled" aria-disabled="true" title="Temporarily unavailable">${escapeHtml(c.label)}</span>`;
-    }
     return `<a href="/predictions/${s}" id="tab-${s}" class="tab-btn${active}">${escapeHtml(c.label)}</a>`;
   });
   baseTabs.splice(allSlugs.indexOf('cards') + 1, 0,

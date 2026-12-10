@@ -2029,7 +2029,25 @@ function loadCardsCache() {
   return null;
 }
 
+// Preferred card source: the daily football-data + ESPN pipeline, which returns
+// a full slate of "Over 4.5 Cards" picks built from real HY/AY/HR/AR history.
+// Falls back to the footballzz booking scrape if the pipeline cannot run.
 async function scrapeCards() {
+  try {
+    const { runCardsPipeline } = require('./cardsPipeline');
+    const { cache } = await runCardsPipeline({});
+    if (cache && Array.isArray(cache.matches) && cache.matches.length >= 3) {
+      console.log('[Cards] Pipeline produced ' + cache.matches.length + ' picks');
+      return cache;
+    }
+    console.warn('[Cards] Pipeline produced too few picks (' + (cache && cache.matches ? cache.matches.length : 0) + '), falling back to footballzz');
+  } catch (e) {
+    console.warn('[Cards] Pipeline unavailable (' + e.message + '), falling back to footballzz');
+  }
+  return scrapeCardsFootballzz();
+}
+
+async function scrapeCardsFootballzz() {
   const CARDS_URL = 'https://footballzz.co.uk/bookings-yellow-cards-football-predictions-and-statistics';
   const cardsCacheFile = path.join(process.cwd(), 'cards-cache.json');
   
@@ -2082,7 +2100,7 @@ async function scrapeCards() {
       
       const kickoffTime = startDate ? new Date(startDate).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) : '';
       
-      const insight1 = 'Over 3.5 Cards';
+      const insight1 = 'Over 4.5 Cards';
       const insight2 = league;
       const insight3 = gamesSample > 0 ? `Pattern across ${gamesSample} recent fixtures` : '';
 
@@ -2100,7 +2118,7 @@ async function scrapeCards() {
       
       cardsMatches.push({
         match: matchKey,
-        tip: 'Over 3.5 Cards',
+        tip: 'Over 4.5 Cards',
         insights,
         probability: gamesSample > 0 ? Math.min(85, 60 + gamesSample) : 65,
         league,

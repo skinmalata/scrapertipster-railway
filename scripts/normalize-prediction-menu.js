@@ -74,13 +74,15 @@ for (const file of files) {
   if (items.length === 0) { untouched++; continue; }
 
   const present = new Set(items.map((i) => i.href));
-  const activeHref = (items.find((i) => i.active) || {}).href || null;
+  const pageHref = '/' + path.relative(ROOT, file).replace(/\\/g, '/').replace(/\.html$/, '');
+  const knownHrefs = new Set(CANONICAL.concat(EXTRAS).map(([href]) => href));
+  const activeHref = (items.find((i) => i.active) || {}).href
+    || (knownHrefs.has(pageHref) ? pageHref : null);
 
   // The full canonical list is always present. Streak tabs are only kept on the
   // pages that already had them, so those pages keep their inbound links.
   // Anything unrecognised (e.g. the hand-written VIP tab on vip.html, which
   // carries an inline gradient) is preserved verbatim at the end.
-  const knownHrefs = new Set(CANONICAL.concat(EXTRAS).map(([href]) => href));
   const removedHrefs = new Set(['/predictions/under-2-5']);
   const wanted = CANONICAL.concat(EXTRAS.filter(([href]) => present.has(href)));
   const unknown = items.filter((i) => !knownHrefs.has(i.href) && !removedHrefs.has(i.href));
@@ -92,9 +94,6 @@ for (const file of files) {
   const containerId = (block.match(/id="(category(?:Links|Tabs))"/) || [])[1];
 
   const rendered = wanted.map(([href, id, label]) => {
-    if (href === '/predictions/cards') {
-      return `${indent}<span id="${id}" class="tab-btn disabled" aria-disabled="true" title="Temporarily unavailable">${label}</span>`;
-    }
     const cls = href === activeHref ? 'tab-btn active' : 'tab-btn';
     return `${indent}<a href="${href}" id="${id}" class="${cls}">${label}</a>`;
   });
@@ -108,7 +107,7 @@ for (const file of files) {
 
   // Safety guard: never lose a tab that was already on the page.
   const afterHrefs = new Set([...next.matchAll(ITEM_RE)].map((x) => x[1]));
-  const intentionallyRemoved = new Set(['/predictions/under-2-5', '/predictions/cards']);
+  const intentionallyRemoved = new Set(['/predictions/under-2-5']);
   const lost = [...present].filter((h) => !intentionallyRemoved.has(h) && !afterHrefs.has(h));
   if (lost.length) {
     console.error(`ABORT ${path.relative(ROOT, file)}: would drop ${lost.join(', ')}`);

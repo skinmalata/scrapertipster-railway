@@ -291,8 +291,9 @@ function predictCards(cardValues) {
   if (!cardValues || cardValues.length < 3) return null;
   var total = cardValues.reduce(function (a, b) { return a + b; }, 0);
   var avg = total / cardValues.length;
+  if (avg <= 4.5) return null;
   var conf = Math.min(85, Math.max(MIN_CONFIDENCE, 60 + Math.round(avg * 2)));
-  return { tip: 'Over 3.5 Cards', market: 'Cards', selection: 'Over 3.5 Cards', confidence: conf, reason: 'Averaging ' + avg.toFixed(1) + ' cards across ' + cardValues.length + ' recent meetings' };
+  return { tip: 'Over 4.5 Cards', market: 'Cards', selection: 'Over 4.5 Cards', confidence: conf, reason: 'Averaging ' + avg.toFixed(1) + ' cards across ' + cardValues.length + ' recent meetings' };
 }
 
 var MARKET_PRIORITY = {
