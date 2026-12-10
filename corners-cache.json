@@ -1,10 +1,10 @@
 {
   "success": true,
   "source": "football-data+espn",
-  "generatedAt": "2026-12-09T23:49:50.378Z",
+  "generatedAt": "2026-12-10T04:54:34.419Z",
   "season": "2627",
   "date": "2026-12-10",
-  "totalMatches": 8,
+  "totalMatches": 10,
   "matches": [
     {
       "id": 0,
@@ -70,28 +70,56 @@
       "date": "2026-12-10",
       "time": "21:00",
       "odds": null,
-      "probability": 71,
-      "expectedCorners": 11.3,
+      "probability": 70,
+      "expectedCorners": 11.2,
       "over85": {
         "season": {
           "home": 71,
-          "away": 65
+          "away": 63
         },
         "last10": {
           "home": 70,
           "away": 40
         }
       },
-      "modelScore": 0.666,
+      "modelScore": 0.656,
       "insights": [
-        "Expected 11.3 corners",
+        "Expected 11.2 corners",
         "Leicester: 71% over 8.5 season, 70% last 10",
-        "Sheffield United: 65% over 8.5 season, 40% last 10",
+        "Sheffield United: 63% over 8.5 season, 40% last 10",
         "League One"
       ]
     },
     {
       "id": 3,
+      "match": "Lyon vs Union St.-Gilloise",
+      "tip": "Over 8.5 Corners",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "21:00",
+      "odds": null,
+      "probability": 62,
+      "expectedCorners": 8.8,
+      "over85": {
+        "season": {
+          "home": 69,
+          "away": 77
+        },
+        "last10": {
+          "home": 60,
+          "away": 80
+        }
+      },
+      "modelScore": 0.64,
+      "insights": [
+        "Expected 8.8 corners",
+        "Lyon: 69% over 8.5 season, 60% last 10",
+        "St. Gilloise: 77% over 8.5 season, 80% last 10",
+        "UEFA Europa League"
+      ]
+    },
+    {
+      "id": 4,
       "match": "Benfica vs OFI Crete",
       "tip": "Over 8.5 Corners",
       "league": "UEFA Europa League",
@@ -119,7 +147,7 @@
       ]
     },
     {
-      "id": 4,
+      "id": 5,
       "match": "Bayer Leverkusen vs Besiktas",
       "tip": "Over 8.5 Corners",
       "league": "UEFA Europa League",
@@ -147,7 +175,7 @@
       ]
     },
     {
-      "id": 5,
+      "id": 6,
       "match": "SK Brann vs Braga",
       "tip": "Over 8.5 Corners",
       "league": "UEFA Conference League",
@@ -175,7 +203,7 @@
       ]
     },
     {
-      "id": 6,
+      "id": 7,
       "match": "Getafe vs Inter D'Escaldes",
       "tip": "Over 8.5 Corners",
       "league": "UEFA Conference League",
@@ -203,7 +231,7 @@
       ]
     },
     {
-      "id": 7,
+      "id": 8,
       "match": "Brighton & Hove Albion vs AS Monaco",
       "tip": "Over 8.5 Corners",
       "league": "UEFA Conference League",
@@ -228,6 +256,34 @@
         "Brighton: 57% over 8.5 season, 60% last 10",
         "Monaco: 46% over 8.5 season, 40% last 10",
         "UEFA Conference League"
+      ]
+    },
+    {
+      "id": 9,
+      "match": "AC Milan vs Sunderland",
+      "tip": "Over 8.5 Corners",
+      "league": "UEFA Europa League",
+      "date": "2026-12-10",
+      "time": "21:00",
+      "odds": null,
+      "probability": 49,
+      "expectedCorners": 8.9,
+      "over85": {
+        "season": {
+          "home": 36,
+          "away": 43
+        },
+        "last10": {
+          "home": 50,
+          "away": 60
+        }
+      },
+      "modelScore": 0.462,
+      "insights": [
+        "Expected 8.9 corners",
+        "Milan: 36% over 8.5 season, 50% last 10",
+        "Sunderland: 43% over 8.5 season, 60% last 10",
+        "UEFA Europa League"
       ]
     }
   ]
