@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-10",
   "season": "2627",
-  "generatedAt": "2026-12-10T10:45:42.018Z",
+  "generatedAt": "2026-12-10T10:49:55.203Z",
   "source": "football-data+espn",
   "fixturesCount": 37,
   "matchedCount": 12,
@@ -566,6 +566,25 @@
       "score": null
     },
     {
+      "match": "Leicester City vs Sheffield Wednesday",
+      "league": "League One",
+      "time": "21:00",
+      "matched": true,
+      "homeTeam": "Leicester",
+      "awayTeam": "Sheffield United",
+      "expectedCorners": 11.35,
+      "modelProb": 80,
+      "over85Season": {
+        "home": 71,
+        "away": 65
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 40
+      },
+      "score": 0.666
+    },
+    {
       "match": "AGF vs FC Twente",
       "league": "UEFA Conference League",
       "time": "21:00",
@@ -674,25 +693,6 @@
       "over85Season": null,
       "over85Last10": null,
       "score": null
-    },
-    {
-      "match": "Leicester City vs Sheffield Wednesday",
-      "league": "League One",
-      "time": "21:00",
-      "matched": true,
-      "homeTeam": "Leicester",
-      "awayTeam": "Sheffield United",
-      "expectedCorners": 11.35,
-      "modelProb": 80,
-      "over85Season": {
-        "home": 71,
-        "away": 65
-      },
-      "over85Last10": {
-        "home": 70,
-        "away": 40
-      },
-      "score": 0.666
     },
     {
       "match": "AC Milan vs Sunderland",
@@ -873,109 +873,109 @@
   "csv": [
     {
       "code": "E0",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "E1",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "E2",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "E3",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "D1",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "D2",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "I1",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "I2",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "SP1",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "SP2",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "F1",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "F2",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "N1",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "B1",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "P1",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "T1",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "G1",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "SC0",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     }
