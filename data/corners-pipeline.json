@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-11",
   "season": "2627",
-  "generatedAt": "2026-12-11T07:16:12.045Z",
+  "generatedAt": "2026-12-11T11:07:52.790Z",
   "source": "football-data+espn",
   "fixturesCount": 16,
   "matchedCount": 14,
@@ -435,25 +435,6 @@
       "score": 0.547
     },
     {
-      "match": "Almería vs Albacete",
-      "league": "La Liga 2",
-      "time": "20:30",
-      "matched": true,
-      "homeTeam": "Almeria",
-      "awayTeam": "Albacete",
-      "expectedCorners": 9.51,
-      "modelProb": 61,
-      "over85Season": {
-        "home": 59,
-        "away": 71
-      },
-      "over85Last10": {
-        "home": 70,
-        "away": 70
-      },
-      "score": 0.637
-    },
-    {
       "match": "Hamburg SV vs Schalke 04",
       "league": "Bundesliga",
       "time": "20:30",
@@ -471,6 +452,25 @@
         "away": 60
       },
       "score": 0.607
+    },
+    {
+      "match": "Almería vs Albacete",
+      "league": "La Liga 2",
+      "time": "20:30",
+      "matched": true,
+      "homeTeam": "Almeria",
+      "awayTeam": "Albacete",
+      "expectedCorners": 9.51,
+      "modelProb": 61,
+      "over85Season": {
+        "home": 59,
+        "away": 71
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 70
+      },
+      "score": 0.637
     },
     {
       "match": "Udinese vs Frosinone",
@@ -492,6 +492,19 @@
       "score": 0.802
     },
     {
+      "match": "Racing Genk vs OH Leuven",
+      "league": "Belgian Pro League",
+      "time": "20:45",
+      "matched": false,
+      "homeTeam": "genk",
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
       "match": "AJ Auxerre vs Toulouse",
       "league": "Ligue 1",
       "time": "20:45",
@@ -509,19 +522,6 @@
         "away": 40
       },
       "score": 0.544
-    },
-    {
-      "match": "Racing Genk vs OH Leuven",
-      "league": "Belgian Pro League",
-      "time": "20:45",
-      "matched": false,
-      "homeTeam": "genk",
-      "awayTeam": null,
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
     },
     {
       "match": "Bolton Wanderers vs Wrexham",

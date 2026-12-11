@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-11",
   "season": "2627",
-  "generatedAt": "2026-12-11T07:16:12.312Z",
+  "generatedAt": "2026-12-11T11:07:53.255Z",
   "source": "football-data+espn",
   "fixturesCount": 16,
   "matchedCount": 14,
@@ -299,27 +299,6 @@
       "score": 0.518
     },
     {
-      "match": "Hamburg SV vs Schalke 04",
-      "league": "Bundesliga",
-      "time": "20:30",
-      "matched": true,
-      "homeTeam": "Hamburg",
-      "awayTeam": "Schalke 04",
-      "expectedCards": 3.13,
-      "modelProb": 21,
-      "over35Season": {
-        "home": 25,
-        "away": 8
-      },
-      "over35Last10": {
-        "home": 30,
-        "away": 10
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.163
-    },
-    {
       "match": "Almería vs Albacete",
       "league": "La Liga 2",
       "time": "20:30",
@@ -341,25 +320,40 @@
       "score": 0.639
     },
     {
-      "match": "AJ Auxerre vs Toulouse",
-      "league": "Ligue 1",
-      "time": "20:45",
+      "match": "Hamburg SV vs Schalke 04",
+      "league": "Bundesliga",
+      "time": "20:30",
       "matched": true,
-      "homeTeam": "Auxerre",
-      "awayTeam": "Toulouse",
-      "expectedCards": 3.25,
-      "modelProb": 23,
+      "homeTeam": "Hamburg",
+      "awayTeam": "Schalke 04",
+      "expectedCards": 3.13,
+      "modelProb": 21,
       "over35Season": {
-        "home": 23,
-        "away": 31
+        "home": 25,
+        "away": 8
       },
       "over35Last10": {
-        "home": 20,
-        "away": 30
+        "home": 30,
+        "away": 10
       },
       "refereeFactor": 1,
       "referee": null,
-      "score": 0.24
+      "score": 0.163
+    },
+    {
+      "match": "Racing Genk vs OH Leuven",
+      "league": "Belgian Pro League",
+      "time": "20:45",
+      "matched": false,
+      "homeTeam": "genk",
+      "awayTeam": null,
+      "expectedCards": null,
+      "modelProb": null,
+      "over35Season": null,
+      "over35Last10": null,
+      "refereeFactor": null,
+      "referee": null,
+      "score": null
     },
     {
       "match": "Udinese vs Frosinone",
@@ -383,19 +377,25 @@
       "score": 0.182
     },
     {
-      "match": "Racing Genk vs OH Leuven",
-      "league": "Belgian Pro League",
+      "match": "AJ Auxerre vs Toulouse",
+      "league": "Ligue 1",
       "time": "20:45",
-      "matched": false,
-      "homeTeam": "genk",
-      "awayTeam": null,
-      "expectedCards": null,
-      "modelProb": null,
-      "over35Season": null,
-      "over35Last10": null,
-      "refereeFactor": null,
+      "matched": true,
+      "homeTeam": "Auxerre",
+      "awayTeam": "Toulouse",
+      "expectedCards": 3.25,
+      "modelProb": 23,
+      "over35Season": {
+        "home": 23,
+        "away": 31
+      },
+      "over35Last10": {
+        "home": 20,
+        "away": 30
+      },
+      "refereeFactor": 1,
       "referee": null,
-      "score": null
+      "score": 0.24
     },
     {
       "match": "Bolton Wanderers vs Wrexham",
