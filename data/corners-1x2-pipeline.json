@@ -1,9 +1,9 @@
 {
   "targetDate": "2026-12-11",
   "season": "2627",
-  "generatedAt": "2026-12-11T17:42:41.968Z",
+  "generatedAt": "2026-12-11T18:55:20.267Z",
   "source": "football-data+espn",
-  "fixturesCount": 16,
+  "fixturesCount": 15,
   "matchedCount": 10,
   "picks": [
     {
@@ -459,19 +459,6 @@
   ],
   "scored": [
     {
-      "match": "Çorum FK vs Amed SFK",
-      "league": "Super Lig",
-      "time": "18:00",
-      "matched": false,
-      "homeTeam": "corum",
-      "awayTeam": null,
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
-    },
-    {
       "match": "1. FC Magdeburg vs 1. FC Nürnberg",
       "league": "2. Bundesliga",
       "time": "18:30",
@@ -579,23 +566,6 @@
       "selectionProb": null
     },
     {
-      "match": "Hamburg SV vs Schalke 04",
-      "league": "Bundesliga",
-      "time": "20:30",
-      "matched": true,
-      "homeTeam": "Hamburg",
-      "awayTeam": "Schalke 04",
-      "expectedHome": 5.1,
-      "expectedAway": 4.43,
-      "probabilities": {
-        "home": 48,
-        "draw": 13,
-        "away": 40
-      },
-      "selection": "1",
-      "selectionProb": 0.477
-    },
-    {
       "match": "Almería vs Albacete",
       "league": "La Liga 2",
       "time": "20:30",
@@ -613,17 +583,21 @@
       "selectionProb": 0.483
     },
     {
-      "match": "AJ Auxerre vs Toulouse",
-      "league": "Ligue 1",
-      "time": "20:45",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "toulouse",
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
+      "match": "Hamburg SV vs Schalke 04",
+      "league": "Bundesliga",
+      "time": "20:30",
+      "matched": true,
+      "homeTeam": "Hamburg",
+      "awayTeam": "Schalke 04",
+      "expectedHome": 5.1,
+      "expectedAway": 4.43,
+      "probabilities": {
+        "home": 48,
+        "draw": 13,
+        "away": 40
+      },
+      "selection": "1",
+      "selectionProb": 0.477
     },
     {
       "match": "Udinese vs Frosinone",
@@ -649,6 +623,19 @@
       "matched": false,
       "homeTeam": null,
       "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
+      "match": "AJ Auxerre vs Toulouse",
+      "league": "Ligue 1",
+      "time": "20:45",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "toulouse",
       "expectedHome": null,
       "expectedAway": null,
       "probabilities": null,
@@ -708,12 +695,11 @@
     }
   ],
   "unmatched": [
-    "Çorum FK vs Amed SFK",
     "1. FC Magdeburg vs 1. FC Nürnberg",
     "Arminia Bielefeld vs Kaiserslautern",
     "Stade Laval vs Dunkerque",
-    "AJ Auxerre vs Toulouse",
-    "Racing Genk vs OH Leuven"
+    "Racing Genk vs OH Leuven",
+    "AJ Auxerre vs Toulouse"
   ],
   "sportErrors": [],
   "csv": [

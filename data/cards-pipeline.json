@@ -1,9 +1,9 @@
 {
   "targetDate": "2026-12-11",
   "season": "2627",
-  "generatedAt": "2026-12-11T17:42:42.075Z",
+  "generatedAt": "2026-12-11T18:55:20.336Z",
   "source": "football-data+espn",
-  "fixturesCount": 16,
+  "fixturesCount": 15,
   "matchedCount": 14,
   "picks": [
     {
@@ -136,21 +136,6 @@
     }
   ],
   "scored": [
-    {
-      "match": "Çorum FK vs Amed SFK",
-      "league": "Super Lig",
-      "time": "18:00",
-      "matched": false,
-      "homeTeam": "corum",
-      "awayTeam": null,
-      "expectedCards": null,
-      "modelProb": null,
-      "over35Season": null,
-      "over35Last10": null,
-      "refereeFactor": null,
-      "referee": null,
-      "score": null
-    },
     {
       "match": "1. FC Magdeburg vs 1. FC Nürnberg",
       "league": "2. Bundesliga",
@@ -299,27 +284,6 @@
       "score": 0.518
     },
     {
-      "match": "Hamburg SV vs Schalke 04",
-      "league": "Bundesliga",
-      "time": "20:30",
-      "matched": true,
-      "homeTeam": "Hamburg",
-      "awayTeam": "Schalke 04",
-      "expectedCards": 3.13,
-      "modelProb": 21,
-      "over35Season": {
-        "home": 25,
-        "away": 8
-      },
-      "over35Last10": {
-        "home": 30,
-        "away": 10
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.163
-    },
-    {
       "match": "Almería vs Albacete",
       "league": "La Liga 2",
       "time": "20:30",
@@ -341,25 +305,25 @@
       "score": 0.639
     },
     {
-      "match": "AJ Auxerre vs Toulouse",
-      "league": "Ligue 1",
-      "time": "20:45",
+      "match": "Hamburg SV vs Schalke 04",
+      "league": "Bundesliga",
+      "time": "20:30",
       "matched": true,
-      "homeTeam": "Auxerre",
-      "awayTeam": "Toulouse",
-      "expectedCards": 3.25,
-      "modelProb": 23,
+      "homeTeam": "Hamburg",
+      "awayTeam": "Schalke 04",
+      "expectedCards": 3.13,
+      "modelProb": 21,
       "over35Season": {
-        "home": 23,
-        "away": 31
+        "home": 25,
+        "away": 8
       },
       "over35Last10": {
-        "home": 20,
-        "away": 30
+        "home": 30,
+        "away": 10
       },
       "refereeFactor": 1,
       "referee": null,
-      "score": 0.24
+      "score": 0.163
     },
     {
       "match": "Udinese vs Frosinone",
@@ -396,6 +360,27 @@
       "refereeFactor": null,
       "referee": null,
       "score": null
+    },
+    {
+      "match": "AJ Auxerre vs Toulouse",
+      "league": "Ligue 1",
+      "time": "20:45",
+      "matched": true,
+      "homeTeam": "Auxerre",
+      "awayTeam": "Toulouse",
+      "expectedCards": 3.25,
+      "modelProb": 23,
+      "over35Season": {
+        "home": 23,
+        "away": 31
+      },
+      "over35Last10": {
+        "home": 20,
+        "away": 30
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.24
     },
     {
       "match": "Bolton Wanderers vs Wrexham",
@@ -462,7 +447,6 @@
     }
   ],
   "unmatched": [
-    "Çorum FK vs Amed SFK",
     "Racing Genk vs OH Leuven"
   ],
   "sportErrors": [],

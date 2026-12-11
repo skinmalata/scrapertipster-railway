@@ -1,9 +1,9 @@
 {
   "targetDate": "2026-12-11",
   "season": "2627",
-  "generatedAt": "2026-12-11T17:42:41.843Z",
+  "generatedAt": "2026-12-11T18:55:20.106Z",
   "source": "football-data+espn",
-  "fixturesCount": 16,
+  "fixturesCount": 15,
   "matchedCount": 14,
   "picks": [
     {
@@ -289,19 +289,6 @@
   ],
   "scored": [
     {
-      "match": "Çorum FK vs Amed SFK",
-      "league": "Super Lig",
-      "time": "18:00",
-      "matched": false,
-      "homeTeam": "corum",
-      "awayTeam": null,
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
       "match": "1. FC Magdeburg vs 1. FC Nürnberg",
       "league": "2. Bundesliga",
       "time": "18:30",
@@ -473,25 +460,6 @@
       "score": 0.637
     },
     {
-      "match": "AJ Auxerre vs Toulouse",
-      "league": "Ligue 1",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Auxerre",
-      "awayTeam": "Toulouse",
-      "expectedCorners": 9.67,
-      "modelProb": 63,
-      "over85Season": {
-        "home": 69,
-        "away": 46
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 40
-      },
-      "score": 0.544
-    },
-    {
       "match": "Udinese vs Frosinone",
       "league": "Serie A",
       "time": "20:45",
@@ -509,6 +477,25 @@
         "away": 100
       },
       "score": 0.802
+    },
+    {
+      "match": "AJ Auxerre vs Toulouse",
+      "league": "Ligue 1",
+      "time": "20:45",
+      "matched": true,
+      "homeTeam": "Auxerre",
+      "awayTeam": "Toulouse",
+      "expectedCorners": 9.67,
+      "modelProb": 63,
+      "over85Season": {
+        "home": 69,
+        "away": 46
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 40
+      },
+      "score": 0.544
     },
     {
       "match": "Racing Genk vs OH Leuven",
@@ -582,7 +569,6 @@
     }
   ],
   "unmatched": [
-    "Çorum FK vs Amed SFK",
     "Racing Genk vs OH Leuven"
   ],
   "sportErrors": [],
