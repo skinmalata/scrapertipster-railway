@@ -1,170 +1,138 @@
 {
   "success": true,
   "source": "football-data+espn",
-  "generatedAt": "2026-12-10T15:55:08.571Z",
+  "generatedAt": "2026-12-11T02:14:34.930Z",
   "season": "2627",
-  "date": "2026-12-10",
-  "totalMatches": 5,
+  "date": "2026-12-11",
+  "totalMatches": 4,
   "matches": [
     {
       "id": 0,
-      "match": "Bayer Leverkusen vs Besiktas",
+      "match": "Almería vs Albacete",
       "tip": "Over 4.5 Cards",
-      "league": "UEFA Europa League",
-      "date": "2026-12-10",
+      "league": "La Liga 2",
+      "date": "2026-12-11",
+      "time": "20:30",
+      "odds": null,
+      "probability": 62,
+      "expectedCards": 4.8,
+      "threshold": "4.5",
+      "over35": {
+        "season": {
+          "home": 71,
+          "away": 59
+        },
+        "last10": {
+          "home": 90,
+          "away": 80
+        }
+      },
+      "referee": null,
+      "modelScore": 0.639,
+      "insights": [
+        "Expected 4.8 cards",
+        "Almeria: 71% over 4.5 season, 90% last 10",
+        "Albacete: 59% over 4.5 season, 80% last 10",
+        "La Liga 2"
+      ],
+      "description": "Expected 4.8 cards; Almeria and Albacete clear 4.5 in 65% of matches on average.",
+      "teamPattern": "Almeria"
+    },
+    {
+      "id": 1,
+      "match": "Elche vs Sevilla",
+      "tip": "Over 4.5 Cards",
+      "league": "La Liga",
+      "date": "2026-12-11",
       "time": "21:00",
       "odds": null,
-      "probability": 44,
+      "probability": 60,
+      "expectedCards": 4.9,
+      "threshold": "4.5",
+      "over35": {
+        "season": {
+          "home": 60,
+          "away": 67
+        },
+        "last10": {
+          "home": 70,
+          "away": 70
+        }
+      },
+      "referee": null,
+      "modelScore": 0.616,
+      "insights": [
+        "Expected 4.9 cards",
+        "Elche: 60% over 4.5 season, 70% last 10",
+        "Sevilla: 67% over 4.5 season, 70% last 10",
+        "La Liga"
+      ],
+      "description": "Expected 4.9 cards; Elche and Sevilla clear 4.5 in 63% of matches on average.",
+      "teamPattern": "Elche"
+    },
+    {
+      "id": 2,
+      "match": "Académico de Viseu vs Arouca",
+      "tip": "Over 4.5 Cards",
+      "league": "Primeira Liga",
+      "date": "2026-12-11",
+      "time": "21:15",
+      "odds": null,
+      "probability": 52,
       "expectedCards": 4.3,
       "threshold": "4.5",
       "over35": {
         "season": {
-          "home": 42,
-          "away": 50
+          "home": 46,
+          "away": 77
         },
         "last10": {
           "home": 40,
-          "away": 40
+          "away": 80
         }
       },
       "referee": null,
-      "modelScore": 0.43,
+      "modelScore": 0.502,
       "insights": [
         "Expected 4.3 cards",
-        "Leverkusen: 42% over 4.5 season, 40% last 10",
-        "Besiktas: 50% over 4.5 season, 40% last 10",
-        "UEFA Europa League"
+        "Academico Viseu: 46% over 4.5 season, 40% last 10",
+        "Arouca: 77% over 4.5 season, 80% last 10",
+        "Primeira Liga"
       ],
-      "description": "Expected 4.3 cards; Leverkusen and Besiktas clear 4.5 in 46% of matches on average.",
-      "teamPattern": "Leverkusen"
+      "description": "Expected 4.3 cards; Academico Viseu and Arouca clear 4.5 in 62% of matches on average.",
+      "teamPattern": "Academico Viseu"
     },
     {
-      "id": 1,
-      "match": "Getafe vs Inter D'Escaldes",
+      "id": 3,
+      "match": "1. FC Magdeburg vs 1. FC Nürnberg",
       "tip": "Over 4.5 Cards",
-      "league": "UEFA Conference League",
-      "date": "2026-12-10",
-      "time": "18:45",
+      "league": "2. Bundesliga",
+      "date": "2026-12-11",
+      "time": "18:30",
       "odds": null,
-      "probability": 48,
+      "probability": 51,
       "expectedCards": 4.7,
       "threshold": "4.5",
       "over35": {
         "season": {
-          "home": 73,
-          "away": 14
+          "home": 43,
+          "away": 64
         },
         "last10": {
-          "home": 80,
-          "away": 20
+          "home": 30,
+          "away": 70
         }
       },
       "referee": null,
-      "modelScore": 0.39,
+      "modelScore": 0.479,
       "insights": [
         "Expected 4.7 cards",
-        "Getafe: 73% over 4.5 season, 80% last 10",
-        "Inter: 14% over 4.5 season, 20% last 10",
-        "UEFA Conference League"
+        "Magdeburg: 43% over 4.5 season, 30% last 10",
+        "Nurnberg: 64% over 4.5 season, 70% last 10",
+        "2. Bundesliga"
       ],
-      "description": "Expected 4.7 cards; Getafe and Inter clear 4.5 in 44% of matches on average.",
-      "teamPattern": "Getafe"
-    },
-    {
-      "id": 2,
-      "match": "Marseille vs Celta Vigo",
-      "tip": "Over 4.5 Cards",
-      "league": "UEFA Europa League",
-      "date": "2026-12-10",
-      "time": "18:45",
-      "odds": null,
-      "probability": 38,
-      "expectedCards": 4.2,
-      "threshold": "4.5",
-      "over35": {
-        "season": {
-          "home": 31,
-          "away": 40
-        },
-        "last10": {
-          "home": 40,
-          "away": 30
-        }
-      },
-      "referee": null,
-      "modelScore": 0.359,
-      "insights": [
-        "Expected 4.2 cards",
-        "Marseille: 31% over 4.5 season, 40% last 10",
-        "Celta: 40% over 4.5 season, 30% last 10",
-        "UEFA Europa League"
-      ],
-      "description": "Expected 4.2 cards; Marseille and Celta clear 4.5 in 35% of matches on average.",
-      "teamPattern": "Marseille"
-    },
-    {
-      "id": 3,
-      "match": "Brighton & Hove Albion vs AS Monaco",
-      "tip": "Over 4.5 Cards",
-      "league": "UEFA Conference League",
-      "date": "2026-12-10",
-      "time": "21:00",
-      "odds": null,
-      "probability": 37,
-      "expectedCards": 4.3,
-      "threshold": "4.5",
-      "over35": {
-        "season": {
-          "home": 43,
-          "away": 23
-        },
-        "last10": {
-          "home": 40,
-          "away": 20
-        }
-      },
-      "referee": null,
-      "modelScore": 0.327,
-      "insights": [
-        "Expected 4.3 cards",
-        "Brighton: 43% over 4.5 season, 40% last 10",
-        "Monaco: 23% over 4.5 season, 20% last 10",
-        "UEFA Conference League"
-      ],
-      "description": "Expected 4.3 cards; Brighton and Monaco clear 4.5 in 33% of matches on average.",
-      "teamPattern": "Brighton"
-    },
-    {
-      "id": 4,
-      "match": "SC Freiburg vs Panathinaikos",
-      "tip": "Over 4.5 Cards",
-      "league": "UEFA Conference League",
-      "date": "2026-12-10",
-      "time": "18:45",
-      "odds": null,
-      "probability": 40,
-      "expectedCards": 4.6,
-      "threshold": "4.5",
-      "over35": {
-        "season": {
-          "home": 17,
-          "away": 54
-        },
-        "last10": {
-          "home": 10,
-          "away": 40
-        }
-      },
-      "referee": null,
-      "modelScore": 0.324,
-      "insights": [
-        "Expected 4.6 cards",
-        "Freiburg: 17% over 4.5 season, 10% last 10",
-        "Panathinaikos: 54% over 4.5 season, 40% last 10",
-        "UEFA Conference League"
-      ],
-      "description": "Expected 4.6 cards; Freiburg and Panathinaikos clear 4.5 in 35% of matches on average.",
-      "teamPattern": "Freiburg"
+      "description": "Expected 4.7 cards; Magdeburg and Nurnberg clear 4.5 in 54% of matches on average.",
+      "teamPattern": "Magdeburg"
     }
   ]
 }

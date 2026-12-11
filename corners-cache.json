@@ -1,161 +1,245 @@
 {
   "success": true,
   "source": "football-data+espn",
-  "generatedAt": "2026-12-10T15:55:03.133Z",
+  "generatedAt": "2026-12-11T02:14:27.354Z",
   "season": "2627",
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "totalMatches": 10,
   "matches": [
     {
       "id": 0,
-      "match": "Anderlecht vs TSG Hoffenheim",
+      "match": "Udinese vs Frosinone",
       "tip": "Over 8.5 Corners",
-      "league": "UEFA Europa League",
-      "date": "2026-12-10",
-      "time": "18:45",
+      "league": "Serie A",
+      "date": "2026-12-11",
+      "time": "20:45",
       "odds": null,
-      "probability": 74,
-      "expectedCorners": 10.1,
+      "probability": 84,
+      "expectedCorners": 12,
       "over85": {
         "season": {
-          "home": 77,
-          "away": 83
+          "home": 71,
+          "away": 93
         },
         "last10": {
-          "home": 80,
-          "away": 80
+          "home": 70,
+          "away": 100
         }
       },
-      "modelScore": 0.755,
+      "modelScore": 0.802,
       "insights": [
-        "Expected 10.1 corners",
-        "Anderlecht: 77% over 8.5 season, 80% last 10",
-        "Hoffenheim: 83% over 8.5 season, 80% last 10",
-        "UEFA Europa League"
+        "Expected 12.0 corners",
+        "Udinese: 71% over 8.5 season, 70% last 10",
+        "Frosinone: 93% over 8.5 season, 100% last 10",
+        "Serie A"
       ]
     },
     {
       "id": 1,
-      "match": "RB Salzburg vs Sparta Prague",
+      "match": "Nantes vs Annecy",
       "tip": "Over 8.5 Corners",
-      "league": "UEFA Europa League",
-      "date": "2026-12-10",
-      "time": "21:00",
-      "odds": null,
-      "probability": 75,
-      "expectedCorners": 10.9,
-      "over85": {
-        "season": {
-          "home": 83,
-          "away": 73
-        },
-        "last10": {
-          "home": 80,
-          "away": 60
-        }
-      },
-      "modelScore": 0.736,
-      "insights": [
-        "Expected 10.9 corners",
-        "RB Leipzig: 83% over 8.5 season, 80% last 10",
-        "Sparta Rotterdam: 73% over 8.5 season, 60% last 10",
-        "UEFA Europa League"
-      ]
-    },
-    {
-      "id": 2,
-      "match": "Leicester City vs Sheffield Wednesday",
-      "tip": "Over 8.5 Corners",
-      "league": "League One",
-      "date": "2026-12-10",
-      "time": "21:00",
+      "league": "Ligue 2",
+      "date": "2026-12-11",
+      "time": "20:00",
       "odds": null,
       "probability": 71,
       "expectedCorners": 11.3,
       "over85": {
         "season": {
-          "home": 71,
-          "away": 65
-        },
-        "last10": {
-          "home": 70,
-          "away": 40
-        }
-      },
-      "modelScore": 0.666,
-      "insights": [
-        "Expected 11.3 corners",
-        "Leicester: 71% over 8.5 season, 70% last 10",
-        "Sheffield United: 65% over 8.5 season, 40% last 10",
-        "League One"
-      ]
-    },
-    {
-      "id": 3,
-      "match": "Lyon vs Union St.-Gilloise",
-      "tip": "Over 8.5 Corners",
-      "league": "UEFA Europa League",
-      "date": "2026-12-10",
-      "time": "21:00",
-      "odds": null,
-      "probability": 62,
-      "expectedCorners": 8.8,
-      "over85": {
-        "season": {
-          "home": 69,
-          "away": 77
-        },
-        "last10": {
-          "home": 60,
-          "away": 80
-        }
-      },
-      "modelScore": 0.64,
-      "insights": [
-        "Expected 8.8 corners",
-        "Lyon: 69% over 8.5 season, 60% last 10",
-        "St. Gilloise: 77% over 8.5 season, 80% last 10",
-        "UEFA Europa League"
-      ]
-    },
-    {
-      "id": 4,
-      "match": "Benfica vs OFI Crete",
-      "tip": "Over 8.5 Corners",
-      "league": "UEFA Europa League",
-      "date": "2026-12-10",
-      "time": "21:00",
-      "odds": null,
-      "probability": 67,
-      "expectedCorners": 10.8,
-      "over85": {
-        "season": {
-          "home": 62,
-          "away": 54
+          "home": 64,
+          "away": 64
         },
         "last10": {
           "home": 60,
           "away": 60
         }
       },
-      "modelScore": 0.632,
+      "modelScore": 0.68,
       "insights": [
-        "Expected 10.8 corners",
-        "Benfica: 62% over 8.5 season, 60% last 10",
-        "OFI Crete: 54% over 8.5 season, 60% last 10",
-        "UEFA Europa League"
+        "Expected 11.3 corners",
+        "Nantes: 64% over 8.5 season, 60% last 10",
+        "Annecy: 64% over 8.5 season, 60% last 10",
+        "Ligue 2"
+      ]
+    },
+    {
+      "id": 2,
+      "match": "Arminia Bielefeld vs Kaiserslautern",
+      "tip": "Over 8.5 Corners",
+      "league": "2. Bundesliga",
+      "date": "2026-12-11",
+      "time": "18:30",
+      "odds": null,
+      "probability": 67,
+      "expectedCorners": 9.9,
+      "over85": {
+        "season": {
+          "home": 64,
+          "away": 79
+        },
+        "last10": {
+          "home": 60,
+          "away": 70
+        }
+      },
+      "modelScore": 0.663,
+      "insights": [
+        "Expected 9.9 corners",
+        "Bielefeld: 64% over 8.5 season, 60% last 10",
+        "Kaiserslautern: 79% over 8.5 season, 70% last 10",
+        "2. Bundesliga"
+      ]
+    },
+    {
+      "id": 3,
+      "match": "Bolton Wanderers vs Wrexham",
+      "tip": "Over 8.5 Corners",
+      "league": "Championship",
+      "date": "2026-12-11",
+      "time": "21:00",
+      "odds": null,
+      "probability": 67,
+      "expectedCorners": 10.6,
+      "over85": {
+        "season": {
+          "home": 65,
+          "away": 60
+        },
+        "last10": {
+          "home": 60,
+          "away": 60
+        }
+      },
+      "modelScore": 0.648,
+      "insights": [
+        "Expected 10.6 corners",
+        "Bolton: 65% over 8.5 season, 60% last 10",
+        "Wrexham: 60% over 8.5 season, 60% last 10",
+        "Championship"
+      ]
+    },
+    {
+      "id": 4,
+      "match": "Almería vs Albacete",
+      "tip": "Over 8.5 Corners",
+      "league": "La Liga 2",
+      "date": "2026-12-11",
+      "time": "20:30",
+      "odds": null,
+      "probability": 64,
+      "expectedCorners": 9.5,
+      "over85": {
+        "season": {
+          "home": 59,
+          "away": 71
+        },
+        "last10": {
+          "home": 70,
+          "away": 70
+        }
+      },
+      "modelScore": 0.637,
+      "insights": [
+        "Expected 9.5 corners",
+        "Almeria: 59% over 8.5 season, 70% last 10",
+        "Albacete: 71% over 8.5 season, 70% last 10",
+        "La Liga 2"
       ]
     },
     {
       "id": 5,
-      "match": "Bayer Leverkusen vs Besiktas",
+      "match": "1. FC Magdeburg vs 1. FC Nürnberg",
       "tip": "Over 8.5 Corners",
-      "league": "UEFA Europa League",
-      "date": "2026-12-10",
-      "time": "21:00",
+      "league": "2. Bundesliga",
+      "date": "2026-12-11",
+      "time": "18:30",
       "odds": null,
-      "probability": 66,
-      "expectedCorners": 11,
+      "probability": 64,
+      "expectedCorners": 9.5,
+      "over85": {
+        "season": {
+          "home": 57,
+          "away": 79
+        },
+        "last10": {
+          "home": 50,
+          "away": 80
+        }
+      },
+      "modelScore": 0.617,
+      "insights": [
+        "Expected 9.5 corners",
+        "Magdeburg: 57% over 8.5 season, 50% last 10",
+        "Nurnberg: 79% over 8.5 season, 80% last 10",
+        "2. Bundesliga"
+      ]
+    },
+    {
+      "id": 6,
+      "match": "Hamburg SV vs Schalke 04",
+      "tip": "Over 8.5 Corners",
+      "league": "Bundesliga",
+      "date": "2026-12-11",
+      "time": "20:30",
+      "odds": null,
+      "probability": 61,
+      "expectedCorners": 9.5,
+      "over85": {
+        "season": {
+          "home": 58,
+          "away": 67
+        },
+        "last10": {
+          "home": 60,
+          "away": 60
+        }
+      },
+      "modelScore": 0.607,
+      "insights": [
+        "Expected 9.5 corners",
+        "Hamburg: 58% over 8.5 season, 60% last 10",
+        "Schalke 04: 67% over 8.5 season, 60% last 10",
+        "Bundesliga"
+      ]
+    },
+    {
+      "id": 7,
+      "match": "Boulogne vs Rodez Aveyron",
+      "tip": "Over 8.5 Corners",
+      "league": "Ligue 2",
+      "date": "2026-12-11",
+      "time": "20:00",
+      "odds": null,
+      "probability": 65,
+      "expectedCorners": 9.9,
+      "over85": {
+        "season": {
+          "home": 36,
+          "away": 86
+        },
+        "last10": {
+          "home": 50,
+          "away": 90
+        }
+      },
+      "modelScore": 0.578,
+      "insights": [
+        "Expected 9.9 corners",
+        "Boulogne: 36% over 8.5 season, 50% last 10",
+        "Rodez: 86% over 8.5 season, 90% last 10",
+        "Ligue 2"
+      ]
+    },
+    {
+      "id": 8,
+      "match": "AS Nancy Lorraine vs Clermont Foot",
+      "tip": "Over 8.5 Corners",
+      "league": "Ligue 2",
+      "date": "2026-12-11",
+      "time": "20:00",
+      "odds": null,
+      "probability": 58,
+      "expectedCorners": 9.3,
       "over85": {
         "season": {
           "home": 50,
@@ -163,58 +247,30 @@
         },
         "last10": {
           "home": 50,
-          "away": 50
+          "away": 60
         }
       },
-      "modelScore": 0.604,
+      "modelScore": 0.554,
       "insights": [
-        "Expected 11.0 corners",
-        "Leverkusen: 50% over 8.5 season, 50% last 10",
-        "Besiktas: 64% over 8.5 season, 50% last 10",
-        "UEFA Europa League"
+        "Expected 9.3 corners",
+        "Nancy: 50% over 8.5 season, 50% last 10",
+        "Clermont: 64% over 8.5 season, 60% last 10",
+        "Ligue 2"
       ]
     },
     {
-      "id": 6,
-      "match": "SK Brann vs Braga",
+      "id": 9,
+      "match": "Stade Laval vs Dunkerque",
       "tip": "Over 8.5 Corners",
-      "league": "UEFA Conference League",
-      "date": "2026-12-10",
-      "time": "18:45",
+      "league": "Ligue 2",
+      "date": "2026-12-11",
+      "time": "20:00",
       "odds": null,
-      "probability": 63,
-      "expectedCorners": 9.9,
+      "probability": 55,
+      "expectedCorners": 9,
       "over85": {
         "season": {
-          "home": 77,
-          "away": 38
-        },
-        "last10": {
-          "home": 80,
-          "away": 50
-        }
-      },
-      "modelScore": 0.571,
-      "insights": [
-        "Expected 9.9 corners",
-        "Lommel SK: 77% over 8.5 season, 80% last 10",
-        "Sp Braga: 38% over 8.5 season, 50% last 10",
-        "UEFA Conference League"
-      ]
-    },
-    {
-      "id": 7,
-      "match": "Getafe vs Inter D'Escaldes",
-      "tip": "Over 8.5 Corners",
-      "league": "UEFA Conference League",
-      "date": "2026-12-10",
-      "time": "18:45",
-      "odds": null,
-      "probability": 61,
-      "expectedCorners": 10.4,
-      "over85": {
-        "season": {
-          "home": 47,
+          "home": 57,
           "away": 57
         },
         "last10": {
@@ -222,68 +278,12 @@
           "away": 50
         }
       },
-      "modelScore": 0.567,
+      "modelScore": 0.547,
       "insights": [
-        "Expected 10.4 corners",
-        "Getafe: 47% over 8.5 season, 50% last 10",
-        "Inter: 57% over 8.5 season, 50% last 10",
-        "UEFA Conference League"
-      ]
-    },
-    {
-      "id": 8,
-      "match": "Brighton & Hove Albion vs AS Monaco",
-      "tip": "Over 8.5 Corners",
-      "league": "UEFA Conference League",
-      "date": "2026-12-10",
-      "time": "21:00",
-      "odds": null,
-      "probability": 54,
-      "expectedCorners": 9.2,
-      "over85": {
-        "season": {
-          "home": 57,
-          "away": 46
-        },
-        "last10": {
-          "home": 60,
-          "away": 40
-        }
-      },
-      "modelScore": 0.511,
-      "insights": [
-        "Expected 9.2 corners",
-        "Brighton: 57% over 8.5 season, 60% last 10",
-        "Monaco: 46% over 8.5 season, 40% last 10",
-        "UEFA Conference League"
-      ]
-    },
-    {
-      "id": 9,
-      "match": "AC Milan vs Sunderland",
-      "tip": "Over 8.5 Corners",
-      "league": "UEFA Europa League",
-      "date": "2026-12-10",
-      "time": "21:00",
-      "odds": null,
-      "probability": 49,
-      "expectedCorners": 8.9,
-      "over85": {
-        "season": {
-          "home": 36,
-          "away": 43
-        },
-        "last10": {
-          "home": 50,
-          "away": 60
-        }
-      },
-      "modelScore": 0.462,
-      "insights": [
-        "Expected 8.9 corners",
-        "Milan: 36% over 8.5 season, 50% last 10",
-        "Sunderland: 43% over 8.5 season, 60% last 10",
-        "UEFA Europa League"
+        "Expected 9.0 corners",
+        "Laval: 57% over 8.5 season, 50% last 10",
+        "Dunkerque: 57% over 8.5 season, 50% last 10",
+        "Ligue 2"
       ]
     }
   ]
