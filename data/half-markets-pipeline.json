@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T07:01:58.004Z",
+  "generatedAt": "2026-12-11T07:15:26.774Z",
   "source": "football-data.co.uk",
   "season": "2627",
   "dates": [
@@ -10,109 +10,109 @@
   "csv": [
     {
       "code": "E0",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "E1",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "E2",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "E3",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "D1",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "D2",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "I1",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "I2",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "SP1",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "SP2",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "F1",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "F2",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "N1",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "B1",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "P1",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "T1",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "G1",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
     {
       "code": "SC0",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     }
@@ -496,7 +496,7 @@
         }
       ]
     },
-    "lastFetch": "2026-12-11T07:02:01.771Z",
+    "lastFetch": "2026-12-11T07:15:35.732Z",
     "meta": {
       "source": "football-data.co.uk",
       "minProb": 0.55,
@@ -1651,18 +1651,6 @@
     },
     {
       "date": "2026-12-11",
-      "match": "AJ Auxerre vs Toulouse",
-      "league": "Ligue 1",
-      "matched": true,
-      "expectedGoals": 2.67,
-      "hsh2H": 0.5408,
-      "hshMargin": 0.2995,
-      "htftTip": "2/2",
-      "htftProb": 0.2137,
-      "gg2Prob": 0.1438
-    },
-    {
-      "date": "2026-12-11",
       "match": "Udinese vs Frosinone",
       "league": "Serie A",
       "matched": true,
@@ -1684,6 +1672,18 @@
       "htftTip": null,
       "htftProb": null,
       "gg2Prob": null
+    },
+    {
+      "date": "2026-12-11",
+      "match": "AJ Auxerre vs Toulouse",
+      "league": "Ligue 1",
+      "matched": true,
+      "expectedGoals": 2.67,
+      "hsh2H": 0.5408,
+      "hshMargin": 0.2995,
+      "htftTip": "2/2",
+      "htftProb": 0.2137,
+      "gg2Prob": 0.1438
     },
     {
       "date": "2026-12-11",
@@ -1771,6 +1771,30 @@
     },
     {
       "date": "2026-12-12",
+      "match": "Burton Albion vs Reading",
+      "league": "League One",
+      "matched": true,
+      "expectedGoals": 2.89,
+      "hsh2H": 0.4435,
+      "hshMargin": 0.1324,
+      "htftTip": "1/1",
+      "htftProb": 0.2442,
+      "gg2Prob": 0.1793
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Stevenage vs Stockport County",
+      "league": "League One",
+      "matched": true,
+      "expectedGoals": 2.05,
+      "hsh2H": 0.5215,
+      "hshMargin": 0.2385,
+      "htftTip": "2/2",
+      "htftProb": 0.2211,
+      "gg2Prob": 0.07
+    },
+    {
+      "date": "2026-12-12",
       "match": "Preston North End vs Middlesbrough",
       "league": "Championship",
       "matched": true,
@@ -1831,54 +1855,6 @@
     },
     {
       "date": "2026-12-12",
-      "match": "Burton Albion vs Reading",
-      "league": "League One",
-      "matched": true,
-      "expectedGoals": 2.89,
-      "hsh2H": 0.4435,
-      "hshMargin": 0.1324,
-      "htftTip": "1/1",
-      "htftProb": 0.2442,
-      "gg2Prob": 0.1793
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Stevenage vs Stockport County",
-      "league": "League One",
-      "matched": true,
-      "expectedGoals": 2.05,
-      "hsh2H": 0.5215,
-      "hshMargin": 0.2385,
-      "htftTip": "2/2",
-      "htftProb": 0.2211,
-      "gg2Prob": 0.07
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Levante vs Alavés",
-      "league": "La Liga",
-      "matched": true,
-      "expectedGoals": 3.5,
-      "hsh2H": 0.5495,
-      "hshMargin": 0.3066,
-      "htftTip": "1/1",
-      "htftProb": 0.269,
-      "gg2Prob": 0.2675
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Alanyaspor vs Samsunspor",
-      "league": "Super Lig",
-      "matched": true,
-      "expectedGoals": 3.01,
-      "hsh2H": 0.3994,
-      "hshMargin": 0.041,
-      "htftTip": "1/1",
-      "htftProb": 0.2808,
-      "gg2Prob": 0.1858
-    },
-    {
-      "date": "2026-12-12",
       "match": "Leganés vs Ceuta",
       "league": "La Liga 2",
       "matched": true,
@@ -1912,6 +1888,30 @@
       "htftTip": "2/2",
       "htftProb": 0.2492,
       "gg2Prob": 0.1498
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Alanyaspor vs Samsunspor",
+      "league": "Super Lig",
+      "matched": true,
+      "expectedGoals": 3.01,
+      "hsh2H": 0.3994,
+      "hshMargin": 0.041,
+      "htftTip": "1/1",
+      "htftProb": 0.2808,
+      "gg2Prob": 0.1858
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Levante vs Alavés",
+      "league": "La Liga",
+      "matched": true,
+      "expectedGoals": 3.5,
+      "hsh2H": 0.5495,
+      "hshMargin": 0.3066,
+      "htftTip": "1/1",
+      "htftProb": 0.269,
+      "gg2Prob": 0.2675
     },
     {
       "date": "2026-12-12",
@@ -2011,39 +2011,159 @@
     },
     {
       "date": "2026-12-12",
-      "match": "Fulham vs Brentford",
-      "league": "Premier League",
+      "match": "Kalamata vs Panetolikos",
+      "league": "Super League Greece",
       "matched": true,
-      "expectedGoals": 3,
-      "hsh2H": 0.4328,
-      "hshMargin": 0.1067,
+      "expectedGoals": 3.21,
+      "hsh2H": 0.5753,
+      "hshMargin": 0.3623,
+      "htftTip": "1/1",
+      "htftProb": 0.3837,
+      "gg2Prob": 0.1629
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Bradford City vs AFC Wimbledon",
+      "league": "League One",
+      "matched": true,
+      "expectedGoals": 2.78,
+      "hsh2H": 0.4451,
+      "hshMargin": 0.1407,
+      "htftTip": "1/1",
+      "htftProb": 0.3504,
+      "gg2Prob": 0.1258
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Doncaster Rovers vs Bromley",
+      "league": "League One",
+      "matched": true,
+      "expectedGoals": 3.05,
+      "hsh2H": 0.5476,
+      "hshMargin": 0.3187,
+      "htftTip": "1/1",
+      "htftProb": 0.242,
+      "gg2Prob": 0.1952
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Huddersfield Town vs Leyton Orient",
+      "league": "League One",
+      "matched": true,
+      "expectedGoals": 2.53,
+      "hsh2H": 0.425,
+      "hshMargin": 0.1156,
+      "htftTip": "1/1",
+      "htftProb": 0.2173,
+      "gg2Prob": 0.1302
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Luton Town vs Wigan Athletic",
+      "league": "League One",
+      "matched": true,
+      "expectedGoals": 2.6,
+      "hsh2H": 0.4997,
+      "hshMargin": 0.2475,
+      "htftTip": "1/1",
+      "htftProb": 0.3336,
+      "gg2Prob": 0.1212
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Mansfield Town vs Wycombe Wanderers",
+      "league": "League One",
+      "matched": true,
+      "expectedGoals": 3.15,
+      "hsh2H": 0.4593,
+      "hshMargin": 0.1514,
+      "htftTip": "1/1",
+      "htftProb": 0.2726,
+      "gg2Prob": 0.2153
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Milton Keynes Dons vs Cambridge United",
+      "league": "League One",
+      "matched": true,
+      "expectedGoals": 3.21,
+      "hsh2H": 0.6127,
+      "hshMargin": 0.4099,
+      "htftTip": "1/1",
+      "htftProb": 0.2842,
+      "gg2Prob": 0.2169
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Notts County vs Plymouth Argyle",
+      "league": "League One",
+      "matched": true,
+      "expectedGoals": 2.67,
+      "hsh2H": 0.444,
+      "hshMargin": 0.1443,
+      "htftTip": "1/1",
+      "htftProb": 0.226,
+      "gg2Prob": 0.1477
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Oxford United vs Blackpool",
+      "league": "League One",
+      "matched": true,
+      "expectedGoals": 2.39,
+      "hsh2H": 0.4911,
+      "hshMargin": 0.2252,
+      "htftTip": "1/1",
+      "htftProb": 0.3045,
+      "gg2Prob": 0.0853
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Peterborough United vs Barnsley",
+      "league": "League One",
+      "matched": true,
+      "expectedGoals": 2.58,
+      "hsh2H": 0.451,
+      "hshMargin": 0.1626,
+      "htftTip": "1/1",
+      "htftProb": 0.2334,
+      "gg2Prob": 0.1327
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Dundee United vs St Mirren",
+      "league": "Scottish Premiership",
+      "matched": true,
+      "expectedGoals": 3.14,
+      "hsh2H": 0.298,
+      "hshMargin": -0.1724,
+      "htftTip": "1/1",
+      "htftProb": 0.2662,
+      "gg2Prob": 0.2169
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Falkirk vs Aberdeen",
+      "league": "Scottish Premiership",
+      "matched": true,
+      "expectedGoals": 3.31,
+      "hsh2H": 0.325,
+      "hshMargin": -0.1226,
+      "htftTip": "1/1",
+      "htftProb": 0.3595,
+      "gg2Prob": 0.2354
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Kilmarnock vs Dundee",
+      "league": "Scottish Premiership",
+      "matched": true,
+      "expectedGoals": 3.19,
+      "hsh2H": 0.5045,
+      "hshMargin": 0.2347,
       "htftTip": "2/2",
-      "htftProb": 0.2605,
-      "gg2Prob": 0.1911
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Ipswich Town vs Newcastle United",
-      "league": "Premier League",
-      "matched": true,
-      "expectedGoals": 2.83,
-      "hsh2H": 0.4975,
-      "hshMargin": 0.2362,
-      "htftTip": "1/1",
-      "htftProb": 0.2257,
-      "gg2Prob": 0.1713
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Liverpool vs Leeds United",
-      "league": "Premier League",
-      "matched": true,
-      "expectedGoals": 2.29,
-      "hsh2H": 0.4392,
-      "hshMargin": 0.1584,
-      "htftTip": "1/1",
-      "htftProb": 0.246,
-      "gg2Prob": 0.0973
+      "htftProb": 0.2731,
+      "gg2Prob": 0.2161
     },
     {
       "date": "2026-12-12",
@@ -2263,171 +2383,39 @@
     },
     {
       "date": "2026-12-12",
-      "match": "Kalamata vs Panetolikos",
-      "league": "Super League Greece",
+      "match": "Fulham vs Brentford",
+      "league": "Premier League",
       "matched": true,
-      "expectedGoals": 3.21,
-      "hsh2H": 0.5753,
-      "hshMargin": 0.3623,
-      "htftTip": "1/1",
-      "htftProb": 0.3837,
-      "gg2Prob": 0.1629
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Dundee United vs St Mirren",
-      "league": "Scottish Premiership",
-      "matched": true,
-      "expectedGoals": 3.14,
-      "hsh2H": 0.298,
-      "hshMargin": -0.1724,
-      "htftTip": "1/1",
-      "htftProb": 0.2662,
-      "gg2Prob": 0.2169
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Falkirk vs Aberdeen",
-      "league": "Scottish Premiership",
-      "matched": true,
-      "expectedGoals": 3.31,
-      "hsh2H": 0.325,
-      "hshMargin": -0.1226,
-      "htftTip": "1/1",
-      "htftProb": 0.3595,
-      "gg2Prob": 0.2354
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Kilmarnock vs Dundee",
-      "league": "Scottish Premiership",
-      "matched": true,
-      "expectedGoals": 3.19,
-      "hsh2H": 0.5045,
-      "hshMargin": 0.2347,
+      "expectedGoals": 3,
+      "hsh2H": 0.4328,
+      "hshMargin": 0.1067,
       "htftTip": "2/2",
-      "htftProb": 0.2731,
-      "gg2Prob": 0.2161
+      "htftProb": 0.2605,
+      "gg2Prob": 0.1911
     },
     {
       "date": "2026-12-12",
-      "match": "Bradford City vs AFC Wimbledon",
-      "league": "League One",
+      "match": "Ipswich Town vs Newcastle United",
+      "league": "Premier League",
       "matched": true,
-      "expectedGoals": 2.78,
-      "hsh2H": 0.4451,
-      "hshMargin": 0.1407,
+      "expectedGoals": 2.83,
+      "hsh2H": 0.4975,
+      "hshMargin": 0.2362,
       "htftTip": "1/1",
-      "htftProb": 0.3504,
-      "gg2Prob": 0.1258
+      "htftProb": 0.2257,
+      "gg2Prob": 0.1713
     },
     {
       "date": "2026-12-12",
-      "match": "Doncaster Rovers vs Bromley",
-      "league": "League One",
+      "match": "Liverpool vs Leeds United",
+      "league": "Premier League",
       "matched": true,
-      "expectedGoals": 3.05,
-      "hsh2H": 0.5476,
-      "hshMargin": 0.3187,
+      "expectedGoals": 2.29,
+      "hsh2H": 0.4392,
+      "hshMargin": 0.1584,
       "htftTip": "1/1",
-      "htftProb": 0.242,
-      "gg2Prob": 0.1952
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Huddersfield Town vs Leyton Orient",
-      "league": "League One",
-      "matched": true,
-      "expectedGoals": 2.53,
-      "hsh2H": 0.425,
-      "hshMargin": 0.1156,
-      "htftTip": "1/1",
-      "htftProb": 0.2173,
-      "gg2Prob": 0.1302
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Luton Town vs Wigan Athletic",
-      "league": "League One",
-      "matched": true,
-      "expectedGoals": 2.6,
-      "hsh2H": 0.4997,
-      "hshMargin": 0.2475,
-      "htftTip": "1/1",
-      "htftProb": 0.3336,
-      "gg2Prob": 0.1212
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Mansfield Town vs Wycombe Wanderers",
-      "league": "League One",
-      "matched": true,
-      "expectedGoals": 3.15,
-      "hsh2H": 0.4593,
-      "hshMargin": 0.1514,
-      "htftTip": "1/1",
-      "htftProb": 0.2726,
-      "gg2Prob": 0.2153
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Milton Keynes Dons vs Cambridge United",
-      "league": "League One",
-      "matched": true,
-      "expectedGoals": 3.21,
-      "hsh2H": 0.6127,
-      "hshMargin": 0.4099,
-      "htftTip": "1/1",
-      "htftProb": 0.2842,
-      "gg2Prob": 0.2169
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Notts County vs Plymouth Argyle",
-      "league": "League One",
-      "matched": true,
-      "expectedGoals": 2.67,
-      "hsh2H": 0.444,
-      "hshMargin": 0.1443,
-      "htftTip": "1/1",
-      "htftProb": 0.226,
-      "gg2Prob": 0.1477
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Oxford United vs Blackpool",
-      "league": "League One",
-      "matched": true,
-      "expectedGoals": 2.39,
-      "hsh2H": 0.4911,
-      "hshMargin": 0.2252,
-      "htftTip": "1/1",
-      "htftProb": 0.3045,
-      "gg2Prob": 0.0853
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Peterborough United vs Barnsley",
-      "league": "League One",
-      "matched": true,
-      "expectedGoals": 2.58,
-      "hsh2H": 0.451,
-      "hshMargin": 0.1626,
-      "htftTip": "1/1",
-      "htftProb": 0.2334,
-      "gg2Prob": 0.1327
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Villarreal vs Rayo Vallecano",
-      "league": "La Liga",
-      "matched": true,
-      "expectedGoals": 2.86,
-      "hsh2H": 0.4481,
-      "hshMargin": 0.1425,
-      "htftTip": "1/1",
-      "htftProb": 0.3204,
-      "gg2Prob": 0.1548
+      "htftProb": 0.246,
+      "gg2Prob": 0.0973
     },
     {
       "date": "2026-12-12",
@@ -2443,15 +2431,15 @@
     },
     {
       "date": "2026-12-12",
-      "match": "FC Utrecht vs Fortuna Sittard",
-      "league": "Eredivisie",
+      "match": "Villarreal vs Rayo Vallecano",
+      "league": "La Liga",
       "matched": true,
-      "expectedGoals": 4,
-      "hsh2H": 0.5434,
-      "hshMargin": 0.2817,
-      "htftTip": "2/2",
-      "htftProb": 0.4157,
-      "gg2Prob": 0.325
+      "expectedGoals": 2.86,
+      "hsh2H": 0.4481,
+      "hshMargin": 0.1425,
+      "htftTip": "1/1",
+      "htftProb": 0.3204,
+      "gg2Prob": 0.1548
     },
     {
       "date": "2026-12-12",
@@ -2476,6 +2464,18 @@
       "htftTip": "2/2",
       "htftProb": 0.429,
       "gg2Prob": 0.0273
+    },
+    {
+      "date": "2026-12-12",
+      "match": "FC Utrecht vs Fortuna Sittard",
+      "league": "Eredivisie",
+      "matched": true,
+      "expectedGoals": 4,
+      "hsh2H": 0.5434,
+      "hshMargin": 0.2817,
+      "htftTip": "2/2",
+      "htftProb": 0.4157,
+      "gg2Prob": 0.325
     },
     {
       "date": "2026-12-12",
@@ -2551,30 +2551,6 @@
     },
     {
       "date": "2026-12-12",
-      "match": "Manchester City vs Chelsea",
-      "league": "Premier League",
-      "matched": false,
-      "expectedGoals": null,
-      "hsh2H": null,
-      "hshMargin": null,
-      "htftTip": null,
-      "htftProb": null,
-      "gg2Prob": null
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Málaga vs Barcelona",
-      "league": "La Liga",
-      "matched": true,
-      "expectedGoals": 4.36,
-      "hsh2H": 0.4989,
-      "hshMargin": 0.1903,
-      "htftTip": "2/2",
-      "htftProb": 0.5481,
-      "gg2Prob": 0.263
-    },
-    {
-      "date": "2026-12-12",
       "match": "Borussia Mönchengladbach vs Eintracht Frankfurt",
       "league": "Bundesliga",
       "matched": false,
@@ -2596,6 +2572,30 @@
       "htftTip": "1/1",
       "htftProb": 0.2928,
       "gg2Prob": 0.244
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Málaga vs Barcelona",
+      "league": "La Liga",
+      "matched": true,
+      "expectedGoals": 4.36,
+      "hsh2H": 0.4989,
+      "hshMargin": 0.1903,
+      "htftTip": "2/2",
+      "htftProb": 0.5481,
+      "gg2Prob": 0.263
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Manchester City vs Chelsea",
+      "league": "Premier League",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
     },
     {
       "date": "2026-12-12",
@@ -2656,6 +2656,18 @@
       "htftTip": "1/1",
       "htftProb": 0.3817,
       "gg2Prob": 0.1642
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Como vs Bologna",
+      "league": "Serie A",
+      "matched": true,
+      "expectedGoals": 2.06,
+      "hsh2H": 0.4122,
+      "hshMargin": 0.1122,
+      "htftTip": "1/1",
+      "htftProb": 0.2877,
+      "gg2Prob": 0.0685
     },
     {
       "date": "2026-12-12",
@@ -2731,15 +2743,15 @@
     },
     {
       "date": "2026-12-12",
-      "match": "Como vs Bologna",
-      "league": "Serie A",
+      "match": "Las Palmas vs RC Celta Fortuna",
+      "league": "La Liga 2",
       "matched": true,
-      "expectedGoals": 2.06,
-      "hsh2H": 0.4122,
-      "hshMargin": 0.1122,
+      "expectedGoals": 2.24,
+      "hsh2H": 0.4688,
+      "hshMargin": 0.1896,
       "htftTip": "1/1",
-      "htftProb": 0.2877,
-      "gg2Prob": 0.0685
+      "htftProb": 0.2817,
+      "gg2Prob": 0.0787
     },
     {
       "date": "2026-12-12",
@@ -2767,18 +2779,6 @@
     },
     {
       "date": "2026-12-12",
-      "match": "Las Palmas vs RC Celta Fortuna",
-      "league": "La Liga 2",
-      "matched": true,
-      "expectedGoals": 2.24,
-      "hsh2H": 0.4688,
-      "hshMargin": 0.1896,
-      "htftTip": "1/1",
-      "htftProb": 0.2817,
-      "gg2Prob": 0.0787
-    },
-    {
-      "date": "2026-12-12",
       "match": "Gil Vicente vs Sporting CP",
       "league": "Primeira Liga",
       "matched": false,
@@ -2799,8 +2799,8 @@
     "2026-12-12 FC Cologne vs RB Leipzig",
     "2026-12-12 Wolverhampton Wanderers vs Millwall",
     "2026-12-12 Levadiakos vs Asteras Tripoli",
-    "2026-12-12 Manchester City vs Chelsea",
     "2026-12-12 Borussia Mönchengladbach vs Eintracht Frankfurt",
+    "2026-12-12 Manchester City vs Chelsea",
     "2026-12-12 Gil Vicente vs Sporting CP"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-11",
   "season": "2627",
-  "generatedAt": "2026-12-11T02:14:34.930Z",
+  "generatedAt": "2026-12-11T07:16:12.312Z",
   "source": "football-data+espn",
   "fixturesCount": 16,
   "matchedCount": 14,
@@ -341,19 +341,25 @@
       "score": 0.639
     },
     {
-      "match": "Racing Genk vs OH Leuven",
-      "league": "Belgian Pro League",
+      "match": "AJ Auxerre vs Toulouse",
+      "league": "Ligue 1",
       "time": "20:45",
-      "matched": false,
-      "homeTeam": "genk",
-      "awayTeam": null,
-      "expectedCards": null,
-      "modelProb": null,
-      "over35Season": null,
-      "over35Last10": null,
-      "refereeFactor": null,
+      "matched": true,
+      "homeTeam": "Auxerre",
+      "awayTeam": "Toulouse",
+      "expectedCards": 3.25,
+      "modelProb": 23,
+      "over35Season": {
+        "home": 23,
+        "away": 31
+      },
+      "over35Last10": {
+        "home": 20,
+        "away": 30
+      },
+      "refereeFactor": 1,
       "referee": null,
-      "score": null
+      "score": 0.24
     },
     {
       "match": "Udinese vs Frosinone",
@@ -377,25 +383,19 @@
       "score": 0.182
     },
     {
-      "match": "AJ Auxerre vs Toulouse",
-      "league": "Ligue 1",
+      "match": "Racing Genk vs OH Leuven",
+      "league": "Belgian Pro League",
       "time": "20:45",
-      "matched": true,
-      "homeTeam": "Auxerre",
-      "awayTeam": "Toulouse",
-      "expectedCards": 3.25,
-      "modelProb": 23,
-      "over35Season": {
-        "home": 23,
-        "away": 31
-      },
-      "over35Last10": {
-        "home": 20,
-        "away": 30
-      },
-      "refereeFactor": 1,
+      "matched": false,
+      "homeTeam": "genk",
+      "awayTeam": null,
+      "expectedCards": null,
+      "modelProb": null,
+      "over35Season": null,
+      "over35Last10": null,
+      "refereeFactor": null,
       "referee": null,
-      "score": 0.24
+      "score": null
     },
     {
       "match": "Bolton Wanderers vs Wrexham",
