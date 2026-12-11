@@ -510,16 +510,42 @@ async function fetchFixtures(options) {
   return result.fixtures;
 }
 
-function mergeHshCache(existing, next, targetDates, keepDays, timeZone) {
+function hshFixtureKey(pick) {
+  return [normalizeTeam(pick && pick.home), normalizeTeam(pick && pick.away)].join('|');
+}
+
+function mergeHshPicks(primary, secondary) {
+  const byFixture = new Map();
+  for (const pick of [...(Array.isArray(primary) ? primary : []), ...(Array.isArray(secondary) ? secondary : [])]) {
+    if (!pick || !pick.home || !pick.away || !pick.hsh || pick.hsh.pick !== '2H') continue;
+    const key = hshFixtureKey(pick);
+    const current = byFixture.get(key);
+    // Keep the more decisive estimate when both models cover the same fixture.
+    if (!current || Number(pick.hsh.margin || 0) > Number(current.hsh.margin || 0) ||
+      (Number(pick.hsh.margin || 0) === Number(current.hsh.margin || 0) && Number(pick.hsh.prob || 0) > Number(current.hsh.prob || 0))) {
+      byFixture.set(key, pick);
+    }
+  }
+  return Array.from(byFixture.values()).sort((a, b) =>
+    Number(b.hsh.margin || 0) - Number(a.hsh.margin || 0) || Number(b.hsh.prob || 0) - Number(a.hsh.prob || 0));
+}
+
+function mergeHshCache(existing, next, targetDates, keepDays, timeZone, forebetCache) {
   const dates = Object.assign({}, (existing && existing.dates) || {});
   for (const date of targetDates) {
-    dates[date] = (next && next.dates && next.dates[date]) || [];
+    const footballDataPicks = (next && next.dates && next.dates[date]) || [];
+    const forebetPicks = ((forebetCache && forebetCache.dates && forebetCache.dates[date]) || [])
+      .filter((pick) => pick && pick.hsh && pick.hsh.pick === '2H')
+      .map((pick) => Object.assign({}, pick, { source: 'forebet.com' }));
+    dates[date] = mergeHshPicks(footballDataPicks, forebetPicks);
   }
   const cutoff = dateInTimeZone(new Date(Date.now() - Math.max(0, (keepDays || 3) - 1) * 86400000), timeZone || 'Africa/Lagos');
   for (const date of Object.keys(dates)) {
     if (date < cutoff) delete dates[date];
   }
-  return Object.assign({}, next, { dates, lastFetch: new Date().toISOString() });
+  const merged = Object.assign({}, next, { dates, lastFetch: new Date().toISOString() });
+  merged.meta = Object.assign({}, merged.meta, { source: 'football-data.co.uk+forebet.com', sources: ['football-data.co.uk', 'forebet.com'] });
+  return merged;
 }
 
 async function runHalfMarketsPipeline(options = {}) {
@@ -635,6 +661,7 @@ module.exports = {
   halfRaceProbs,
   buildHtftMatrix,
   mergeHshCache,
+  mergeHshPicks,
   fetchFixtures,
   normalizeTeam,
   seasonCode,

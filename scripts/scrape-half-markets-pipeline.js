@@ -69,7 +69,9 @@ function parseArgs(argv) {
     const hshFile = path.join(process.cwd(), 'highest-scoring-half-cache.json');
     let existing = null;
     try { existing = JSON.parse(fs.readFileSync(hshFile, 'utf8')); } catch (e) {}
-    const merged = mergeHshCache(existing, result.hshCache, opts.targetDates, 3, opts.timeZone || 'Africa/Lagos');
+    let forebetCache = null;
+    try { forebetCache = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'forebet-vip-cache.json'), 'utf8')); } catch (e) {}
+    const merged = mergeHshCache(existing, result.hshCache, opts.targetDates, 3, opts.timeZone || 'Africa/Lagos', forebetCache);
     if (opts.write !== false) {
       fs.writeFileSync(hshFile, JSON.stringify(merged, null, 2));
       fs.mkdirSync(path.dirname(opts.diagnosticsFile || path.join(process.cwd(), 'data', 'half-markets-pipeline.json')), { recursive: true });

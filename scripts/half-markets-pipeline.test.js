@@ -5,7 +5,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const test = require('node:test');
-const { runHalfMarketsPipeline, normalizeTeam } = require('../src/services/halfMarketsPipeline');
+const { runHalfMarketsPipeline, normalizeTeam, mergeHshCache } = require('../src/services/halfMarketsPipeline');
 
 function fixtureFile() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'half-markets-'));
@@ -28,6 +28,26 @@ test('normalizes football-data team names for matching', () => {
   assert.equal(normalizeTeam('1. FC Nürnberg'), '1 nurnberg');
   assert.equal(normalizeTeam('Nurnberg'), 'nurnberg');
   assert.equal(normalizeTeam('AS Nancy Lorraine'), 'nancy lorraine');
+});
+
+test('merges Forebet and Football-Data HSH picks and deduplicates overlapping fixtures', () => {
+  const date = '2026-12-11';
+  const pick = (home, away, margin, source) => ({
+    home,
+    away,
+    source,
+    hsh: { pick: '2H', prob: 0.7, margin }
+  });
+  const merged = mergeHshCache(null, {
+    dates: { [date]: [pick('Arsenal', 'Tottenham', 0.12, 'football-data.co.uk'), pick('Chelsea', 'Everton', 0.1, 'football-data.co.uk')] },
+    meta: { source: 'football-data.co.uk' }
+  }, [date], 30, 'Africa/Lagos', {
+    dates: { [date]: [pick('Arsenal FC', 'Tottenham', 0.2, 'forebet.com'), pick('Real Madrid', 'Barcelona', 0.15, 'forebet.com')] }
+  });
+
+  assert.equal(merged.dates[date].length, 3);
+  assert.equal(merged.dates[date].find((p) => normalizeTeam(p.home) === 'arsenal').source, 'forebet.com');
+  assert.deepEqual(merged.meta.sources, ['football-data.co.uk', 'forebet.com']);
 });
 
 test('builds HSH, HT/FT and GG2+ outputs from football-data CSVs', async () => {

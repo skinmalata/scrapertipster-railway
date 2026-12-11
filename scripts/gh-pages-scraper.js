@@ -657,7 +657,9 @@ async function main() {
     const hshFile = path.join(process.cwd(), 'highest-scoring-half-cache.json');
     let existingHsh = null;
     try { existingHsh = JSON.parse(fs.readFileSync(hshFile, 'utf8')); } catch (e) {}
-    const mergedHsh = halfMarkets.mergeHshCache(existingHsh, halfResult.hshCache, halfDates, 3);
+    let forebetHsh = null;
+    try { forebetHsh = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'forebet-vip-cache.json'), 'utf8')); } catch (e) {}
+    const mergedHsh = halfMarkets.mergeHshCache(existingHsh, halfResult.hshCache, halfDates, 3, 'Africa/Lagos', forebetHsh);
     fs.writeFileSync(hshFile, JSON.stringify(mergedHsh, null, 2));
     const pipelineDir = path.join(process.cwd(), 'data');
     fs.mkdirSync(pipelineDir, { recursive: true });
