@@ -69,12 +69,7 @@ $ErrorActionPreference = 'Continue'
 # files) for the duration of the rebase and restores them afterwards. Without
 # it a single dirty file aborts the rebase and the day's VIP picks never reach
 # the site - exactly what happened on 2026-09-26.
-# The free Highest-scoring-half market is written to the same commit by
-# scripts/scrape-forebet-vip.js, but only the VIP cache was staged here. The
-# HSH file is tracked, so its HEAD copy silently froze on whatever CI last
-# committed while the VIP cache advanced daily -- which is why it was stuck on
-# 2026-09-27. Stage it explicitly.
-git add forebet-vip-cache.json highest-scoring-half-cache.json 2>$null
+git add forebet-vip-cache.json 2>$null
 if ($LASTEXITCODE -ne 0) { Write-Output "git add failed (exit $LASTEXITCODE)"; exit 1 }
 
 $cachedChanges = git diff --cached --name-only 2>$null

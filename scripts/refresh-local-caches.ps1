@@ -15,7 +15,6 @@
 #   1) scrape-h2h-unbeaten.js    -> h2h-unbeaten-cache.json      (3-day horizon)
 #   2) scrape-btts-no.js         -> btts-no-cache.json           (3-day horizon)
 #   3) scrape-forebet-vip.js     -> forebet-vip-cache.json
-#                                   highest-scoring-half-cache.json
 #   4) scrape-player-shots.js    -> data/player-shots/fotmob.json
 #                                   public/data/player-shots.json
 # A failure in one does not abort the others; whatever refreshed still gets
@@ -36,7 +35,6 @@ $cacheFiles = @(
   'h2h-unbeaten-cache.json',
   'btts-no-cache.json',
   'forebet-vip-cache.json',
-  'highest-scoring-half-cache.json',
   'data/player-shots/fotmob.json',
   # Tracked despite the public/data/ ignore rule (force-added); without it in
   # this list the daily job never stages the static mirror the site reads.
@@ -103,7 +101,7 @@ Write-Output "=== scrape-btts-no ($($dates -join ', ')) ==="
 & $node 'scripts/scrape-btts-no.js' $dates
 if ($LASTEXITCODE -ne 0) { Write-Warning "btts-no scraper failed (exit $LASTEXITCODE)"; $failed += 'btts-no' }
 
-# 3) Forebet VIP (1X2) + free highest-scoring-half. Uses the Lagos 2-day horizon.
+# 3) Forebet VIP (1X2). Uses the Lagos 2-day horizon.
 Write-Output '=== scrape-forebet-vip ==='
 & $node 'scripts/scrape-forebet-vip.js' $dates
 if ($LASTEXITCODE -ne 0) { Write-Warning "forebet-vip scraper failed (exit $LASTEXITCODE)"; $failed += 'forebet-vip' }
@@ -145,7 +143,7 @@ if (-not $cachedChanges) {
   Write-Output 'No cache changes; nothing to push.'
 } else {
   $date = Get-Date -Format 'yyyy-MM-dd'
-  git commit -m "chore: refresh local caches (h2h/btts-no/vip/hsh/player-shots) $date" 2>$null
+  git commit -m "chore: refresh local caches (h2h/btts-no/vip/player-shots) $date" 2>$null
   if ($LASTEXITCODE -ne 0) { Write-Output "git commit failed (exit $LASTEXITCODE)"; Stop-Transcript | Out-Null; exit 1 }
   git -c rebase.autostash=true pull --rebase origin main 2>$null
   if ($LASTEXITCODE -ne 0) { Write-Output 'git pull --rebase failed'; Stop-Transcript | Out-Null; exit 1 }

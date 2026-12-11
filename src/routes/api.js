@@ -1000,7 +1000,7 @@ router.get('/vip', optionalAuth, async function (req, res) {
 // GET /api/highest-scoring-half — gated market. Free users get a teaser of
 // FREE_VISIBLE picks per date (plus the per-date totals used to render locked
 // placeholder cards); Pro/VIP get the full cache. Picks live in the committed
-// highest-scoring-half-cache.json produced by the same daily Forebet scrape.
+// highest-scoring-half-cache.json produced by the football-data model.
 const pathHshCache = path.join(__dirname, '../../highest-scoring-half-cache.json');
 
 router.get('/highest-scoring-half', optionalAuth, async function (req, res) {

@@ -3,6 +3,7 @@ const { scrapeUnbeatenStreaks } = require('./scrape-h2h-unbeaten');
 const { scrapeBttsNo } = require('./scrape-btts-no');
 const { generateAllPages } = require('./generate-category-pages');
 const buildAnalysis = require('./build-analysis');
+const halfMarkets = require('../src/services/halfMarketsPipeline');
 const { applyLimits, FREE_VISIBLE } = require('../src/utils/limits');
 const { lagosDate } = require('../src/utils/dates');
 const fs = require('fs');
@@ -647,6 +648,23 @@ async function main() {
     fs.mkdirSync(dataDir, { recursive: true });
   }
 
+  const halfDates = [lagosDate(-1), lagosDate(0), lagosDate(1)];
+  let halfResult = null;
+  try {
+    halfResult = await halfMarkets.runHalfMarketsPipeline({ targetDates: halfDates, write: false });
+    const hshFile = path.join(process.cwd(), 'highest-scoring-half-cache.json');
+    let existingHsh = null;
+    try { existingHsh = JSON.parse(fs.readFileSync(hshFile, 'utf8')); } catch (e) {}
+    const mergedHsh = halfMarkets.mergeHshCache(existingHsh, halfResult.hshCache, halfDates, 3);
+    fs.writeFileSync(hshFile, JSON.stringify(mergedHsh, null, 2));
+    const pipelineDir = path.join(process.cwd(), 'data');
+    fs.mkdirSync(pipelineDir, { recursive: true });
+    fs.writeFileSync(path.join(pipelineDir, 'half-markets-pipeline.json'), JSON.stringify(halfResult, null, 2));
+    console.log(`[half-markets] generated ${Object.values(halfResult.hshCache.dates).reduce((n, a) => n + a.length, 0)} HSH, ${halfResult.htftMatches.length} HT/FT, ${halfResult.gg2PlusMatches.length} GG2+ picks`);
+  } catch (err) {
+    console.error('[half-markets] generation failed:', err.message);
+  }
+
   const cacheFile = path.join(process.cwd(), 'predictions-cache.json');
   let committedCache = null;
   try {
@@ -661,6 +679,15 @@ async function main() {
   try {
     const data = await scraper.fetchAndCachePredictions();
     console.log(`Got ${data.totalMatches} matches`);
+
+    if (halfResult) {
+      data.htftMatches = halfResult.htftMatches;
+      data.gg2PlusMatches = halfResult.gg2PlusMatches;
+      data.totalHtft = halfResult.htftMatches.length;
+      data.totalGg2 = halfResult.gg2PlusMatches.length;
+      fs.writeFileSync(cacheFile, JSON.stringify(data));
+      console.log(`[half-markets] replaced HT/FT (${data.totalHtft}) and GG2+ (${data.totalGg2}) with football-data model`);
+    }
 
     // Persist the recovered snapshot here, where the caller owns the file.
     // The previous side-effecting write inside recoverMissedFixtures could blank
@@ -744,9 +771,9 @@ async function main() {
     }
   }
 
-  // Highest scoring half (gated market): mirror the committed VIP scrape cache
-  // into the static data dir as a limited preview so the tab works on GitHub
-  // Pages without a live API.
+  // Highest scoring half (gated market): mirror the committed football-data
+  // cache into the static data dir as a limited preview so the tab works on
+  // GitHub Pages without a live API.
   const hshFile = path.join(process.cwd(), 'highest-scoring-half-cache.json');
   if (fs.existsSync(hshFile)) {
     limitHshForFree(hshFile, dataDir);
