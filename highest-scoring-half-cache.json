@@ -178,47 +178,6 @@
         }
       },
       {
-        "matchId": 309611480,
-        "home": "AS Nancy Lorraine",
-        "away": "Clermont Foot",
-        "league": "Ligue 2",
-        "leagueName": "Ligue 2",
-        "country": "",
-        "time": "20:00",
-        "probs": {
-          "home": 52,
-          "draw": 25,
-          "away": 23
-        },
-        "avgGoals": 2.55,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.5862,
-          "margin": 0.3501,
-          "firstHalfShare": 0.3245,
-          "firstHalfExp": 0.83,
-          "secondHalfExp": 1.72,
-          "p1": 0.1777,
-          "p2": 0.5862,
-          "tie": 0.2361,
-          "fitErr": 0,
-          "totalExp": 2.55,
-          "referenceFirstHalfProb": 0.178,
-          "referenceDrawProb": 0.236,
-          "referenceSecondHalfProb": 0.586,
-          "reason": "Expected 2.5 goals, split 0.8 in the 1st half vs 1.7 in the 2nd. The 2nd half wins the half race 59% of the time, 35% clear of the other half."
-        },
-        "modelScore": 0.5862,
-        "source": "football-data.co.uk",
-        "meta": {
-          "minProb": 0.55,
-          "maxPicks": 10,
-          "marginMin": 0.05,
-          "minGoals": 2.2
-        }
-      },
-      {
         "matchId": 930160220,
         "home": "Stade Laval",
         "away": "Dunkerque",
@@ -258,42 +217,40 @@
           "marginMin": 0.05,
           "minGoals": 2.2
         }
-      }
-    ],
-    "2026-12-12": [
+      },
       {
-        "matchId": 1871623177,
-        "home": "Milton Keynes Dons",
-        "away": "Cambridge United",
-        "league": "League One",
-        "leagueName": "League One",
+        "matchId": 309611480,
+        "home": "AS Nancy Lorraine",
+        "away": "Clermont Foot",
+        "league": "Ligue 2",
+        "leagueName": "Ligue 2",
         "country": "",
-        "time": "16:00",
+        "time": "20:00",
         "probs": {
-          "home": 49,
-          "draw": 23,
-          "away": 28
+          "home": 52,
+          "draw": 25,
+          "away": 23
         },
-        "avgGoals": 3.21,
+        "avgGoals": 2.55,
         "hsh": {
           "pick": "2H",
           "label": "2nd Half",
-          "prob": 0.6127,
-          "margin": 0.4099,
-          "firstHalfShare": 0.3372,
-          "firstHalfExp": 1.08,
-          "secondHalfExp": 2.13,
-          "p1": 0.1846,
-          "p2": 0.6127,
-          "tie": 0.2027,
+          "prob": 0.5862,
+          "margin": 0.3501,
+          "firstHalfShare": 0.3245,
+          "firstHalfExp": 0.83,
+          "secondHalfExp": 1.72,
+          "p1": 0.1777,
+          "p2": 0.5862,
+          "tie": 0.2361,
           "fitErr": 0,
-          "totalExp": 3.21,
-          "referenceFirstHalfProb": 0.185,
-          "referenceDrawProb": 0.203,
-          "referenceSecondHalfProb": 0.613,
-          "reason": "Expected 3.2 goals, split 1.1 in the 1st half vs 2.1 in the 2nd. The 2nd half wins the half race 61% of the time, 41% clear of the other half."
+          "totalExp": 2.55,
+          "referenceFirstHalfProb": 0.178,
+          "referenceDrawProb": 0.236,
+          "referenceSecondHalfProb": 0.586,
+          "reason": "Expected 2.5 goals, split 0.8 in the 1st half vs 1.7 in the 2nd. The 2nd half wins the half race 59% of the time, 35% clear of the other half."
         },
-        "modelScore": 0.6127,
+        "modelScore": 0.5862,
         "source": "football-data.co.uk",
         "meta": {
           "minProb": 0.55,
@@ -301,7 +258,9 @@
           "marginMin": 0.05,
           "minGoals": 2.2
         }
-      },
+      }
+    ],
+    "2026-12-12": [
       {
         "matchId": 247212751,
         "home": "Heerenveen",
@@ -335,6 +294,47 @@
           "reason": "Expected 3.6 goals, split 1.2 in the 1st half vs 2.3 in the 2nd. The 2nd half wins the half race 61% of the time, 42% clear of the other half."
         },
         "modelScore": 0.6116,
+        "source": "football-data.co.uk",
+        "meta": {
+          "minProb": 0.55,
+          "maxPicks": 10,
+          "marginMin": 0.05,
+          "minGoals": 2.2
+        }
+      },
+      {
+        "matchId": 1871623177,
+        "home": "Milton Keynes Dons",
+        "away": "Cambridge United",
+        "league": "League One",
+        "leagueName": "League One",
+        "country": "",
+        "time": "16:00",
+        "probs": {
+          "home": 49,
+          "draw": 23,
+          "away": 28
+        },
+        "avgGoals": 3.21,
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.6127,
+          "margin": 0.4099,
+          "firstHalfShare": 0.3372,
+          "firstHalfExp": 1.08,
+          "secondHalfExp": 2.13,
+          "p1": 0.1846,
+          "p2": 0.6127,
+          "tie": 0.2027,
+          "fitErr": 0,
+          "totalExp": 3.21,
+          "referenceFirstHalfProb": 0.185,
+          "referenceDrawProb": 0.203,
+          "referenceSecondHalfProb": 0.613,
+          "reason": "Expected 3.2 goals, split 1.1 in the 1st half vs 2.1 in the 2nd. The 2nd half wins the half race 61% of the time, 41% clear of the other half."
+        },
+        "modelScore": 0.6127,
         "source": "football-data.co.uk",
         "meta": {
           "minProb": 0.55,
@@ -509,9 +509,9 @@
       }
     ]
   },
-  "lastFetch": "2026-12-11T11:07:12.143Z",
+  "lastFetch": "2026-12-11T17:42:05.716Z",
   "meta": {
-    "source": "football-data.co.uk",
+    "source": "football-data.co.uk+forebet.com",
     "minProb": 0.55,
     "maxPicks": 10,
     "marginMin": 0.05,
@@ -519,6 +519,10 @@
     "sharePrior": 0.44,
     "shareReg": 0,
     "free": true,
-    "secondHalfOnly": true
+    "secondHalfOnly": true,
+    "sources": [
+      "football-data.co.uk",
+      "forebet.com"
+    ]
   }
 }

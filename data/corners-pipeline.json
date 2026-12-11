@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-11",
   "season": "2627",
-  "generatedAt": "2026-12-11T11:07:52.790Z",
+  "generatedAt": "2026-12-11T17:42:41.843Z",
   "source": "football-data+espn",
   "fixturesCount": 16,
   "matchedCount": 14,
@@ -473,6 +473,25 @@
       "score": 0.637
     },
     {
+      "match": "AJ Auxerre vs Toulouse",
+      "league": "Ligue 1",
+      "time": "20:45",
+      "matched": true,
+      "homeTeam": "Auxerre",
+      "awayTeam": "Toulouse",
+      "expectedCorners": 9.67,
+      "modelProb": 63,
+      "over85Season": {
+        "home": 69,
+        "away": 46
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 40
+      },
+      "score": 0.544
+    },
+    {
       "match": "Udinese vs Frosinone",
       "league": "Serie A",
       "time": "20:45",
@@ -503,25 +522,6 @@
       "over85Season": null,
       "over85Last10": null,
       "score": null
-    },
-    {
-      "match": "AJ Auxerre vs Toulouse",
-      "league": "Ligue 1",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Auxerre",
-      "awayTeam": "Toulouse",
-      "expectedCorners": 9.67,
-      "modelProb": 63,
-      "over85Season": {
-        "home": 69,
-        "away": 46
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 40
-      },
-      "score": 0.544
     },
     {
       "match": "Bolton Wanderers vs Wrexham",
