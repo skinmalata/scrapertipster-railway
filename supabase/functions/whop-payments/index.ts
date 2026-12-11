@@ -174,25 +174,18 @@ async function signup(req: Request) {
   const body = await req.json();
   const email = String(body.email || '').trim().toLowerCase();
   const fullName = String(body.fullName || '').trim();
-  const password = String(body.password || '');
   const planType = String(body.planType || '');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'Invalid email format' }, 400);
   if (!fullName) return json({ error: 'Full name is required' }, 400);
-  if (password.length < 8) return json({ error: 'Password must be at least 8 characters' }, 400);
   if (!PLANS[planType]) return json({ error: 'Invalid plan' }, 400);
   if (isDisposableEmail(email)) return json({ error: 'Temporary email addresses are not allowed' }, 400);
   const { data: existing, error: lookupError } = await db.from('profiles').select('id').eq('email', email).maybeSingle();
   if (lookupError) throw lookupError;
   if (existing) return json({ error: 'An account with this email already exists. Please sign in instead.', code: 'EMAIL_EXISTS' }, 409);
-  const { data: created, error: createError } = await db.auth.admin.createUser({
-    email, password, email_confirm: true, user_metadata: { full_name: fullName },
-  });
-  if (createError) return json({ error: /already/i.test(createError.message) ? 'An account with this email already exists. Please sign in instead.' : 'Failed to create account. Please try again.', code: 'EMAIL_EXISTS' }, /already/i.test(createError.message) ? 409 : 500);
   const regToken = crypto.randomUUID().replaceAll('-', '') + crypto.randomUUID().replaceAll('-', '');
   const { error: insertError } = await db.from('pending_registrations').insert({ reg_token: regToken, email, full_name: fullName, plan_type: planType, status: 'pending' });
   if (insertError) {
-    // Keep the free account: its password was set by the buyer, and it can be used to sign in and retry from Pricing.
-    console.error('[whop-payments] pending registration insert failed', insertError.message, created.user?.id);
+    console.error('[whop-payments] pending registration insert failed', insertError.message);
     throw insertError;
   }
   return json(await whopCheckout({ userId: null, email, fullName, planType, regToken }));
@@ -250,11 +243,33 @@ async function sendBuyerEmail(email: string) {
     body: JSON.stringify({
       from: Deno.env.get('WELCOME_EMAIL_FROM') || Deno.env.get('ADMIN_NOTIFICATION_FROM') || 'WinFulltime <payments@winfulltime.com>',
       to: [email], subject: 'Your WinFulltime Pro account is ready',
-      text: `Your Pro access is active. Sign in with the email and password you chose at checkout. You can also sign in securely here: ${link}`,
-      html: `<p>Your WinFulltime Pro access is active. Sign in with the email and password you chose at checkout.</p><p><a href="${link}">Open your account securely</a></p>`,
+      text: `Your Pro access is active. Sign in securely here, then set your password in your account settings: ${link}`,
+      html: `<p>Your WinFulltime Pro access is active. Use the secure sign-in link below, then set your password in your account settings.</p><p><a href="${link}">Open your account securely</a></p>`,
     }),
   });
   if (!response.ok) console.error('[whop-payments] welcome email failed', response.status, (await response.text()).slice(0, 200));
+}
+
+async function sendAdminSubscriberEmail(details: { email: string; planType: string; amount: number; providerId: string; expiresAt: string }) {
+  const to = Deno.env.get('ADMIN_NOTIFICATION_EMAIL');
+  const resendKey = Deno.env.get('RESEND_API_KEY');
+  if (!to) {
+    console.warn('[whop-payments] ADMIN_NOTIFICATION_EMAIL is not configured; subscriber notification skipped');
+    return;
+  }
+  if (!resendKey) {
+    console.warn('[whop-payments] RESEND_API_KEY is not configured; subscriber notification skipped');
+    return;
+  }
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST', headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: Deno.env.get('ADMIN_NOTIFICATION_FROM') || 'WinFulltime Payments <payments@winfulltime.com>',
+      to: [to], subject: `New WinFulltime subscriber: ${details.planType}`,
+      text: `New paid subscriber\n\nEmail: ${details.email}\nPlan: ${details.planType}\nAmount: ${details.amount} USD\nPayment: ${details.providerId}\nAccess expires: ${details.expiresAt}`,
+    }),
+  });
+  if (!response.ok) console.error('[whop-payments] subscriber notification failed', response.status, (await response.text()).slice(0, 200));
 }
 
 async function grantPayment(data: Record<string, any>, event: Record<string, any>, eventName: string) {
@@ -310,6 +325,13 @@ async function grantPayment(data: Record<string, any>, event: Record<string, any
   }
   if (!userId) return { handled: false, skipped: true, reason: 'Missing user id or registration token' };
   const plan = PLANS[planType];
+  const notificationPaymentId = linkedPaymentId || membershipId;
+  let notifyAdmin = false;
+  if (notificationPaymentId) {
+    const priorPayment = await db.from('payments').select('provider_payment_id').eq('payment_method', 'whop').eq('provider_payment_id', notificationPaymentId).maybeSingle();
+    if (priorPayment.error) throw priorPayment.error;
+    notifyAdmin = !priorPayment.data;
+  }
   let periodEnd = expiry(planType, data.membership || data);
   const current = await db.from('subscriptions').select('expires_at').eq('user_id', userId).eq('payment_status', 'active').gt('expires_at', new Date().toISOString()).order('expires_at', { ascending: false }).limit(1);
   if (current.error) throw current.error;
@@ -334,6 +356,13 @@ async function grantPayment(data: Record<string, any>, event: Record<string, any
   const active = await db.from('subscriptions').select('expires_at').eq('user_id', userId).eq('payment_status', 'active').gt('expires_at', new Date().toISOString()).order('expires_at', { ascending: false }).limit(1);
   if (active.error) throw active.error;
   await setVip(userId, active.data?.length ? new Date(active.data[0].expires_at) : periodEnd);
+  if (notifyAdmin && email) {
+    const adminEmailTask = sendAdminSubscriberEmail({ email, planType, amount: amount || plan.price, providerId: notificationPaymentId, expiresAt: periodEnd.toISOString() })
+      .catch((error) => console.error('[whop-payments] subscriber notification error', error.message));
+    const runtime = (globalThis as any).EdgeRuntime;
+    if (runtime?.waitUntil) runtime.waitUntil(adminEmailTask);
+    else await adminEmailTask;
+  }
   if (reg) {
     const { error } = await db.from('pending_registrations').update({ status: 'completed', completed_at: new Date().toISOString() }).eq('reg_token', reg.reg_token);
     if (error) console.error('[whop-payments] registration status update failed', error.message);

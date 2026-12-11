@@ -1346,9 +1346,8 @@ router.get('/golden-tips/history', function(req, res) {
 // ===== PRO MEMBERSHIP ROUTES =====
 
 // POST /api/register-checkout — paywall-first signup checkout (Whop).
-// No account exists yet: a pending registration is stored with a token, and the
-// token rides in the Whop checkout metadata. The webhook creates the account
-// after payment succeeds, so users cannot register without paying.
+// No account exists yet: only a pending registration is stored with a token.
+// The webhook creates the account after Whop confirms payment.
 router.post('/register-checkout', async function (req, res) {
   try {
     var email = String(req.body.email || '').trim().toLowerCase();
@@ -1378,22 +1377,6 @@ router.post('/register-checkout', async function (req, res) {
     var existing = await supabase.from('profiles').select('id').eq('email', email).maybeSingle();
     if (existing.data) {
       return res.status(409).json({ error: 'An account with this email already exists. Please sign in instead.', code: 'EMAIL_EXISTS' });
-    }
-
-    // Create the Supabase identity now using the password supplied over HTTPS.
-    // The password is never written to pending_registrations or payment metadata.
-    var account = await supabase.auth.admin.createUser({
-      email: email,
-      password: password,
-      email_confirm: true,
-      user_metadata: { full_name: fullName }
-    });
-    if (account.error) {
-      if (/already/i.test(account.error.message || '')) {
-        return res.status(409).json({ error: 'An account with this email already exists. Please sign in instead.', code: 'EMAIL_EXISTS' });
-      }
-      console.error('[register-checkout] Account creation failed:', account.error.message);
-      return res.status(500).json({ error: 'Failed to create account. Please try again.' });
     }
 
     var regToken = crypto.randomBytes(24).toString('hex');
