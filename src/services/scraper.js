@@ -2011,6 +2011,24 @@ function loadCornersCache() {
   return null;
 }
 
+function loadCorners1x2Cache() {
+  const corners1x2CacheFile = path.join(process.cwd(), 'corners-1x2-cache.json');
+  try {
+    if (fs.existsSync(corners1x2CacheFile)) {
+      const cached = JSON.parse(fs.readFileSync(corners1x2CacheFile, 'utf8'));
+      const today = new Date().toISOString().split('T')[0];
+      if (cached.date === today) {
+        return cached;
+      }
+      if (cached.matches && cached.matches.length > 0) {
+        console.log('[Corners1X2] Using yesterday\'s cache (date:', cached.date, ')');
+        return cached;
+      }
+    }
+  } catch (e) {}
+  return null;
+}
+
 function loadCardsCache() {
   const cardsCacheFile = path.join(process.cwd(), 'cards-cache.json');
   try {
@@ -2308,6 +2326,7 @@ async function scrapeBothHalves() {
 module.exports = {
   scrapeCorners,
   loadCornersCache,
+  loadCorners1x2Cache,
   scrapeCards,
   loadCardsCache,
   scrapeBothHalves,

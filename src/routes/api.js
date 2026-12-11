@@ -304,8 +304,10 @@ function didLegWin(leg, score) {
 function vipPredictionData() {
   const data = getScraperService().loadCachedPredictions() || {};
   const corners = getScraperService().loadCornersCache();
+  const corners1x2 = getScraperService().loadCorners1x2Cache();
   const cards = getScraperService().loadCardsCache();
   if (corners && Array.isArray(corners.matches)) data.cornersMatches = corners.matches;
+  if (corners1x2 && Array.isArray(corners1x2.matches)) data.corners1x2Matches = corners1x2.matches;
   if (cards && Array.isArray(cards.matches)) data.cardsMatches = cards.matches;
   return data;
 }
@@ -357,6 +359,7 @@ function emptyPredictionData(error) {
     teamToScore2PlusMatches: [],
     cardsMatches: [],
     cornersMatches: [],
+    corners1x2Matches: [],
     totalMatches: 0,
     totalOver15: 0,
     totalOver25: 0,
@@ -601,6 +604,13 @@ router.get('/predictions', optionalAuth, async (req, res) => {
     } else {
       data.cornersMatches = data.cornersMatches || [];
     }
+
+    const corners1x2Data = getScraperService().loadCorners1x2Cache();
+    if (corners1x2Data && corners1x2Data.matches && corners1x2Data.matches.length) {
+      data.corners1x2Matches = corners1x2Data.matches;
+    } else {
+      data.corners1x2Matches = data.corners1x2Matches || [];
+    }
     
     // Load cards data
     const cardsData = getScraperService().loadCardsCache();
@@ -657,6 +667,7 @@ router.get('/predictions', optionalAuth, async (req, res) => {
       perfectRecordMatches: [],
       teamToScoreMatches: [],
       teamToScore2PlusMatches: [],
+      corners1x2Matches: [],
       message: 'Predictions currently unavailable. Please try again later.'
     };
     res.json(fallbackData);

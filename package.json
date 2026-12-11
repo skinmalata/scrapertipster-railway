@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node --expose-gc --max-old-space-size=384 server.js",
     "dev": "node --expose-gc --max-old-space-size=384 server.js",
-    "test": "node --test scripts/sportybuilder-chat.test.js scripts/runtime-mode.test.js scripts/nowpayments.test.js scripts/whop.test.js scripts/cards-pipeline.test.js scripts/half-markets-pipeline.test.js",
+    "test": "node --test scripts/sportybuilder-chat.test.js scripts/runtime-mode.test.js scripts/nowpayments.test.js scripts/whop.test.js scripts/cards-pipeline.test.js scripts/corners-1x2-pipeline.test.js scripts/half-markets-pipeline.test.js",
     "build:css": "tailwindcss -i ./src/styles.css -o ./public/styles.css --minify",
     "watch:css": "tailwindcss -i ./src/styles.css -o ./public/styles.css --watch",
     "generate-pins": "node scripts/generate-daily-pins.js",
@@ -15,6 +15,7 @@
     "generate:blog-index": "node scripts/generate-blog-index.js",
     "update:sitemap": "node scripts/update-sitemap.js",
     "scrape:corners": "node scripts/scrape-corners-pipeline.js",
+    "scrape:corners-1x2": "node scripts/scrape-corners-1x2-pipeline.js",
     "scrape:cards": "node scripts/scrape-cards-pipeline.js",
     "scrape:half-markets": "node scripts/scrape-half-markets-pipeline.js"
   },

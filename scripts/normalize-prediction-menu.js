@@ -29,6 +29,7 @@ const CANONICAL = [
   ['/predictions/btts', 'tab-btts', 'BTTS YES'],
   ['/predictions/btts-no', 'tab-bttsno', 'BTTS NO'],
   ['/predictions/corners', 'tab-corners', 'Corners'],
+  ['/predictions/corners-1x2', 'tab-corners-1x2', 'Corners 1X2'],
   ['/predictions/cards', 'tab-cards', 'Cards'],
   ['/author-picks.html', 'tab-author-picks', 'H2H Picks']
 ];

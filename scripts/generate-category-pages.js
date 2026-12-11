@@ -91,6 +91,14 @@ const FAQ_SCHEMA = {
     { q: 'Can I use corner picks in accumulators?', a: 'Yes. Corner picks with high hit rates make solid accumulator legs. Combine corners with 1X2, Over 2.5, or BTTS picks using our AI SportyBet Code Builder for diversified accumulator tickets.' },
     { q: 'When are corner predictions updated?', a: 'Corner predictions update daily alongside all other markets. The primary refresh runs at 1:00 AM WAT with a secondary update at 6:00 AM WAT to capture fixtures that appear closer to matchday.' }
   ],
+  'corners-1x2': [
+    { q: 'What does Corners 1X2 mean?', a: 'Corners 1X2 predicts which team will win the corner-kick count. 1 means the home team finishes with more corners, X means both teams finish level on corners, and 2 means the away team wins the corner count.' },
+    { q: 'How is a Corners 1X2 prediction calculated?', a: 'We build home and away corner profiles from football-data.co.uk results, project each team\'s corner total for the fixture, and convert those projections into home, draw, and away probabilities. Historical venue-specific corner results are blended with the statistical model.' },
+    { q: 'Does Corners 1X2 use total corners or match result?', a: 'It uses only the corner count. A team can lose the match but win the corner count, and the Corners 1X2 pick would still win. Goals do not affect the settlement of this market.' },
+    { q: 'Can a Corners 1X2 pick be a draw?', a: 'Yes. If both teams finish with the same number of corners, the X selection wins. Corner draws are less common than home or away corner wins, but the model prices them in every fixture.' },
+    { q: 'Which leagues are covered by Corners 1X2?', a: 'The pipeline covers the domestic leagues supplied by football-data.co.uk, including the Premier League, Championship, Bundesliga, Serie A, La Liga, Ligue 1, Eredivisie, Primeira Liga, Super Lig, and Scottish Premiership, plus European cup fixtures involving those clubs.' },
+    { q: 'When are Corners 1X2 predictions updated?', a: 'The market refreshes daily alongside the other football-data pipelines. Fixtures come from ESPN, and the model uses the latest available season results to project each team\'s corner count.' }
+  ],
   'cards': [
     { q: 'What do cards predictions cover?', a: 'Our cards predictions identify matches likely to produce a high number of yellow cards. We analyze team discipline records, historical booking trends, and referee tendencies to highlight fixtures with the strongest card-count patterns.' },
 { q: 'How are cards predictions calculated?', a: 'Each prediction is based on recent booking data. We track how often a team or match has gone over 4.5 cards and only show fixtures where the historical pattern is consistent.' },
@@ -150,9 +158,10 @@ function generateNoscriptFallback(slug, catConfig) {
       const todays = todaysMatches.slice(0, 25);
       if (todays.length > 0) {
         rows = todays.map((m) => {
-          const label = catConfig.dataKey === 'perfectRecordMatches'
+          let label = catConfig.dataKey === 'perfectRecordMatches'
             ? perfectRecordLabel(m)
             : (m.tip || (m.streaks && m.streaks.length ? m.streaks[0].count + ' unbeaten' : ''));
+          if (catConfig.dataKey === 'corners1x2Matches' && m.pickTeam) label = `${m.tip} - ${m.pickTeam}`;
           return `<tr><td>${escapeHtml(m.league || '')}</td><td>${escapeHtml(m.match || '')}</td><td>${escapeHtml(m.time || '')}</td><td>${escapeHtml(String(label || ''))}</td>${catConfig.dataKey === 'bttsNoMatches' || !m.probability ? '' : `<td>${escapeHtml(String(m.probability || ''))}%</td>`}</tr>`;
         }).join('');
       }
@@ -292,6 +301,16 @@ const CATEGORIES = {
     keywords: 'corner predictions, corner kick betting, over 8.5 corners tips, over 9.5 corners, football corner tips',
     heading: 'Corner Predictions',
     label: 'Corners',
+    linkAnalysis: true
+  },
+  'corners-1x2': {
+    dataKey: 'corners1x2Matches',
+    gated: true,
+    title: 'Corners 1X2 Predictions Today',
+    description: 'Corners 1X2 predictions for today. Projected home, draw, and away corner-count winners based on football-data.co.uk corner history. Pro members see the full daily list.',
+    keywords: 'corners 1x2 predictions, corner match result, home corner wins, away corner wins, corner betting tips',
+    heading: 'Corners 1X2',
+    label: 'Corners 1X2',
     linkAnalysis: true
   },
   'cards': {
@@ -846,6 +865,7 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
           '<div class="probability">' + match.probability + '%</div></div></div>';
       } else {
         var tipLabel = CATEGORY_SLUG === 'perfect-record' ? perfectRecordLabel(match) : match.tip;
+        if (CATEGORY_SLUG === 'corners-1x2' && match.pickTeam) tipLabel = match.tip + ' - ' + match.pickTeam;
         var probabilityHtml = CATEGORY_SLUG === 'perfect-record'
           ? '<div class="probability">' + perfectRecordForm(match) + '</div>'
           : '<div class="probability">' + match.probability + '%</div>';

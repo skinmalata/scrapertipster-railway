@@ -4,6 +4,7 @@ const { scrapeBttsNo } = require('./scrape-btts-no');
 const { generateAllPages } = require('./generate-category-pages');
 const buildAnalysis = require('./build-analysis');
 const halfMarkets = require('../src/services/halfMarketsPipeline');
+const corners1x2Pipeline = require('../src/services/corners1x2Pipeline');
 const { applyLimits, FREE_VISIBLE } = require('../src/utils/limits');
 const { lagosDate } = require('../src/utils/dates');
 const fs = require('fs');
@@ -460,6 +461,7 @@ function enrichWithResults(predictions, resultsCache) {
   predictions.bttsMatches = enrich(predictions.bttsMatches);
   predictions.bttsNoMatches = enrich(predictions.bttsNoMatches);
   predictions.cornersMatches = enrich(predictions.cornersMatches);
+  predictions.corners1x2Matches = enrich(predictions.corners1x2Matches);
   predictions.cardsMatches = enrich(predictions.cardsMatches);
   predictions.teamToScore2PlusMatches = enrich(predictions.teamToScore2PlusMatches);
   predictions.htftMatches = enrich(predictions.htftMatches);
@@ -840,6 +842,23 @@ async function main() {
   } catch (err) {
     console.error('Corners scrape failed:', err.message);
     mergeCacheFile(path.join(process.cwd(), 'corners-cache.json'), 'cornersMatches');
+  }
+
+  try {
+    console.log('Building corners 1X2...');
+    const { cache: corners1x2Data } = await corners1x2Pipeline.runCorners1x2Pipeline();
+    if (corners1x2Data && corners1x2Data.matches && corners1x2Data.matches.length > 0) {
+      const predFile = path.join(dataDir, 'predictions.json');
+      const predictions = JSON.parse(fs.readFileSync(predFile, 'utf8'));
+      predictions.corners1x2Matches = corners1x2Data.matches;
+      fs.writeFileSync(predFile, JSON.stringify(predictions));
+      console.log(`Merged corners1x2Matches: ${corners1x2Data.matches.length} matches`);
+    } else {
+      mergeCacheFile(path.join(process.cwd(), 'corners-1x2-cache.json'), 'corners1x2Matches');
+    }
+  } catch (err) {
+    console.error('Corners 1X2 build failed:', err.message);
+    mergeCacheFile(path.join(process.cwd(), 'corners-1x2-cache.json'), 'corners1x2Matches');
   }
 
   try {

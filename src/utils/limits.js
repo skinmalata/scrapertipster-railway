@@ -31,6 +31,7 @@ const GATED_KEYS = [
   'htftMatches',
   'gg2PlusMatches',
   'cornersMatches',
+  'corners1x2Matches',
   'cardsMatches'
 ];
 
