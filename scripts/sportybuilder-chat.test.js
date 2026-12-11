@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const chat = require('../public/sportybuilder-chat.js');
-const { validateSportyFilters, matchesSportyFilters, withinTargetWindow, parseRecentForm, recordSignalFor, chooseRecordSignal, selectionAccuracyScore, HSH_LOOKAHEAD_HOURS, SPORTYBUILDER_WINDOW_OPTIONS } = require('../src/services/sportyBuilder.js');
+const { validateSportyFilters, matchesSportyFilters, withinTargetWindow, parseRecentForm, recordSignalFor, chooseRecordSignal, selectionAccuracyScore, findOptimalCombination, HSH_LOOKAHEAD_HOURS, SPORTYBUILDER_WINDOW_OPTIONS } = require('../src/services/sportyBuilder.js');
 
 test('parses winning basketball request with minimum odds', () => {
   const result = chat.parseIntent('book 10 winning basketball matches with at least 2 odds each');
@@ -310,4 +310,26 @@ test('accuracy scoring prefers shorter prices over perfect long-shot records', (
 test('accuracy scoring handles missing and invalid candidates', () => {
   assert.equal(selectionAccuracyScore(null), 0);
   assert.equal(selectionAccuracyScore({ odds: 0, qualityScore: 90, confidence: 90 }) > 0, true);
+});
+
+test('independent forecast evidence can adjust odds-based ranking without overriding strong market prices', () => {
+  const marketOnly = selectionAccuracyScore({ odds: 1.40 });
+  const supported = selectionAccuracyScore({ odds: 1.50, sourceSignals: [{ source: 'Forebet', probability: 0.90 }] });
+  const unsupportedLongerPrice = selectionAccuracyScore({ odds: 1.60, confidence: 99, qualityScore: 99 });
+
+  assert.ok(supported > marketOnly);
+  assert.ok(marketOnly > unsupportedLongerPrice);
+});
+
+test('combination selection can relax an unattainable target and exclude bookmaker-rejected fixtures', () => {
+  const candidates = [
+    { home: 'Alpha', away: 'Beta', match: 'Alpha - Beta', odds: 1.40 },
+    { home: 'Gamma', away: 'Delta', match: 'Gamma - Delta', odds: 1.50 },
+    { home: 'Epsilon', away: 'Zeta', match: 'Epsilon - Zeta', odds: 1.60 }
+  ];
+
+  assert.equal(findOptimalCombination(candidates, 10, { strictTarget: true }), null);
+  const fallback = findOptimalCombination(candidates, 10, { strictTarget: false, excludeMatches: ['Alpha - Beta'] });
+  assert.ok(fallback.length >= 2);
+  assert.ok(fallback.every((pick) => pick.match !== 'Alpha - Beta'));
 });

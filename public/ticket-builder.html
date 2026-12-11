@@ -1987,7 +1987,7 @@ body > header .hamburger { display: block; }
       }
 
       if (fromChat) {
-        addChatMessage('bot', 'Booked ' + data.legCount + ' legs at ' + Number(data.totalOdds).toFixed(2) + 'x. SportyBet code: ' + data.code);
+        addChatMessage('bot', 'Booked ' + data.legCount + ' legs at ' + Number(data.totalOdds).toFixed(2) + 'x. SportyBet code: ' + data.code + (data.fallbackNote ? ' ' + data.fallbackNote : ''));
         finishChatProgress(true);
       }
 
@@ -2023,12 +2023,13 @@ body > header .hamburger { display: block; }
     statOdds.textContent = (data.totalOdds || 0).toFixed(2);
     statMatches.textContent = (data.legs ? data.legs.length : 0);
     var oddsNote = document.getElementById('ticketOddsNote');
-    if (oddsNote) oddsNote.textContent = 'Odds are indicative prices, not calibrated win probabilities. Higher combined odds generally mean a lower chance that every selection wins.';
+    if (oddsNote) oddsNote.textContent = 'Odds are indicative prices, not calibrated win probabilities. Higher combined odds generally mean a lower chance that every selection wins.' + (data.fallbackNote ? ' ' + data.fallbackNote : '');
 
     // Render matches
     matchesList.innerHTML = '';
     if (Array.isArray(data.legs)) {
       data.legs.forEach(function(leg) {
+        var sourceLabel = Array.isArray(leg.sources) && leg.sources.length ? leg.sources.join(' · ') : 'WinFulltime / SportyBet';
         var card = document.createElement('div');
         card.className = 'match-card';
         card.innerHTML = 
@@ -2047,7 +2048,7 @@ body > header .hamburger { display: block; }
           '</div>' +
           '<div class="match-bottom">' +
             '<span class="reason-dot"></span>' +
-            '<span>' + escapeHtml(leg.reason || 'Selection based on available match data and price') + '</span>' +
+            '<span>' + escapeHtml(leg.reason || 'Selection based on available match data and price') + '<br><small>Sources: ' + escapeHtml(sourceLabel) + '</small></span>' +
           '</div>';
         matchesList.appendChild(card);
       });

@@ -37,13 +37,19 @@ function impliedProbability(odds) {
 
 function selectionAccuracyScore(candidate) {
   if (!candidate) return 0;
-  // Historical outcomes have not been calibrated by market/source, so heuristic
-  // quality and confidence fields must not be presented as accuracy estimates.
-  // Use the only consistently comparable signal available here: the raw price.
+  // Use SportyBet's offered price as the baseline and blend in only explicit,
+  // independent probability forecasts. Other heuristic confidence fields are
+  // not calibrated and must not be treated as measured accuracy.
   const priceProbability = impliedProbability(candidate.odds);
-  // Keep malformed/missing prices behind every valid price while retaining a
-  // positive score for callers that use this helper as a candidate sentinel.
-  return priceProbability || 1e-9;
+  if (!priceProbability) return 1e-9;
+  const forecasts = (candidate.sourceSignals || [])
+    .map(function (signal) { return Number(signal && signal.probability); })
+    .filter(function (probability) { return Number.isFinite(probability) && probability >= 0 && probability <= 1; });
+  if (!forecasts.length) return priceProbability;
+  const forecastProbability = forecasts.reduce(function (sum, probability) { return sum + probability; }, 0) / forecasts.length;
+  // Bookmaker prices remain the strongest baseline; external forecasts can
+  // adjust the ranking modestly when they independently support a selection.
+  return priceProbability * 0.75 + forecastProbability * 0.25;
 }
 
 // Calculate fair/vig-adjusted Double Chance odds from 1X2 prices
@@ -353,7 +359,11 @@ function loadHshCache(today) {
         return Object.keys(data.dates)
           .filter(function (date) { return date >= today; })
           .sort()
-          .reduce(function (all, date) { return all.concat(data.dates[date] || []); }, []);
+          .reduce(function (all, date) {
+            return all.concat((data.dates[date] || []).map(function (pick) {
+              return Object.assign({ sourceDate: date }, pick);
+            }));
+          }, []);
       }
     }
   } catch (e) {}
@@ -480,7 +490,7 @@ function loadForebetVipRows() {
       const list = data.dates[date];
       if (!Array.isArray(list)) continue;
       for (const row of list) {
-        if (row && row.home && row.away) rows.push(row);
+        if (row && row.home && row.away) rows.push(Object.assign({ sourceDate: date }, row));
       }
     }
     return rows;
@@ -490,16 +500,11 @@ function loadForebetVipRows() {
 }
 
 /**
- * Builds candidate pool combining:
- * 1. Perfect, near-perfect and dominant recent-form records
- * 2. Unbeaten streaks & form (Double Chance 1X / X2)
- * 3. Convincing H2H records (Domination converted to safe Double Chance or heavy favorites)
- * 4. Website 1X2 predictions (Double Chance 1X / X2 to cover draw & ultra-heavy favorites)
- * 5. Website Over 1.5 Goals (Strictly from the website's Over 1.5 tab/page)
- * 6. Website Over 2.5 Goals (Strictly from the website's Over 2.5 tab/page with high confidence)
- * 7. Winning streaks / form (Double Chance 1X / X2)
- * 8. Basketball moneyline (1X2) and points Over/Under — only short-price,
- *    high-implied-probability selections are admitted to the pool.
+ * Builds a dated, bookmaker-verifiable pool from WinFulltime prediction caches,
+ * Forebet forecasts, Football-Data/ESPN goal and corner models, H2H/form records,
+ * and live SportyBet prices. Every candidate must match an upcoming SportyBet
+ * fixture; markets with live prices are preferred and external probabilities
+ * only adjust the market-based ranking modestly.
  */
 async function buildSportyCandidatePool(options = {}) {
   const today = options.date || watDate();
@@ -514,7 +519,13 @@ async function buildSportyCandidatePool(options = {}) {
   const matchRequests = [];
   if (wantFootball) matchRequests.push(getAvailableMatches('football'));
   if (wantBasketball) matchRequests.push(getAvailableMatches('basketball'));
-  const matchLists = await Promise.all(matchRequests);
+  const matchResults = await Promise.allSettled(matchRequests);
+  const matchLists = matchResults.map(function (result, index) {
+    if (result.status === 'fulfilled' && Array.isArray(result.value)) return result.value;
+    const requestedSport = wantFootball ? (index === 0 ? 'football' : 'basketball') : 'basketball';
+    console.warn(`[sportybuilder] ${requestedSport} schedule unavailable; continuing with the other available sources`);
+    return [];
+  });
   const footballMatches = wantFootball && Array.isArray(matchLists[0]) ? matchLists[0] : [];
   const basketballMatches = wantBasketball && Array.isArray(matchLists[wantFootball ? 1 : 0]) ? matchLists[wantFootball ? 1 : 0] : [];
   const sportyMatches = footballMatches.concat(basketballMatches);
@@ -581,15 +592,21 @@ async function buildSportyCandidatePool(options = {}) {
     const ceiling = relaxHigherMarket ? relaxedMaxLegOdds : maxLegOdds;
     if (c.odds < minLegOdds || c.odds > ceiling) return;
     const uid = `${matchKey(c.home, c.away)}|${c.category}|${c.tip}`;
+    const incoming = Object.assign({}, c, {
+      sources: Array.from(new Set([...(c.sources || []), c.source].filter(Boolean)))
+    });
+    if (!incoming.sources.length) incoming.sources = ['WinFulltime / SportyBet'];
     const existing = seenPicks.get(uid);
     if (existing !== undefined) {
-      if ((c.qualityScore || 0) > (candidates[existing].qualityScore || 0)) {
-        candidates[existing] = c;
-      }
+      const previous = candidates[existing];
+      const sources = Array.from(new Set([...(previous.sources || []), ...incoming.sources]));
+      const sourceSignals = [...(previous.sourceSignals || []), ...(incoming.sourceSignals || [])];
+      const best = selectionAccuracyScore(incoming) > selectionAccuracyScore(previous) ? incoming : previous;
+      candidates[existing] = Object.assign({}, best, { sources, sourceSignals });
       return;
     }
     seenPicks.set(uid, candidates.length);
-    candidates.push(c);
+    candidates.push(incoming);
   }
 
   function addRecordCandidate(sm, signal) {
@@ -625,6 +642,7 @@ async function buildSportyCandidatePool(options = {}) {
       odds: odds,
       confidence: signal.confidence,
       qualityScore: signal.qualityScore,
+      source: 'Form and H2H records',
       reason: `${recordLabel}: ${team} ${signal.form.wins}/${signal.form.games} recent wins (${signal.form.form})${h2hLabel}`,
       marketLabel: useStraight
         ? (signal.side === 'home' ? 'Home Win (1)' : 'Away Win (2)')
@@ -636,6 +654,34 @@ async function buildSportyCandidatePool(options = {}) {
   for (const row of vipRows) {
     const sm = findSportyMatch(sportyByKey, row.home, row.away);
     if (!sm) continue;
+    const forebetDate = row.sourceDate || row.date;
+    if (forebetDate && sm.date && forebetDate !== sm.date) continue;
+
+    // Forebet is an independent prediction source. Convert its full-time
+    // probabilities into a conservative double-chance candidate, but only
+    // when SportyBet currently offers the matching priced market.
+    const forebet = row.probs || {};
+    const rawForebet = [Number(forebet.home), Number(forebet.draw), Number(forebet.away)];
+    const forebetTotal = rawForebet.reduce(function (sum, value) { return sum + (Number.isFinite(value) && value > 0 ? value : 0); }, 0);
+    if (forebetTotal > 0) {
+      const pHome = Math.max(0, rawForebet[0] || 0) / forebetTotal;
+      const pDraw = Math.max(0, rawForebet[1] || 0) / forebetTotal;
+      const pAway = Math.max(0, rawForebet[2] || 0) / forebetTotal;
+      const side = pHome >= pAway ? 'home' : 'away';
+      const tip = side === 'home' ? '1X' : 'X2';
+      const probability = side === 'home' ? pHome + pDraw : pAway + pDraw;
+      const odds = calculateDoubleChanceOdds(sm.odds, tip);
+      if (probability >= 0.78 && Number.isFinite(odds) && odds >= minLegOdds && odds <= maxLegOdds) {
+        addCandidate({
+          match: `${sm.home} - ${sm.away}`, home: sm.home, away: sm.away,
+          league: sm.league || row.leagueName || row.league, date: sm.date, time: sm.time,
+          category: '1x2', tip, odds, confidence: Math.round(probability * 100),
+          source: 'Forebet', sourceSignals: [{ source: 'Forebet', probability }],
+          reason: `Forebet independently favours ${side === 'home' ? sm.home : sm.away}; ${tip} covers the draw (${Math.round(probability * 100)}% forecast probability)`,
+          marketLabel: `Double Chance (${tip})`
+        });
+      }
+    }
 
     const form = row.form || (row.detail && row.detail.form) || null;
     const h2h = row.h2h || (row.detail && row.detail.h2h) || null;
@@ -1290,6 +1336,7 @@ async function buildSportyCandidatePool(options = {}) {
 
       const sm = findSportyMatch(hshSportyByKey, h.home, h.away);
       if (!sm) continue;
+      if (h.sourceDate && sm.date && h.sourceDate !== sm.date) continue;
 
       const tip = h.hsh.pick === '2H' ? '2nd Half' : '1st Half';
       const odds = estimatedOdds(h.hsh.prob);
@@ -1306,6 +1353,7 @@ async function buildSportyCandidatePool(options = {}) {
           odds: odds,
           confidence: prob,
           qualityScore: 80,
+          source: h.source || 'Football-Data / Forebet half-goals model',
           reason: h.hsh.reason || `Highest Scoring Half: ${tip} (${prob}% model probability)`,
           marketLabel: `Highest Scoring Half (${tip})`
         });
@@ -1364,6 +1412,7 @@ async function buildSportyCandidatePool(options = {}) {
         selection: { marketId: selection.marketId, outcomeId: selection.outcomeId, specifier: selection.specifier || specifier },
         confidence: row.probability,
         qualityScore: 78,
+        source: c.source || 'Football-Data / ESPN corners model',
         reason: Number.isFinite(expectedCorners)
           ? `Corner forecast: ${c.tip}; ${expectedCorners.toFixed(1)} expected total corners`
           : `Corner forecast: ${c.tip}`,
@@ -1461,9 +1510,17 @@ async function buildSportyCandidatePool(options = {}) {
  * its requested odds range when no qualifying combination exists.
  */
 function findOptimalCombination(candidates, targetOdds, options = {}) {
-  // Auto SportyBet Code Builder asks for at least one basketball leg whenever the pool has
-  // one; other builders leave this off and keep their football-only behaviour.
-  const requireBasketball = options.requireBasketball === true && candidates.some(function (c) { return c.sport === 'basketball'; });
+  const excludeList = (options.excludeMatches || []).map(normaliseTeam).filter(Boolean);
+  const isExcluded = function (candidate) {
+    const names = [candidate.match, candidate.home, candidate.away].map(normaliseTeam).filter(Boolean);
+    return excludeList.some(function (blocked) {
+      return names.some(function (name) { return name === blocked || name.includes(blocked); });
+    });
+  };
+  const availableCandidates = candidates.filter(function (candidate) { return !isExcluded(candidate); });
+  // Callers can require basketball when the user explicitly asks for it; mixed
+  // sport pools otherwise remain free to use the strongest available fixtures.
+  const requireBasketball = options.requireBasketball === true && availableCandidates.some(function (c) { return c.sport === 'basketball'; });
   const avoidList = (options.avoidMatches || []).map(normaliseTeam).filter(Boolean);
   const isAvoided = (c) => {
     if (!avoidList.length) return false;
@@ -1475,7 +1532,7 @@ function findOptimalCombination(candidates, targetOdds, options = {}) {
 
   // Prefer lower priced selections, which represent higher raw market-implied
   // probabilities. Stable tie breaking makes the same inputs reproducible.
-  const scored = candidates.map(c => {
+  const scored = availableCandidates.map(c => {
     let score = selectionAccuracyScore(c);
 
     // If this match was in the previous generation, penalize it heavily so completely fresh matches are picked
@@ -1507,7 +1564,7 @@ function findOptimalCombination(candidates, targetOdds, options = {}) {
   const minAcceptable = Math.max(1.80, targetOdds * 0.90);
   const maxAcceptable = Math.min(60.00, targetOdds * 1.10);
   const requestedLegs = Number.isInteger(options.numLegs) && options.numLegs >= 2 && options.numLegs <= 20 ? options.numLegs : null;
-  const minLegs = requestedLegs || 2;
+  const minLegs = requestedLegs || (options.allowSingleLeg === true ? 1 : 2);
   const maxLegs = requestedLegs || (targetOdds <= 3.0 ? 5 : targetOdds <= 5.0 ? 7 : targetOdds <= 10.0 ? 10 : targetOdds <= 25.0 ? 15 : 20);
 
   let bestCombo = null;
@@ -1553,7 +1610,7 @@ function findOptimalCombination(candidates, targetOdds, options = {}) {
   backtrack(0, [], 1.0, false);
 
   // If backtracking didn't find within tight tolerance, greedy approach geared towards selection
-  if ((!bestCombo || bestCombo.length < 2) && !options.strictTarget) {
+  if ((!bestCombo || bestCombo.length < minLegs) && !options.strictTarget) {
     let accum = 1.0;
     const greedy = [];
     if (requireBasketball) {
@@ -1579,26 +1636,26 @@ function findOptimalCombination(candidates, targetOdds, options = {}) {
         break;
       }
     }
-    const greedyComplete = greedy.length >= 2 && (!requestedLegs || greedy.length === requestedLegs) &&
+    const greedyComplete = greedy.length >= minLegs && (!requestedLegs || greedy.length === requestedLegs) &&
       (!requireBasketball || greedy.some(function (l) { return l.sport === 'basketball'; }));
-    if (greedyComplete && (!bestCombo || bestCombo.length < 2)) bestCombo = greedy;
+    if (greedyComplete && (!bestCombo || bestCombo.length < minLegs)) bestCombo = greedy;
   }
 
   // Whatever is available: if still null, return the closest valid candidate set
-  if (!options.strictTarget && (!bestCombo || bestCombo.length < 2) && closestAnywhere && closestAnywhere.length >= 2 &&
+  if (!options.strictTarget && (!bestCombo || bestCombo.length < minLegs) && closestAnywhere && closestAnywhere.length >= minLegs &&
       (!requestedLegs || closestAnywhere.length === requestedLegs)) {
     bestCombo = closestAnywhere;
   }
 
   // Fallback: take the leading fixtures, honouring an exact leg count when requested
-  if (!options.strictTarget && (!bestCombo || bestCombo.length < 2)) {
-    if (uniquePerFixture.length >= 2) {
+  if (!options.strictTarget && (!bestCombo || bestCombo.length < minLegs)) {
+    if (uniquePerFixture.length >= minLegs) {
       let pool = uniquePerFixture;
       if (requireBasketball) {
         const firstBasketball = pool.find(function (c) { return c.sport === 'basketball'; });
         if (firstBasketball) pool = [firstBasketball].concat(pool.filter(function (c) { return c !== firstBasketball; }));
       }
-      const fallbackSize = requestedLegs ? requestedLegs : Math.min(pool.length, targetOdds > 5 ? 4 : 2);
+      const fallbackSize = requestedLegs ? requestedLegs : Math.min(pool.length, targetOdds > 5 ? 4 : minLegs);
       if (pool.length >= fallbackSize) bestCombo = pool.slice(0, fallbackSize);
     }
   }
@@ -1635,7 +1692,7 @@ async function generateSportyTicket(options = {}) {
     : sport === 'all'
       ? `Not enough upcoming matches found in the ${windowLabel}. Please try again shortly as more matches are priced.`
       : `Not enough upcoming ${sport} matches found in the ${windowLabel}. Please try again shortly as more matches are priced.`;
-  if (allCandidates.length < 2) {
+  if (allCandidates.length < (requestedLegs ? requestedLegs : 1)) {
     throw new Error(poolError);
   }
   if (requestedLegs) {
@@ -1644,8 +1701,6 @@ async function generateSportyTicket(options = {}) {
       throw new Error(`Only ${uniqueFixtures.size} distinct ${scopeLabel} matches are available for ${requestedLegs} legs. Try fewer matches or wider filters.`);
     }
   }
-  const hasBasketball = allCandidates.some(function (c) { return c.sport === 'basketball'; });
-
   // For shuffle: build a "fresh" pool that excludes previously selected matches.
   // Only fall back to full pool if the fresh pool is too small to build a ticket.
   let candidates = allCandidates;
@@ -1661,48 +1716,49 @@ async function generateSportyTicket(options = {}) {
       );
     };
     const fresh = allCandidates.filter(c => !isAvoided(c));
-    // Use fresh pool if it has enough variety; otherwise use full pool
-    candidates = fresh.length >= 4 ? fresh : allCandidates;
+    const freshFixtureCount = new Set(fresh.map(c => matchKey(c.home, c.away))).size;
+    const minimumFreshFixtures = requestedLegs || 2;
+    // Use fresh pool only when it can still satisfy the requested ticket size.
+    candidates = freshFixtureCount >= minimumFreshFixtures ? fresh : allCandidates;
   }
 
-  if (candidates.length < 2) {
+  if (candidates.length < (requestedLegs ? requestedLegs : 1)) {
     throw new Error(poolError);
   }
 
-  // Attempt up to 4 variations if SportyBet API rejects a specific leg
+  // Try the exact target first, then allow the optimizer to return the best
+  // available ticket. Never invent a code: every result still has to be minted
+  // successfully by SportyBet.
   let attempts = 0;
   let chosenLegs = null;
   let codeResult = null;
   let lastError = null;
   const rejectedLegs = [];
+  let transientRetryUsed = false;
 
   while (attempts < 5 && !codeResult) {
     attempts++;
-    // Keep a basketball leg in the ticket while basketball picks are available.
-    // Only the final recovery attempt may drop it if SportyBet rejects those legs.
-    const requireBasketball = hasBasketball && attempts < 5;
-    // Pass empty avoidMatches — we already pre-filtered the pool above for shuffle.
-    // rejectedLegs accumulates any legs SportyBet API rejects across retries.
+    const allowSingleLeg = attempts === 5 && !requestedLegs;
     chosenLegs = findOptimalCombination(candidates, targetOdds, {
-      avoidMatches: rejectedLegs,
-      requireBasketball: requireBasketball,
+      excludeMatches: rejectedLegs,
       numLegs: requestedLegs,
-      strictTarget: true
+      strictTarget: attempts === 1,
+      allowSingleLeg
     });
 
-    if (!chosenLegs || chosenLegs.length < 2) {
+    if (!chosenLegs || chosenLegs.length < (allowSingleLeg ? 1 : 2)) {
       // If the fresh pool failed, retry with full pool as last resort
       if (candidates !== allCandidates) {
         chosenLegs = findOptimalCombination(allCandidates, targetOdds, {
-          avoidMatches: rejectedLegs,
-          requireBasketball: requireBasketball,
+          excludeMatches: rejectedLegs,
           numLegs: requestedLegs,
-          strictTarget: true
+          strictTarget: attempts === 1,
+          allowSingleLeg
         });
       }
     }
 
-    if (!chosenLegs || chosenLegs.length < 2) break;
+    if (!chosenLegs || chosenLegs.length < (allowSingleLeg ? 1 : 2)) continue;
 
     const requestLegs = chosenLegs.map(l => ({
       match: l.match,
@@ -1721,6 +1777,12 @@ async function generateSportyTicket(options = {}) {
       });
     } catch (err) {
       lastError = err;
+      if (!transientRetryUsed && ['NETWORK_ERROR', 'UPSTREAM_ERROR', 'NO_CODE'].includes(err.code)) {
+        transientRetryUsed = true;
+        await new Promise(resolve => setTimeout(resolve, 700));
+        continue;
+      }
+      transientRetryUsed = false;
       const rejectedMatch = /(?:for|match)\s+"([^"]+)"/i.exec(err.message);
       if (rejectedMatch && rejectedMatch[1]) {
         rejectedLegs.push(rejectedMatch[1]);
@@ -1730,7 +1792,7 @@ async function generateSportyTicket(options = {}) {
     }
   }
 
-  if ((!chosenLegs || chosenLegs.length < 2) && !lastError) {
+  if ((!chosenLegs || chosenLegs.length < (requestedLegs || 1)) && !lastError) {
     throw new Error(`No available combination currently meets the ${targetOdds.toFixed(2)} odds target within 10%. Try a nearby target or change the filters.`);
   }
 
@@ -1739,6 +1801,7 @@ async function generateSportyTicket(options = {}) {
   }
 
   const finalTotalOdds = Number(chosenLegs.reduce((acc, l) => acc * l.odds, 1.0).toFixed(2));
+  const oddsTargetMet = finalTotalOdds >= targetOdds * 0.90 && finalTotalOdds <= targetOdds * 1.10;
 
   return {
     success: true,
@@ -1747,6 +1810,8 @@ async function generateSportyTicket(options = {}) {
     bookmakerName: 'SportyBet',
     totalOdds: finalTotalOdds,
     targetOdds: targetOdds,
+    oddsTargetMet: oddsTargetMet,
+    fallbackNote: oddsTargetMet ? null : `The closest valid SportyBet ticket was ${finalTotalOdds.toFixed(2)} odds; the requested target was ${targetOdds.toFixed(2)}.`,
     sport: sport,
     filters: {
       sport: sport,
@@ -1771,7 +1836,8 @@ async function generateSportyTicket(options = {}) {
       tip: l.tip,
       marketLabel: l.marketLabel,
       odds: l.odds,
-      reason: l.reason
+      reason: l.reason,
+      sources: l.sources || ['WinFulltime / SportyBet']
     })),
     generatedAt: new Date().toISOString()
   };
