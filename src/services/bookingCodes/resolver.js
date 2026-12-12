@@ -480,7 +480,10 @@ async function loadPersistedEventIndex() {
     try {
       if (!scheduleCacheStorage) return null;
       const result = await scheduleCacheStorage.from(EVENT_INDEX_CACHE_BUCKET).download(EVENT_INDEX_CACHE_OBJECT);
-      if (result.error) throw result.error;
+      if (result.error) {
+        if (result.error.statusCode === '404' || /not found/i.test(result.error.message || '')) return null;
+        throw result.error;
+      }
       const snapshot = JSON.parse(await result.data.text());
       const fetchedAt = Date.parse(snapshot && snapshot.fetchedAt);
       if (!snapshot || snapshot.version !== EVENT_INDEX_CACHE_VERSION ||
@@ -1037,8 +1040,15 @@ function warmEventIndex() {
   });
 }
 
+// Restore only the durable snapshot at startup. Unlike warmEventIndex(), this
+// does not crawl SportyBet, so thin-web instances can get a schedule in memory
+// without adding upstream load or delaying the health check.
+function restoreEventIndexCache() {
+  return loadPersistedEventIndex();
+}
+
 function hasEventIndex() {
   return !!eventIndexCache;
 }
 
-module.exports = { resolveLeg, getAvailableMatches, getEventIndex, getSportybetCornerMarkets, warmEventIndex, hasEventIndex };
+module.exports = { resolveLeg, getAvailableMatches, getEventIndex, getSportybetCornerMarkets, warmEventIndex, restoreEventIndexCache, hasEventIndex };

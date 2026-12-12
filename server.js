@@ -913,6 +913,13 @@ const server = app.listen(PORT, HOST, (err) => {
   }
   console.log(`Server running on port ${PORT}`);
   console.log(`Access at http://${HOST}:${PORT}`);
+  if (!HEALTH_ONLY_MODE) {
+    const cacheRestoreTimer = setTimeout(function () {
+      require('./src/services/bookingCodes/resolver').restoreEventIndexCache()
+        .catch(function (e) { console.warn('[boot] SportyBet schedule cache restore failed:', e.message); });
+    }, 1500);
+    if (cacheRestoreTimer.unref) cacheRestoreTimer.unref();
+  }
 });
 
 module.exports = app;
