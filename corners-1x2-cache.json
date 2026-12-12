@@ -1,124 +1,34 @@
 {
   "success": true,
   "source": "football-data+espn",
-  "generatedAt": "2026-12-11T18:55:20.267Z",
+  "generatedAt": "2026-12-12T02:02:46.467Z",
   "season": "2627",
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "totalMatches": 10,
   "matches": [
     {
       "id": 0,
-      "match": "Académico de Viseu vs Arouca",
+      "match": "Lecce vs Sassuolo",
       "tip": "Home",
       "selection": "1",
-      "pickTeam": "Academico Viseu",
-      "league": "Primeira Liga",
-      "date": "2026-12-11",
-      "time": "21:15",
-      "odds": null,
-      "probability": 63,
-      "description": "Projected 5.7-3.2 corners. Home 63%, draw 14%, away 22%.",
-      "expectedCorners": 8.9,
-      "corners1x2": {
-        "probabilities": {
-          "home": 63,
-          "draw": 14,
-          "away": 22
-        },
-        "expected": {
-          "home": 5.7,
-          "away": 3.2,
-          "total": 8.9
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.634,
-      "insights": [
-        "Projected 5.7 - 3.2 corners",
-        "Academico Viseu: 0% home corner wins",
-        "Arouca: 0% away corner wins",
-        "Primeira Liga"
-      ]
-    },
-    {
-      "id": 1,
-      "match": "Guingamp vs Dijon FCO",
-      "tip": "Home",
-      "selection": "1",
-      "pickTeam": "Guingamp",
-      "league": "Ligue 2",
-      "date": "2026-12-11",
-      "time": "20:00",
-      "odds": null,
-      "probability": 59,
-      "description": "Projected 4.8-4.3 corners. Home 59%, draw 7%, away 34%.",
-      "expectedCorners": 9.1,
-      "corners1x2": {
-        "probabilities": {
-          "home": 59,
-          "draw": 7,
-          "away": 34
-        },
-        "expected": {
-          "home": 4.8,
-          "away": 4.3,
-          "total": 9.1
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.589,
-      "insights": [
-        "Projected 4.8 - 4.3 corners",
-        "Guingamp: 0% home corner wins",
-        "Dijon: 0% away corner wins",
-        "Ligue 2"
-      ]
-    },
-    {
-      "id": 2,
-      "match": "Udinese vs Frosinone",
-      "tip": "Away",
-      "selection": "2",
-      "pickTeam": "Frosinone",
+      "pickTeam": "Lecce",
       "league": "Serie A",
-      "date": "2026-12-11",
-      "time": "20:45",
+      "date": "2026-12-12",
+      "time": "18:00",
       "odds": null,
-      "probability": 58,
-      "description": "Projected 5.4-6.6 corners. Home 36%, draw 6%, away 58%.",
-      "expectedCorners": 12,
+      "probability": 90,
+      "description": "Projected 6.8-3.5 corners. Home 90%, draw 4%, away 6%.",
+      "expectedCorners": 10.3,
       "corners1x2": {
         "probabilities": {
-          "home": 36,
-          "draw": 6,
-          "away": 58
+          "home": 90,
+          "draw": 4,
+          "away": 6
         },
         "expected": {
-          "home": 5.4,
-          "away": 6.6,
-          "total": 12
+          "home": 6.8,
+          "away": 3.5,
+          "total": 10.3
         },
         "rates": {
           "home": {
@@ -133,126 +43,36 @@
           }
         }
       },
-      "modelScore": 0.575,
+      "modelScore": 0.896,
       "insights": [
-        "Projected 5.4 - 6.6 corners",
-        "Udinese: 0% home corner wins",
-        "Frosinone: 0% away corner wins",
+        "Projected 6.8 - 3.5 corners",
+        "Lecce: 0% home corner wins",
+        "Sassuolo: 0% away corner wins",
         "Serie A"
       ]
     },
     {
-      "id": 3,
-      "match": "AS Nancy Lorraine vs Clermont Foot",
+      "id": 1,
+      "match": "West Ham United vs Bristol City",
       "tip": "Home",
       "selection": "1",
-      "pickTeam": "Nancy",
-      "league": "Ligue 2",
-      "date": "2026-12-11",
-      "time": "20:00",
+      "pickTeam": "West Ham",
+      "league": "Championship",
+      "date": "2026-12-12",
+      "time": "16:00",
       "odds": null,
-      "probability": 56,
-      "description": "Projected 5.0-4.3 corners. Home 56%, draw 16%, away 28%.",
-      "expectedCorners": 9.3,
-      "corners1x2": {
-        "probabilities": {
-          "home": 56,
-          "draw": 16,
-          "away": 28
-        },
-        "expected": {
-          "home": 5,
-          "away": 4.3,
-          "total": 9.3
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.562,
-      "insights": [
-        "Projected 5.0 - 4.3 corners",
-        "Nancy: 0% home corner wins",
-        "Clermont: 0% away corner wins",
-        "Ligue 2"
-      ]
-    },
-    {
-      "id": 4,
-      "match": "Elche vs Sevilla",
-      "tip": "Home",
-      "selection": "1",
-      "pickTeam": "Elche",
-      "league": "La Liga",
-      "date": "2026-12-11",
-      "time": "21:00",
-      "odds": null,
-      "probability": 54,
-      "description": "Projected 4.3-3.3 corners. Home 54%, draw 17%, away 29%.",
-      "expectedCorners": 7.6,
-      "corners1x2": {
-        "probabilities": {
-          "home": 54,
-          "draw": 17,
-          "away": 29
-        },
-        "expected": {
-          "home": 4.3,
-          "away": 3.3,
-          "total": 7.6
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.539,
-      "insights": [
-        "Projected 4.3 - 3.3 corners",
-        "Elche: 0% home corner wins",
-        "Sevilla: 0% away corner wins",
-        "La Liga"
-      ]
-    },
-    {
-      "id": 5,
-      "match": "Nantes vs Annecy",
-      "tip": "Home",
-      "selection": "1",
-      "pickTeam": "Nantes",
-      "league": "Ligue 2",
-      "date": "2026-12-11",
-      "time": "20:00",
-      "odds": null,
-      "probability": 52,
-      "description": "Projected 5.7-5.6 corners. Home 52%, draw 11%, away 37%.",
+      "probability": 81,
+      "description": "Projected 7.0-4.3 corners. Home 81%, draw 5%, away 14%.",
       "expectedCorners": 11.3,
       "corners1x2": {
         "probabilities": {
-          "home": 52,
-          "draw": 11,
-          "away": 37
+          "home": 81,
+          "draw": 5,
+          "away": 14
         },
         "expected": {
-          "home": 5.7,
-          "away": 5.6,
+          "home": 7,
+          "away": 4.3,
           "total": 11.3
         },
         "rates": {
@@ -268,37 +88,37 @@
           }
         }
       },
-      "modelScore": 0.521,
+      "modelScore": 0.811,
       "insights": [
-        "Projected 5.7 - 5.6 corners",
-        "Nantes: 0% home corner wins",
-        "Annecy: 0% away corner wins",
-        "Ligue 2"
+        "Projected 7.0 - 4.3 corners",
+        "West Ham: 0% home corner wins",
+        "Bristol City: 0% away corner wins",
+        "Championship"
       ]
     },
     {
-      "id": 6,
-      "match": "Boulogne vs Rodez Aveyron",
-      "tip": "Away",
-      "selection": "2",
-      "pickTeam": "Rodez",
-      "league": "Ligue 2",
-      "date": "2026-12-11",
-      "time": "20:00",
+      "id": 2,
+      "match": "Fleetwood Town vs Swindon Town",
+      "tip": "Home",
+      "selection": "1",
+      "pickTeam": "Fleetwood Town",
+      "league": "League Two",
+      "date": "2026-12-12",
+      "time": "16:00",
       "odds": null,
-      "probability": 51,
-      "description": "Projected 4.6-5.3 corners. Home 33%, draw 16%, away 51%.",
-      "expectedCorners": 9.9,
+      "probability": 79,
+      "description": "Projected 7.8-3.6 corners. Home 79%, draw 3%, away 18%.",
+      "expectedCorners": 11.3,
       "corners1x2": {
         "probabilities": {
-          "home": 33,
-          "draw": 16,
-          "away": 51
+          "home": 79,
+          "draw": 3,
+          "away": 18
         },
         "expected": {
-          "home": 4.6,
-          "away": 5.3,
-          "total": 9.9
+          "home": 7.8,
+          "away": 3.6,
+          "total": 11.3
         },
         "rates": {
           "home": {
@@ -313,36 +133,36 @@
           }
         }
       },
-      "modelScore": 0.514,
+      "modelScore": 0.793,
       "insights": [
-        "Projected 4.6 - 5.3 corners",
-        "Boulogne: 0% home corner wins",
-        "Rodez: 0% away corner wins",
-        "Ligue 2"
+        "Projected 7.8 - 3.6 corners",
+        "Fleetwood Town: 0% home corner wins",
+        "Swindon: 0% away corner wins",
+        "League Two"
       ]
     },
     {
-      "id": 7,
-      "match": "Bolton Wanderers vs Wrexham",
+      "id": 3,
+      "match": "Salford City vs Colchester United",
       "tip": "Home",
       "selection": "1",
-      "pickTeam": "Bolton",
-      "league": "Championship",
-      "date": "2026-12-11",
-      "time": "21:00",
+      "pickTeam": "Salford",
+      "league": "League Two",
+      "date": "2026-12-12",
+      "time": "16:00",
       "odds": null,
-      "probability": 49,
-      "description": "Projected 5.5-5.2 corners. Home 49%, draw 11%, away 40%.",
+      "probability": 78,
+      "description": "Projected 6.7-3.8 corners. Home 78%, draw 5%, away 17%.",
       "expectedCorners": 10.6,
       "corners1x2": {
         "probabilities": {
-          "home": 49,
-          "draw": 11,
-          "away": 40
+          "home": 78,
+          "draw": 5,
+          "away": 17
         },
         "expected": {
-          "home": 5.5,
-          "away": 5.2,
+          "home": 6.7,
+          "away": 3.8,
           "total": 10.6
         },
         "rates": {
@@ -358,37 +178,217 @@
           }
         }
       },
-      "modelScore": 0.486,
+      "modelScore": 0.783,
       "insights": [
-        "Projected 5.5 - 5.2 corners",
-        "Bolton: 0% home corner wins",
-        "Wrexham: 0% away corner wins",
-        "Championship"
+        "Projected 6.7 - 3.8 corners",
+        "Salford: 0% home corner wins",
+        "Colchester: 0% away corner wins",
+        "League Two"
+      ]
+    },
+    {
+      "id": 4,
+      "match": "Red Star FC 93 vs Grenoble",
+      "tip": "Home",
+      "selection": "1",
+      "pickTeam": "Red Star",
+      "league": "Ligue 2",
+      "date": "2026-12-12",
+      "time": "14:00",
+      "odds": null,
+      "probability": 78,
+      "description": "Projected 8.0-3.1 corners. Home 78%, draw 8%, away 14%.",
+      "expectedCorners": 11.1,
+      "corners1x2": {
+        "probabilities": {
+          "home": 78,
+          "draw": 8,
+          "away": 14
+        },
+        "expected": {
+          "home": 8,
+          "away": 3.1,
+          "total": 11.1
+        },
+        "rates": {
+          "home": {
+            "homeWin": 0,
+            "homeDraw": 0,
+            "awayLoss": 0
+          },
+          "away": {
+            "awayWin": 0,
+            "awayDraw": 0,
+            "homeLoss": 0
+          }
+        }
+      },
+      "modelScore": 0.783,
+      "insights": [
+        "Projected 8.0 - 3.1 corners",
+        "Red Star: 0% home corner wins",
+        "Grenoble: 0% away corner wins",
+        "Ligue 2"
+      ]
+    },
+    {
+      "id": 5,
+      "match": "Mansfield Town vs Wycombe Wanderers",
+      "tip": "Home",
+      "selection": "1",
+      "pickTeam": "Mansfield",
+      "league": "League One",
+      "date": "2026-12-12",
+      "time": "16:00",
+      "odds": null,
+      "probability": 77,
+      "description": "Projected 6.5-4.5 corners. Home 77%, draw 10%, away 12%.",
+      "expectedCorners": 10.9,
+      "corners1x2": {
+        "probabilities": {
+          "home": 77,
+          "draw": 10,
+          "away": 12
+        },
+        "expected": {
+          "home": 6.5,
+          "away": 4.5,
+          "total": 10.9
+        },
+        "rates": {
+          "home": {
+            "homeWin": 0,
+            "homeDraw": 0,
+            "awayLoss": 0
+          },
+          "away": {
+            "awayWin": 0,
+            "awayDraw": 0,
+            "homeLoss": 0
+          }
+        }
+      },
+      "modelScore": 0.775,
+      "insights": [
+        "Projected 6.5 - 4.5 corners",
+        "Mansfield: 0% home corner wins",
+        "Wycombe: 0% away corner wins",
+        "League One"
+      ]
+    },
+    {
+      "id": 6,
+      "match": "Huddersfield Town vs Leyton Orient",
+      "tip": "Home",
+      "selection": "1",
+      "pickTeam": "Huddersfield",
+      "league": "League One",
+      "date": "2026-12-12",
+      "time": "16:00",
+      "odds": null,
+      "probability": 75,
+      "description": "Projected 6.2-3.3 corners. Home 75%, draw 8%, away 16%.",
+      "expectedCorners": 9.5,
+      "corners1x2": {
+        "probabilities": {
+          "home": 75,
+          "draw": 8,
+          "away": 16
+        },
+        "expected": {
+          "home": 6.2,
+          "away": 3.3,
+          "total": 9.5
+        },
+        "rates": {
+          "home": {
+            "homeWin": 0,
+            "homeDraw": 0,
+            "awayLoss": 0
+          },
+          "away": {
+            "awayWin": 0,
+            "awayDraw": 0,
+            "homeLoss": 0
+          }
+        }
+      },
+      "modelScore": 0.752,
+      "insights": [
+        "Projected 6.2 - 3.3 corners",
+        "Huddersfield: 0% home corner wins",
+        "Leyton Orient: 0% away corner wins",
+        "League One"
+      ]
+    },
+    {
+      "id": 7,
+      "match": "Stevenage vs Stockport County",
+      "tip": "Away",
+      "selection": "2",
+      "pickTeam": "Stockport",
+      "league": "League One",
+      "date": "2026-12-12",
+      "time": "13:30",
+      "odds": null,
+      "probability": 72,
+      "description": "Projected 4.4-6.2 corners. Home 18%, draw 10%, away 72%.",
+      "expectedCorners": 10.5,
+      "corners1x2": {
+        "probabilities": {
+          "home": 18,
+          "draw": 10,
+          "away": 72
+        },
+        "expected": {
+          "home": 4.4,
+          "away": 6.2,
+          "total": 10.5
+        },
+        "rates": {
+          "home": {
+            "homeWin": 0,
+            "homeDraw": 0,
+            "awayLoss": 0
+          },
+          "away": {
+            "awayWin": 0,
+            "awayDraw": 0,
+            "homeLoss": 0
+          }
+        }
+      },
+      "modelScore": 0.718,
+      "insights": [
+        "Projected 4.4 - 6.2 corners",
+        "Stevenage: 0% home corner wins",
+        "Stockport: 0% away corner wins",
+        "League One"
       ]
     },
     {
       "id": 8,
-      "match": "Almería vs Albacete",
-      "tip": "Away",
-      "selection": "2",
-      "pickTeam": "Albacete",
-      "league": "La Liga 2",
-      "date": "2026-12-11",
-      "time": "20:30",
+      "match": "Le Havre AC vs Le Mans",
+      "tip": "Home",
+      "selection": "1",
+      "pickTeam": "Le Havre",
+      "league": "Ligue 1",
+      "date": "2026-12-12",
+      "time": "20:45",
       "odds": null,
-      "probability": 48,
-      "description": "Projected 4.6-4.9 corners. Home 45%, draw 7%, away 48%.",
-      "expectedCorners": 9.5,
+      "probability": 69,
+      "description": "Projected 5.2-3.3 corners. Home 69%, draw 11%, away 20%.",
+      "expectedCorners": 8.5,
       "corners1x2": {
         "probabilities": {
-          "home": 45,
-          "draw": 7,
-          "away": 48
+          "home": 69,
+          "draw": 11,
+          "away": 20
         },
         "expected": {
-          "home": 4.6,
-          "away": 4.9,
-          "total": 9.5
+          "home": 5.2,
+          "away": 3.3,
+          "total": 8.5
         },
         "rates": {
           "home": {
@@ -403,37 +403,37 @@
           }
         }
       },
-      "modelScore": 0.483,
+      "modelScore": 0.693,
       "insights": [
-        "Projected 4.6 - 4.9 corners",
-        "Almeria: 0% home corner wins",
-        "Albacete: 0% away corner wins",
-        "La Liga 2"
+        "Projected 5.2 - 3.3 corners",
+        "Le Havre: 0% home corner wins",
+        "Le Mans: 0% away corner wins",
+        "Ligue 1"
       ]
     },
     {
       "id": 9,
-      "match": "Hamburg SV vs Schalke 04",
+      "match": "Luton Town vs Wigan Athletic",
       "tip": "Home",
       "selection": "1",
-      "pickTeam": "Hamburg",
-      "league": "Bundesliga",
-      "date": "2026-12-11",
-      "time": "20:30",
+      "pickTeam": "Luton",
+      "league": "League One",
+      "date": "2026-12-12",
+      "time": "16:00",
       "odds": null,
-      "probability": 48,
-      "description": "Projected 5.1-4.4 corners. Home 48%, draw 13%, away 40%.",
-      "expectedCorners": 9.5,
+      "probability": 69,
+      "description": "Projected 6.4-4.8 corners. Home 69%, draw 12%, away 20%.",
+      "expectedCorners": 11.2,
       "corners1x2": {
         "probabilities": {
-          "home": 48,
-          "draw": 13,
-          "away": 40
+          "home": 69,
+          "draw": 12,
+          "away": 20
         },
         "expected": {
-          "home": 5.1,
-          "away": 4.4,
-          "total": 9.5
+          "home": 6.4,
+          "away": 4.8,
+          "total": 11.2
         },
         "rates": {
           "home": {
@@ -448,12 +448,12 @@
           }
         }
       },
-      "modelScore": 0.477,
+      "modelScore": 0.686,
       "insights": [
-        "Projected 5.1 - 4.4 corners",
-        "Hamburg: 0% home corner wins",
-        "Schalke 04: 0% away corner wins",
-        "Bundesliga"
+        "Projected 6.4 - 4.8 corners",
+        "Luton: 0% home corner wins",
+        "Wigan: 0% away corner wins",
+        "League One"
       ]
     }
   ]

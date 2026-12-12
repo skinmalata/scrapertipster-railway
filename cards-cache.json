@@ -1,90 +1,282 @@
 {
   "success": true,
   "source": "football-data+espn",
-  "generatedAt": "2026-12-11T18:55:20.336Z",
+  "generatedAt": "2026-12-12T02:02:46.591Z",
   "season": "2627",
-  "date": "2026-12-11",
-  "totalMatches": 4,
+  "date": "2026-12-12",
+  "totalMatches": 10,
   "matches": [
     {
       "id": 0,
-      "match": "Almería vs Albacete",
+      "match": "Leganés vs Ceuta",
       "tip": "Over 4.5 Cards",
       "league": "La Liga 2",
-      "date": "2026-12-11",
-      "time": "20:30",
+      "date": "2026-12-12",
+      "time": "14:00",
       "odds": null,
-      "probability": 62,
-      "expectedCards": 4.8,
+      "probability": 75,
+      "expectedCards": 5.9,
       "threshold": "4.5",
       "over35": {
         "season": {
-          "home": 71,
-          "away": 59
+          "home": 82,
+          "away": 71
         },
         "last10": {
-          "home": 90,
-          "away": 80
-        }
-      },
-      "referee": null,
-      "modelScore": 0.639,
-      "insights": [
-        "Expected 4.8 cards",
-        "Almeria: 71% over 4.5 season, 90% last 10",
-        "Albacete: 59% over 4.5 season, 80% last 10",
-        "La Liga 2"
-      ],
-      "description": "Expected 4.8 cards; Almeria and Albacete clear 4.5 in 65% of matches on average.",
-      "teamPattern": "Almeria"
-    },
-    {
-      "id": 1,
-      "match": "Elche vs Sevilla",
-      "tip": "Over 4.5 Cards",
-      "league": "La Liga",
-      "date": "2026-12-11",
-      "time": "21:00",
-      "odds": null,
-      "probability": 60,
-      "expectedCards": 4.9,
-      "threshold": "4.5",
-      "over35": {
-        "season": {
-          "home": 60,
-          "away": 67
-        },
-        "last10": {
-          "home": 70,
+          "home": 100,
           "away": 70
         }
       },
       "referee": null,
-      "modelScore": 0.616,
+      "modelScore": 0.741,
       "insights": [
-        "Expected 4.9 cards",
-        "Elche: 60% over 4.5 season, 70% last 10",
-        "Sevilla: 67% over 4.5 season, 70% last 10",
-        "La Liga"
+        "Expected 5.9 cards",
+        "Leganes: 82% over 4.5 season, 100% last 10",
+        "Ceuta: 71% over 4.5 season, 70% last 10",
+        "La Liga 2"
       ],
-      "description": "Expected 4.9 cards; Elche and Sevilla clear 4.5 in 63% of matches on average.",
-      "teamPattern": "Elche"
+      "description": "Expected 5.9 cards; Leganes and Ceuta clear 4.5 in 76% of matches on average.",
+      "teamPattern": "Leganes"
     },
     {
-      "id": 2,
-      "match": "Académico de Viseu vs Arouca",
+      "id": 1,
+      "match": "Cádiz vs CD Sabadell",
       "tip": "Over 4.5 Cards",
-      "league": "Primeira Liga",
-      "date": "2026-12-11",
-      "time": "21:15",
+      "league": "La Liga 2",
+      "date": "2026-12-12",
+      "time": "16:15",
       "odds": null,
-      "probability": 52,
-      "expectedCards": 4.3,
+      "probability": 65,
+      "expectedCards": 5.6,
       "threshold": "4.5",
       "over35": {
         "season": {
-          "home": 46,
-          "away": 77
+          "home": 65,
+          "away": 65
+        },
+        "last10": {
+          "home": 60,
+          "away": 70
+        }
+      },
+      "referee": null,
+      "modelScore": 0.644,
+      "insights": [
+        "Expected 5.6 cards",
+        "Cadiz: 65% over 4.5 season, 60% last 10",
+        "Sabadell: 65% over 4.5 season, 70% last 10",
+        "La Liga 2"
+      ],
+      "description": "Expected 5.6 cards; Cadiz and Sabadell clear 4.5 in 65% of matches on average.",
+      "teamPattern": "Cadiz"
+    },
+    {
+      "id": 2,
+      "match": "Crawley Town vs Newport County",
+      "tip": "Over 4.5 Cards",
+      "league": "League Two",
+      "date": "2026-12-12",
+      "time": "16:00",
+      "odds": null,
+      "probability": 61,
+      "expectedCards": 5.1,
+      "threshold": "4.5",
+      "over35": {
+        "season": {
+          "home": 65,
+          "away": 61
+        },
+        "last10": {
+          "home": 50,
+          "away": 80
+        }
+      },
+      "referee": null,
+      "modelScore": 0.6,
+      "insights": [
+        "Expected 5.1 cards",
+        "Crawley Town: 65% over 4.5 season, 50% last 10",
+        "Newport County: 61% over 4.5 season, 80% last 10",
+        "League Two"
+      ],
+      "description": "Expected 5.1 cards; Crawley Town and Newport County clear 4.5 in 63% of matches on average.",
+      "teamPattern": "Crawley Town"
+    },
+    {
+      "id": 3,
+      "match": "Real Oviedo vs Real Sociedad II",
+      "tip": "Over 4.5 Cards",
+      "league": "La Liga 2",
+      "date": "2026-12-12",
+      "time": "18:30",
+      "odds": null,
+      "probability": 59,
+      "expectedCards": 5,
+      "threshold": "4.5",
+      "over35": {
+        "season": {
+          "home": 63,
+          "away": 63
+        },
+        "last10": {
+          "home": 60,
+          "away": 60
+        }
+      },
+      "referee": null,
+      "modelScore": 0.597,
+      "insights": [
+        "Expected 5.0 cards",
+        "Real Madrid: 63% over 4.5 season, 60% last 10",
+        "Real Madrid: 63% over 4.5 season, 60% last 10",
+        "La Liga 2"
+      ],
+      "description": "Expected 5.0 cards; Real Madrid and Real Madrid clear 4.5 in 63% of matches on average.",
+      "teamPattern": "Real Madrid"
+    },
+    {
+      "id": 4,
+      "match": "Real Betis vs Racing Santander",
+      "tip": "Over 4.5 Cards",
+      "league": "La Liga",
+      "date": "2026-12-12",
+      "time": "21:00",
+      "odds": null,
+      "probability": 57,
+      "expectedCards": 4.9,
+      "threshold": "4.5",
+      "over35": {
+        "season": {
+          "home": 63,
+          "away": 60
+        },
+        "last10": {
+          "home": 60,
+          "away": 60
+        }
+      },
+      "referee": null,
+      "modelScore": 0.582,
+      "insights": [
+        "Expected 4.9 cards",
+        "Real Madrid: 63% over 4.5 season, 60% last 10",
+        "Santander: 60% over 4.5 season, 60% last 10",
+        "La Liga"
+      ],
+      "description": "Expected 4.9 cards; Real Madrid and Santander clear 4.5 in 61% of matches on average.",
+      "teamPattern": "Real Madrid"
+    },
+    {
+      "id": 5,
+      "match": "Pau vs Saint-Étienne",
+      "tip": "Over 4.5 Cards",
+      "league": "Ligue 2",
+      "date": "2026-12-12",
+      "time": "14:00",
+      "odds": null,
+      "probability": 57,
+      "expectedCards": 4.6,
+      "threshold": "4.5",
+      "over35": {
+        "season": {
+          "home": 64,
+          "away": 50
+        },
+        "last10": {
+          "home": 80,
+          "away": 70
+        }
+      },
+      "referee": null,
+      "modelScore": 0.572,
+      "insights": [
+        "Expected 4.6 cards",
+        "Pau FC: 64% over 4.5 season, 80% last 10",
+        "St Etienne: 50% over 4.5 season, 70% last 10",
+        "Ligue 2"
+      ],
+      "description": "Expected 4.6 cards; Pau FC and St Etienne clear 4.5 in 57% of matches on average.",
+      "teamPattern": "Pau FC"
+    },
+    {
+      "id": 6,
+      "match": "Ipswich Town vs Newcastle United",
+      "tip": "Over 4.5 Cards",
+      "league": "Premier League",
+      "date": "2026-12-12",
+      "time": "16:00",
+      "odds": null,
+      "probability": 57,
+      "expectedCards": 4.4,
+      "threshold": "4.5",
+      "over35": {
+        "season": {
+          "home": 50,
+          "away": 79
+        },
+        "last10": {
+          "home": 60,
+          "away": 90
+        }
+      },
+      "referee": null,
+      "modelScore": 0.567,
+      "insights": [
+        "Expected 4.4 cards",
+        "Ipswich: 50% over 4.5 season, 60% last 10",
+        "Newcastle: 79% over 4.5 season, 90% last 10",
+        "Premier League"
+      ],
+      "description": "Expected 4.4 cards; Ipswich and Newcastle clear 4.5 in 64% of matches on average.",
+      "teamPattern": "Ipswich"
+    },
+    {
+      "id": 7,
+      "match": "Sheffield United vs Burnley",
+      "tip": "Over 4.5 Cards",
+      "league": "Championship",
+      "date": "2026-12-12",
+      "time": "16:00",
+      "odds": null,
+      "probability": 52,
+      "expectedCards": 4.4,
+      "threshold": "4.5",
+      "over35": {
+        "season": {
+          "home": 55,
+          "away": 50
+        },
+        "last10": {
+          "home": 70,
+          "away": 60
+        }
+      },
+      "referee": null,
+      "modelScore": 0.524,
+      "insights": [
+        "Expected 4.4 cards",
+        "Sheffield United: 55% over 4.5 season, 70% last 10",
+        "Burnley: 50% over 4.5 season, 60% last 10",
+        "Championship"
+      ],
+      "description": "Expected 4.4 cards; Sheffield United and Burnley clear 4.5 in 53% of matches on average.",
+      "teamPattern": "Sheffield United"
+    },
+    {
+      "id": 8,
+      "match": "Estoril vs Santa Clara",
+      "tip": "Over 4.5 Cards",
+      "league": "Primeira Liga",
+      "date": "2026-12-12",
+      "time": "16:30",
+      "odds": null,
+      "probability": 55,
+      "expectedCards": 4.9,
+      "threshold": "4.5",
+      "over35": {
+        "season": {
+          "home": 42,
+          "away": 62
         },
         "last10": {
           "home": 40,
@@ -92,47 +284,47 @@
         }
       },
       "referee": null,
-      "modelScore": 0.502,
+      "modelScore": 0.507,
       "insights": [
-        "Expected 4.3 cards",
-        "Academico Viseu: 46% over 4.5 season, 40% last 10",
-        "Arouca: 77% over 4.5 season, 80% last 10",
+        "Expected 4.9 cards",
+        "Estoril: 42% over 4.5 season, 40% last 10",
+        "Santa Clara: 62% over 4.5 season, 80% last 10",
         "Primeira Liga"
       ],
-      "description": "Expected 4.3 cards; Academico Viseu and Arouca clear 4.5 in 62% of matches on average.",
-      "teamPattern": "Academico Viseu"
+      "description": "Expected 4.9 cards; Estoril and Santa Clara clear 4.5 in 52% of matches on average.",
+      "teamPattern": "Estoril"
     },
     {
-      "id": 3,
-      "match": "1. FC Magdeburg vs 1. FC Nürnberg",
+      "id": 9,
+      "match": "Sampdoria vs Vicenza",
       "tip": "Over 4.5 Cards",
-      "league": "2. Bundesliga",
-      "date": "2026-12-11",
-      "time": "18:30",
+      "league": "Serie B",
+      "date": "2026-12-12",
+      "time": "19:30",
       "odds": null,
-      "probability": 51,
-      "expectedCards": 4.7,
+      "probability": 52,
+      "expectedCards": 4.9,
       "threshold": "4.5",
       "over35": {
         "season": {
-          "home": 43,
-          "away": 64
+          "home": 50,
+          "away": 56
         },
         "last10": {
-          "home": 30,
-          "away": 70
+          "home": 40,
+          "away": 50
         }
       },
       "referee": null,
-      "modelScore": 0.479,
+      "modelScore": 0.506,
       "insights": [
-        "Expected 4.7 cards",
-        "Magdeburg: 43% over 4.5 season, 30% last 10",
-        "Nurnberg: 64% over 4.5 season, 70% last 10",
-        "2. Bundesliga"
+        "Expected 4.9 cards",
+        "Sampdoria: 50% over 4.5 season, 40% last 10",
+        "Vicenza: 56% over 4.5 season, 50% last 10",
+        "Serie B"
       ],
-      "description": "Expected 4.7 cards; Magdeburg and Nurnberg clear 4.5 in 54% of matches on average.",
-      "teamPattern": "Magdeburg"
+      "description": "Expected 4.9 cards; Sampdoria and Vicenza clear 4.5 in 53% of matches on average.",
+      "teamPattern": "Sampdoria"
     }
   ]
 }

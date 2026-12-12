@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-11T18:54:32.646Z",
+  "generatedAt": "2026-12-12T02:01:59.404Z",
   "source": "football-data.co.uk",
   "season": "2627",
   "dates": [
-    "2026-12-10",
     "2026-12-11",
-    "2026-12-12"
+    "2026-12-12",
+    "2026-12-13"
   ],
   "csv": [
     {
@@ -117,136 +117,11 @@
       "error": null
     }
   ],
-  "fixturesCount": 105,
-  "matchedCount": 94,
+  "fixturesCount": 143,
+  "matchedCount": 124,
   "hshCache": {
     "dates": {
-      "2026-12-10": [],
-      "2026-12-11": [
-        {
-          "matchId": 2096566882,
-          "home": "Elche",
-          "away": "Sevilla",
-          "league": "La Liga",
-          "leagueName": "La Liga",
-          "country": "",
-          "time": "21:00",
-          "probs": {
-            "home": 24,
-            "draw": 20,
-            "away": 55
-          },
-          "avgGoals": 3.64,
-          "hsh": {
-            "pick": "2H",
-            "label": "2nd Half",
-            "prob": 0.6096,
-            "margin": 0.4101,
-            "firstHalfShare": 0.3548,
-            "firstHalfExp": 1.29,
-            "secondHalfExp": 2.35,
-            "p1": 0.1995,
-            "p2": 0.6096,
-            "tie": 0.1909,
-            "fitErr": 0,
-            "totalExp": 3.64,
-            "referenceFirstHalfProb": 0.199,
-            "referenceDrawProb": 0.191,
-            "referenceSecondHalfProb": 0.61,
-            "reason": "Expected 3.6 goals, split 1.3 in the 1st half vs 2.4 in the 2nd. The 2nd half wins the half race 61% of the time, 41% clear of the other half."
-          },
-          "modelScore": 0.6096,
-          "source": "football-data.co.uk",
-          "meta": {
-            "minProb": 0.55,
-            "maxPicks": 10,
-            "marginMin": 0.05,
-            "minGoals": 2.2
-          }
-        },
-        {
-          "matchId": 309611480,
-          "home": "AS Nancy Lorraine",
-          "away": "Clermont Foot",
-          "league": "Ligue 2",
-          "leagueName": "Ligue 2",
-          "country": "",
-          "time": "20:00",
-          "probs": {
-            "home": 52,
-            "draw": 25,
-            "away": 23
-          },
-          "avgGoals": 2.55,
-          "hsh": {
-            "pick": "2H",
-            "label": "2nd Half",
-            "prob": 0.5862,
-            "margin": 0.3501,
-            "firstHalfShare": 0.3245,
-            "firstHalfExp": 0.83,
-            "secondHalfExp": 1.72,
-            "p1": 0.1777,
-            "p2": 0.5862,
-            "tie": 0.2361,
-            "fitErr": 0,
-            "totalExp": 2.55,
-            "referenceFirstHalfProb": 0.178,
-            "referenceDrawProb": 0.236,
-            "referenceSecondHalfProb": 0.586,
-            "reason": "Expected 2.5 goals, split 0.8 in the 1st half vs 1.7 in the 2nd. The 2nd half wins the half race 59% of the time, 35% clear of the other half."
-          },
-          "modelScore": 0.5862,
-          "source": "football-data.co.uk",
-          "meta": {
-            "minProb": 0.55,
-            "maxPicks": 10,
-            "marginMin": 0.05,
-            "minGoals": 2.2
-          }
-        },
-        {
-          "matchId": 930160220,
-          "home": "Stade Laval",
-          "away": "Dunkerque",
-          "league": "Ligue 2",
-          "leagueName": "Ligue 2",
-          "country": "",
-          "time": "20:00",
-          "probs": {
-            "home": 42,
-            "draw": 24,
-            "away": 34
-          },
-          "avgGoals": 3.11,
-          "hsh": {
-            "pick": "2H",
-            "label": "2nd Half",
-            "prob": 0.5719,
-            "margin": 0.3558,
-            "firstHalfShare": 0.3625,
-            "firstHalfExp": 1.13,
-            "secondHalfExp": 1.98,
-            "p1": 0.212,
-            "p2": 0.5719,
-            "tie": 0.2161,
-            "fitErr": 0,
-            "totalExp": 3.11,
-            "referenceFirstHalfProb": 0.212,
-            "referenceDrawProb": 0.216,
-            "referenceSecondHalfProb": 0.572,
-            "reason": "Expected 3.1 goals, split 1.1 in the 1st half vs 2.0 in the 2nd. The 2nd half wins the half race 57% of the time, 36% clear of the other half."
-          },
-          "modelScore": 0.5719,
-          "source": "football-data.co.uk",
-          "meta": {
-            "minProb": 0.55,
-            "maxPicks": 10,
-            "marginMin": 0.05,
-            "minGoals": 2.2
-          }
-        }
-      ],
+      "2026-12-11": [],
       "2026-12-12": [
         {
           "matchId": 1871623177,
@@ -494,9 +369,257 @@
             "minGoals": 2.2
           }
         }
+      ],
+      "2026-12-13": [
+        {
+          "matchId": 1377585790,
+          "home": "Werder Bremen",
+          "away": "Bayer Leverkusen",
+          "league": "Bundesliga",
+          "leagueName": "Bundesliga",
+          "country": "",
+          "time": "19:30",
+          "probs": {
+            "home": 56,
+            "draw": 19,
+            "away": 25
+          },
+          "avgGoals": 4.17,
+          "hsh": {
+            "pick": "2H",
+            "label": "2nd Half",
+            "prob": 0.6707,
+            "margin": 0.5047,
+            "firstHalfShare": 0.3297,
+            "firstHalfExp": 1.37,
+            "secondHalfExp": 2.79,
+            "p1": 0.1659,
+            "p2": 0.6707,
+            "tie": 0.1632,
+            "fitErr": 0,
+            "totalExp": 4.17,
+            "referenceFirstHalfProb": 0.166,
+            "referenceDrawProb": 0.163,
+            "referenceSecondHalfProb": 0.671,
+            "reason": "Expected 4.2 goals, split 1.4 in the 1st half vs 2.8 in the 2nd. The 2nd half wins the half race 67% of the time, 50% clear of the other half."
+          },
+          "modelScore": 0.6707,
+          "source": "football-data.co.uk",
+          "meta": {
+            "minProb": 0.55,
+            "maxPicks": 10,
+            "marginMin": 0.05,
+            "minGoals": 2.2
+          }
+        },
+        {
+          "matchId": 1304874185,
+          "home": "Parma",
+          "away": "Fiorentina",
+          "league": "Serie A",
+          "leagueName": "Serie A",
+          "country": "",
+          "time": "18:00",
+          "probs": {
+            "home": 35,
+            "draw": 24,
+            "away": 41
+          },
+          "avgGoals": 3.14,
+          "hsh": {
+            "pick": "2H",
+            "label": "2nd Half",
+            "prob": 0.6103,
+            "margin": 0.4047,
+            "firstHalfShare": 0.3362,
+            "firstHalfExp": 1.06,
+            "secondHalfExp": 2.09,
+            "p1": 0.1842,
+            "p2": 0.6103,
+            "tie": 0.2055,
+            "fitErr": 0,
+            "totalExp": 3.14,
+            "referenceFirstHalfProb": 0.184,
+            "referenceDrawProb": 0.206,
+            "referenceSecondHalfProb": 0.61,
+            "reason": "Expected 3.1 goals, split 1.1 in the 1st half vs 2.1 in the 2nd. The 2nd half wins the half race 61% of the time, 40% clear of the other half."
+          },
+          "modelScore": 0.6103,
+          "source": "football-data.co.uk",
+          "meta": {
+            "minProb": 0.55,
+            "maxPicks": 10,
+            "marginMin": 0.05,
+            "minGoals": 2.2
+          }
+        },
+        {
+          "matchId": 1321853205,
+          "home": "Willem II",
+          "away": "ADO Den Haag",
+          "league": "Eredivisie",
+          "leagueName": "Eredivisie",
+          "country": "",
+          "time": "14:30",
+          "probs": {
+            "home": 36,
+            "draw": 24,
+            "away": 40
+          },
+          "avgGoals": 3.07,
+          "hsh": {
+            "pick": "2H",
+            "label": "2nd Half",
+            "prob": 0.5801,
+            "margin": 0.3646,
+            "firstHalfShare": 0.3551,
+            "firstHalfExp": 1.09,
+            "secondHalfExp": 1.98,
+            "p1": 0.2044,
+            "p2": 0.5801,
+            "tie": 0.2155,
+            "fitErr": 0,
+            "totalExp": 3.07,
+            "referenceFirstHalfProb": 0.204,
+            "referenceDrawProb": 0.215,
+            "referenceSecondHalfProb": 0.58,
+            "reason": "Expected 3.1 goals, split 1.1 in the 1st half vs 2.0 in the 2nd. The 2nd half wins the half race 58% of the time, 36% clear of the other half."
+          },
+          "modelScore": 0.5801,
+          "source": "football-data.co.uk",
+          "meta": {
+            "minProb": 0.55,
+            "maxPicks": 10,
+            "marginMin": 0.05,
+            "minGoals": 2.2
+          }
+        },
+        {
+          "matchId": 1276302126,
+          "home": "KV Mechelen",
+          "away": "Union St.-Gilloise",
+          "league": "Belgian Pro League",
+          "leagueName": "Belgian Pro League",
+          "country": "",
+          "time": "18:30",
+          "probs": {
+            "home": 13,
+            "draw": 16,
+            "away": 71
+          },
+          "avgGoals": 3.75,
+          "hsh": {
+            "pick": "2H",
+            "label": "2nd Half",
+            "prob": 0.577,
+            "margin": 0.3493,
+            "firstHalfShare": 0.3796,
+            "firstHalfExp": 1.42,
+            "secondHalfExp": 2.33,
+            "p1": 0.2277,
+            "p2": 0.577,
+            "tie": 0.1952,
+            "fitErr": 0,
+            "totalExp": 3.75,
+            "referenceFirstHalfProb": 0.228,
+            "referenceDrawProb": 0.195,
+            "referenceSecondHalfProb": 0.577,
+            "reason": "Expected 3.8 goals, split 1.4 in the 1st half vs 2.3 in the 2nd. The 2nd half wins the half race 58% of the time, 35% clear of the other half."
+          },
+          "modelScore": 0.577,
+          "source": "football-data.co.uk",
+          "meta": {
+            "minProb": 0.55,
+            "maxPicks": 10,
+            "marginMin": 0.05,
+            "minGoals": 2.2
+          }
+        },
+        {
+          "matchId": 255738163,
+          "home": "AEK Athens",
+          "away": "Volos NFC",
+          "league": "Super League Greece",
+          "leagueName": "Super League Greece",
+          "country": "",
+          "time": "18:00",
+          "probs": {
+            "home": 86,
+            "draw": 10,
+            "away": 4
+          },
+          "avgGoals": 3.3,
+          "hsh": {
+            "pick": "2H",
+            "label": "2nd Half",
+            "prob": 0.5675,
+            "margin": 0.3455,
+            "firstHalfShare": 0.3724,
+            "firstHalfExp": 1.23,
+            "secondHalfExp": 2.07,
+            "p1": 0.222,
+            "p2": 0.5675,
+            "tie": 0.2105,
+            "fitErr": 0,
+            "totalExp": 3.3,
+            "referenceFirstHalfProb": 0.222,
+            "referenceDrawProb": 0.21,
+            "referenceSecondHalfProb": 0.568,
+            "reason": "Expected 3.3 goals, split 1.2 in the 1st half vs 2.1 in the 2nd. The 2nd half wins the half race 57% of the time, 35% clear of the other half."
+          },
+          "modelScore": 0.5675,
+          "source": "football-data.co.uk",
+          "meta": {
+            "minProb": 0.55,
+            "maxPicks": 10,
+            "marginMin": 0.05,
+            "minGoals": 2.2
+          }
+        },
+        {
+          "matchId": 129635514,
+          "home": "Mallorca",
+          "away": "Burgos",
+          "league": "La Liga 2",
+          "leagueName": "La Liga 2",
+          "country": "",
+          "time": "18:30",
+          "probs": {
+            "home": 59,
+            "draw": 23,
+            "away": 18
+          },
+          "avgGoals": 2.67,
+          "hsh": {
+            "pick": "2H",
+            "label": "2nd Half",
+            "prob": 0.5517,
+            "margin": 0.313,
+            "firstHalfShare": 0.3583,
+            "firstHalfExp": 0.96,
+            "secondHalfExp": 1.71,
+            "p1": 0.2096,
+            "p2": 0.5517,
+            "tie": 0.2387,
+            "fitErr": 0,
+            "totalExp": 2.67,
+            "referenceFirstHalfProb": 0.21,
+            "referenceDrawProb": 0.239,
+            "referenceSecondHalfProb": 0.552,
+            "reason": "Expected 2.7 goals, split 1.0 in the 1st half vs 1.7 in the 2nd. The 2nd half wins the half race 55% of the time, 31% clear of the other half."
+          },
+          "modelScore": 0.5517,
+          "source": "football-data.co.uk",
+          "meta": {
+            "minProb": 0.55,
+            "maxPicks": 10,
+            "marginMin": 0.05,
+            "minGoals": 2.2
+          }
+        }
       ]
     },
-    "lastFetch": "2026-12-11T18:54:38.661Z",
+    "lastFetch": "2026-12-12T02:02:08.730Z",
     "meta": {
       "source": "football-data.co.uk",
       "minProb": 0.55,
@@ -512,69 +635,6 @@
   "htftMatches": [
     {
       "id": 0,
-      "league": "La Liga 2",
-      "country": "",
-      "time": "20:30",
-      "match": "Almería - Albacete",
-      "probabilities": {
-        "htHome": 56,
-        "htDraw": 32,
-        "htAway": 12,
-        "homeWin": 68,
-        "draw": 20,
-        "awayWin": 12,
-        "comboProb": 51
-      },
-      "tip": "1/1",
-      "probability": 51,
-      "date": "2026-12-11",
-      "score": null,
-      "source": "football-data.co.uk"
-    },
-    {
-      "id": 1,
-      "league": "2. Bundesliga",
-      "country": "",
-      "time": "18:30",
-      "match": "1. FC Magdeburg - 1. FC Nürnberg",
-      "probabilities": {
-        "htHome": 43,
-        "htDraw": 32,
-        "htAway": 25,
-        "homeWin": 52,
-        "draw": 20,
-        "awayWin": 28,
-        "comboProb": 35
-      },
-      "tip": "1/1",
-      "probability": 35,
-      "date": "2026-12-11",
-      "score": null,
-      "source": "football-data.co.uk"
-    },
-    {
-      "id": 2,
-      "league": "Bundesliga",
-      "country": "",
-      "time": "20:30",
-      "match": "Hamburg SV - Schalke 04",
-      "probabilities": {
-        "htHome": 42,
-        "htDraw": 39,
-        "htAway": 19,
-        "homeWin": 54,
-        "draw": 22,
-        "awayWin": 23,
-        "comboProb": 34
-      },
-      "tip": "1/1",
-      "probability": 34,
-      "date": "2026-12-11",
-      "score": null,
-      "source": "football-data.co.uk"
-    },
-    {
-      "id": 3,
       "league": "2. Bundesliga",
       "country": "",
       "time": "13:00",
@@ -595,7 +655,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 4,
+      "id": 1,
       "league": "La Liga",
       "country": "",
       "time": "18:30",
@@ -616,7 +676,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 5,
+      "id": 2,
       "league": "Super Lig",
       "country": "",
       "time": "17:00",
@@ -637,7 +697,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 6,
+      "id": 3,
       "league": "Bundesliga",
       "country": "",
       "time": "15:30",
@@ -658,7 +718,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 7,
+      "id": 4,
       "league": "Bundesliga",
       "country": "",
       "time": "15:30",
@@ -679,7 +739,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 8,
+      "id": 5,
       "league": "Championship",
       "country": "",
       "time": "13:30",
@@ -700,7 +760,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 9,
+      "id": 6,
       "league": "La Liga 2",
       "country": "",
       "time": "14:00",
@@ -721,7 +781,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 10,
+      "id": 7,
       "league": "Ligue 1",
       "country": "",
       "time": "20:45",
@@ -742,7 +802,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 11,
+      "id": 8,
       "league": "Primeira Liga",
       "country": "",
       "time": "16:30",
@@ -763,7 +823,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 12,
+      "id": 9,
       "league": "Eredivisie",
       "country": "",
       "time": "16:30",
@@ -784,7 +844,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 13,
+      "id": 10,
       "league": "Serie A",
       "country": "",
       "time": "15:00",
@@ -805,7 +865,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 14,
+      "id": 11,
       "league": "League Two",
       "country": "",
       "time": "13:30",
@@ -826,7 +886,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 15,
+      "id": 12,
       "league": "Eredivisie",
       "country": "",
       "time": "21:00",
@@ -847,7 +907,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 16,
+      "id": 13,
       "league": "Super League Greece",
       "country": "",
       "time": "16:00",
@@ -868,7 +928,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 17,
+      "id": 14,
       "league": "2. Bundesliga",
       "country": "",
       "time": "20:30",
@@ -889,7 +949,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 18,
+      "id": 15,
       "league": "La Liga",
       "country": "",
       "time": "21:00",
@@ -910,7 +970,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 19,
+      "id": 16,
       "league": "Championship",
       "country": "",
       "time": "16:00",
@@ -931,7 +991,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 20,
+      "id": 17,
       "league": "Eredivisie",
       "country": "",
       "time": "18:45",
@@ -952,7 +1012,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 21,
+      "id": 18,
       "league": "Super League Greece",
       "country": "",
       "time": "16:30",
@@ -973,7 +1033,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 22,
+      "id": 19,
       "league": "Scottish Premiership",
       "country": "",
       "time": "16:00",
@@ -992,163 +1052,368 @@
       "date": "2026-12-12",
       "score": null,
       "source": "football-data.co.uk"
+    },
+    {
+      "id": 20,
+      "league": "La Liga",
+      "country": "",
+      "time": "18:30",
+      "match": "Real Sociedad - Getafe",
+      "probabilities": {
+        "htHome": 63,
+        "htDraw": 33,
+        "htAway": 3,
+        "homeWin": 82,
+        "draw": 13,
+        "awayWin": 5,
+        "comboProb": 60
+      },
+      "tip": "1/1",
+      "probability": 60,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 21,
+      "league": "Super League Greece",
+      "country": "",
+      "time": "18:00",
+      "match": "AEK Athens - Volos NFC",
+      "probabilities": {
+        "htHome": 60,
+        "htDraw": 34,
+        "htAway": 5,
+        "homeWin": 86,
+        "draw": 10,
+        "awayWin": 4,
+        "comboProb": 58
+      },
+      "tip": "1/1",
+      "probability": 58,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 22,
+      "league": "La Liga",
+      "country": "",
+      "time": "21:00",
+      "match": "Real Madrid - Osasuna",
+      "probabilities": {
+        "htHome": 60,
+        "htDraw": 29,
+        "htAway": 11,
+        "homeWin": 76,
+        "draw": 14,
+        "awayWin": 10,
+        "comboProb": 55
+      },
+      "tip": "1/1",
+      "probability": 55,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 23,
+      "league": "Premier League",
+      "country": "",
+      "time": "15:00",
+      "match": "Brighton & Hove Albion - Everton",
+      "probabilities": {
+        "htHome": 57,
+        "htDraw": 36,
+        "htAway": 7,
+        "homeWin": 73,
+        "draw": 18,
+        "awayWin": 8,
+        "comboProb": 53
+      },
+      "tip": "1/1",
+      "probability": 53,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 24,
+      "league": "Eredivisie",
+      "country": "",
+      "time": "12:15",
+      "match": "PSV Eindhoven - Telstar",
+      "probabilities": {
+        "htHome": 56,
+        "htDraw": 31,
+        "htAway": 13,
+        "homeWin": 74,
+        "draw": 16,
+        "awayWin": 10,
+        "comboProb": 52
+      },
+      "tip": "1/1",
+      "probability": 52,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 25,
+      "league": "Super Lig",
+      "country": "",
+      "time": "11:30",
+      "match": "Kocaelispor - Genclerbirligi",
+      "probabilities": {
+        "htHome": 54,
+        "htDraw": 39,
+        "htAway": 7,
+        "homeWin": 75,
+        "draw": 18,
+        "awayWin": 8,
+        "comboProb": 50
+      },
+      "tip": "1/1",
+      "probability": 50,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 26,
+      "league": "Belgian Pro League",
+      "country": "",
+      "time": "16:00",
+      "match": "Club Brugge - KVC Westerlo",
+      "probabilities": {
+        "htHome": 51,
+        "htDraw": 33,
+        "htAway": 16,
+        "homeWin": 62,
+        "draw": 20,
+        "awayWin": 18,
+        "comboProb": 44
+      },
+      "tip": "1/1",
+      "probability": 44,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 27,
+      "league": "La Liga 2",
+      "country": "",
+      "time": "21:00",
+      "match": "Real Valladolid - Tenerife",
+      "probabilities": {
+        "htHome": 48,
+        "htDraw": 33,
+        "htAway": 19,
+        "homeWin": 68,
+        "draw": 18,
+        "awayWin": 15,
+        "comboProb": 44
+      },
+      "tip": "1/1",
+      "probability": 44,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 28,
+      "league": "Primeira Liga",
+      "country": "",
+      "time": "21:30",
+      "match": "FC Porto - Estrela",
+      "probabilities": {
+        "htHome": 51,
+        "htDraw": 37,
+        "htAway": 12,
+        "homeWin": 64,
+        "draw": 20,
+        "awayWin": 16,
+        "comboProb": 44
+      },
+      "tip": "1/1",
+      "probability": 44,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 29,
+      "league": "Serie B",
+      "country": "",
+      "time": "17:15",
+      "match": "US Avellino - Empoli",
+      "probabilities": {
+        "htHome": 49,
+        "htDraw": 36,
+        "htAway": 16,
+        "homeWin": 62,
+        "draw": 21,
+        "awayWin": 17,
+        "comboProb": 43
+      },
+      "tip": "1/1",
+      "probability": 43,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 30,
+      "league": "Premier League",
+      "country": "",
+      "time": "15:00",
+      "match": "Arsenal - AFC Bournemouth",
+      "probabilities": {
+        "htHome": 46,
+        "htDraw": 38,
+        "htAway": 16,
+        "homeWin": 70,
+        "draw": 18,
+        "awayWin": 12,
+        "comboProb": 42
+      },
+      "tip": "1/1",
+      "probability": 42,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 31,
+      "league": "Belgian Pro League",
+      "country": "",
+      "time": "18:30",
+      "match": "KV Mechelen - Union St.-Gilloise",
+      "probabilities": {
+        "htHome": 19,
+        "htDraw": 36,
+        "htAway": 45,
+        "homeWin": 13,
+        "draw": 16,
+        "awayWin": 71,
+        "comboProb": 41
+      },
+      "tip": "2/2",
+      "probability": 41,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 32,
+      "league": "Eredivisie",
+      "country": "",
+      "time": "14:30",
+      "match": "FC Groningen - Feyenoord Rotterdam",
+      "probabilities": {
+        "htHome": 27,
+        "htDraw": 28,
+        "htAway": 45,
+        "homeWin": 25,
+        "draw": 18,
+        "awayWin": 57,
+        "comboProb": 39
+      },
+      "tip": "2/2",
+      "probability": 39,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 33,
+      "league": "Primeira Liga",
+      "country": "",
+      "time": "16:30",
+      "match": "Casa Pia - C.D. Nacional",
+      "probabilities": {
+        "htHome": 21,
+        "htDraw": 39,
+        "htAway": 40,
+        "homeWin": 20,
+        "draw": 23,
+        "awayWin": 57,
+        "comboProb": 35
+      },
+      "tip": "2/2",
+      "probability": 35,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 34,
+      "league": "Serie B",
+      "country": "",
+      "time": "19:30",
+      "match": "Modena - Catanzaro",
+      "probabilities": {
+        "htHome": 40,
+        "htDraw": 41,
+        "htAway": 19,
+        "homeWin": 60,
+        "draw": 22,
+        "awayWin": 18,
+        "comboProb": 35
+      },
+      "tip": "1/1",
+      "probability": 35,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 35,
+      "league": "Super Lig",
+      "country": "",
+      "time": "17:00",
+      "match": "Fenerbahce - Trabzonspor",
+      "probabilities": {
+        "htHome": 39,
+        "htDraw": 34,
+        "htAway": 27,
+        "homeWin": 56,
+        "draw": 21,
+        "awayWin": 24,
+        "comboProb": 34
+      },
+      "tip": "1/1",
+      "probability": 34,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 36,
+      "league": "Championship",
+      "country": "",
+      "time": "15:00",
+      "match": "Lincoln City - Norwich City",
+      "probabilities": {
+        "htHome": 23,
+        "htDraw": 37,
+        "htAway": 39,
+        "homeWin": 24,
+        "draw": 22,
+        "awayWin": 54,
+        "comboProb": 33
+      },
+      "tip": "2/2",
+      "probability": 33,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
     }
   ],
   "gg2PlusMatches": [
     {
       "id": 0,
-      "league": "2. Bundesliga",
-      "country": "",
-      "time": "18:30",
-      "match": "1. FC Magdeburg - 1. FC Nürnberg",
-      "probabilities": {
-        "over15": 90,
-        "over25": 75,
-        "over35": 55,
-        "bttsYes": 72,
-        "bttsNo": 28
-      },
-      "tip": "GG2+",
-      "probability": 32,
-      "date": "2026-12-11",
-      "score": null,
-      "source": "football-data.co.uk"
-    },
-    {
-      "id": 1,
-      "league": "La Liga",
-      "country": "",
-      "time": "21:00",
-      "match": "Elche - Sevilla",
-      "probabilities": {
-        "over15": 88,
-        "over25": 70,
-        "over35": 49,
-        "bttsYes": 68,
-        "bttsNo": 32
-      },
-      "tip": "GG2+",
-      "probability": 27,
-      "date": "2026-12-11",
-      "score": null,
-      "source": "football-data.co.uk"
-    },
-    {
-      "id": 2,
-      "league": "Serie A",
-      "country": "",
-      "time": "20:45",
-      "match": "Udinese - Frosinone",
-      "probabilities": {
-        "over15": 84,
-        "over25": 64,
-        "over35": 41,
-        "bttsYes": 65,
-        "bttsNo": 35
-      },
-      "tip": "GG2+",
-      "probability": 24,
-      "date": "2026-12-11",
-      "score": null,
-      "source": "football-data.co.uk"
-    },
-    {
-      "id": 3,
-      "league": "Ligue 2",
-      "country": "",
-      "time": "20:00",
-      "match": "Guingamp - Dijon FCO",
-      "probabilities": {
-        "over15": 82,
-        "over25": 61,
-        "over35": 38,
-        "bttsYes": 63,
-        "bttsNo": 37
-      },
-      "tip": "GG2+",
-      "probability": 22,
-      "date": "2026-12-11",
-      "score": null,
-      "source": "football-data.co.uk"
-    },
-    {
-      "id": 4,
-      "league": "Ligue 2",
-      "country": "",
-      "time": "20:00",
-      "match": "Stade Laval - Dunkerque",
-      "probabilities": {
-        "over15": 82,
-        "over25": 60,
-        "over35": 38,
-        "bttsYes": 62,
-        "bttsNo": 38
-      },
-      "tip": "GG2+",
-      "probability": 21,
-      "date": "2026-12-11",
-      "score": null,
-      "source": "football-data.co.uk"
-    },
-    {
-      "id": 5,
-      "league": "Ligue 2",
-      "country": "",
-      "time": "20:00",
-      "match": "Boulogne - Rodez Aveyron",
-      "probabilities": {
-        "over15": 81,
-        "over25": 59,
-        "over35": 37,
-        "bttsYes": 61,
-        "bttsNo": 39
-      },
-      "tip": "GG2+",
-      "probability": 20,
-      "date": "2026-12-11",
-      "score": null,
-      "source": "football-data.co.uk"
-    },
-    {
-      "id": 6,
-      "league": "Bundesliga",
-      "country": "",
-      "time": "20:30",
-      "match": "Hamburg SV - Schalke 04",
-      "probabilities": {
-        "over15": 82,
-        "over25": 61,
-        "over35": 38,
-        "bttsYes": 60,
-        "bttsNo": 40
-      },
-      "tip": "GG2+",
-      "probability": 19,
-      "date": "2026-12-11",
-      "score": null,
-      "source": "football-data.co.uk"
-    },
-    {
-      "id": 7,
-      "league": "Championship",
-      "country": "",
-      "time": "21:00",
-      "match": "Bolton Wanderers - Wrexham",
-      "probabilities": {
-        "over15": 76,
-        "over25": 52,
-        "over35": 30,
-        "bttsYes": 56,
-        "bttsNo": 44
-      },
-      "tip": "GG2+",
-      "probability": 16,
-      "date": "2026-12-11",
-      "score": null,
-      "source": "football-data.co.uk"
-    },
-    {
-      "id": 8,
       "league": "Bundesliga",
       "country": "",
       "time": "15:30",
@@ -1167,7 +1432,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 9,
+      "id": 1,
       "league": "Eredivisie",
       "country": "",
       "time": "16:30",
@@ -1186,7 +1451,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 10,
+      "id": 2,
       "league": "Ligue 1",
       "country": "",
       "time": "20:45",
@@ -1205,7 +1470,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 11,
+      "id": 3,
       "league": "Belgian Pro League",
       "country": "",
       "time": "20:45",
@@ -1224,7 +1489,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 12,
+      "id": 4,
       "league": "Ligue 1",
       "country": "",
       "time": "20:45",
@@ -1243,7 +1508,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 13,
+      "id": 5,
       "league": "La Liga",
       "country": "",
       "time": "14:00",
@@ -1262,7 +1527,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 14,
+      "id": 6,
       "league": "La Liga",
       "country": "",
       "time": "18:30",
@@ -1281,7 +1546,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 15,
+      "id": 7,
       "league": "League Two",
       "country": "",
       "time": "13:30",
@@ -1300,7 +1565,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 16,
+      "id": 8,
       "league": "Championship",
       "country": "",
       "time": "16:00",
@@ -1319,7 +1584,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 17,
+      "id": 9,
       "league": "Serie A",
       "country": "",
       "time": "18:00",
@@ -1338,7 +1603,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 18,
+      "id": 10,
       "league": "La Liga",
       "country": "",
       "time": "21:00",
@@ -1357,7 +1622,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 19,
+      "id": 11,
       "league": "La Liga 2",
       "country": "",
       "time": "18:30",
@@ -1376,7 +1641,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 20,
+      "id": 12,
       "league": "Serie B",
       "country": "",
       "time": "17:15",
@@ -1395,7 +1660,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 21,
+      "id": 13,
       "league": "Belgian Pro League",
       "country": "",
       "time": "18:15",
@@ -1414,7 +1679,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 22,
+      "id": 14,
       "league": "Scottish Premiership",
       "country": "",
       "time": "16:00",
@@ -1433,7 +1698,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 23,
+      "id": 15,
       "league": "League Two",
       "country": "",
       "time": "16:00",
@@ -1452,7 +1717,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 24,
+      "id": 16,
       "league": "Eredivisie",
       "country": "",
       "time": "18:45",
@@ -1471,7 +1736,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 25,
+      "id": 17,
       "league": "Eredivisie",
       "country": "",
       "time": "21:00",
@@ -1490,7 +1755,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 26,
+      "id": 18,
       "league": "Serie B",
       "country": "",
       "time": "15:00",
@@ -1509,7 +1774,7 @@
       "source": "football-data.co.uk"
     },
     {
-      "id": 27,
+      "id": 19,
       "league": "Scottish Premiership",
       "country": "",
       "time": "16:00",
@@ -1526,201 +1791,389 @@
       "date": "2026-12-12",
       "score": null,
       "source": "football-data.co.uk"
+    },
+    {
+      "id": 20,
+      "league": "Eredivisie",
+      "country": "",
+      "time": "14:30",
+      "match": "FC Groningen - Feyenoord Rotterdam",
+      "probabilities": {
+        "over15": 93,
+        "over25": 81,
+        "over35": 64,
+        "bttsYes": 77,
+        "bttsNo": 23
+      },
+      "tip": "GG2+",
+      "probability": 39,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 21,
+      "league": "Bundesliga",
+      "country": "",
+      "time": "19:30",
+      "match": "Werder Bremen - Bayer Leverkusen",
+      "probabilities": {
+        "over15": 92,
+        "over25": 79,
+        "over35": 60,
+        "bttsYes": 74,
+        "bttsNo": 26
+      },
+      "tip": "GG2+",
+      "probability": 35,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 22,
+      "league": "Eredivisie",
+      "country": "",
+      "time": "20:00",
+      "match": "Ajax Amsterdam - SC Cambuur",
+      "probabilities": {
+        "over15": 88,
+        "over25": 70,
+        "over35": 49,
+        "bttsYes": 69,
+        "bttsNo": 31
+      },
+      "tip": "GG2+",
+      "probability": 29,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 23,
+      "league": "Premier League",
+      "country": "",
+      "time": "17:30",
+      "match": "Coventry City - Aston Villa",
+      "probabilities": {
+        "over15": 86,
+        "over25": 67,
+        "over35": 46,
+        "bttsYes": 68,
+        "bttsNo": 32
+      },
+      "tip": "GG2+",
+      "probability": 27,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 24,
+      "league": "Serie A",
+      "country": "",
+      "time": "12:30",
+      "match": "Lazio - AS Roma",
+      "probabilities": {
+        "over15": 86,
+        "over25": 67,
+        "over35": 45,
+        "bttsYes": 67,
+        "bttsNo": 33
+      },
+      "tip": "GG2+",
+      "probability": 26,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 25,
+      "league": "Super Lig",
+      "country": "",
+      "time": "17:00",
+      "match": "Fenerbahce - Trabzonspor",
+      "probabilities": {
+        "over15": 87,
+        "over25": 68,
+        "over35": 47,
+        "bttsYes": 66,
+        "bttsNo": 34
+      },
+      "tip": "GG2+",
+      "probability": 25,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 26,
+      "league": "Eredivisie",
+      "country": "",
+      "time": "16:45",
+      "match": "AZ Alkmaar - NEC Nijmegen",
+      "probabilities": {
+        "over15": 85,
+        "over25": 65,
+        "over35": 43,
+        "bttsYes": 66,
+        "bttsNo": 34
+      },
+      "tip": "GG2+",
+      "probability": 25,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 27,
+      "league": "Belgian Pro League",
+      "country": "",
+      "time": "18:30",
+      "match": "KV Mechelen - Union St.-Gilloise",
+      "probabilities": {
+        "over15": 89,
+        "over25": 72,
+        "over35": 52,
+        "bttsYes": 62,
+        "bttsNo": 38
+      },
+      "tip": "GG2+",
+      "probability": 22,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 28,
+      "league": "Serie A",
+      "country": "",
+      "time": "18:00",
+      "match": "Parma - Fiorentina",
+      "probabilities": {
+        "over15": 82,
+        "over25": 61,
+        "over35": 38,
+        "bttsYes": 63,
+        "bttsNo": 37
+      },
+      "tip": "GG2+",
+      "probability": 22,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 29,
+      "league": "Championship",
+      "country": "",
+      "time": "15:00",
+      "match": "Lincoln City - Norwich City",
+      "probabilities": {
+        "over15": 83,
+        "over25": 62,
+        "over35": 40,
+        "bttsYes": 61,
+        "bttsNo": 39
+      },
+      "tip": "GG2+",
+      "probability": 21,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 30,
+      "league": "Eredivisie",
+      "country": "",
+      "time": "14:30",
+      "match": "Willem II - ADO Den Haag",
+      "probabilities": {
+        "over15": 81,
+        "over25": 59,
+        "over35": 37,
+        "bttsYes": 62,
+        "bttsNo": 38
+      },
+      "tip": "GG2+",
+      "probability": 21,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 31,
+      "league": "La Liga",
+      "country": "",
+      "time": "21:00",
+      "match": "Real Madrid - Osasuna",
+      "probabilities": {
+        "over15": 90,
+        "over25": 74,
+        "over35": 54,
+        "bttsYes": 60,
+        "bttsNo": 40
+      },
+      "tip": "GG2+",
+      "probability": 21,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 32,
+      "league": "La Liga",
+      "country": "",
+      "time": "14:00",
+      "match": "Atlético Madrid - Valencia",
+      "probabilities": {
+        "over15": 81,
+        "over25": 59,
+        "over35": 37,
+        "bttsYes": 61,
+        "bttsNo": 39
+      },
+      "tip": "GG2+",
+      "probability": 20,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 33,
+      "league": "Primeira Liga",
+      "country": "",
+      "time": "16:30",
+      "match": "Moreirense - FC Famalicao",
+      "probabilities": {
+        "over15": 81,
+        "over25": 59,
+        "over35": 37,
+        "bttsYes": 61,
+        "bttsNo": 39
+      },
+      "tip": "GG2+",
+      "probability": 20,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 34,
+      "league": "Bundesliga",
+      "country": "",
+      "time": "17:30",
+      "match": "TSG Hoffenheim - Bayern Munich",
+      "probabilities": {
+        "over15": 81,
+        "over25": 60,
+        "over35": 37,
+        "bttsYes": 61,
+        "bttsNo": 39
+      },
+      "tip": "GG2+",
+      "probability": 20,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 35,
+      "league": "La Liga 2",
+      "country": "",
+      "time": "21:00",
+      "match": "Real Valladolid - Tenerife",
+      "probabilities": {
+        "over15": 86,
+        "over25": 68,
+        "over35": 46,
+        "bttsYes": 59,
+        "bttsNo": 41
+      },
+      "tip": "GG2+",
+      "probability": 20,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 36,
+      "league": "Ligue 1",
+      "country": "",
+      "time": "20:45",
+      "match": "Lyon - Marseille",
+      "probabilities": {
+        "over15": 80,
+        "over25": 58,
+        "over35": 35,
+        "bttsYes": 60,
+        "bttsNo": 40
+      },
+      "tip": "GG2+",
+      "probability": 19,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 37,
+      "league": "Bundesliga",
+      "country": "",
+      "time": "15:30",
+      "match": "Mainz - SC Freiburg",
+      "probabilities": {
+        "over15": 81,
+        "over25": 58,
+        "over35": 36,
+        "bttsYes": 59,
+        "bttsNo": 41
+      },
+      "tip": "GG2+",
+      "probability": 19,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 38,
+      "league": "Belgian Pro League",
+      "country": "",
+      "time": "16:00",
+      "match": "Club Brugge - KVC Westerlo",
+      "probabilities": {
+        "over15": 84,
+        "over25": 63,
+        "over35": 41,
+        "bttsYes": 59,
+        "bttsNo": 41
+      },
+      "tip": "GG2+",
+      "probability": 19,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 39,
+      "league": "Primeira Liga",
+      "country": "",
+      "time": "21:30",
+      "match": "FC Porto - Estrela",
+      "probabilities": {
+        "over15": 82,
+        "over25": 61,
+        "over35": 39,
+        "bttsYes": 56,
+        "bttsNo": 44
+      },
+      "tip": "GG2+",
+      "probability": 17,
+      "date": "2026-12-13",
+      "score": null,
+      "source": "football-data.co.uk"
     }
   ],
   "scored": [
-    {
-      "date": "2026-12-11",
-      "match": "Çorum FK vs Amed SFK",
-      "league": "Super Lig",
-      "matched": false,
-      "expectedGoals": null,
-      "hsh2H": null,
-      "hshMargin": null,
-      "htftTip": null,
-      "htftProb": null,
-      "gg2Prob": null
-    },
-    {
-      "date": "2026-12-11",
-      "match": "1. FC Magdeburg vs 1. FC Nürnberg",
-      "league": "2. Bundesliga",
-      "matched": true,
-      "expectedGoals": 3.89,
-      "hsh2H": 0.4514,
-      "hshMargin": 0.1111,
-      "htftTip": "1/1",
-      "htftProb": 0.3468,
-      "gg2Prob": 0.3214
-    },
-    {
-      "date": "2026-12-11",
-      "match": "Arminia Bielefeld vs Kaiserslautern",
-      "league": "2. Bundesliga",
-      "matched": true,
-      "expectedGoals": 2.29,
-      "hsh2H": 0.4673,
-      "hshMargin": 0.1909,
-      "htftTip": "1/1",
-      "htftProb": 0.2986,
-      "gg2Prob": 0.0886
-    },
-    {
-      "date": "2026-12-11",
-      "match": "AS Nancy Lorraine vs Clermont Foot",
-      "league": "Ligue 2",
-      "matched": true,
-      "expectedGoals": 2.55,
-      "hsh2H": 0.5862,
-      "hshMargin": 0.3501,
-      "htftTip": "1/1",
-      "htftProb": 0.2675,
-      "gg2Prob": 0.1179
-    },
-    {
-      "date": "2026-12-11",
-      "match": "Boulogne vs Rodez Aveyron",
-      "league": "Ligue 2",
-      "matched": true,
-      "expectedGoals": 3.07,
-      "hsh2H": 0.4658,
-      "hshMargin": 0.1667,
-      "htftTip": "1/1",
-      "htftProb": 0.2894,
-      "gg2Prob": 0.201
-    },
-    {
-      "date": "2026-12-11",
-      "match": "Guingamp vs Dijon FCO",
-      "league": "Ligue 2",
-      "matched": true,
-      "expectedGoals": 3.14,
-      "hsh2H": 0.456,
-      "hshMargin": 0.1451,
-      "htftTip": "1/1",
-      "htftProb": 0.2348,
-      "gg2Prob": 0.217
-    },
-    {
-      "date": "2026-12-11",
-      "match": "Nantes vs Annecy",
-      "league": "Ligue 2",
-      "matched": true,
-      "expectedGoals": 2.57,
-      "hsh2H": 0.3852,
-      "hshMargin": 0.0357,
-      "htftTip": "2/2",
-      "htftProb": 0.2511,
-      "gg2Prob": 0.1347
-    },
-    {
-      "date": "2026-12-11",
-      "match": "Stade Laval vs Dunkerque",
-      "league": "Ligue 2",
-      "matched": true,
-      "expectedGoals": 3.11,
-      "hsh2H": 0.5719,
-      "hshMargin": 0.3558,
-      "htftTip": "1/1",
-      "htftProb": 0.2303,
-      "gg2Prob": 0.2103
-    },
-    {
-      "date": "2026-12-11",
-      "match": "Almería vs Albacete",
-      "league": "La Liga 2",
-      "matched": true,
-      "expectedGoals": 2.72,
-      "hsh2H": 0.3025,
-      "hshMargin": -0.1417,
-      "htftTip": "1/1",
-      "htftProb": 0.5128,
-      "gg2Prob": 0.0949
-    },
-    {
-      "date": "2026-12-11",
-      "match": "Hamburg SV vs Schalke 04",
-      "league": "Bundesliga",
-      "matched": true,
-      "expectedGoals": 3.13,
-      "hsh2H": 0.5124,
-      "hshMargin": 0.2512,
-      "htftTip": "1/1",
-      "htftProb": 0.3416,
-      "gg2Prob": 0.1942
-    },
-    {
-      "date": "2026-12-11",
-      "match": "AJ Auxerre vs Toulouse",
-      "league": "Ligue 1",
-      "matched": true,
-      "expectedGoals": 2.67,
-      "hsh2H": 0.5408,
-      "hshMargin": 0.2995,
-      "htftTip": "2/2",
-      "htftProb": 0.2137,
-      "gg2Prob": 0.1438
-    },
-    {
-      "date": "2026-12-11",
-      "match": "Racing Genk vs OH Leuven",
-      "league": "Belgian Pro League",
-      "matched": false,
-      "expectedGoals": null,
-      "hsh2H": null,
-      "hshMargin": null,
-      "htftTip": null,
-      "htftProb": null,
-      "gg2Prob": null
-    },
-    {
-      "date": "2026-12-11",
-      "match": "Udinese vs Frosinone",
-      "league": "Serie A",
-      "matched": true,
-      "expectedGoals": 3.27,
-      "hsh2H": 0.343,
-      "hshMargin": -0.0838,
-      "htftTip": "2/2",
-      "htftProb": 0.2933,
-      "gg2Prob": 0.235
-    },
-    {
-      "date": "2026-12-11",
-      "match": "Elche vs Sevilla",
-      "league": "La Liga",
-      "matched": true,
-      "expectedGoals": 3.64,
-      "hsh2H": 0.6096,
-      "hshMargin": 0.4101,
-      "htftTip": "2/2",
-      "htftProb": 0.3227,
-      "gg2Prob": 0.2712
-    },
-    {
-      "date": "2026-12-11",
-      "match": "Bolton Wanderers vs Wrexham",
-      "league": "Championship",
-      "matched": true,
-      "expectedGoals": 2.75,
-      "hsh2H": 0.4169,
-      "hshMargin": 0.088,
-      "htftTip": "1/1",
-      "htftProb": 0.2483,
-      "gg2Prob": 0.1595
-    },
-    {
-      "date": "2026-12-11",
-      "match": "Académico de Viseu vs Arouca",
-      "league": "Primeira Liga",
-      "matched": true,
-      "expectedGoals": 2.33,
-      "hsh2H": 0.4311,
-      "hshMargin": 0.1399,
-      "htftTip": "2/2",
-      "htftProb": 0.2142,
-      "gg2Prob": 0.1058
-    },
     {
       "date": "2026-12-12",
       "match": "Erzurum BB vs Kasimpasa",
@@ -1771,30 +2224,6 @@
     },
     {
       "date": "2026-12-12",
-      "match": "Chesterfield vs Grimsby Town",
-      "league": "League Two",
-      "matched": true,
-      "expectedGoals": 3.44,
-      "hsh2H": 0.4275,
-      "hshMargin": 0.0788,
-      "htftTip": "1/1",
-      "htftProb": 0.3036,
-      "gg2Prob": 0.2594
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Tranmere Rovers vs York City",
-      "league": "League Two",
-      "matched": true,
-      "expectedGoals": 2.94,
-      "hsh2H": 0.3909,
-      "hshMargin": 0.0272,
-      "htftTip": "1/1",
-      "htftProb": 0.3914,
-      "gg2Prob": 0.1603
-    },
-    {
-      "date": "2026-12-12",
       "match": "Preston North End vs Middlesbrough",
       "league": "Championship",
       "matched": true,
@@ -1828,6 +2257,30 @@
       "htftTip": null,
       "htftProb": null,
       "gg2Prob": null
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Chesterfield vs Grimsby Town",
+      "league": "League Two",
+      "matched": true,
+      "expectedGoals": 3.44,
+      "hsh2H": 0.4275,
+      "hshMargin": 0.0788,
+      "htftTip": "1/1",
+      "htftProb": 0.3036,
+      "gg2Prob": 0.2594
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Tranmere Rovers vs York City",
+      "league": "League Two",
+      "matched": true,
+      "expectedGoals": 2.94,
+      "hsh2H": 0.3909,
+      "hshMargin": 0.0272,
+      "htftTip": "1/1",
+      "htftProb": 0.3914,
+      "gg2Prob": 0.1603
     },
     {
       "date": "2026-12-12",
@@ -1915,6 +2368,18 @@
     },
     {
       "date": "2026-12-12",
+      "match": "Cagliari vs Venezia",
+      "league": "Serie A",
+      "matched": true,
+      "expectedGoals": 2.08,
+      "hsh2H": 0.3764,
+      "hshMargin": 0.0532,
+      "htftTip": "1/1",
+      "htftProb": 0.4044,
+      "gg2Prob": 0.0597
+    },
+    {
+      "date": "2026-12-12",
       "match": "Juve Stabia vs Padova",
       "league": "Serie B",
       "matched": true,
@@ -1948,18 +2413,6 @@
       "htftTip": "1/1",
       "htftProb": 0.2214,
       "gg2Prob": 0.2238
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Cagliari vs Venezia",
-      "league": "Serie A",
-      "matched": true,
-      "expectedGoals": 2.08,
-      "hsh2H": 0.3764,
-      "hshMargin": 0.0532,
-      "htftTip": "1/1",
-      "htftProb": 0.4044,
-      "gg2Prob": 0.0597
     },
     {
       "date": "2026-12-12",
@@ -2008,6 +2461,186 @@
       "htftTip": "1/1",
       "htftProb": 0.4506,
       "gg2Prob": 0.1622
+    },
+    {
+      "date": "2026-12-12",
+      "match": "KV Kortrijk vs Lommel SK",
+      "league": "Belgian Pro League",
+      "matched": true,
+      "expectedGoals": 2.92,
+      "hsh2H": 0.5575,
+      "hshMargin": 0.331,
+      "htftTip": "2/2",
+      "htftProb": 0.2766,
+      "gg2Prob": 0.1698
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Fulham vs Brentford",
+      "league": "Premier League",
+      "matched": true,
+      "expectedGoals": 3,
+      "hsh2H": 0.4328,
+      "hshMargin": 0.1067,
+      "htftTip": "2/2",
+      "htftProb": 0.2605,
+      "gg2Prob": 0.1911
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Ipswich Town vs Newcastle United",
+      "league": "Premier League",
+      "matched": true,
+      "expectedGoals": 2.83,
+      "hsh2H": 0.4975,
+      "hshMargin": 0.2362,
+      "htftTip": "1/1",
+      "htftProb": 0.2257,
+      "gg2Prob": 0.1713
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Liverpool vs Leeds United",
+      "league": "Premier League",
+      "matched": true,
+      "expectedGoals": 2.29,
+      "hsh2H": 0.4392,
+      "hshMargin": 0.1584,
+      "htftTip": "1/1",
+      "htftProb": 0.246,
+      "gg2Prob": 0.0973
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Blackburn Rovers vs Derby County",
+      "league": "Championship",
+      "matched": true,
+      "expectedGoals": 2.9,
+      "hsh2H": 0.4934,
+      "hshMargin": 0.2256,
+      "htftTip": "1/1",
+      "htftProb": 0.3396,
+      "gg2Prob": 0.1496
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Cardiff City vs Southampton",
+      "league": "Championship",
+      "matched": true,
+      "expectedGoals": 3.45,
+      "hsh2H": 0.3904,
+      "hshMargin": 0.0054,
+      "htftTip": "1/1",
+      "htftProb": 0.3646,
+      "gg2Prob": 0.2566
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Charlton Athletic vs Swansea City",
+      "league": "Championship",
+      "matched": true,
+      "expectedGoals": 2.8,
+      "hsh2H": 0.4558,
+      "hshMargin": 0.16,
+      "htftTip": "1/1",
+      "htftProb": 0.2621,
+      "gg2Prob": 0.1603
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Portsmouth vs Birmingham City",
+      "league": "Championship",
+      "matched": true,
+      "expectedGoals": 2.55,
+      "hsh2H": 0.3716,
+      "hshMargin": 0.01,
+      "htftTip": "2/2",
+      "htftProb": 0.2642,
+      "gg2Prob": 0.1318
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Sheffield United vs Burnley",
+      "league": "Championship",
+      "matched": true,
+      "expectedGoals": 3.1,
+      "hsh2H": 0.3455,
+      "hshMargin": -0.0713,
+      "htftTip": "1/1",
+      "htftProb": 0.3529,
+      "gg2Prob": 0.1961
+    },
+    {
+      "date": "2026-12-12",
+      "match": "West Ham United vs Bristol City",
+      "league": "Championship",
+      "matched": true,
+      "expectedGoals": 3.15,
+      "hsh2H": 0.5419,
+      "hshMargin": 0.3045,
+      "htftTip": "1/1",
+      "htftProb": 0.2664,
+      "gg2Prob": 0.2059
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Wolverhampton Wanderers vs Millwall",
+      "league": "Championship",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Kalamata vs Panetolikos",
+      "league": "Super League Greece",
+      "matched": true,
+      "expectedGoals": 3.21,
+      "hsh2H": 0.5753,
+      "hshMargin": 0.3623,
+      "htftTip": "1/1",
+      "htftProb": 0.3837,
+      "gg2Prob": 0.1629
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Dundee United vs St Mirren",
+      "league": "Scottish Premiership",
+      "matched": true,
+      "expectedGoals": 3.14,
+      "hsh2H": 0.298,
+      "hshMargin": -0.1724,
+      "htftTip": "1/1",
+      "htftProb": 0.2662,
+      "gg2Prob": 0.2169
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Falkirk vs Aberdeen",
+      "league": "Scottish Premiership",
+      "matched": true,
+      "expectedGoals": 3.31,
+      "hsh2H": 0.325,
+      "hshMargin": -0.1226,
+      "htftTip": "1/1",
+      "htftProb": 0.3595,
+      "gg2Prob": 0.2354
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Kilmarnock vs Dundee",
+      "league": "Scottish Premiership",
+      "matched": true,
+      "expectedGoals": 3.19,
+      "hsh2H": 0.5045,
+      "hshMargin": 0.2347,
+      "htftTip": "2/2",
+      "htftProb": 0.2731,
+      "gg2Prob": 0.2161
     },
     {
       "date": "2026-12-12",
@@ -2128,186 +2761,6 @@
       "htftTip": "1/1",
       "htftProb": 0.2398,
       "gg2Prob": 0.1164
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Fulham vs Brentford",
-      "league": "Premier League",
-      "matched": true,
-      "expectedGoals": 3,
-      "hsh2H": 0.4328,
-      "hshMargin": 0.1067,
-      "htftTip": "2/2",
-      "htftProb": 0.2605,
-      "gg2Prob": 0.1911
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Ipswich Town vs Newcastle United",
-      "league": "Premier League",
-      "matched": true,
-      "expectedGoals": 2.83,
-      "hsh2H": 0.4975,
-      "hshMargin": 0.2362,
-      "htftTip": "1/1",
-      "htftProb": 0.2257,
-      "gg2Prob": 0.1713
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Liverpool vs Leeds United",
-      "league": "Premier League",
-      "matched": true,
-      "expectedGoals": 2.29,
-      "hsh2H": 0.4392,
-      "hshMargin": 0.1584,
-      "htftTip": "1/1",
-      "htftProb": 0.246,
-      "gg2Prob": 0.0973
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Kalamata vs Panetolikos",
-      "league": "Super League Greece",
-      "matched": true,
-      "expectedGoals": 3.21,
-      "hsh2H": 0.5753,
-      "hshMargin": 0.3623,
-      "htftTip": "1/1",
-      "htftProb": 0.3837,
-      "gg2Prob": 0.1629
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Blackburn Rovers vs Derby County",
-      "league": "Championship",
-      "matched": true,
-      "expectedGoals": 2.9,
-      "hsh2H": 0.4934,
-      "hshMargin": 0.2256,
-      "htftTip": "1/1",
-      "htftProb": 0.3396,
-      "gg2Prob": 0.1496
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Cardiff City vs Southampton",
-      "league": "Championship",
-      "matched": true,
-      "expectedGoals": 3.45,
-      "hsh2H": 0.3904,
-      "hshMargin": 0.0054,
-      "htftTip": "1/1",
-      "htftProb": 0.3646,
-      "gg2Prob": 0.2566
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Charlton Athletic vs Swansea City",
-      "league": "Championship",
-      "matched": true,
-      "expectedGoals": 2.8,
-      "hsh2H": 0.4558,
-      "hshMargin": 0.16,
-      "htftTip": "1/1",
-      "htftProb": 0.2621,
-      "gg2Prob": 0.1603
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Portsmouth vs Birmingham City",
-      "league": "Championship",
-      "matched": true,
-      "expectedGoals": 2.55,
-      "hsh2H": 0.3716,
-      "hshMargin": 0.01,
-      "htftTip": "2/2",
-      "htftProb": 0.2642,
-      "gg2Prob": 0.1318
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Sheffield United vs Burnley",
-      "league": "Championship",
-      "matched": true,
-      "expectedGoals": 3.1,
-      "hsh2H": 0.3455,
-      "hshMargin": -0.0713,
-      "htftTip": "1/1",
-      "htftProb": 0.3529,
-      "gg2Prob": 0.1961
-    },
-    {
-      "date": "2026-12-12",
-      "match": "West Ham United vs Bristol City",
-      "league": "Championship",
-      "matched": true,
-      "expectedGoals": 3.15,
-      "hsh2H": 0.5419,
-      "hshMargin": 0.3045,
-      "htftTip": "1/1",
-      "htftProb": 0.2664,
-      "gg2Prob": 0.2059
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Wolverhampton Wanderers vs Millwall",
-      "league": "Championship",
-      "matched": false,
-      "expectedGoals": null,
-      "hsh2H": null,
-      "hshMargin": null,
-      "htftTip": null,
-      "htftProb": null,
-      "gg2Prob": null
-    },
-    {
-      "date": "2026-12-12",
-      "match": "KV Kortrijk vs Lommel SK",
-      "league": "Belgian Pro League",
-      "matched": true,
-      "expectedGoals": 2.92,
-      "hsh2H": 0.5575,
-      "hshMargin": 0.331,
-      "htftTip": "2/2",
-      "htftProb": 0.2766,
-      "gg2Prob": 0.1698
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Dundee United vs St Mirren",
-      "league": "Scottish Premiership",
-      "matched": true,
-      "expectedGoals": 3.14,
-      "hsh2H": 0.298,
-      "hshMargin": -0.1724,
-      "htftTip": "1/1",
-      "htftProb": 0.2662,
-      "gg2Prob": 0.2169
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Falkirk vs Aberdeen",
-      "league": "Scottish Premiership",
-      "matched": true,
-      "expectedGoals": 3.31,
-      "hsh2H": 0.325,
-      "hshMargin": -0.1226,
-      "htftTip": "1/1",
-      "htftProb": 0.3595,
-      "gg2Prob": 0.2354
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Kilmarnock vs Dundee",
-      "league": "Scottish Premiership",
-      "matched": true,
-      "expectedGoals": 3.19,
-      "hsh2H": 0.5045,
-      "hshMargin": 0.2347,
-      "htftTip": "2/2",
-      "htftProb": 0.2731,
-      "gg2Prob": 0.2161
     },
     {
       "date": "2026-12-12",
@@ -2443,18 +2896,6 @@
     },
     {
       "date": "2026-12-12",
-      "match": "FC Utrecht vs Fortuna Sittard",
-      "league": "Eredivisie",
-      "matched": true,
-      "expectedGoals": 4,
-      "hsh2H": 0.5434,
-      "hshMargin": 0.2817,
-      "htftTip": "2/2",
-      "htftProb": 0.4157,
-      "gg2Prob": 0.325
-    },
-    {
-      "date": "2026-12-12",
       "match": "Iraklis vs Aris",
       "league": "Super League Greece",
       "matched": true,
@@ -2464,6 +2905,18 @@
       "htftTip": "1/1",
       "htftProb": 0.3614,
       "gg2Prob": 0.1611
+    },
+    {
+      "date": "2026-12-12",
+      "match": "FC Utrecht vs Fortuna Sittard",
+      "league": "Eredivisie",
+      "matched": true,
+      "expectedGoals": 4,
+      "hsh2H": 0.5434,
+      "hshMargin": 0.2817,
+      "htftTip": "2/2",
+      "htftProb": 0.4157,
+      "gg2Prob": 0.325
     },
     {
       "date": "2026-12-12",
@@ -2551,18 +3004,6 @@
     },
     {
       "date": "2026-12-12",
-      "match": "Málaga vs Barcelona",
-      "league": "La Liga",
-      "matched": true,
-      "expectedGoals": 4.36,
-      "hsh2H": 0.4989,
-      "hshMargin": 0.1903,
-      "htftTip": "2/2",
-      "htftProb": 0.5481,
-      "gg2Prob": 0.263
-    },
-    {
-      "date": "2026-12-12",
       "match": "Manchester City vs Chelsea",
       "league": "Premier League",
       "matched": false,
@@ -2572,6 +3013,18 @@
       "htftTip": null,
       "htftProb": null,
       "gg2Prob": null
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Málaga vs Barcelona",
+      "league": "La Liga",
+      "matched": true,
+      "expectedGoals": 4.36,
+      "hsh2H": 0.4989,
+      "hshMargin": 0.1903,
+      "htftTip": "2/2",
+      "htftProb": 0.5481,
+      "gg2Prob": 0.263
     },
     {
       "date": "2026-12-12",
@@ -2659,6 +3112,42 @@
     },
     {
       "date": "2026-12-12",
+      "match": "Waasland-Beveren vs Cercle Brugge KSV",
+      "league": "Belgian Pro League",
+      "matched": true,
+      "expectedGoals": 2.83,
+      "hsh2H": 0.5315,
+      "hshMargin": 0.2961,
+      "htftTip": "1/1",
+      "htftProb": 0.2689,
+      "gg2Prob": 0.154
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Zulte-Waregem vs Standard Liege",
+      "league": "Belgian Pro League",
+      "matched": true,
+      "expectedGoals": 3.67,
+      "hsh2H": 0.5872,
+      "hshMargin": 0.3697,
+      "htftTip": "1/1",
+      "htftProb": 0.2304,
+      "gg2Prob": 0.2981
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Como vs Bologna",
+      "league": "Serie A",
+      "matched": true,
+      "expectedGoals": 2.06,
+      "hsh2H": 0.4122,
+      "hshMargin": 0.1122,
+      "htftTip": "1/1",
+      "htftProb": 0.2877,
+      "gg2Prob": 0.0685
+    },
+    {
+      "date": "2026-12-12",
       "match": "Angers vs Strasbourg",
       "league": "Ligue 1",
       "matched": true,
@@ -2707,39 +3196,15 @@
     },
     {
       "date": "2026-12-12",
-      "match": "Waasland-Beveren vs Cercle Brugge KSV",
-      "league": "Belgian Pro League",
+      "match": "Real Betis vs Racing Santander",
+      "league": "La Liga",
       "matched": true,
-      "expectedGoals": 2.83,
-      "hsh2H": 0.5315,
-      "hshMargin": 0.2961,
+      "expectedGoals": 3.57,
+      "hsh2H": 0.4416,
+      "hshMargin": 0.1018,
       "htftTip": "1/1",
-      "htftProb": 0.2689,
-      "gg2Prob": 0.154
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Zulte-Waregem vs Standard Liege",
-      "league": "Belgian Pro League",
-      "matched": true,
-      "expectedGoals": 3.67,
-      "hsh2H": 0.5872,
-      "hshMargin": 0.3697,
-      "htftTip": "1/1",
-      "htftProb": 0.2304,
-      "gg2Prob": 0.2981
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Como vs Bologna",
-      "league": "Serie A",
-      "matched": true,
-      "expectedGoals": 2.06,
-      "hsh2H": 0.4122,
-      "hshMargin": 0.1122,
-      "htftTip": "1/1",
-      "htftProb": 0.2877,
-      "gg2Prob": 0.0685
+      "htftProb": 0.3777,
+      "gg2Prob": 0.2451
     },
     {
       "date": "2026-12-12",
@@ -2752,18 +3217,6 @@
       "htftTip": "2/2",
       "htftProb": 0.3866,
       "gg2Prob": 0.2256
-    },
-    {
-      "date": "2026-12-12",
-      "match": "Real Betis vs Racing Santander",
-      "league": "La Liga",
-      "matched": true,
-      "expectedGoals": 3.57,
-      "hsh2H": 0.4416,
-      "hshMargin": 0.1018,
-      "htftTip": "1/1",
-      "htftProb": 0.3777,
-      "gg2Prob": 0.2451
     },
     {
       "date": "2026-12-12",
@@ -2788,11 +3241,657 @@
       "htftTip": null,
       "htftProb": null,
       "gg2Prob": null
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Kocaelispor vs Genclerbirligi",
+      "league": "Super Lig",
+      "matched": true,
+      "expectedGoals": 2.58,
+      "hsh2H": 0.4643,
+      "hshMargin": 0.1872,
+      "htftTip": "1/1",
+      "htftProb": 0.5047,
+      "gg2Prob": 0.0556
+    },
+    {
+      "date": "2026-12-13",
+      "match": "PSV Eindhoven vs Telstar",
+      "league": "Eredivisie",
+      "matched": true,
+      "expectedGoals": 3.21,
+      "hsh2H": 0.3776,
+      "hshMargin": -0.0111,
+      "htftTip": "1/1",
+      "htftProb": 0.52,
+      "gg2Prob": 0.1298
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Lazio vs AS Roma",
+      "league": "Serie A",
+      "matched": true,
+      "expectedGoals": 3.43,
+      "hsh2H": 0.4324,
+      "hshMargin": 0.0889,
+      "htftTip": "2/2",
+      "htftProb": 0.2782,
+      "gg2Prob": 0.258
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Anderlecht vs Royal Charleroi SC",
+      "league": "Belgian Pro League",
+      "matched": true,
+      "expectedGoals": 2.42,
+      "hsh2H": 0.4783,
+      "hshMargin": 0.212,
+      "htftTip": "1/1",
+      "htftProb": 0.2304,
+      "gg2Prob": 0.1135
+    },
+    {
+      "date": "2026-12-13",
+      "match": "SpVgg Greuther Fürth vs VfL Wolfsburg",
+      "league": "2. Bundesliga",
+      "matched": true,
+      "expectedGoals": 2.71,
+      "hsh2H": 0.4384,
+      "hshMargin": 0.1312,
+      "htftTip": "2/2",
+      "htftProb": 0.2439,
+      "gg2Prob": 0.1539
+    },
+    {
+      "date": "2026-12-13",
+      "match": "VfL Bochum vs 1. FC Heidenheim 1846",
+      "league": "2. Bundesliga",
+      "matched": true,
+      "expectedGoals": 2.71,
+      "hsh2H": 0.4443,
+      "hshMargin": 0.1424,
+      "htftTip": "1/1",
+      "htftProb": 0.3051,
+      "gg2Prob": 0.142
+    },
+    {
+      "date": "2026-12-13",
+      "match": "VfL Osnabruck vs St. Pauli",
+      "league": "2. Bundesliga",
+      "matched": true,
+      "expectedGoals": 2.71,
+      "hsh2H": 0.4793,
+      "hshMargin": 0.2082,
+      "htftTip": "1/1",
+      "htftProb": 0.2504,
+      "gg2Prob": 0.1539
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Atlético Madrid vs Valencia",
+      "league": "La Liga",
+      "matched": true,
+      "expectedGoals": 3.07,
+      "hsh2H": 0.539,
+      "hshMargin": 0.3023,
+      "htftTip": "1/1",
+      "htftProb": 0.2542,
+      "gg2Prob": 0.2043
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Caykur Rizespor vs Istanbul Basaksehir",
+      "league": "Super Lig",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Goztepe vs Konyaspor",
+      "league": "Super Lig",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Eibar vs Sporting Gijón",
+      "league": "La Liga 2",
+      "matched": true,
+      "expectedGoals": 2.56,
+      "hsh2H": 0.4131,
+      "hshMargin": 0.0908,
+      "htftTip": "1/1",
+      "htftProb": 0.3011,
+      "gg2Prob": 0.127
+    },
+    {
+      "date": "2026-12-13",
+      "match": "FC Groningen vs Feyenoord Rotterdam",
+      "league": "Eredivisie",
+      "matched": true,
+      "expectedGoals": 4.38,
+      "hsh2H": 0.3729,
+      "hshMargin": -0.0574,
+      "htftTip": "2/2",
+      "htftProb": 0.3867,
+      "gg2Prob": 0.385
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Willem II vs ADO Den Haag",
+      "league": "Eredivisie",
+      "matched": true,
+      "expectedGoals": 3.07,
+      "hsh2H": 0.5801,
+      "hshMargin": 0.3646,
+      "htftTip": "1/1",
+      "htftProb": 0.2042,
+      "gg2Prob": 0.206
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Arsenal vs AFC Bournemouth",
+      "league": "Premier League",
+      "matched": true,
+      "expectedGoals": 3,
+      "hsh2H": 0.467,
+      "hshMargin": 0.172,
+      "htftTip": "1/1",
+      "htftProb": 0.4247,
+      "gg2Prob": 0.1193
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Brighton & Hove Albion vs Everton",
+      "league": "Premier League",
+      "matched": true,
+      "expectedGoals": 2.56,
+      "hsh2H": 0.4006,
+      "hshMargin": 0.0668,
+      "htftTip": "1/1",
+      "htftProb": 0.5303,
+      "gg2Prob": 0.0589
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Sunderland vs Nottingham Forest",
+      "league": "Premier League",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Internazionale vs Torino",
+      "league": "Serie A",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Lincoln City vs Norwich City",
+      "league": "Championship",
+      "matched": true,
+      "expectedGoals": 3.2,
+      "hsh2H": 0.4569,
+      "hshMargin": 0.1446,
+      "htftTip": "2/2",
+      "htftProb": 0.3304,
+      "gg2Prob": 0.2062
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Lorient vs Lille",
+      "league": "Ligue 1",
+      "matched": true,
+      "expectedGoals": 2.25,
+      "hsh2H": 0.4617,
+      "hshMargin": 0.1821,
+      "htftTip": "2/2",
+      "htftProb": 0.2456,
+      "gg2Prob": 0.0939
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Cremonese vs Carrarese",
+      "league": "Serie B",
+      "matched": true,
+      "expectedGoals": 1.93,
+      "hsh2H": 0.4523,
+      "hshMargin": 0.1459,
+      "htftTip": "X/X",
+      "htftProb": 0.2286,
+      "gg2Prob": 0.0629
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Sudtirol vs Hellas Verona",
+      "league": "Serie B",
+      "matched": true,
+      "expectedGoals": 2.11,
+      "hsh2H": 0.4891,
+      "hshMargin": 0.2037,
+      "htftTip": "X/1",
+      "htftProb": 0.2127,
+      "gg2Prob": 0.0766
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Virtus Entella vs Arezzo",
+      "league": "Serie B",
+      "matched": true,
+      "expectedGoals": 2.56,
+      "hsh2H": 0.4751,
+      "hshMargin": 0.2085,
+      "htftTip": "1/1",
+      "htftProb": 0.2989,
+      "gg2Prob": 0.127
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Mainz vs SC Freiburg",
+      "league": "Bundesliga",
+      "matched": true,
+      "expectedGoals": 3.03,
+      "hsh2H": 0.4753,
+      "hshMargin": 0.1862,
+      "htftTip": "2/2",
+      "htftProb": 0.3167,
+      "gg2Prob": 0.1891
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Club Brugge vs KVC Westerlo",
+      "league": "Belgian Pro League",
+      "matched": true,
+      "expectedGoals": 3.25,
+      "hsh2H": 0.413,
+      "hshMargin": 0.0577,
+      "htftTip": "1/1",
+      "htftProb": 0.4416,
+      "gg2Prob": 0.1879
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Atromitos vs Olympiacos",
+      "league": "Super League Greece",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Heart of Midlothian vs Motherwell",
+      "league": "Scottish Premiership",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Deportivo vs Athletic Club",
+      "league": "La Liga",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Granada vs Girona",
+      "league": "La Liga 2",
+      "matched": true,
+      "expectedGoals": 2.67,
+      "hsh2H": 0.5055,
+      "hshMargin": 0.2576,
+      "htftTip": "2/2",
+      "htftProb": 0.2091,
+      "gg2Prob": 0.1463
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Casa Pia vs C.D. Nacional",
+      "league": "Primeira Liga",
+      "matched": true,
+      "expectedGoals": 2.83,
+      "hsh2H": 0.4095,
+      "hshMargin": 0.0692,
+      "htftTip": "2/2",
+      "htftProb": 0.3533,
+      "gg2Prob": 0.1445
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Moreirense vs FC Famalicao",
+      "league": "Primeira Liga",
+      "matched": true,
+      "expectedGoals": 3.07,
+      "hsh2H": 0.4258,
+      "hshMargin": 0.0899,
+      "htftTip": "2/2",
+      "htftProb": 0.2683,
+      "gg2Prob": 0.2017
+    },
+    {
+      "date": "2026-12-13",
+      "match": "AZ Alkmaar vs NEC Nijmegen",
+      "league": "Eredivisie",
+      "matched": true,
+      "expectedGoals": 3.36,
+      "hsh2H": 0.5138,
+      "hshMargin": 0.2457,
+      "htftTip": "2/2",
+      "htftProb": 0.2689,
+      "gg2Prob": 0.2499
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Fenerbahce vs Trabzonspor",
+      "league": "Super Lig",
+      "matched": true,
+      "expectedGoals": 3.52,
+      "hsh2H": 0.4134,
+      "hshMargin": 0.0484,
+      "htftTip": "1/1",
+      "htftProb": 0.3394,
+      "gg2Prob": 0.2506
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Stade Rennais vs AS Monaco",
+      "league": "Ligue 1",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-13",
+      "match": "US Avellino vs Empoli",
+      "league": "Serie B",
+      "matched": true,
+      "expectedGoals": 2.94,
+      "hsh2H": 0.4008,
+      "hshMargin": 0.0471,
+      "htftTip": "1/1",
+      "htftProb": 0.4269,
+      "gg2Prob": 0.1433
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Coventry City vs Aston Villa",
+      "league": "Premier League",
+      "matched": true,
+      "expectedGoals": 3.48,
+      "hsh2H": 0.515,
+      "hshMargin": 0.2441,
+      "htftTip": "1/1",
+      "htftProb": 0.2481,
+      "gg2Prob": 0.2666
+    },
+    {
+      "date": "2026-12-13",
+      "match": "TSG Hoffenheim vs Bayern Munich",
+      "league": "Bundesliga",
+      "matched": true,
+      "expectedGoals": 3.08,
+      "hsh2H": 0.4474,
+      "hshMargin": 0.1312,
+      "htftTip": "2/2",
+      "htftProb": 0.2888,
+      "gg2Prob": 0.201
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Parma vs Fiorentina",
+      "league": "Serie A",
+      "matched": true,
+      "expectedGoals": 3.14,
+      "hsh2H": 0.6103,
+      "hshMargin": 0.4047,
+      "htftTip": "2/2",
+      "htftProb": 0.2395,
+      "gg2Prob": 0.2161
+    },
+    {
+      "date": "2026-12-13",
+      "match": "AEK Athens vs Volos NFC",
+      "league": "Super League Greece",
+      "matched": true,
+      "expectedGoals": 3.3,
+      "hsh2H": 0.5675,
+      "hshMargin": 0.3455,
+      "htftTip": "1/1",
+      "htftProb": 0.5791,
+      "gg2Prob": 0.0616
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Real Sociedad vs Getafe",
+      "league": "La Liga",
+      "matched": true,
+      "expectedGoals": 2.86,
+      "hsh2H": 0.4798,
+      "hshMargin": 0.2024,
+      "htftTip": "1/1",
+      "htftProb": 0.5974,
+      "gg2Prob": 0.0484
+    },
+    {
+      "date": "2026-12-13",
+      "match": "KV Mechelen vs Union St.-Gilloise",
+      "league": "Belgian Pro League",
+      "matched": true,
+      "expectedGoals": 3.75,
+      "hsh2H": 0.577,
+      "hshMargin": 0.3493,
+      "htftTip": "2/2",
+      "htftProb": 0.4092,
+      "gg2Prob": 0.2197
+    },
+    {
+      "date": "2026-12-13",
+      "match": "PAOK vs Panathinaikos",
+      "league": "Super League Greece",
+      "matched": true,
+      "expectedGoals": 2.57,
+      "hsh2H": 0.483,
+      "hshMargin": 0.2226,
+      "htftTip": "1/1",
+      "htftProb": 0.2359,
+      "gg2Prob": 0.1341
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Córdoba vs Castellón",
+      "league": "La Liga 2",
+      "matched": true,
+      "expectedGoals": 2.58,
+      "hsh2H": 0.4107,
+      "hshMargin": 0.0853,
+      "htftTip": "1/1",
+      "htftProb": 0.2301,
+      "gg2Prob": 0.1356
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Mallorca vs Burgos",
+      "league": "La Liga 2",
+      "matched": true,
+      "expectedGoals": 2.67,
+      "hsh2H": 0.5517,
+      "hshMargin": 0.313,
+      "htftTip": "1/1",
+      "htftProb": 0.2887,
+      "gg2Prob": 0.117
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Vitória de Guimaraes vs Alverca",
+      "league": "Primeira Liga",
+      "matched": true,
+      "expectedGoals": 2.58,
+      "hsh2H": 0.5203,
+      "hshMargin": 0.2707,
+      "htftTip": "2/2",
+      "htftProb": 0.1921,
+      "gg2Prob": 0.1355
+    },
+    {
+      "date": "2026-12-13",
+      "match": "KAA Gent vs Sint-Truidense",
+      "league": "Belgian Pro League",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Werder Bremen vs Bayer Leverkusen",
+      "league": "Bundesliga",
+      "matched": true,
+      "expectedGoals": 4.17,
+      "hsh2H": 0.6707,
+      "hshMargin": 0.5047,
+      "htftTip": "1/1",
+      "htftProb": 0.2789,
+      "gg2Prob": 0.3537
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Modena vs Catanzaro",
+      "league": "Serie B",
+      "matched": true,
+      "expectedGoals": 2.82,
+      "hsh2H": 0.4784,
+      "hshMargin": 0.2015,
+      "htftTip": "1/1",
+      "htftProb": 0.3501,
+      "gg2Prob": 0.1335
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Crystal Palace vs Manchester United",
+      "league": "Premier League",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Ajax Amsterdam vs SC Cambuur",
+      "league": "Eredivisie",
+      "matched": true,
+      "expectedGoals": 3.61,
+      "hsh2H": 0.4305,
+      "hshMargin": 0.0791,
+      "htftTip": "1/1",
+      "htftProb": 0.3089,
+      "gg2Prob": 0.2851
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Napoli vs AC Milan",
+      "league": "Serie A",
+      "matched": true,
+      "expectedGoals": 2.43,
+      "hsh2H": 0.4702,
+      "hshMargin": 0.2035,
+      "htftTip": "2/2",
+      "htftProb": 0.2423,
+      "gg2Prob": 0.1166
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Lyon vs Marseille",
+      "league": "Ligue 1",
+      "matched": true,
+      "expectedGoals": 3,
+      "hsh2H": 0.4205,
+      "hshMargin": 0.0829,
+      "htftTip": "1/1",
+      "htftProb": 0.2693,
+      "gg2Prob": 0.1944
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Real Madrid vs Osasuna",
+      "league": "La Liga",
+      "matched": true,
+      "expectedGoals": 3.86,
+      "hsh2H": 0.4889,
+      "hshMargin": 0.1839,
+      "htftTip": "1/1",
+      "htftProb": 0.5454,
+      "gg2Prob": 0.2057
+    },
+    {
+      "date": "2026-12-13",
+      "match": "Real Valladolid vs Tenerife",
+      "league": "La Liga 2",
+      "matched": true,
+      "expectedGoals": 3.48,
+      "hsh2H": 0.4141,
+      "hshMargin": 0.0512,
+      "htftTip": "1/1",
+      "htftProb": 0.4414,
+      "gg2Prob": 0.1981
+    },
+    {
+      "date": "2026-12-13",
+      "match": "FC Porto vs Estrela",
+      "league": "Primeira Liga",
+      "matched": true,
+      "expectedGoals": 3.17,
+      "hsh2H": 0.5088,
+      "hshMargin": 0.2433,
+      "htftTip": "1/1",
+      "htftProb": 0.4361,
+      "gg2Prob": 0.1684
     }
   ],
   "unmatched": [
-    "2026-12-11 Çorum FK vs Amed SFK",
-    "2026-12-11 Racing Genk vs OH Leuven",
     "2026-12-12 Erzurum BB vs Kasimpasa",
     "2026-12-12 TSV Eintracht Braunschweig vs Karlsruher SC",
     "2026-12-12 Stoke City vs West Bromwich Albion",
@@ -2801,6 +3900,16 @@
     "2026-12-12 Levadiakos vs Asteras Tripoli",
     "2026-12-12 Manchester City vs Chelsea",
     "2026-12-12 Borussia Mönchengladbach vs Eintracht Frankfurt",
-    "2026-12-12 Gil Vicente vs Sporting CP"
+    "2026-12-12 Gil Vicente vs Sporting CP",
+    "2026-12-13 Caykur Rizespor vs Istanbul Basaksehir",
+    "2026-12-13 Goztepe vs Konyaspor",
+    "2026-12-13 Sunderland vs Nottingham Forest",
+    "2026-12-13 Internazionale vs Torino",
+    "2026-12-13 Atromitos vs Olympiacos",
+    "2026-12-13 Heart of Midlothian vs Motherwell",
+    "2026-12-13 Deportivo vs Athletic Club",
+    "2026-12-13 Stade Rennais vs AS Monaco",
+    "2026-12-13 KAA Gent vs Sint-Truidense",
+    "2026-12-13 Crystal Palace vs Manchester United"
   ]
 }
