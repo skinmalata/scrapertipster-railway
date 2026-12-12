@@ -1,7 +1,7 @@
 {
   "success": true,
   "source": "football-data+espn",
-  "generatedAt": "2026-12-12T07:17:02.843Z",
+  "generatedAt": "2026-12-12T07:44:30.685Z",
   "season": "2627",
   "date": "2026-12-12",
   "totalMatches": 10,
@@ -53,6 +53,51 @@
     },
     {
       "id": 1,
+      "match": "West Ham United vs Bristol City",
+      "tip": "Home",
+      "selection": "1",
+      "pickTeam": "West Ham",
+      "league": "Championship",
+      "date": "2026-12-12",
+      "time": "16:00",
+      "odds": null,
+      "probability": 81,
+      "description": "Projected 7.0-4.3 corners. Home 81%, draw 5%, away 14%.",
+      "expectedCorners": 11.3,
+      "corners1x2": {
+        "probabilities": {
+          "home": 81,
+          "draw": 5,
+          "away": 14
+        },
+        "expected": {
+          "home": 7,
+          "away": 4.3,
+          "total": 11.3
+        },
+        "rates": {
+          "home": {
+            "homeWin": 0,
+            "homeDraw": 0,
+            "awayLoss": 0
+          },
+          "away": {
+            "awayWin": 0,
+            "awayDraw": 0,
+            "homeLoss": 0
+          }
+        }
+      },
+      "modelScore": 0.811,
+      "insights": [
+        "Projected 7.0 - 4.3 corners",
+        "West Ham: 0% home corner wins",
+        "Bristol City: 0% away corner wins",
+        "Championship"
+      ]
+    },
+    {
+      "id": 2,
       "match": "Fleetwood Town vs Swindon Town",
       "tip": "Home",
       "selection": "1",
@@ -97,7 +142,7 @@
       ]
     },
     {
-      "id": 2,
+      "id": 3,
       "match": "Salford City vs Colchester United",
       "tip": "Home",
       "selection": "1",
@@ -142,7 +187,7 @@
       ]
     },
     {
-      "id": 3,
+      "id": 4,
       "match": "Red Star FC 93 vs Grenoble",
       "tip": "Home",
       "selection": "1",
@@ -187,7 +232,7 @@
       ]
     },
     {
-      "id": 4,
+      "id": 5,
       "match": "Mansfield Town vs Wycombe Wanderers",
       "tip": "Home",
       "selection": "1",
@@ -232,7 +277,7 @@
       ]
     },
     {
-      "id": 5,
+      "id": 6,
       "match": "Huddersfield Town vs Leyton Orient",
       "tip": "Home",
       "selection": "1",
@@ -274,51 +319,6 @@
         "Huddersfield: 0% home corner wins",
         "Leyton Orient: 0% away corner wins",
         "League One"
-      ]
-    },
-    {
-      "id": 6,
-      "match": "Bristol Rovers vs Accrington Stanley",
-      "tip": "Home",
-      "selection": "1",
-      "pickTeam": "Bristol Rvs",
-      "league": "League Two",
-      "date": "2026-12-12",
-      "time": "16:00",
-      "odds": null,
-      "probability": 74,
-      "description": "Projected 6.4-3.6 corners. Home 74%, draw 9%, away 17%.",
-      "expectedCorners": 10,
-      "corners1x2": {
-        "probabilities": {
-          "home": 74,
-          "draw": 9,
-          "away": 17
-        },
-        "expected": {
-          "home": 6.4,
-          "away": 3.6,
-          "total": 10
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.742,
-      "insights": [
-        "Projected 6.4 - 3.6 corners",
-        "Bristol Rvs: 0% home corner wins",
-        "Accrington: 0% away corner wins",
-        "League Two"
       ]
     },
     {
