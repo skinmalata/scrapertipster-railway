@@ -1822,6 +1822,9 @@ async function generateSportyTicket(options = {}) {
   // Try the exact target first, then allow the optimizer to return the best
   // available ticket. Never invent a code: every result still has to be minted
   // successfully by SportyBet.
+  const startedAt = Date.now();
+  const generationBudgetMs = targetOdds >= 20 ? 45000 : 70000;
+  const maxAttempts = targetOdds >= 20 ? 3 : 5;
   let attempts = 0;
   let chosenLegs = null;
   let codeResult = null;
@@ -1829,9 +1832,12 @@ async function generateSportyTicket(options = {}) {
   const rejectedLegs = [];
   let transientRetryUsed = false;
 
-  while (attempts < 5 && !codeResult) {
+  while (attempts < maxAttempts && !codeResult) {
+    if (Date.now() - startedAt > generationBudgetMs) {
+      break;
+    }
     attempts++;
-    const allowSingleLeg = attempts === 5 && !requestedLegs;
+    const allowSingleLeg = attempts === maxAttempts && !requestedLegs;
     chosenLegs = findOptimalCombination(candidates, targetOdds, {
       excludeMatches: rejectedLegs,
       numLegs: requestedLegs,
@@ -1864,17 +1870,20 @@ async function generateSportyTicket(options = {}) {
     }));
 
     try {
+      const remainingMs = generationBudgetMs - (Date.now() - startedAt);
+      if (remainingMs < 5000) break;
       codeResult = await createCodeFromLegs({
         bookmaker: 'sportybet',
         fastResolve: true,
         trustScheduleSelection: true,
-        verifyOdds: true,
+        verifyOdds: requestLegs.length <= 12,
         legs: requestLegs
       });
     } catch (err) {
       lastError = err;
       if (!transientRetryUsed && ['NETWORK_ERROR', 'UPSTREAM_ERROR', 'NO_CODE'].includes(err.code)) {
         transientRetryUsed = true;
+        if (Date.now() - startedAt > generationBudgetMs - 1500) break;
         await new Promise(resolve => setTimeout(resolve, 700));
         continue;
       }
@@ -1893,7 +1902,11 @@ async function generateSportyTicket(options = {}) {
   }
 
   if (!codeResult || !codeResult.code) {
-    throw new Error(lastError ? lastError.message : 'Could not generate a SportyBet booking code for the selected odds. Please try another odds range (e.g. 2 to 5 odds).');
+    if (lastError && lastError.message) throw new Error(lastError.message);
+    if (Date.now() - startedAt > generationBudgetMs) {
+      throw new Error('SportyBet code generation took too long for this odds target. Please try a lower target, fewer matches, or narrower filters.');
+    }
+    throw new Error('Could not generate a SportyBet booking code for the selected odds. Please try another odds range (e.g. 2 to 5 odds).');
   }
 
   if (codeResult.oddsVerified && Array.isArray(codeResult.legOdds) && codeResult.legOdds.length === chosenLegs.length) {
