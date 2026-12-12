@@ -2,7 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { getAvailableMatches, getSportybetCornerMarkets } = require('./bookingCodes/resolver');
+const { getAvailableMatches, getSportybetCornerMarkets, isMarketTemporarilyUnavailable } = require('./bookingCodes/resolver');
 const { createCodeFromLegs } = require('./bookingCodes/converter');
 const { fetchTodayStreaks } = require('./h2hWinningStreaks');
 const { watDate } = require('./twoOddsOfDay');
@@ -28,6 +28,15 @@ const DEFAULT_WINDOW_HOURS = 36;
 function estimatedOdds(prob) {
   const p = Math.max(0.01, Math.min(0.95, prob));
   return Number((1 / p * 0.95).toFixed(2));
+}
+
+function getLiveTotalSelection(match, total, side) {
+  const row = match && match.totals && match.totals[String(total)] && match.totals[String(total)][side];
+  if (!row || !row.marketId || !row.outcomeId || !Number.isFinite(Number(row.odds)) || Number(row.odds) <= 1) return null;
+  return {
+    odds: Number(row.odds),
+    selection: { marketId: String(row.marketId), outcomeId: String(row.outcomeId), specifier: row.specifier || 'total=' + total }
+  };
 }
 
 function impliedProbability(odds) {
@@ -539,8 +548,10 @@ async function buildSportyCandidatePool(options = {}) {
   // with football predictions or website H2H/streak caches).
   const sportyByKey = new Map();
   const hshSportyByKey = new Map();
+  const sportyEventByKey = new Map();
   for (const m of sportyMatches) {
     if (!m || !m.home || !m.away) continue;
+    sportyEventByKey.set(matchKey(m.home, m.away), m);
     if ((m.sport || 'football') !== 'football') continue;
     if (isInvalidFixture(m.home, m.away)) continue;
     if (hasKickedOff(m.date, m.time)) continue;
@@ -579,23 +590,32 @@ async function buildSportyCandidatePool(options = {}) {
   const hasExplicitMarkets = explicitMarkets.length > 0;
   const hasMinOdds = filters.minOddsPerLeg !== null;
   const minLegOdds = hasMinOdds ? Math.max(MIN_LEG_ODDS, filters.minOddsPerLeg) : MIN_LEG_ODDS;
-  const defaultMaxLegOdds = targetOddsNum >= 20 ? 2.80 : targetOddsNum >= 10 ? 2.40 : targetOddsNum >= 5 ? 1.95 : 1.65;
+  // Higher ticket targets need real higher priced selections so fewer
+  // fixtures can reach the requested total.
+  const defaultMaxLegOdds = targetOddsNum >= 20 ? 5.00 : targetOddsNum >= 10 ? 2.80 : targetOddsNum >= 5 ? 2.20 : 1.65;
   const maxLegOdds = filters.maxOddsPerLeg !== null
     ? Math.min(Math.max(defaultMaxLegOdds, minLegOdds), filters.maxOddsPerLeg)
     : Math.max(defaultMaxLegOdds, hasMinOdds ? Math.min(MAX_FILTER_ODDS, minLegOdds + 1.2) : defaultMaxLegOdds);
   const relaxedMaxLegOdds = filters.maxOddsPerLeg !== null
     ? maxLegOdds
-    : Math.max(maxLegOdds, targetOddsNum >= 20 ? 3.00 : 2.30);
-  const allowHigherOddsMarkets = sportFilter === 'all' ||
+    : Math.max(maxLegOdds, targetOddsNum >= 20 ? 5.00 : 2.60);
+  const allowHigherOddsMarkets = sportFilter === 'all' || targetOddsNum >= 20 ||
     (isPro && (targetOddsNum > 5.0 || explicitMarkets.some(m => HIGHER_ODDS_MARKETS.includes(m))));
 
   function addCandidate(c) {
     if (!c || !c.match || !c.tip || !c.odds) return;
+    // Calculated Double Chance prices do not prove that SportyBet offers that
+    // market on this event. Keep them out of auto-generated tickets.
+    if (c.category === 'dc12' || (c.category === '1x2' && ['1X', 'X2', '12'].includes(String(c.tip).trim()))) return;
+    const scheduledEvent = sportyEventByKey.get(matchKey(c.home, c.away));
+    const eventId = c.eventId || (scheduledEvent && scheduledEvent.eventId);
+    if (eventId && isMarketTemporarilyUnavailable(eventId, c.category, c.tip)) return;
     const relaxHigherMarket = allowHigherOddsMarkets && HIGHER_ODDS_MARKETS.includes(c.category);
     const ceiling = relaxHigherMarket ? relaxedMaxLegOdds : maxLegOdds;
     if (c.odds < minLegOdds || c.odds > ceiling) return;
     const uid = `${matchKey(c.home, c.away)}|${c.category}|${c.tip}`;
     const incoming = Object.assign({}, c, {
+      eventId: eventId,
       sources: Array.from(new Set([...(c.sources || []), c.source].filter(Boolean)))
     });
     if (!incoming.sources.length) incoming.sources = ['WinFulltime / SportyBet'];
@@ -604,8 +624,10 @@ async function buildSportyCandidatePool(options = {}) {
       const previous = candidates[existing];
       const sources = Array.from(new Set([...(previous.sources || []), ...incoming.sources]));
       const sourceSignals = [...(previous.sourceSignals || []), ...(incoming.sourceSignals || [])];
-      const best = selectionAccuracyScore(incoming) > selectionAccuracyScore(previous) ? incoming : previous;
-      candidates[existing] = Object.assign({}, best, { sources, sourceSignals });
+      const best = incoming.selection || !previous.selection
+        ? incoming
+        : selectionAccuracyScore(incoming) > selectionAccuracyScore(previous) ? incoming : previous;
+      candidates[existing] = Object.assign({}, best, { sources, sourceSignals, selection: incoming.selection || previous.selection });
       return;
     }
     seenPicks.set(uid, candidates.length);
@@ -877,12 +899,14 @@ async function buildSportyCandidatePool(options = {}) {
 
     // 3b. Live schedule Over 1.5 Goals
     if (sm.goals && sm.goals.over15) {
-      const o15 = Number(sm.goals.over15);
-      if (o15 >= 1.10 && o15 <= 1.42) {
+      const liveOver15 = getLiveTotalSelection(sm, '1.5', 'over');
+      const o15 = liveOver15 && liveOver15.odds;
+      if (liveOver15 && o15 >= 1.10 && o15 <= 1.42) {
         addCandidate({
           match: matchName, home: sm.home, away: sm.away, league: sm.league,
           date: sm.date, time: sm.time,
           category: 'over15', tip: 'Over 1.5', odds: o15,
+          selection: liveOver15 && liveOver15.selection,
           confidence: 80, qualityScore: 88,
           reason: `High goal expectation (Over 1.5 @ ${o15.toFixed(2)})`,
           marketLabel: 'Over 1.5 Goals'
@@ -892,12 +916,14 @@ async function buildSportyCandidatePool(options = {}) {
 
     // 3c. Live schedule Over 2.5 Goals
     if (sm.goals && sm.goals.over25) {
-      const o25 = Number(sm.goals.over25);
-      if (o25 >= 1.30 && o25 <= 1.62) {
+      const liveOver25 = getLiveTotalSelection(sm, '2.5', 'over');
+      const o25 = liveOver25 && liveOver25.odds;
+      if (liveOver25 && o25 >= 1.30 && o25 <= 1.62) {
         addCandidate({
           match: matchName, home: sm.home, away: sm.away, league: sm.league,
           date: sm.date, time: sm.time,
           category: 'over25', tip: 'Over 2.5', odds: o25,
+          selection: liveOver25 && liveOver25.selection,
           confidence: 76, qualityScore: 84,
           reason: `Strong goal expectation (Over 2.5 @ ${o25.toFixed(2)})`,
           marketLabel: 'Over 2.5 Goals'
@@ -916,11 +942,40 @@ async function buildSportyCandidatePool(options = {}) {
     if (!sm) continue;
 
     const prob = Number(p.probability) || 70;
-    if (prob < 65) continue;
+    const highTarget = targetOddsNum >= 20;
+    if (prob < (highTarget ? 38 : 65)) continue;
 
     const matchName = `${sm.home} - ${sm.away}`;
+    if (highTarget) {
+      const outcomes = [
+        { tip: '1', odds: Number(sm.odds && sm.odds['1']), probability: Number(p.probabilities && p.probabilities.homeWin) },
+        { tip: '2', odds: Number(sm.odds && sm.odds['2']), probability: Number(p.probabilities && p.probabilities.awayWin) }
+      ];
+      for (const outcome of outcomes) {
+        if (!Number.isFinite(outcome.odds) || outcome.odds < 2.00 || outcome.odds > 5.00 ||
+            !Number.isFinite(outcome.probability) || outcome.probability < Math.max(32, 75 / outcome.odds)) continue;
+        addCandidate({
+          match: matchName, home: sm.home, away: sm.away, league: sm.league || p.league,
+          date: sm.date, time: sm.time, category: '1x2', tip: outcome.tip, odds: outcome.odds,
+          confidence: outcome.probability, source: 'WinFulltime match prediction',
+          sourceSignals: [{ source: 'WinFulltime', probability: outcome.probability / 100 }],
+          reason: `Match prediction supports the ${outcome.tip === '1' ? 'home' : 'away'} win (${outcome.probability}% model probability; SportyBet price ${outcome.odds.toFixed(2)})`,
+          marketLabel: outcome.tip === '1' ? 'Home Win (1)' : 'Away Win (2)'
+        });
+      }
+    }
     if (p.tip === '1') {
       const hOdds = sm.odds ? Number(sm.odds['1']) : null;
+      if (highTarget && Number.isFinite(hOdds) && hOdds >= 2.00 && hOdds <= 5.00 && prob >= Math.max(38, 85 / hOdds)) {
+        addCandidate({
+          match: matchName, home: sm.home, away: sm.away, league: sm.league || p.league,
+          date: sm.date, time: sm.time, category: '1x2', tip: '1', odds: hOdds,
+          confidence: prob, source: 'WinFulltime match prediction',
+          sourceSignals: [{ source: 'WinFulltime', probability: prob / 100 }],
+          reason: `Match prediction supports the home win (${prob}% model probability; SportyBet price ${hOdds.toFixed(2)})`,
+          marketLabel: 'Home Win (1)'
+        });
+      }
       if (hOdds && hOdds >= 1.12 && hOdds <= 1.30 && prob >= 75) {
         // Heavy home favorite: safe straight win
         addCandidate({
@@ -960,6 +1015,17 @@ async function buildSportyCandidatePool(options = {}) {
         }
       }
     } else if (p.tip === '2') {
+      const aOdds = sm.odds ? Number(sm.odds['2']) : null;
+      if (highTarget && Number.isFinite(aOdds) && aOdds >= 2.00 && aOdds <= 5.00 && prob >= Math.max(38, 85 / aOdds)) {
+        addCandidate({
+          match: matchName, home: sm.home, away: sm.away, league: sm.league || p.league,
+          date: sm.date, time: sm.time, category: '1x2', tip: '2', odds: aOdds,
+          confidence: prob, source: 'WinFulltime match prediction',
+          sourceSignals: [{ source: 'WinFulltime', probability: prob / 100 }],
+          reason: `Match prediction supports the away win (${prob}% model probability; SportyBet price ${aOdds.toFixed(2)})`,
+          marketLabel: 'Away Win (2)'
+        });
+      }
       // Away favorite: always use Double Chance X2 for safety
       const dcOdds = calculateDoubleChanceOdds(sm.odds, 'X2') || estimatedOdds(Math.min(0.90, (prob + 18) / 100));
       if (dcOdds >= 1.08 && dcOdds <= 1.60) {
@@ -1012,7 +1078,9 @@ async function buildSportyCandidatePool(options = {}) {
 
     const prob = Number(p.probability) || (p.probabilities && p.probabilities.over15) || 75;
     if (prob < 72) continue;
-    const odds = Number((sm.goals && sm.goals.over15) || estimatedOdds(prob / 100));
+    const liveTotal = getLiveTotalSelection(sm, '1.5', 'over');
+    if (!liveTotal) continue;
+    const odds = liveTotal.odds;
     // Safe odds window for Over 1.5 (1.10 to 1.55)
     if (odds >= 1.10 && odds <= 1.42) {
       addCandidate({
@@ -1025,6 +1093,7 @@ async function buildSportyCandidatePool(options = {}) {
         category: 'over15',
         tip: 'Over 1.5',
         odds: Number(odds.toFixed(2)),
+        selection: liveTotal.selection,
         confidence: prob,
         qualityScore: 92,
         reason: `Site Over 1.5 tab prediction (${prob}% model probability)`,
@@ -1045,7 +1114,9 @@ async function buildSportyCandidatePool(options = {}) {
     const prob = Number(p.probability) || (p.probabilities && p.probabilities.over25) || 75;
     // Over 2.5 is inherently more volatile, so only accept with very strong site backing (>= 74%)
     if (prob < 74) continue;
-    const odds = Number((sm.goals && sm.goals.over25) || estimatedOdds(prob / 100));
+    const liveTotal = getLiveTotalSelection(sm, '2.5', 'over');
+    if (!liveTotal) continue;
+    const odds = liveTotal.odds;
     // Must be in safe range, not wild 1.80-2.20 coin tosses
     if (odds >= 1.30 && odds <= 1.60) {
       addCandidate({
@@ -1058,6 +1129,7 @@ async function buildSportyCandidatePool(options = {}) {
         category: 'over25',
         tip: 'Over 2.5',
         odds: Number(odds.toFixed(2)),
+        selection: liveTotal.selection,
         confidence: prob,
         qualityScore: 84, // Lower score than Double Chance and Over 1.5 to prioritize the safest bets
         reason: `Site Over 2.5 tab prediction (${prob}% model probability)`,
@@ -1175,7 +1247,9 @@ async function buildSportyCandidatePool(options = {}) {
     const sm = findSportyMatch(sportyByKey, sides[0], sides[1]);
     if (!sm) continue;
 
-    const odds = Number(p.odds) || estimatedOdds(prob / 100);
+    const liveTotal = getLiveTotalSelection(sm, '2.5', 'under');
+    if (!liveTotal) continue;
+    const odds = liveTotal.odds;
     if (odds >= 1.10 && odds <= 1.60) {
       addCandidate({
         match: `${sm.home} - ${sm.away}`,
@@ -1187,6 +1261,7 @@ async function buildSportyCandidatePool(options = {}) {
         category: 'under25',
         tip: 'Under 2.5',
         odds: odds,
+        selection: liveTotal.selection,
         confidence: prob,
         qualityScore: 86,
         reason: `Site Under 2.5 prediction (${prob}% model probability)`,
@@ -1206,7 +1281,9 @@ async function buildSportyCandidatePool(options = {}) {
     const sm = findSportyMatch(sportyByKey, sides[0], sides[1]);
     if (!sm) continue;
 
-    const odds = estimatedOdds(prob / 100);
+    const liveTotal = getLiveTotalSelection(sm, '1.5', 'under');
+    if (!liveTotal) continue;
+    const odds = liveTotal.odds;
     if (odds >= 1.10 && odds <= 1.45) {
       addCandidate({
         match: `${sm.home} - ${sm.away}`,
@@ -1218,6 +1295,7 @@ async function buildSportyCandidatePool(options = {}) {
         category: 'under15',
         tip: 'Under 1.5',
         odds: odds,
+        selection: liveTotal.selection,
         confidence: prob,
         qualityScore: 90,
         reason: `Site Under 1.5 prediction (${prob}% model probability)`,
@@ -1311,8 +1389,11 @@ async function buildSportyCandidatePool(options = {}) {
       const sm = findSportyMatch(sportyByKey, sides[0], sides[1]);
       if (!sm) continue;
 
-      const odds = estimatedOdds(prob / 100);
-      if (odds >= 1.55 && odds <= 2.10) {
+      const liveTotal = getLiveTotalSelection(sm, '3.5', 'over');
+      if (!liveTotal) continue;
+      const odds = liveTotal.odds;
+      const over35Max = targetOddsNum >= 20 ? 4.50 : 2.10;
+      if (odds >= 1.55 && odds <= over35Max && prob >= (targetOddsNum >= 20 ? 60 : 62)) {
         addCandidate({
           match: `${sm.home} - ${sm.away}`,
           home: sm.home,
@@ -1323,6 +1404,7 @@ async function buildSportyCandidatePool(options = {}) {
           category: 'over35',
           tip: 'Over 3.5',
           odds: odds,
+          selection: liveTotal.selection,
           confidence: prob,
           qualityScore: 80,
           reason: `Site Over 3.5 prediction (${prob}% model probability)`,
@@ -1538,9 +1620,11 @@ function findOptimalCombination(candidates, targetOdds, options = {}) {
   // Balance market-implied probability against prices that can reach the
   // requested total in fewer legs. Stable tie breaking keeps results reproducible.
   const scored = availableCandidates.map(c => {
-    const targetLegOdds = Math.min(3.00, Math.max(1.35, Math.pow(targetOdds, 0.25)));
+    const targetLegOdds = targetOdds >= 20
+      ? Math.min(5.00, Math.max(1.50, Math.pow(targetOdds, 1 / 3)))
+      : Math.min(3.00, Math.max(1.35, Math.pow(targetOdds, 0.25)));
     const oddsFit = Math.exp(-Math.abs(Math.log(Number(c.odds) / targetLegOdds)));
-    const oddsFocus = targetOdds >= 20 ? 0.60 : targetOdds >= 10 ? 0.45 : targetOdds >= 5 ? 0.30 : 0.15;
+    const oddsFocus = targetOdds >= 20 ? 0.75 : targetOdds >= 10 ? 0.45 : targetOdds >= 5 ? 0.30 : 0.15;
     let score = selectionAccuracyScore(c) * (1 - oddsFocus) + oddsFit * oddsFocus;
 
     // If this match was in the previous generation, penalize it heavily so completely fresh matches are picked
@@ -1783,6 +1867,7 @@ async function generateSportyTicket(options = {}) {
       codeResult = await createCodeFromLegs({
         bookmaker: 'sportybet',
         fastResolve: true,
+        trustScheduleSelection: true,
         verifyOdds: true,
         legs: requestLegs
       });

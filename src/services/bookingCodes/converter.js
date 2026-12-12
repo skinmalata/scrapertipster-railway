@@ -198,7 +198,10 @@ async function createCodeFromLegs(input) {
   } else {
     for (let i = 0; i < legs.length; i += 5) {
       const batch = await Promise.all(legs.slice(i, i + 5).map(function (leg) {
-        return resolveLeg(leg, bookmaker, input && input.fastResolve ? { fastMarkets: true } : undefined);
+        const resolveOptions = {};
+        if (input && input.fastResolve) resolveOptions.fastMarkets = true;
+        if (input && input.trustScheduleSelection) resolveOptions.trustScheduleSelection = true;
+        return resolveLeg(leg, bookmaker, Object.keys(resolveOptions).length ? resolveOptions : undefined);
       }));
       resolved.push(...batch);
     }

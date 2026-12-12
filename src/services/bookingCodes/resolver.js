@@ -113,6 +113,38 @@ const goalsAt = {};
 let indexBuildPromise = null;
 const detailCache = new Map();
 const resolutionCache = new Map();
+const unsupportedMarketCache = new Map();
+const UNSUPPORTED_MARKET_TTL_MS = 6 * 60 * 60 * 1000;
+
+function marketFamily(leg) {
+  const category = String(leg && leg.category || '').toLowerCase();
+  const tip = String(leg && leg.tip || '').trim();
+  if ((category === '1x2' || category === 'dc12') && DC_TIPS[tip]) return 'double-chance';
+  return category + ':' + tip.toLowerCase();
+}
+
+function markUnsupportedMarket(event, leg) {
+  if (!event || !event.eventId) return;
+  unsupportedMarketCache.set(String(event.eventId) + '|' + marketFamily(leg), Date.now());
+  if (unsupportedMarketCache.size > 1000) {
+    const expiry = Date.now() - UNSUPPORTED_MARKET_TTL_MS;
+    for (const [key, at] of unsupportedMarketCache) {
+      if (at < expiry || unsupportedMarketCache.size > 900) unsupportedMarketCache.delete(key);
+      if (unsupportedMarketCache.size <= 900) break;
+    }
+  }
+}
+
+function isMarketTemporarilyUnavailable(eventId, category, tip) {
+  const key = String(eventId || '') + '|' + marketFamily({ category: category, tip: tip });
+  const at = unsupportedMarketCache.get(key);
+  if (!at) return false;
+  if (Date.now() - at > UNSUPPORTED_MARKET_TTL_MS) {
+    unsupportedMarketCache.delete(key);
+    return false;
+  }
+  return true;
+}
 
 function cacheGet(map, key) {
   const entry = map.get(key);
@@ -859,6 +891,16 @@ async function sportybetSelection(event, leg, options) {
     return { eventId: event.eventId, marketId: row.marketId, outcomeId: row.outcomeId, specifier: null };
   }
 
+  if (options && options.trustScheduleSelection && leg.selection && leg.selection.marketId &&
+      leg.selection.outcomeId && /^(?:over|under)(?:15|25|35|45)$/.test(category)) {
+    return {
+      eventId: event.eventId,
+      marketId: String(leg.selection.marketId),
+      outcomeId: String(leg.selection.outcomeId),
+      specifier: leg.selection.specifier || null
+    };
+  }
+
   const totalRule = TOTAL_BY_CATEGORY[category];
   if (totalRule) {
     const expected = totalRule.side === 'over' ? /^over\s/i : /^under\s/i;
@@ -1023,9 +1065,15 @@ async function resolveLeg(leg, bookmaker, options) {
   const event = findEvent(events, pair[0], pair[1], leg.sport === 'basketball' ? 'basketball' : 'football');
   if (!event) throw unresolvedEventError(leg.match);
 
-  const selection = bookmaker === 'sportybet'
-    ? await sportybetSelection(event, leg, options)
-    : betwaySelection(event, leg);
+  let selection;
+  try {
+    selection = bookmaker === 'sportybet'
+      ? await sportybetSelection(event, leg, options)
+      : betwaySelection(event, leg);
+  } catch (e) {
+    if (bookmaker === 'sportybet' && e.code === 'UNSUPPORTED_MARKET') markUnsupportedMarket(event, leg);
+    throw e;
+  }
 
   cacheSet(resolutionCache, cacheKey, selection);
   return selection;
@@ -1051,4 +1099,4 @@ function hasEventIndex() {
   return !!eventIndexCache;
 }
 
-module.exports = { resolveLeg, getAvailableMatches, getEventIndex, getSportybetCornerMarkets, warmEventIndex, restoreEventIndexCache, hasEventIndex };
+module.exports = { resolveLeg, getAvailableMatches, getEventIndex, getSportybetCornerMarkets, isMarketTemporarilyUnavailable, warmEventIndex, restoreEventIndexCache, hasEventIndex };
