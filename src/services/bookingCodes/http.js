@@ -154,8 +154,8 @@ async function getJsonWithRetry(url, headers, timeout, retries = 2) {
   throw lastError || wrapUpstreamError(new Error('Unknown error'), 'the bookmaker service');
 }
 
-async function getJson(url, headers, timeout) {
-  return getJsonWithRetry(url, headers, timeout, 2);
+async function getJson(url, headers, timeout, retries) {
+  return getJsonWithRetry(url, headers, timeout, retries === undefined ? 2 : retries);
 }
 
 async function postJson(url, body, headers, timeout) {

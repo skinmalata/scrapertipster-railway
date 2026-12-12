@@ -196,8 +196,11 @@ async function createCodeFromLegs(input) {
       resolved.push(await resolveXbetLeg(leg));
     }
   } else {
-    for (const leg of legs) {
-      resolved.push(await resolveLeg(leg, bookmaker));
+    for (let i = 0; i < legs.length; i += 5) {
+      const batch = await Promise.all(legs.slice(i, i + 5).map(function (leg) {
+        return resolveLeg(leg, bookmaker, input && input.fastResolve ? { fastMarkets: true } : undefined);
+      }));
+      resolved.push(...batch);
     }
   }
 
@@ -215,7 +218,7 @@ async function createCodeFromLegs(input) {
   let decodedOdds = null;
   if (bookmaker === 'sportybet' && input && input.verifyOdds === true) {
     try {
-      const decoded = await decodeSportybet(code);
+      const decoded = await decodeSportybet(code, { timeout: 5000, retries: 0 });
       if (decoded.length === resolved.length && decoded.every(function (leg) { return Number.isFinite(Number(leg.odds)) && Number(leg.odds) > 1; })) {
         decodedOdds = decoded.map(function (leg) { return Number(leg.odds); });
       }

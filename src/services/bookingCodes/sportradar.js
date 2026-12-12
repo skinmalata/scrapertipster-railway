@@ -57,8 +57,10 @@ function normalizeMsportOutcome(outcome) {
   };
 }
 
-async function decodeSportybet(code) {
-  const data = await getJson(SPORTYBET_SHARE + '/' + encodeURIComponent(code), sportradarHeaders('https://www.sportybet.com'));
+async function decodeSportybet(code, options = {}) {
+  const timeout = Number(options.timeout) > 0 ? Number(options.timeout) : undefined;
+  const retries = Number.isInteger(options.retries) ? options.retries : undefined;
+  const data = await getJson(SPORTYBET_SHARE + '/' + encodeURIComponent(code), sportradarHeaders('https://www.sportybet.com'), timeout, retries);
   const msg = String(data.innerMsg || '').toLowerCase();
   const outcomes = data && data.data && Array.isArray(data.data.outcomes) ? data.data.outcomes : [];
   if (msg.includes('invalid') || !outcomes.length) {

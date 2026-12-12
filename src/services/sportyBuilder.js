@@ -1385,7 +1385,7 @@ async function buildSportyCandidatePool(options = {}) {
     for (let i = 0; i < cornerEventIds.length; i += 8) {
       await Promise.all(cornerEventIds.slice(i, i + 8).map(async eventId => {
         try {
-          cornerMarketsByEvent.set(eventId, await getSportybetCornerMarkets(eventId));
+          cornerMarketsByEvent.set(eventId, await getSportybetCornerMarkets(eventId, { fast: true }));
         } catch (e) {
           cornerMarketsByEvent.set(eventId, {});
         }
@@ -1782,6 +1782,7 @@ async function generateSportyTicket(options = {}) {
     try {
       codeResult = await createCodeFromLegs({
         bookmaker: 'sportybet',
+        fastResolve: true,
         verifyOdds: true,
         legs: requestLegs
       });

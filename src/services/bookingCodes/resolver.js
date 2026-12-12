@@ -331,6 +331,7 @@ async function buildEventIndex() {
       if (sport === 'basketball') {
         ev.totals = totals;
       } else {
+        ev.totals = totals;
         const g = {};
         if (totals['1.5'] && totals['1.5'].over) g.over15 = totals['1.5'].over.odds;
         if (totals['2.5'] && totals['2.5'].over) g.over25 = totals['2.5'].over.odds;
@@ -392,6 +393,18 @@ async function buildEventIndex() {
           away: ev.odds['2'] ? { marketId: '219', outcomeId: '5', odds: ev.odds['2'], specifier: null } : null
         };
       }
+    }
+  }
+
+  // Schedule rows already include SportyBet basketball moneyline prices. Keep
+  // those usable when the optional detail-page budget is skipped or fails.
+  for (const ev of all) {
+    if (ev.sport === 'basketball' && !ev.moneyline && ev.odds) {
+      ev.moneyline = {
+        marketId: '219',
+        home: ev.odds['1'] ? { marketId: '219', outcomeId: '4', odds: ev.odds['1'], specifier: null } : null,
+        away: ev.odds['2'] ? { marketId: '219', outcomeId: '5', odds: ev.odds['2'], specifier: null } : null
+      };
     }
   }
 
@@ -590,7 +603,7 @@ function mergeEventMarkets(target, source) {
   return target;
 }
 
-async function getEventMarkets(eventId, sport, groups) {
+async function getEventMarkets(eventId, sport, groups, options) {
   const groupList = groups && groups.length ? groups : DETAIL_MARKET_GROUPS;
   const cacheKey = eventId + '::' + groupList.join(',');
   const cached = cacheGet(detailCache, cacheKey);
@@ -599,14 +612,26 @@ async function getEventMarkets(eventId, sport, groups) {
   const markets = parseEventMarkets('', sport);
   for (const group of groupList) {
     const url = config.detail.replace('marketGroupsName=Main', 'marketGroupsName=' + encodeURIComponent(group)) + encodeURIComponent(eventId);
-    const html = await getJson(url, sportradarHeaders('https://www.sportybet.com'), 20000);
+    const html = await getJson(url, sportradarHeaders('https://www.sportybet.com'), options && options.fast ? 7000 : 20000, options && options.fast ? 0 : undefined);
     mergeEventMarkets(markets, parseEventMarkets(html, sport));
   }
   cacheSet(detailCache, cacheKey, markets);
   return markets;
 }
 
-async function getSportybetCornerMarkets(eventId) {
+async function getSportybetCornerMarkets(eventId, options) {
+  if (options && options.fast) {
+    for (const group of ['Corners', 'Main']) {
+      try {
+        const markets = await getEventMarkets(eventId, 'football', [group], { fast: true });
+        if (Object.keys(markets.corners || {}).length) return markets.corners;
+      } catch (e) {
+        // Corners are an optional source; keep checking only within the short
+        // lookup budget and let the rest of the ticket proceed without them.
+      }
+    }
+    return {};
+  }
   const markets = await getEventMarkets(eventId, 'football', DETAIL_MARKET_GROUPS);
   if (Object.keys(markets.corners || {}).length) return markets.corners;
   try {
@@ -629,9 +654,10 @@ const TOTAL_BY_CATEGORY = {
   over45: { total: '4.5', side: 'over' }, under45: { total: '4.5', side: 'under' }
 };
 
-async function sportybetSelection(event, leg) {
+async function sportybetSelection(event, leg, options) {
   const category = String(leg.category || '').toLowerCase();
   const tip = String(leg.tip || '').trim();
+  const marketOptions = options && options.fastMarkets ? { fast: true } : undefined;
 
   if (category === 'corners' && leg.selection && leg.selection.marketId && leg.selection.outcomeId) {
     return {
@@ -662,7 +688,7 @@ async function sportybetSelection(event, leg) {
         side = event.moneyline[tip === '1' ? 'home' : 'away'];
         marketId = event.moneyline.marketId || marketId;
       } else {
-        const markets = await getEventMarkets(event.eventId, 'basketball');
+        const markets = await getEventMarkets(event.eventId, 'basketball', undefined, marketOptions);
         side = markets.moneyline[tip === '1' ? 'home' : 'away'];
         marketId = markets.moneyline.marketId || marketId;
       }
@@ -676,7 +702,7 @@ async function sportybetSelection(event, leg) {
     if (total && (isOver || isUnder)) {
       let row = event.totals && event.totals[total] && event.totals[total][isOver ? 'over' : 'under'];
       if (!row) {
-        const markets = await getEventMarkets(event.eventId, 'basketball');
+        const markets = await getEventMarkets(event.eventId, 'basketball', undefined, marketOptions);
         const lines = markets.overUnder['total=' + total];
         row = lines && lines[isOver ? 'over' : 'under'];
       }
@@ -692,7 +718,7 @@ async function sportybetSelection(event, leg) {
   }
 
   if (category === '1x2' && DC_TIPS[tip]) {
-    const markets = await getEventMarkets(event.eventId);
+    const markets = await getEventMarkets(event.eventId, undefined, undefined, marketOptions);
     const row = markets.doubleChance[tip];
     if (!row) throw unsupportedMarketError(leg, 'Double Chance is not offered for "' + leg.match + '", so the code was not created.');
     return { eventId: event.eventId, marketId: row.marketId, outcomeId: row.outcomeId, specifier: null };
@@ -705,8 +731,11 @@ async function sportybetSelection(event, leg) {
       throw unsupportedMarketError(leg, 'Only ' + (totalRule.side === 'over' ? 'Over' : 'Under') + ' selections can be turned into a code for this Over/Under market.');
     }
     const specifier = 'total=' + totalRule.total;
-    const markets = await getEventMarkets(event.eventId);
-    const row = markets.overUnder[specifier] && markets.overUnder[specifier][totalRule.side];
+    let row = event.totals && event.totals[totalRule.total] && event.totals[totalRule.total][totalRule.side];
+    if (!row) {
+      const markets = await getEventMarkets(event.eventId, undefined, undefined, marketOptions);
+      row = markets.overUnder[specifier] && markets.overUnder[specifier][totalRule.side];
+    }
     if (!row) {
       throw unsupportedMarketError(leg, totalRule.side + ' ' + totalRule.total + ' is not offered for "' + leg.match + '", so the code was not created.');
     }
@@ -718,7 +747,7 @@ async function sportybetSelection(event, leg) {
     if (!totalMatch) throw unsupportedMarketError(leg, 'A corner selection must specify Over or Under and its total line.');
     const side = totalMatch[1].toLowerCase();
     const specifier = 'total=' + totalMatch[2];
-    const markets = await getEventMarkets(event.eventId, event.sport, CORNER_DETAIL_MARKET_GROUPS);
+    const markets = await getEventMarkets(event.eventId, event.sport, CORNER_DETAIL_MARKET_GROUPS, marketOptions);
     const row = markets.corners && markets.corners[specifier] && markets.corners[specifier][side];
     if (!row) throw unsupportedMarketError(leg, side + ' ' + totalMatch[2] + ' corners is not offered for "' + leg.match + '", so the code was not created.');
     return { eventId: event.eventId, marketId: row.marketId, outcomeId: row.outcomeId, specifier: row.specifier };
@@ -728,7 +757,7 @@ async function sportybetSelection(event, leg) {
   if (category === 'btts' || category === 'gg') {
     const isYes = /yes|btts\s*yes|^gg$/i.test(tip);
     const sideKey = isYes ? 'yes' : 'no';
-    const markets = await getEventMarkets(event.eventId);
+    const markets = await getEventMarkets(event.eventId, undefined, undefined, marketOptions);
     const row = markets.btts && markets.btts[sideKey];
     if (!row) throw unsupportedMarketError(leg, 'GG/NG (Both Teams to Score) is not offered for "' + leg.match + '", so the code was not created.');
     return { eventId: event.eventId, marketId: row.marketId, outcomeId: row.outcomeId, specifier: null };
@@ -736,7 +765,7 @@ async function sportybetSelection(event, leg) {
 
   // BTTS No / NG as a first-class category
   if (category === 'bttsno' || category === 'btts-no') {
-    const markets = await getEventMarkets(event.eventId);
+    const markets = await getEventMarkets(event.eventId, undefined, undefined, marketOptions);
     const row = markets.btts && markets.btts.no;
     if (!row) throw unsupportedMarketError(leg, 'NG (Both Teams Not to Score) is not offered for "' + leg.match + '", so the code was not created.');
     return { eventId: event.eventId, marketId: row.marketId, outcomeId: row.outcomeId, specifier: null };
@@ -744,7 +773,7 @@ async function sportybetSelection(event, leg) {
 
   // Double Chance 12 (home or away)
   if (category === 'dc12') {
-    const markets = await getEventMarkets(event.eventId);
+    const markets = await getEventMarkets(event.eventId, undefined, undefined, marketOptions);
     const row = markets.doubleChance && markets.doubleChance['12'];
     if (!row) throw unsupportedMarketError(leg, 'Double Chance 12 is not offered for "' + leg.match + '", so the code was not created.');
     return { eventId: event.eventId, marketId: row.marketId, outcomeId: row.outcomeId, specifier: null };
@@ -756,7 +785,7 @@ async function sportybetSelection(event, leg) {
     if (/1st|1h|first/i.test(tip)) halfKey = '1H';
     else if (/2nd|2h|second/i.test(tip)) halfKey = '2H';
     else if (/equal|draw/i.test(tip)) halfKey = 'equal';
-    const markets = await getEventMarkets(event.eventId, event.sport, HSH_DETAIL_MARKET_GROUPS);
+    const markets = await getEventMarkets(event.eventId, event.sport, HSH_DETAIL_MARKET_GROUPS, marketOptions);
     const row = markets.highestScoringHalf && markets.highestScoringHalf[halfKey];
     if (!row) throw unsupportedMarketError(leg, 'Highest Scoring Half is not offered for "' + leg.match + '", so the code was not created.');
     return { eventId: event.eventId, marketId: row.marketId, outcomeId: row.outcomeId, specifier: null };
@@ -766,7 +795,7 @@ async function sportybetSelection(event, leg) {
   if (category === 'dnb' || category === 'drawnobet') {
     let dnbKey = '1';
     if (/away|^2$/i.test(tip)) dnbKey = '2';
-    const markets = await getEventMarkets(event.eventId);
+    const markets = await getEventMarkets(event.eventId, undefined, undefined, marketOptions);
     const row = markets.drawNoBet && markets.drawNoBet[dnbKey];
     if (!row) throw unsupportedMarketError(leg, 'Draw No Bet is not offered for "' + leg.match + '", so the code was not created.');
     return { eventId: event.eventId, marketId: row.marketId, outcomeId: row.outcomeId, specifier: null };
@@ -846,7 +875,7 @@ async function getAvailableMatches(sport) {
   });
 }
 
-async function resolveLeg(leg, bookmaker) {
+async function resolveLeg(leg, bookmaker, options) {
   if (!leg || !leg.match) throw unresolvedEventError(leg && leg.match);
   const pair = splitMatchName(leg.match);
   if (pair.length !== 2) throw unresolvedEventError(leg.match);
@@ -860,7 +889,7 @@ async function resolveLeg(leg, bookmaker) {
   if (!event) throw unresolvedEventError(leg.match);
 
   const selection = bookmaker === 'sportybet'
-    ? await sportybetSelection(event, leg)
+    ? await sportybetSelection(event, leg, options)
     : betwaySelection(event, leg);
 
   cacheSet(resolutionCache, cacheKey, selection);

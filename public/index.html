@@ -639,7 +639,8 @@
 
   function isRetriableSportyError(err) {
     var message = err && err.message ? String(err.message) : '';
-    return !!(err && (err.name === 'AbortError' || /timeout|timed out|aborted|failed to fetch|fetch failed|network|load failed|service updating|temporarily unavailable/i.test(message)));
+    // A timed-out build may still be running server-side; don't start a duplicate.
+    return !!(err && err.name !== 'AbortError' && !/timeout|timed out|aborted/i.test(message) && /failed to fetch|fetch failed|network|load failed|service updating|temporarily unavailable/i.test(message));
   }
 
   function showProNotice(odds) {

@@ -1874,7 +1874,9 @@ body > header .hamburger { display: block; }
 
   function isRetriableRequestError(err) {
     var message = err && err.message ? String(err.message) : '';
-    return isRequestTimeout(err) || /failed to fetch|fetch failed|network|load failed|service updating|temporarily unavailable/i.test(message);
+    // Do not repeat a timed-out generation request: the server may still be
+    // building or may already have minted a code for the first request.
+    return !isRequestTimeout(err) && /failed to fetch|fetch failed|network|load failed|service updating|temporarily unavailable/i.test(message);
   }
 
   async function generateTicket(shuffle, options) {
