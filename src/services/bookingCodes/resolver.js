@@ -75,6 +75,13 @@ const LEAGUE_REFRESH_MS = 20 * 60 * 1000;
 const OU_REFRESH_MS = 60 * 60 * 1000;
 const LEAGUE_CONCURRENCY = parseInt(process.env.EVENT_INDEX_CONCURRENCY || '6', 10);
 const NEAR_DAYS = 3;
+// The last good schedule lives in private Supabase Storage so it survives
+// Render's free-instance restarts and deploys. Code creation still goes through
+// SportyBet's booking API, which validates the actual selections.
+const EVENT_INDEX_CACHE_BUCKET = 'sportybet-schedule-cache';
+const EVENT_INDEX_CACHE_OBJECT = 'upcoming/index.json';
+const EVENT_INDEX_CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+const EVENT_INDEX_CACHE_VERSION = 1;
 // The league schedule already supplies basketball moneyline prices and priced
 // points totals with their native ids. Skip a second detail-page crawl here;
 // lazy resolution still fetches a detail page if a selected line needs one.
@@ -82,6 +89,23 @@ const BASKETBALL_DETAIL_LIMIT = 0;
 
 let eventIndexCache = null;
 let eventIndexAt = 0;
+let persistedIndexLoadPromise = null;
+let scheduleCacheBucketPromise = null;
+let scheduleCacheStorage = null;
+try {
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SERVICE_KEY;
+  if (supabaseUrl && supabaseKey) {
+    const { createClient } = require('@supabase/supabase-js');
+    scheduleCacheStorage = createClient(supabaseUrl, supabaseKey, {
+      auth: { autoRefreshToken: false, persistSession: false }
+    }).storage;
+  } else {
+    console.warn('[resolver] Supabase service credentials missing; SportyBet schedule will be memory-only');
+  }
+} catch (e) {
+  console.warn('[resolver] Could not initialize durable SportyBet schedule cache:', e.message);
+}
 const leagueListCache = {};
 const leagueListAt = {};
 const goalsCache = {};
@@ -261,6 +285,10 @@ function parseTotalsMarkets(html) {
 }
 
 async function getEventIndex() {
+  // Hydrate the process cache from Supabase before attempting a network fetch.
+  // A stale snapshot is returned immediately while the normal
+  // stale-while-revalidate refresh runs in the background.
+  if (!eventIndexCache) await loadPersistedEventIndex();
   if (eventIndexCache && Date.now() - eventIndexAt < LEAGUE_REFRESH_MS) return eventIndexCache;
   if (indexBuildPromise) {
     return eventIndexCache || indexBuildPromise;
@@ -282,9 +310,20 @@ async function getEventIndex() {
 
 async function buildEventIndex() {
   const all = [];
+  const unavailableSports = new Set();
   for (const sport of SPORT_NAMES) {
     const config = SPORTS[sport];
-    const leagues = await getLeagueList(sport);
+    let leagues;
+    try {
+      leagues = await getLeagueList(sport);
+    } catch (e) {
+      // Keep the other sport's schedule usable if one league-list endpoint is
+      // temporarily unavailable. The durable snapshot remains available for
+      // the affected sport after a restart.
+      console.warn('[resolver] ' + sport + ' league list unavailable; continuing with other sports:', e.message);
+      unavailableSports.add(sport);
+      continue;
+    }
     const needTotals = !goalsCache[sport] || Date.now() - goalsAt[sport] >= OU_REFRESH_MS;
     const newTotals = {};
     let done = 0;
@@ -317,6 +356,7 @@ async function buildEventIndex() {
     await Promise.all(workers);
     if (done && failed === done) {
       // A single sport being down must not wipe out the other sport's schedule.
+      unavailableSports.add(sport);
       continue;
     }
     if (needTotals) {
@@ -408,9 +448,101 @@ async function buildEventIndex() {
     }
   }
 
-  eventIndexCache = filterNearTerm(all);
+  // Keep the previous entries for any sport whose feed failed. This protects
+  // an intact football or basketball pool from a partial upstream outage.
+  if (unavailableSports.size && Array.isArray(eventIndexCache)) {
+    const presentIds = new Set(all.map(function (event) { return event.eventId; }));
+    for (const previous of eventIndexCache) {
+      if (unavailableSports.has(previous.sport || 'football') && !presentIds.has(previous.eventId)) {
+        all.push(previous);
+      }
+    }
+  }
+
+  const nextIndex = filterNearTerm(all);
+  if (!nextIndex.length && eventIndexCache && eventIndexCache.length) {
+    // A failed/empty upstream refresh must never erase the last good schedule.
+    throw new Error('SportyBet returned no upcoming fixtures; retaining the previous schedule cache.');
+  }
+  eventIndexCache = nextIndex;
   eventIndexAt = Date.now();
+  // Don't mark stale entries as newly fetched when one source is down. The
+  // previous durable snapshot remains intact until a full refresh succeeds.
+  if (!unavailableSports.size) await persistEventIndex(eventIndexCache);
   return eventIndexCache;
+}
+
+async function loadPersistedEventIndex() {
+  if (eventIndexCache) return eventIndexCache;
+  if (persistedIndexLoadPromise) return persistedIndexLoadPromise;
+
+  persistedIndexLoadPromise = (async function () {
+    try {
+      if (!scheduleCacheStorage) return null;
+      const result = await scheduleCacheStorage.from(EVENT_INDEX_CACHE_BUCKET).download(EVENT_INDEX_CACHE_OBJECT);
+      if (result.error) throw result.error;
+      const snapshot = JSON.parse(await result.data.text());
+      const fetchedAt = Date.parse(snapshot && snapshot.fetchedAt);
+      if (!snapshot || snapshot.version !== EVENT_INDEX_CACHE_VERSION ||
+          !Array.isArray(snapshot.events) || !Number.isFinite(fetchedAt) ||
+          Date.now() - fetchedAt > EVENT_INDEX_CACHE_MAX_AGE_MS) {
+        return null;
+      }
+
+      const events = filterNearTerm(snapshot.events);
+      if (!events.length) return null;
+      eventIndexCache = events;
+      eventIndexAt = fetchedAt;
+      console.info('[resolver] Restored', events.length, 'SportyBet fixtures from Supabase cache');
+      return eventIndexCache;
+    } catch (e) {
+      console.warn('[resolver] Could not restore SportyBet schedule cache:', e.message);
+      return null;
+    }
+  })();
+
+  try {
+    return await persistedIndexLoadPromise;
+  } finally {
+    persistedIndexLoadPromise = null;
+  }
+}
+
+async function persistEventIndex(events) {
+  if (!scheduleCacheStorage || !Array.isArray(events) || !events.length) return;
+  try {
+    await ensureScheduleCacheBucket();
+    const payload = JSON.stringify({
+      version: EVENT_INDEX_CACHE_VERSION,
+      fetchedAt: new Date().toISOString(),
+      events: events
+    });
+    const result = await scheduleCacheStorage.from(EVENT_INDEX_CACHE_BUCKET).upload(
+      EVENT_INDEX_CACHE_OBJECT,
+      Buffer.from(payload, 'utf8'),
+      { contentType: 'application/json', upsert: true }
+    );
+    if (result.error) throw result.error;
+  } catch (e) {
+    console.warn('[resolver] Could not persist SportyBet schedule cache:', e.message);
+  }
+}
+
+async function ensureScheduleCacheBucket() {
+  if (!scheduleCacheStorage) return;
+  if (!scheduleCacheBucketPromise) {
+    scheduleCacheBucketPromise = scheduleCacheStorage.createBucket(EVENT_INDEX_CACHE_BUCKET, { public: false })
+      .then(function (result) {
+        if (result.error && !/already exists|duplicate/i.test(result.error.message || '')) {
+          throw result.error;
+        }
+      })
+      .catch(function (e) {
+        scheduleCacheBucketPromise = null;
+        throw e;
+      });
+  }
+  return scheduleCacheBucketPromise;
 }
 
 async function getLeagueList(sport) {
