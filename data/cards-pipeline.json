@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-12",
   "season": "2627",
-  "generatedAt": "2026-12-12T07:44:30.798Z",
+  "generatedAt": "2026-12-12T08:11:53.112Z",
   "source": "football-data+espn",
   "fixturesCount": 89,
   "matchedCount": 79,
@@ -401,46 +401,46 @@
       "score": null
     },
     {
-      "match": "Chesterfield vs Grimsby Town",
-      "league": "League Two",
+      "match": "Burton Albion vs Reading",
+      "league": "League One",
       "time": "13:30",
       "matched": true,
-      "homeTeam": "Chesterfield",
-      "awayTeam": "Grimsby",
-      "expectedCards": 3.78,
-      "modelProb": 33,
+      "homeTeam": "Burton",
+      "awayTeam": "Reading",
+      "expectedCards": 3.44,
+      "modelProb": 26,
       "over35Season": {
-        "home": 50,
-        "away": 56
-      },
-      "over35Last10": {
-        "home": 60,
-        "away": 60
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.476
-    },
-    {
-      "match": "Tranmere Rovers vs York City",
-      "league": "League Two",
-      "time": "13:30",
-      "matched": true,
-      "homeTeam": "Tranmere",
-      "awayTeam": "York",
-      "expectedCards": 3.61,
-      "modelProb": 30,
-      "over35Season": {
-        "home": 44,
+        "home": 39,
         "away": 28
       },
       "over35Last10": {
-        "home": 20,
-        "away": 30
+        "home": 30,
+        "away": 20
       },
       "refereeFactor": 1,
       "referee": null,
-      "score": 0.294
+      "score": 0.276
+    },
+    {
+      "match": "Stevenage vs Stockport County",
+      "league": "League One",
+      "time": "13:30",
+      "matched": true,
+      "homeTeam": "Stevenage",
+      "awayTeam": "Stockport",
+      "expectedCards": 3.92,
+      "modelProb": 36,
+      "over35Season": {
+        "home": 25,
+        "away": 11
+      },
+      "over35Last10": {
+        "home": 20,
+        "away": 20
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.229
     },
     {
       "match": "Preston North End vs Middlesbrough",
@@ -500,109 +500,46 @@
       "score": null
     },
     {
-      "match": "Burton Albion vs Reading",
-      "league": "League One",
+      "match": "Chesterfield vs Grimsby Town",
+      "league": "League Two",
       "time": "13:30",
       "matched": true,
-      "homeTeam": "Burton",
-      "awayTeam": "Reading",
-      "expectedCards": 3.44,
-      "modelProb": 26,
+      "homeTeam": "Chesterfield",
+      "awayTeam": "Grimsby",
+      "expectedCards": 3.78,
+      "modelProb": 33,
       "over35Season": {
-        "home": 39,
-        "away": 28
-      },
-      "over35Last10": {
-        "home": 30,
-        "away": 20
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.276
-    },
-    {
-      "match": "Stevenage vs Stockport County",
-      "league": "League One",
-      "time": "13:30",
-      "matched": true,
-      "homeTeam": "Stevenage",
-      "awayTeam": "Stockport",
-      "expectedCards": 3.92,
-      "modelProb": 36,
-      "over35Season": {
-        "home": 25,
-        "away": 11
-      },
-      "over35Last10": {
-        "home": 20,
-        "away": 20
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.229
-    },
-    {
-      "match": "Leganés vs Ceuta",
-      "league": "La Liga 2",
-      "time": "14:00",
-      "matched": true,
-      "homeTeam": "Leganes",
-      "awayTeam": "Ceuta",
-      "expectedCards": 5.94,
-      "modelProb": 71,
-      "over35Season": {
-        "home": 82,
-        "away": 71
-      },
-      "over35Last10": {
-        "home": 100,
-        "away": 70
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.741
-    },
-    {
-      "match": "Alanyaspor vs Samsunspor",
-      "league": "Super Lig",
-      "time": "14:00",
-      "matched": true,
-      "homeTeam": "Alanyaspor",
-      "awayTeam": "Samsunspor",
-      "expectedCards": 3.69,
-      "modelProb": 31,
-      "over35Season": {
-        "home": 57,
-        "away": 29
+        "home": 50,
+        "away": 56
       },
       "over35Last10": {
         "home": 60,
-        "away": 40
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.372
-    },
-    {
-      "match": "Levante vs Alavés",
-      "league": "La Liga",
-      "time": "14:00",
-      "matched": true,
-      "homeTeam": "Levante",
-      "awayTeam": "Alaves",
-      "expectedCards": 3.64,
-      "modelProb": 30,
-      "over35Season": {
-        "home": 20,
-        "away": 53
-      },
-      "over35Last10": {
-        "home": 20,
         "away": 60
       },
       "refereeFactor": 1,
       "referee": null,
-      "score": 0.304
+      "score": 0.476
+    },
+    {
+      "match": "Tranmere Rovers vs York City",
+      "league": "League Two",
+      "time": "13:30",
+      "matched": true,
+      "homeTeam": "Tranmere",
+      "awayTeam": "York",
+      "expectedCards": 3.61,
+      "modelProb": 30,
+      "over35Season": {
+        "home": 44,
+        "away": 28
+      },
+      "over35Last10": {
+        "home": 20,
+        "away": 30
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.294
     },
     {
       "match": "Pau vs Saint-Étienne",
@@ -647,25 +584,67 @@
       "score": 0.485
     },
     {
-      "match": "Cagliari vs Venezia",
-      "league": "Serie A",
-      "time": "15:00",
+      "match": "Alanyaspor vs Samsunspor",
+      "league": "Super Lig",
+      "time": "14:00",
       "matched": true,
-      "homeTeam": "Cagliari",
-      "awayTeam": "Venezia",
-      "expectedCards": 2.83,
-      "modelProb": 16,
+      "homeTeam": "Alanyaspor",
+      "awayTeam": "Samsunspor",
+      "expectedCards": 3.69,
+      "modelProb": 31,
       "over35Season": {
-        "home": 7,
+        "home": 57,
         "away": 29
       },
       "over35Last10": {
-        "home": 10,
-        "away": 30
+        "home": 60,
+        "away": 40
       },
       "refereeFactor": 1,
       "referee": null,
-      "score": 0.148
+      "score": 0.372
+    },
+    {
+      "match": "Leganés vs Ceuta",
+      "league": "La Liga 2",
+      "time": "14:00",
+      "matched": true,
+      "homeTeam": "Leganes",
+      "awayTeam": "Ceuta",
+      "expectedCards": 5.94,
+      "modelProb": 71,
+      "over35Season": {
+        "home": 82,
+        "away": 71
+      },
+      "over35Last10": {
+        "home": 100,
+        "away": 70
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.741
+    },
+    {
+      "match": "Levante vs Alavés",
+      "league": "La Liga",
+      "time": "14:00",
+      "matched": true,
+      "homeTeam": "Levante",
+      "awayTeam": "Alaves",
+      "expectedCards": 3.64,
+      "modelProb": 30,
+      "over35Season": {
+        "home": 20,
+        "away": 53
+      },
+      "over35Last10": {
+        "home": 20,
+        "away": 60
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.304
     },
     {
       "match": "Juve Stabia vs Padova",
@@ -729,6 +708,27 @@
       "refereeFactor": 1,
       "referee": null,
       "score": 0.358
+    },
+    {
+      "match": "Cagliari vs Venezia",
+      "league": "Serie A",
+      "time": "15:00",
+      "matched": true,
+      "homeTeam": "Cagliari",
+      "awayTeam": "Venezia",
+      "expectedCards": 2.83,
+      "modelProb": 16,
+      "over35Season": {
+        "home": 7,
+        "away": 29
+      },
+      "over35Last10": {
+        "home": 10,
+        "away": 30
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.148
     },
     {
       "match": "Borussia Dortmund vs FC Augsburg",
@@ -977,6 +977,330 @@
       "score": 0.503
     },
     {
+      "match": "Bradford City vs AFC Wimbledon",
+      "league": "League One",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Bradford",
+      "awayTeam": "AFC Wimbledon",
+      "expectedCards": 3.06,
+      "modelProb": 19,
+      "over35Season": {
+        "home": 47,
+        "away": 29
+      },
+      "over35Last10": {
+        "home": 50,
+        "away": 20
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.283
+    },
+    {
+      "match": "Doncaster Rovers vs Bromley",
+      "league": "League One",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Doncaster",
+      "awayTeam": "Bromley",
+      "expectedCards": 3.98,
+      "modelProb": 37,
+      "over35Season": {
+        "home": 31,
+        "away": 35
+      },
+      "over35Last10": {
+        "home": 30,
+        "away": 40
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.34
+    },
+    {
+      "match": "Huddersfield Town vs Leyton Orient",
+      "league": "League One",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Huddersfield",
+      "awayTeam": "Leyton Orient",
+      "expectedCards": 3.62,
+      "modelProb": 30,
+      "over35Season": {
+        "home": 24,
+        "away": 25
+      },
+      "over35Last10": {
+        "home": 40,
+        "away": 10
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.246
+    },
+    {
+      "match": "Luton Town vs Wigan Athletic",
+      "league": "League One",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Luton",
+      "awayTeam": "Wigan",
+      "expectedCards": 4.63,
+      "modelProb": 49,
+      "over35Season": {
+        "home": 29,
+        "away": 44
+      },
+      "over35Last10": {
+        "home": 0,
+        "away": 50
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.342
+    },
+    {
+      "match": "Mansfield Town vs Wycombe Wanderers",
+      "league": "League One",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Mansfield",
+      "awayTeam": "Wycombe",
+      "expectedCards": 3.55,
+      "modelProb": 28,
+      "over35Season": {
+        "home": 31,
+        "away": 29
+      },
+      "over35Last10": {
+        "home": 40,
+        "away": 30
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.302
+    },
+    {
+      "match": "Milton Keynes Dons vs Cambridge United",
+      "league": "League One",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Milton Keynes Dons",
+      "awayTeam": "Cambridge",
+      "expectedCards": 3.26,
+      "modelProb": 23,
+      "over35Season": {
+        "home": 24,
+        "away": 12
+      },
+      "over35Last10": {
+        "home": 30,
+        "away": 10
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.179
+    },
+    {
+      "match": "Notts County vs Plymouth Argyle",
+      "league": "League One",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Notts County",
+      "awayTeam": "Plymouth",
+      "expectedCards": 4.44,
+      "modelProb": 46,
+      "over35Season": {
+        "home": 53,
+        "away": 28
+      },
+      "over35Last10": {
+        "home": 50,
+        "away": 40
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.405
+    },
+    {
+      "match": "Oxford United vs Blackpool",
+      "league": "League One",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Oxford",
+      "awayTeam": "Blackpool",
+      "expectedCards": 4.6,
+      "modelProb": 49,
+      "over35Season": {
+        "home": 65,
+        "away": 29
+      },
+      "over35Last10": {
+        "home": 70,
+        "away": 30
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.431
+    },
+    {
+      "match": "Peterborough United vs Barnsley",
+      "league": "League One",
+      "time": "16:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "barnsley",
+      "expectedCards": null,
+      "modelProb": null,
+      "over35Season": null,
+      "over35Last10": null,
+      "refereeFactor": null,
+      "referee": null,
+      "score": null
+    },
+    {
+      "match": "Blackburn Rovers vs Derby County",
+      "league": "Championship",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Blackburn",
+      "awayTeam": "Derby",
+      "expectedCards": 4.2,
+      "modelProb": 41,
+      "over35Season": {
+        "home": 60,
+        "away": 45
+      },
+      "over35Last10": {
+        "home": 70,
+        "away": 30
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.449
+    },
+    {
+      "match": "Cardiff City vs Southampton",
+      "league": "Championship",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Cardiff",
+      "awayTeam": "Southampton",
+      "expectedCards": 4.4,
+      "modelProb": 45,
+      "over35Season": {
+        "home": 35,
+        "away": 50
+      },
+      "over35Last10": {
+        "home": 30,
+        "away": 50
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.403
+    },
+    {
+      "match": "Charlton Athletic vs Swansea City",
+      "league": "Championship",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Charlton",
+      "awayTeam": "Swansea",
+      "expectedCards": 3.55,
+      "modelProb": 28,
+      "over35Season": {
+        "home": 30,
+        "away": 25
+      },
+      "over35Last10": {
+        "home": 30,
+        "away": 30
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.279
+    },
+    {
+      "match": "Portsmouth vs Birmingham City",
+      "league": "Championship",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Portsmouth",
+      "awayTeam": "Birmingham",
+      "expectedCards": 3.75,
+      "modelProb": 32,
+      "over35Season": {
+        "home": 30,
+        "away": 35
+      },
+      "over35Last10": {
+        "home": 30,
+        "away": 40
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.321
+    },
+    {
+      "match": "Sheffield United vs Burnley",
+      "league": "Championship",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Sheffield United",
+      "awayTeam": "Burnley",
+      "expectedCards": 4.45,
+      "modelProb": 46,
+      "over35Season": {
+        "home": 55,
+        "away": 50
+      },
+      "over35Last10": {
+        "home": 70,
+        "away": 60
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.524
+    },
+    {
+      "match": "West Ham United vs Bristol City",
+      "league": "Championship",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "West Ham",
+      "awayTeam": "Bristol City",
+      "expectedCards": 2.95,
+      "modelProb": 18,
+      "over35Season": {
+        "home": 35,
+        "away": 30
+      },
+      "over35Last10": {
+        "home": 30,
+        "away": 30
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.267
+    },
+    {
+      "match": "Wolverhampton Wanderers vs Millwall",
+      "league": "Championship",
+      "time": "16:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "millwall",
+      "expectedCards": null,
+      "modelProb": null,
+      "over35Season": null,
+      "over35Last10": null,
+      "refereeFactor": null,
+      "referee": null,
+      "score": null
+    },
+    {
       "match": "Barnet vs Northampton Town",
       "league": "League Two",
       "time": "16:00",
@@ -1187,330 +1511,6 @@
       "score": 0.454
     },
     {
-      "match": "Blackburn Rovers vs Derby County",
-      "league": "Championship",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Blackburn",
-      "awayTeam": "Derby",
-      "expectedCards": 4.2,
-      "modelProb": 41,
-      "over35Season": {
-        "home": 60,
-        "away": 45
-      },
-      "over35Last10": {
-        "home": 70,
-        "away": 30
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.449
-    },
-    {
-      "match": "Cardiff City vs Southampton",
-      "league": "Championship",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Cardiff",
-      "awayTeam": "Southampton",
-      "expectedCards": 4.4,
-      "modelProb": 45,
-      "over35Season": {
-        "home": 35,
-        "away": 50
-      },
-      "over35Last10": {
-        "home": 30,
-        "away": 50
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.403
-    },
-    {
-      "match": "Charlton Athletic vs Swansea City",
-      "league": "Championship",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Charlton",
-      "awayTeam": "Swansea",
-      "expectedCards": 3.55,
-      "modelProb": 28,
-      "over35Season": {
-        "home": 30,
-        "away": 25
-      },
-      "over35Last10": {
-        "home": 30,
-        "away": 30
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.279
-    },
-    {
-      "match": "Portsmouth vs Birmingham City",
-      "league": "Championship",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Portsmouth",
-      "awayTeam": "Birmingham",
-      "expectedCards": 3.75,
-      "modelProb": 32,
-      "over35Season": {
-        "home": 30,
-        "away": 35
-      },
-      "over35Last10": {
-        "home": 30,
-        "away": 40
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.321
-    },
-    {
-      "match": "Sheffield United vs Burnley",
-      "league": "Championship",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Sheffield United",
-      "awayTeam": "Burnley",
-      "expectedCards": 4.45,
-      "modelProb": 46,
-      "over35Season": {
-        "home": 55,
-        "away": 50
-      },
-      "over35Last10": {
-        "home": 70,
-        "away": 60
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.524
-    },
-    {
-      "match": "West Ham United vs Bristol City",
-      "league": "Championship",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "West Ham",
-      "awayTeam": "Bristol City",
-      "expectedCards": 2.95,
-      "modelProb": 18,
-      "over35Season": {
-        "home": 35,
-        "away": 30
-      },
-      "over35Last10": {
-        "home": 30,
-        "away": 30
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.267
-    },
-    {
-      "match": "Wolverhampton Wanderers vs Millwall",
-      "league": "Championship",
-      "time": "16:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "millwall",
-      "expectedCards": null,
-      "modelProb": null,
-      "over35Season": null,
-      "over35Last10": null,
-      "refereeFactor": null,
-      "referee": null,
-      "score": null
-    },
-    {
-      "match": "Bradford City vs AFC Wimbledon",
-      "league": "League One",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Bradford",
-      "awayTeam": "AFC Wimbledon",
-      "expectedCards": 3.06,
-      "modelProb": 19,
-      "over35Season": {
-        "home": 47,
-        "away": 29
-      },
-      "over35Last10": {
-        "home": 50,
-        "away": 20
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.283
-    },
-    {
-      "match": "Doncaster Rovers vs Bromley",
-      "league": "League One",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Doncaster",
-      "awayTeam": "Bromley",
-      "expectedCards": 3.98,
-      "modelProb": 37,
-      "over35Season": {
-        "home": 31,
-        "away": 35
-      },
-      "over35Last10": {
-        "home": 30,
-        "away": 40
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.34
-    },
-    {
-      "match": "Huddersfield Town vs Leyton Orient",
-      "league": "League One",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Huddersfield",
-      "awayTeam": "Leyton Orient",
-      "expectedCards": 3.62,
-      "modelProb": 30,
-      "over35Season": {
-        "home": 24,
-        "away": 25
-      },
-      "over35Last10": {
-        "home": 40,
-        "away": 10
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.246
-    },
-    {
-      "match": "Luton Town vs Wigan Athletic",
-      "league": "League One",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Luton",
-      "awayTeam": "Wigan",
-      "expectedCards": 4.63,
-      "modelProb": 49,
-      "over35Season": {
-        "home": 29,
-        "away": 44
-      },
-      "over35Last10": {
-        "home": 0,
-        "away": 50
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.342
-    },
-    {
-      "match": "Mansfield Town vs Wycombe Wanderers",
-      "league": "League One",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Mansfield",
-      "awayTeam": "Wycombe",
-      "expectedCards": 3.55,
-      "modelProb": 28,
-      "over35Season": {
-        "home": 31,
-        "away": 29
-      },
-      "over35Last10": {
-        "home": 40,
-        "away": 30
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.302
-    },
-    {
-      "match": "Milton Keynes Dons vs Cambridge United",
-      "league": "League One",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Milton Keynes Dons",
-      "awayTeam": "Cambridge",
-      "expectedCards": 3.26,
-      "modelProb": 23,
-      "over35Season": {
-        "home": 24,
-        "away": 12
-      },
-      "over35Last10": {
-        "home": 30,
-        "away": 10
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.179
-    },
-    {
-      "match": "Notts County vs Plymouth Argyle",
-      "league": "League One",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Notts County",
-      "awayTeam": "Plymouth",
-      "expectedCards": 4.44,
-      "modelProb": 46,
-      "over35Season": {
-        "home": 53,
-        "away": 28
-      },
-      "over35Last10": {
-        "home": 50,
-        "away": 40
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.405
-    },
-    {
-      "match": "Oxford United vs Blackpool",
-      "league": "League One",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Oxford",
-      "awayTeam": "Blackpool",
-      "expectedCards": 4.6,
-      "modelProb": 49,
-      "over35Season": {
-        "home": 65,
-        "away": 29
-      },
-      "over35Last10": {
-        "home": 70,
-        "away": 30
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.431
-    },
-    {
-      "match": "Peterborough United vs Barnsley",
-      "league": "League One",
-      "time": "16:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "barnsley",
-      "expectedCards": null,
-      "modelProb": null,
-      "over35Season": null,
-      "over35Last10": null,
-      "refereeFactor": null,
-      "referee": null,
-      "score": null
-    },
-    {
       "match": "Cádiz vs CD Sabadell",
       "league": "La Liga 2",
       "time": "16:15",
@@ -1553,27 +1553,6 @@
       "score": 0.473
     },
     {
-      "match": "FC Utrecht vs Fortuna Sittard",
-      "league": "Eredivisie",
-      "time": "16:30",
-      "matched": true,
-      "homeTeam": "Utrecht",
-      "awayTeam": "For Sittard",
-      "expectedCards": 3.93,
-      "modelProb": 36,
-      "over35Season": {
-        "home": 33,
-        "away": 27
-      },
-      "over35Last10": {
-        "home": 30,
-        "away": 30
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.312
-    },
-    {
       "match": "Estoril vs Santa Clara",
       "league": "Primeira Liga",
       "time": "16:30",
@@ -1614,6 +1593,27 @@
       "refereeFactor": 1,
       "referee": null,
       "score": 0.366
+    },
+    {
+      "match": "FC Utrecht vs Fortuna Sittard",
+      "league": "Eredivisie",
+      "time": "16:30",
+      "matched": true,
+      "homeTeam": "Utrecht",
+      "awayTeam": "For Sittard",
+      "expectedCards": 3.93,
+      "modelProb": 36,
+      "over35Season": {
+        "home": 33,
+        "away": 27
+      },
+      "over35Last10": {
+        "home": 30,
+        "away": 30
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.312
     },
     {
       "match": "Eyupspor vs Galatasaray",
@@ -1772,6 +1772,21 @@
       "score": null
     },
     {
+      "match": "Manchester City vs Chelsea",
+      "league": "Premier League",
+      "time": "18:30",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "chelsea",
+      "expectedCards": null,
+      "modelProb": null,
+      "over35Season": null,
+      "over35Last10": null,
+      "refereeFactor": null,
+      "referee": null,
+      "score": null
+    },
+    {
       "match": "Málaga vs Barcelona",
       "league": "La Liga",
       "time": "18:30",
@@ -1791,21 +1806,6 @@
       "refereeFactor": 1,
       "referee": null,
       "score": 0.477
-    },
-    {
-      "match": "Manchester City vs Chelsea",
-      "league": "Premier League",
-      "time": "18:30",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "chelsea",
-      "expectedCards": null,
-      "modelProb": null,
-      "over35Season": null,
-      "over35Last10": null,
-      "refereeFactor": null,
-      "referee": null,
-      "score": null
     },
     {
       "match": "Heerenveen vs Go Ahead Eagles",
@@ -1913,25 +1913,46 @@
       "score": 0.42
     },
     {
-      "match": "Como vs Bologna",
-      "league": "Serie A",
+      "match": "Waasland-Beveren vs Cercle Brugge KSV",
+      "league": "Belgian Pro League",
       "time": "20:45",
       "matched": true,
-      "homeTeam": "Como",
-      "awayTeam": "Bologna",
-      "expectedCards": 2.75,
-      "modelProb": 14,
+      "homeTeam": "Beveren",
+      "awayTeam": "Cercle Brugge",
+      "expectedCards": 3,
+      "modelProb": 18,
       "over35Season": {
-        "home": 21,
-        "away": 43
+        "home": 38,
+        "away": 46
       },
       "over35Last10": {
-        "home": 30,
-        "away": 50
+        "home": 40,
+        "away": 60
       },
       "refereeFactor": 1,
       "referee": null,
-      "score": 0.254
+      "score": 0.348
+    },
+    {
+      "match": "Zulte-Waregem vs Standard Liege",
+      "league": "Belgian Pro League",
+      "time": "20:45",
+      "matched": true,
+      "homeTeam": "Waregem",
+      "awayTeam": "Standard",
+      "expectedCards": 3.08,
+      "modelProb": 20,
+      "over35Season": {
+        "home": 46,
+        "away": 23
+      },
+      "over35Last10": {
+        "home": 50,
+        "away": 20
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.264
     },
     {
       "match": "Angers vs Strasbourg",
@@ -2018,67 +2039,25 @@
       "score": 0.233
     },
     {
-      "match": "Waasland-Beveren vs Cercle Brugge KSV",
-      "league": "Belgian Pro League",
+      "match": "Como vs Bologna",
+      "league": "Serie A",
       "time": "20:45",
       "matched": true,
-      "homeTeam": "Beveren",
-      "awayTeam": "Cercle Brugge",
-      "expectedCards": 3,
-      "modelProb": 18,
+      "homeTeam": "Como",
+      "awayTeam": "Bologna",
+      "expectedCards": 2.75,
+      "modelProb": 14,
       "over35Season": {
-        "home": 38,
-        "away": 46
-      },
-      "over35Last10": {
-        "home": 40,
-        "away": 60
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.348
-    },
-    {
-      "match": "Zulte-Waregem vs Standard Liege",
-      "league": "Belgian Pro League",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Waregem",
-      "awayTeam": "Standard",
-      "expectedCards": 3.08,
-      "modelProb": 20,
-      "over35Season": {
-        "home": 46,
-        "away": 23
-      },
-      "over35Last10": {
-        "home": 50,
-        "away": 20
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.264
-    },
-    {
-      "match": "PEC Zwolle vs Excelsior",
-      "league": "Eredivisie",
-      "time": "21:00",
-      "matched": true,
-      "homeTeam": "Zwolle",
-      "awayTeam": "Excelsior",
-      "expectedCards": 2.79,
-      "modelProb": 15,
-      "over35Season": {
-        "home": 27,
-        "away": 0
+        "home": 21,
+        "away": 43
       },
       "over35Last10": {
         "home": 30,
-        "away": 0
+        "away": 50
       },
       "refereeFactor": 1,
       "referee": null,
-      "score": 0.104
+      "score": 0.254
     },
     {
       "match": "Las Palmas vs RC Celta Fortuna",
@@ -2100,6 +2079,27 @@
       "refereeFactor": 1,
       "referee": null,
       "score": 0.481
+    },
+    {
+      "match": "PEC Zwolle vs Excelsior",
+      "league": "Eredivisie",
+      "time": "21:00",
+      "matched": true,
+      "homeTeam": "Zwolle",
+      "awayTeam": "Excelsior",
+      "expectedCards": 2.79,
+      "modelProb": 15,
+      "over35Season": {
+        "home": 27,
+        "away": 0
+      },
+      "over35Last10": {
+        "home": 30,
+        "away": 0
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.104
     },
     {
       "match": "Real Betis vs Racing Santander",
@@ -2143,8 +2143,8 @@
     "TSV Eintracht Braunschweig vs Karlsruher SC",
     "Stoke City vs West Bromwich Albion",
     "FC Cologne vs RB Leipzig",
-    "Wolverhampton Wanderers vs Millwall",
     "Peterborough United vs Barnsley",
+    "Wolverhampton Wanderers vs Millwall",
     "Levadiakos vs Asteras Tripoli",
     "Borussia Mönchengladbach vs Eintracht Frankfurt",
     "Manchester City vs Chelsea",
