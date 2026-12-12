@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-12",
   "season": "2627",
-  "generatedAt": "2026-12-12T02:02:46.591Z",
+  "generatedAt": "2026-12-12T05:53:25.912Z",
   "source": "football-data+espn",
   "fixturesCount": 89,
   "matchedCount": 79,
@@ -563,48 +563,6 @@
       "score": 0.372
     },
     {
-      "match": "Pau vs Saint-Étienne",
-      "league": "Ligue 2",
-      "time": "14:00",
-      "matched": true,
-      "homeTeam": "Pau FC",
-      "awayTeam": "St Etienne",
-      "expectedCards": 4.64,
-      "modelProb": 49,
-      "over35Season": {
-        "home": 64,
-        "away": 50
-      },
-      "over35Last10": {
-        "home": 80,
-        "away": 70
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.572
-    },
-    {
-      "match": "Red Star FC 93 vs Grenoble",
-      "league": "Ligue 2",
-      "time": "14:00",
-      "matched": true,
-      "homeTeam": "Red Star",
-      "awayTeam": "Grenoble",
-      "expectedCards": 4.7,
-      "modelProb": 51,
-      "over35Season": {
-        "home": 50,
-        "away": 50
-      },
-      "over35Last10": {
-        "home": 40,
-        "away": 50
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.485
-    },
-    {
       "match": "Leganés vs Ceuta",
       "league": "La Liga 2",
       "time": "14:00",
@@ -645,6 +603,48 @@
       "refereeFactor": 1,
       "referee": null,
       "score": 0.304
+    },
+    {
+      "match": "Pau vs Saint-Étienne",
+      "league": "Ligue 2",
+      "time": "14:00",
+      "matched": true,
+      "homeTeam": "Pau FC",
+      "awayTeam": "St Etienne",
+      "expectedCards": 4.64,
+      "modelProb": 49,
+      "over35Season": {
+        "home": 64,
+        "away": 50
+      },
+      "over35Last10": {
+        "home": 80,
+        "away": 70
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.572
+    },
+    {
+      "match": "Red Star FC 93 vs Grenoble",
+      "league": "Ligue 2",
+      "time": "14:00",
+      "matched": true,
+      "homeTeam": "Red Star",
+      "awayTeam": "Grenoble",
+      "expectedCards": 4.7,
+      "modelProb": 51,
+      "over35Season": {
+        "home": 50,
+        "away": 50
+      },
+      "over35Last10": {
+        "home": 40,
+        "away": 50
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.485
     },
     {
       "match": "Cagliari vs Venezia",
@@ -950,153 +950,6 @@
       "score": null
     },
     {
-      "match": "Kalamata vs Panetolikos",
-      "league": "Super League Greece",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Kalamata",
-      "awayTeam": "Panetolikos",
-      "expectedCards": 4.17,
-      "modelProb": 40,
-      "over35Season": {
-        "home": 62,
-        "away": 54
-      },
-      "over35Last10": {
-        "home": 50,
-        "away": 60
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.503
-    },
-    {
-      "match": "Fulham vs Brentford",
-      "league": "Premier League",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Fulham",
-      "awayTeam": "Brentford",
-      "expectedCards": 4.33,
-      "modelProb": 44,
-      "over35Season": {
-        "home": 36,
-        "away": 36
-      },
-      "over35Last10": {
-        "home": 40,
-        "away": 30
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.376
-    },
-    {
-      "match": "Ipswich Town vs Newcastle United",
-      "league": "Premier League",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Ipswich",
-      "awayTeam": "Newcastle",
-      "expectedCards": 4.42,
-      "modelProb": 45,
-      "over35Season": {
-        "home": 50,
-        "away": 79
-      },
-      "over35Last10": {
-        "home": 60,
-        "away": 90
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.567
-    },
-    {
-      "match": "Liverpool vs Leeds United",
-      "league": "Premier League",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Liverpool",
-      "awayTeam": "Leeds",
-      "expectedCards": 3.64,
-      "modelProb": 30,
-      "over35Season": {
-        "home": 50,
-        "away": 29
-      },
-      "over35Last10": {
-        "home": 50,
-        "away": 30
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.336
-    },
-    {
-      "match": "Dundee United vs St Mirren",
-      "league": "Scottish Premiership",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Dundee United",
-      "awayTeam": "St Mirren",
-      "expectedCards": 3.78,
-      "modelProb": 33,
-      "over35Season": {
-        "home": 38,
-        "away": 35
-      },
-      "over35Last10": {
-        "home": 30,
-        "away": 50
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.349
-    },
-    {
-      "match": "Falkirk vs Aberdeen",
-      "league": "Scottish Premiership",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Falkirk",
-      "awayTeam": "Aberdeen",
-      "expectedCards": 3.69,
-      "modelProb": 31,
-      "over35Season": {
-        "home": 41,
-        "away": 41
-      },
-      "over35Last10": {
-        "home": 40,
-        "away": 30
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.359
-    },
-    {
-      "match": "Kilmarnock vs Dundee",
-      "league": "Scottish Premiership",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Kilmarnock",
-      "awayTeam": "Dundee",
-      "expectedCards": 3.63,
-      "modelProb": 30,
-      "over35Season": {
-        "home": 29,
-        "away": 18
-      },
-      "over35Last10": {
-        "home": 30,
-        "away": 10
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.226
-    },
-    {
       "match": "Barnet vs Northampton Town",
       "league": "League Two",
       "time": "16:00",
@@ -1328,6 +1181,153 @@
       "score": 0.374
     },
     {
+      "match": "Kalamata vs Panetolikos",
+      "league": "Super League Greece",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Kalamata",
+      "awayTeam": "Panetolikos",
+      "expectedCards": 4.17,
+      "modelProb": 40,
+      "over35Season": {
+        "home": 62,
+        "away": 54
+      },
+      "over35Last10": {
+        "home": 50,
+        "away": 60
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.503
+    },
+    {
+      "match": "Fulham vs Brentford",
+      "league": "Premier League",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Fulham",
+      "awayTeam": "Brentford",
+      "expectedCards": 4.33,
+      "modelProb": 44,
+      "over35Season": {
+        "home": 36,
+        "away": 36
+      },
+      "over35Last10": {
+        "home": 40,
+        "away": 30
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.376
+    },
+    {
+      "match": "Ipswich Town vs Newcastle United",
+      "league": "Premier League",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Ipswich",
+      "awayTeam": "Newcastle",
+      "expectedCards": 4.42,
+      "modelProb": 45,
+      "over35Season": {
+        "home": 50,
+        "away": 79
+      },
+      "over35Last10": {
+        "home": 60,
+        "away": 90
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.567
+    },
+    {
+      "match": "Liverpool vs Leeds United",
+      "league": "Premier League",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Liverpool",
+      "awayTeam": "Leeds",
+      "expectedCards": 3.64,
+      "modelProb": 30,
+      "over35Season": {
+        "home": 50,
+        "away": 29
+      },
+      "over35Last10": {
+        "home": 50,
+        "away": 30
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.336
+    },
+    {
+      "match": "Dundee United vs St Mirren",
+      "league": "Scottish Premiership",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Dundee United",
+      "awayTeam": "St Mirren",
+      "expectedCards": 3.78,
+      "modelProb": 33,
+      "over35Season": {
+        "home": 38,
+        "away": 35
+      },
+      "over35Last10": {
+        "home": 30,
+        "away": 50
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.349
+    },
+    {
+      "match": "Falkirk vs Aberdeen",
+      "league": "Scottish Premiership",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Falkirk",
+      "awayTeam": "Aberdeen",
+      "expectedCards": 3.69,
+      "modelProb": 31,
+      "over35Season": {
+        "home": 41,
+        "away": 41
+      },
+      "over35Last10": {
+        "home": 40,
+        "away": 30
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.359
+    },
+    {
+      "match": "Kilmarnock vs Dundee",
+      "league": "Scottish Premiership",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Kilmarnock",
+      "awayTeam": "Dundee",
+      "expectedCards": 3.63,
+      "modelProb": 30,
+      "over35Season": {
+        "home": 29,
+        "away": 18
+      },
+      "over35Last10": {
+        "home": 30,
+        "away": 10
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.226
+    },
+    {
       "match": "Bradford City vs AFC Wimbledon",
       "league": "League One",
       "time": "16:00",
@@ -1553,6 +1553,27 @@
       "score": 0.473
     },
     {
+      "match": "FC Utrecht vs Fortuna Sittard",
+      "league": "Eredivisie",
+      "time": "16:30",
+      "matched": true,
+      "homeTeam": "Utrecht",
+      "awayTeam": "For Sittard",
+      "expectedCards": 3.93,
+      "modelProb": 36,
+      "over35Season": {
+        "home": 33,
+        "away": 27
+      },
+      "over35Last10": {
+        "home": 30,
+        "away": 30
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.312
+    },
+    {
       "match": "Estoril vs Santa Clara",
       "league": "Primeira Liga",
       "time": "16:30",
@@ -1595,27 +1616,6 @@
       "score": 0.366
     },
     {
-      "match": "FC Utrecht vs Fortuna Sittard",
-      "league": "Eredivisie",
-      "time": "16:30",
-      "matched": true,
-      "homeTeam": "Utrecht",
-      "awayTeam": "For Sittard",
-      "expectedCards": 3.93,
-      "modelProb": 36,
-      "over35Season": {
-        "home": 33,
-        "away": 27
-      },
-      "over35Last10": {
-        "home": 30,
-        "away": 30
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.312
-    },
-    {
       "match": "Eyupspor vs Galatasaray",
       "league": "Super Lig",
       "time": "17:00",
@@ -1637,27 +1637,6 @@
       "score": 0.274
     },
     {
-      "match": "Cesena vs Palermo",
-      "league": "Serie B",
-      "time": "17:15",
-      "matched": true,
-      "homeTeam": "Cesena",
-      "awayTeam": "Palermo",
-      "expectedCards": 3.13,
-      "modelProb": 21,
-      "over35Season": {
-        "home": 44,
-        "away": 25
-      },
-      "over35Last10": {
-        "home": 40,
-        "away": 20
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.262
-    },
-    {
       "match": "Paris Saint-Germain vs Paris FC",
       "league": "Ligue 1",
       "time": "17:15",
@@ -1677,6 +1656,27 @@
       "refereeFactor": 1,
       "referee": null,
       "score": 0.481
+    },
+    {
+      "match": "Cesena vs Palermo",
+      "league": "Serie B",
+      "time": "17:15",
+      "matched": true,
+      "homeTeam": "Cesena",
+      "awayTeam": "Palermo",
+      "expectedCards": 3.13,
+      "modelProb": 21,
+      "over35Season": {
+        "home": 44,
+        "away": 25
+      },
+      "over35Last10": {
+        "home": 40,
+        "away": 20
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.262
     },
     {
       "match": "Levadiakos vs Asteras Tripoli",
@@ -1934,6 +1934,48 @@
       "score": 0.254
     },
     {
+      "match": "Waasland-Beveren vs Cercle Brugge KSV",
+      "league": "Belgian Pro League",
+      "time": "20:45",
+      "matched": true,
+      "homeTeam": "Beveren",
+      "awayTeam": "Cercle Brugge",
+      "expectedCards": 3,
+      "modelProb": 18,
+      "over35Season": {
+        "home": 38,
+        "away": 46
+      },
+      "over35Last10": {
+        "home": 40,
+        "away": 60
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.348
+    },
+    {
+      "match": "Zulte-Waregem vs Standard Liege",
+      "league": "Belgian Pro League",
+      "time": "20:45",
+      "matched": true,
+      "homeTeam": "Waregem",
+      "awayTeam": "Standard",
+      "expectedCards": 3.08,
+      "modelProb": 20,
+      "over35Season": {
+        "home": 46,
+        "away": 23
+      },
+      "over35Last10": {
+        "home": 50,
+        "away": 20
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.264
+    },
+    {
       "match": "Angers vs Strasbourg",
       "league": "Ligue 1",
       "time": "20:45",
@@ -2018,46 +2060,25 @@
       "score": 0.233
     },
     {
-      "match": "Waasland-Beveren vs Cercle Brugge KSV",
-      "league": "Belgian Pro League",
-      "time": "20:45",
+      "match": "PEC Zwolle vs Excelsior",
+      "league": "Eredivisie",
+      "time": "21:00",
       "matched": true,
-      "homeTeam": "Beveren",
-      "awayTeam": "Cercle Brugge",
-      "expectedCards": 3,
-      "modelProb": 18,
+      "homeTeam": "Zwolle",
+      "awayTeam": "Excelsior",
+      "expectedCards": 2.79,
+      "modelProb": 15,
       "over35Season": {
-        "home": 38,
-        "away": 46
+        "home": 27,
+        "away": 0
       },
       "over35Last10": {
-        "home": 40,
-        "away": 60
+        "home": 30,
+        "away": 0
       },
       "refereeFactor": 1,
       "referee": null,
-      "score": 0.348
-    },
-    {
-      "match": "Zulte-Waregem vs Standard Liege",
-      "league": "Belgian Pro League",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Waregem",
-      "awayTeam": "Standard",
-      "expectedCards": 3.08,
-      "modelProb": 20,
-      "over35Season": {
-        "home": 46,
-        "away": 23
-      },
-      "over35Last10": {
-        "home": 50,
-        "away": 20
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.264
+      "score": 0.104
     },
     {
       "match": "Las Palmas vs RC Celta Fortuna",
@@ -2100,27 +2121,6 @@
       "refereeFactor": 1,
       "referee": null,
       "score": 0.582
-    },
-    {
-      "match": "PEC Zwolle vs Excelsior",
-      "league": "Eredivisie",
-      "time": "21:00",
-      "matched": true,
-      "homeTeam": "Zwolle",
-      "awayTeam": "Excelsior",
-      "expectedCards": 2.79,
-      "modelProb": 15,
-      "over35Season": {
-        "home": 27,
-        "away": 0
-      },
-      "over35Last10": {
-        "home": 30,
-        "away": 0
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.104
     },
     {
       "match": "Gil Vicente vs Sporting CP",
