@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-12",
   "season": "2627",
-  "generatedAt": "2026-12-12T05:53:25.804Z",
+  "generatedAt": "2026-12-12T06:31:10.882Z",
   "source": "football-data+espn",
   "fixturesCount": 89,
   "matchedCount": 61,
@@ -515,6 +515,40 @@
       "selectionProb": null
     },
     {
+      "match": "Chesterfield vs Grimsby Town",
+      "league": "League Two",
+      "time": "13:30",
+      "matched": true,
+      "homeTeam": "Chesterfield",
+      "awayTeam": "Grimsby",
+      "expectedHome": 6,
+      "expectedAway": 4.89,
+      "probabilities": {
+        "home": 58,
+        "draw": 6,
+        "away": 35
+      },
+      "selection": "1",
+      "selectionProb": 0.585
+    },
+    {
+      "match": "Tranmere Rovers vs York City",
+      "league": "League Two",
+      "time": "13:30",
+      "matched": true,
+      "homeTeam": "Tranmere",
+      "awayTeam": "York",
+      "expectedHome": 4.44,
+      "expectedAway": 5.39,
+      "probabilities": {
+        "home": 40,
+        "draw": 11,
+        "away": 49
+      },
+      "selection": "2",
+      "selectionProb": 0.485
+    },
+    {
       "match": "Preston North End vs Middlesbrough",
       "league": "Championship",
       "time": "13:30",
@@ -554,40 +588,6 @@
       "selectionProb": null
     },
     {
-      "match": "Chesterfield vs Grimsby Town",
-      "league": "League Two",
-      "time": "13:30",
-      "matched": true,
-      "homeTeam": "Chesterfield",
-      "awayTeam": "Grimsby",
-      "expectedHome": 6,
-      "expectedAway": 4.89,
-      "probabilities": {
-        "home": 58,
-        "draw": 6,
-        "away": 35
-      },
-      "selection": "1",
-      "selectionProb": 0.585
-    },
-    {
-      "match": "Tranmere Rovers vs York City",
-      "league": "League Two",
-      "time": "13:30",
-      "matched": true,
-      "homeTeam": "Tranmere",
-      "awayTeam": "York",
-      "expectedHome": 4.44,
-      "expectedAway": 5.39,
-      "probabilities": {
-        "home": 40,
-        "draw": 11,
-        "away": 49
-      },
-      "selection": "2",
-      "selectionProb": 0.485
-    },
-    {
       "match": "Burton Albion vs Reading",
       "league": "League One",
       "time": "13:30",
@@ -620,40 +620,6 @@
       },
       "selection": "2",
       "selectionProb": 0.718
-    },
-    {
-      "match": "Alanyaspor vs Samsunspor",
-      "league": "Super Lig",
-      "time": "14:00",
-      "matched": true,
-      "homeTeam": "Alanyaspor",
-      "awayTeam": "Samsunspor",
-      "expectedHome": 6.57,
-      "expectedAway": 4.25,
-      "probabilities": {
-        "home": 66,
-        "draw": 14,
-        "away": 20
-      },
-      "selection": "1",
-      "selectionProb": 0.661
-    },
-    {
-      "match": "Levante vs Alavés",
-      "league": "La Liga",
-      "time": "14:00",
-      "matched": true,
-      "homeTeam": "Levante",
-      "awayTeam": "Alaves",
-      "expectedHome": 5.29,
-      "expectedAway": 4.21,
-      "probabilities": {
-        "home": 63,
-        "draw": 11,
-        "away": 26
-      },
-      "selection": "1",
-      "selectionProb": 0.63
     },
     {
       "match": "Leganés vs Ceuta",
@@ -703,21 +669,38 @@
       "selectionProb": 0.783
     },
     {
-      "match": "Cagliari vs Venezia",
-      "league": "Serie A",
-      "time": "15:00",
+      "match": "Alanyaspor vs Samsunspor",
+      "league": "Super Lig",
+      "time": "14:00",
       "matched": true,
-      "homeTeam": "Cagliari",
-      "awayTeam": "Venezia",
-      "expectedHome": 4.33,
-      "expectedAway": 5.92,
+      "homeTeam": "Alanyaspor",
+      "awayTeam": "Samsunspor",
+      "expectedHome": 6.57,
+      "expectedAway": 4.25,
       "probabilities": {
-        "home": 31,
-        "draw": 6,
-        "away": 63
+        "home": 66,
+        "draw": 14,
+        "away": 20
       },
-      "selection": "2",
-      "selectionProb": 0.629
+      "selection": "1",
+      "selectionProb": 0.661
+    },
+    {
+      "match": "Levante vs Alavés",
+      "league": "La Liga",
+      "time": "14:00",
+      "matched": true,
+      "homeTeam": "Levante",
+      "awayTeam": "Alaves",
+      "expectedHome": 5.29,
+      "expectedAway": 4.21,
+      "probabilities": {
+        "home": 63,
+        "draw": 11,
+        "away": 26
+      },
+      "selection": "1",
+      "selectionProb": 0.63
     },
     {
       "match": "Juve Stabia vs Padova",
@@ -769,6 +752,23 @@
       },
       "selection": "1",
       "selectionProb": 0.631
+    },
+    {
+      "match": "Cagliari vs Venezia",
+      "league": "Serie A",
+      "time": "15:00",
+      "matched": true,
+      "homeTeam": "Cagliari",
+      "awayTeam": "Venezia",
+      "expectedHome": 4.33,
+      "expectedAway": 5.92,
+      "probabilities": {
+        "home": 31,
+        "draw": 6,
+        "away": 63
+      },
+      "selection": "2",
+      "selectionProb": 0.629
     },
     {
       "match": "Borussia Dortmund vs FC Augsburg",
@@ -823,121 +823,6 @@
       "selectionProb": null
     },
     {
-      "match": "Blackburn Rovers vs Derby County",
-      "league": "Championship",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Blackburn",
-      "awayTeam": "Derby",
-      "expectedHome": 6.1,
-      "expectedAway": 4.65,
-      "probabilities": {
-        "home": 61,
-        "draw": 11,
-        "away": 29
-      },
-      "selection": "1",
-      "selectionProb": 0.607
-    },
-    {
-      "match": "Cardiff City vs Southampton",
-      "league": "Championship",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Cardiff",
-      "awayTeam": "Southampton",
-      "expectedHome": 5.75,
-      "expectedAway": 5.35,
-      "probabilities": {
-        "home": 36,
-        "draw": 20,
-        "away": 44
-      },
-      "selection": "2",
-      "selectionProb": 0.441
-    },
-    {
-      "match": "Charlton Athletic vs Swansea City",
-      "league": "Championship",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Charlton",
-      "awayTeam": "Swansea",
-      "expectedHome": 5.6,
-      "expectedAway": 4.75,
-      "probabilities": {
-        "home": 52,
-        "draw": 11,
-        "away": 36
-      },
-      "selection": "1",
-      "selectionProb": 0.523
-    },
-    {
-      "match": "Portsmouth vs Birmingham City",
-      "league": "Championship",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Portsmouth",
-      "awayTeam": "Birmingham",
-      "expectedHome": 6.2,
-      "expectedAway": 4.95,
-      "probabilities": {
-        "home": 55,
-        "draw": 24,
-        "away": 21
-      },
-      "selection": "1",
-      "selectionProb": 0.548
-    },
-    {
-      "match": "Sheffield United vs Burnley",
-      "league": "Championship",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "Sheffield United",
-      "awayTeam": "Burnley",
-      "expectedHome": 4.75,
-      "expectedAway": 4.6,
-      "probabilities": {
-        "home": 52,
-        "draw": 12,
-        "away": 36
-      },
-      "selection": "1",
-      "selectionProb": 0.519
-    },
-    {
-      "match": "West Ham United vs Bristol City",
-      "league": "Championship",
-      "time": "16:00",
-      "matched": true,
-      "homeTeam": "West Ham",
-      "awayTeam": "Bristol City",
-      "expectedHome": 7,
-      "expectedAway": 4.35,
-      "probabilities": {
-        "home": 81,
-        "draw": 5,
-        "away": 14
-      },
-      "selection": "1",
-      "selectionProb": 0.811
-    },
-    {
-      "match": "Wolverhampton Wanderers vs Millwall",
-      "league": "Championship",
-      "time": "16:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "millwall",
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
-    },
-    {
       "match": "Kalamata vs Panetolikos",
       "league": "Super League Greece",
       "time": "16:00",
@@ -953,6 +838,19 @@
       },
       "selection": "2",
       "selectionProb": 0.483
+    },
+    {
+      "match": "KV Kortrijk vs Lommel SK",
+      "league": "Belgian Pro League",
+      "time": "16:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "lommel sk",
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
     },
     {
       "match": "Fulham vs Brentford",
@@ -1176,6 +1074,121 @@
       "selectionProb": 0.546
     },
     {
+      "match": "Blackburn Rovers vs Derby County",
+      "league": "Championship",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Blackburn",
+      "awayTeam": "Derby",
+      "expectedHome": 6.1,
+      "expectedAway": 4.65,
+      "probabilities": {
+        "home": 61,
+        "draw": 11,
+        "away": 29
+      },
+      "selection": "1",
+      "selectionProb": 0.607
+    },
+    {
+      "match": "Cardiff City vs Southampton",
+      "league": "Championship",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Cardiff",
+      "awayTeam": "Southampton",
+      "expectedHome": 5.75,
+      "expectedAway": 5.35,
+      "probabilities": {
+        "home": 36,
+        "draw": 20,
+        "away": 44
+      },
+      "selection": "2",
+      "selectionProb": 0.441
+    },
+    {
+      "match": "Charlton Athletic vs Swansea City",
+      "league": "Championship",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Charlton",
+      "awayTeam": "Swansea",
+      "expectedHome": 5.6,
+      "expectedAway": 4.75,
+      "probabilities": {
+        "home": 52,
+        "draw": 11,
+        "away": 36
+      },
+      "selection": "1",
+      "selectionProb": 0.523
+    },
+    {
+      "match": "Portsmouth vs Birmingham City",
+      "league": "Championship",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Portsmouth",
+      "awayTeam": "Birmingham",
+      "expectedHome": 6.2,
+      "expectedAway": 4.95,
+      "probabilities": {
+        "home": 55,
+        "draw": 24,
+        "away": 21
+      },
+      "selection": "1",
+      "selectionProb": 0.548
+    },
+    {
+      "match": "Sheffield United vs Burnley",
+      "league": "Championship",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Sheffield United",
+      "awayTeam": "Burnley",
+      "expectedHome": 4.75,
+      "expectedAway": 4.6,
+      "probabilities": {
+        "home": 52,
+        "draw": 12,
+        "away": 36
+      },
+      "selection": "1",
+      "selectionProb": 0.519
+    },
+    {
+      "match": "West Ham United vs Bristol City",
+      "league": "Championship",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "West Ham",
+      "awayTeam": "Bristol City",
+      "expectedHome": 7,
+      "expectedAway": 4.35,
+      "probabilities": {
+        "home": 81,
+        "draw": 5,
+        "away": 14
+      },
+      "selection": "1",
+      "selectionProb": 0.811
+    },
+    {
+      "match": "Wolverhampton Wanderers vs Millwall",
+      "league": "Championship",
+      "time": "16:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "millwall",
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
       "match": "Dundee United vs St Mirren",
       "league": "Scottish Premiership",
       "time": "16:00",
@@ -1225,19 +1238,6 @@
       },
       "selection": "1",
       "selectionProb": 0.554
-    },
-    {
-      "match": "KV Kortrijk vs Lommel SK",
-      "league": "Belgian Pro League",
-      "time": "16:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "lommel sk",
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
     },
     {
       "match": "Bradford City vs AFC Wimbledon",
@@ -1389,19 +1389,6 @@
       "selectionProb": null
     },
     {
-      "match": "Villarreal vs Rayo Vallecano",
-      "league": "La Liga",
-      "time": "16:15",
-      "matched": false,
-      "homeTeam": "villarreal",
-      "awayTeam": null,
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
-    },
-    {
       "match": "Cádiz vs CD Sabadell",
       "league": "La Liga 2",
       "time": "16:15",
@@ -1417,6 +1404,19 @@
       },
       "selection": "2",
       "selectionProb": 0.538
+    },
+    {
+      "match": "Villarreal vs Rayo Vallecano",
+      "league": "La Liga",
+      "time": "16:15",
+      "matched": false,
+      "homeTeam": "villarreal",
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
     },
     {
       "match": "Iraklis vs Aris",
@@ -1436,19 +1436,6 @@
       "selectionProb": 0.453
     },
     {
-      "match": "FC Utrecht vs Fortuna Sittard",
-      "league": "Eredivisie",
-      "time": "16:30",
-      "matched": false,
-      "homeTeam": "utrecht",
-      "awayTeam": null,
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
-    },
-    {
       "match": "Estoril vs Santa Clara",
       "league": "Primeira Liga",
       "time": "16:30",
@@ -1464,6 +1451,19 @@
       },
       "selection": "1",
       "selectionProb": 0.685
+    },
+    {
+      "match": "FC Utrecht vs Fortuna Sittard",
+      "league": "Eredivisie",
+      "time": "16:30",
+      "matched": false,
+      "homeTeam": "utrecht",
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
     },
     {
       "match": "Eyupspor vs Galatasaray",
@@ -1483,19 +1483,6 @@
       "selectionProb": 0.519
     },
     {
-      "match": "Paris Saint-Germain vs Paris FC",
-      "league": "Ligue 1",
-      "time": "17:15",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "paris",
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
-    },
-    {
       "match": "Cesena vs Palermo",
       "league": "Serie B",
       "time": "17:15",
@@ -1511,6 +1498,19 @@
       },
       "selection": "1",
       "selectionProb": 0.558
+    },
+    {
+      "match": "Paris Saint-Germain vs Paris FC",
+      "league": "Ligue 1",
+      "time": "17:15",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "paris",
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
     },
     {
       "match": "Levadiakos vs Asteras Tripoli",
@@ -1560,36 +1560,6 @@
       "selectionProb": 0.603
     },
     {
-      "match": "Málaga vs Barcelona",
-      "league": "La Liga",
-      "time": "18:30",
-      "matched": true,
-      "homeTeam": "Malaga",
-      "awayTeam": "Barcelona",
-      "expectedHome": 4.43,
-      "expectedAway": 4.21,
-      "probabilities": {
-        "home": 44,
-        "draw": 8,
-        "away": 48
-      },
-      "selection": "2",
-      "selectionProb": 0.48
-    },
-    {
-      "match": "Manchester City vs Chelsea",
-      "league": "Premier League",
-      "time": "18:30",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "chelsea",
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
-    },
-    {
       "match": "Real Oviedo vs Real Sociedad II",
       "league": "La Liga 2",
       "time": "18:30",
@@ -1614,6 +1584,36 @@
       "probabilities": null,
       "selection": null,
       "selectionProb": null
+    },
+    {
+      "match": "Manchester City vs Chelsea",
+      "league": "Premier League",
+      "time": "18:30",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "chelsea",
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
+      "match": "Málaga vs Barcelona",
+      "league": "La Liga",
+      "time": "18:30",
+      "matched": true,
+      "homeTeam": "Malaga",
+      "awayTeam": "Barcelona",
+      "expectedHome": 4.43,
+      "expectedAway": 4.21,
+      "probabilities": {
+        "home": 44,
+        "draw": 8,
+        "away": 48
+      },
+      "selection": "2",
+      "selectionProb": 0.48
     },
     {
       "match": "Heerenveen vs Go Ahead Eagles",
@@ -1804,32 +1804,6 @@
       "selectionProb": null
     },
     {
-      "match": "PEC Zwolle vs Excelsior",
-      "league": "Eredivisie",
-      "time": "21:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "excelsior",
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
-    },
-    {
-      "match": "Real Betis vs Racing Santander",
-      "league": "La Liga",
-      "time": "21:00",
-      "matched": false,
-      "homeTeam": "real madrid",
-      "awayTeam": null,
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
-    },
-    {
       "match": "Las Palmas vs RC Celta Fortuna",
       "league": "La Liga 2",
       "time": "21:00",
@@ -1845,6 +1819,32 @@
       },
       "selection": "1",
       "selectionProb": 0.551
+    },
+    {
+      "match": "Real Betis vs Racing Santander",
+      "league": "La Liga",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": "real madrid",
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
+      "match": "PEC Zwolle vs Excelsior",
+      "league": "Eredivisie",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "excelsior",
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
     },
     {
       "match": "Gil Vicente vs Sporting CP",
@@ -1872,22 +1872,22 @@
     "FC Cologne vs RB Leipzig",
     "SC Paderborn 07 vs SV Elversberg",
     "VfB Stuttgart vs 1. FC Union Berlin",
-    "Wolverhampton Wanderers vs Millwall",
     "KV Kortrijk vs Lommel SK",
+    "Wolverhampton Wanderers vs Millwall",
     "Peterborough United vs Barnsley",
     "Villarreal vs Rayo Vallecano",
     "FC Utrecht vs Fortuna Sittard",
     "Paris Saint-Germain vs Paris FC",
     "Levadiakos vs Asteras Tripoli",
-    "Manchester City vs Chelsea",
     "Real Oviedo vs Real Sociedad II",
     "Borussia Mönchengladbach vs Eintracht Frankfurt",
+    "Manchester City vs Chelsea",
     "Metz vs Stade de Reims",
     "Dynamo Dresden vs Energie Cottbus",
     "Waasland-Beveren vs Cercle Brugge KSV",
     "Zulte-Waregem vs Standard Liege",
-    "PEC Zwolle vs Excelsior",
     "Real Betis vs Racing Santander",
+    "PEC Zwolle vs Excelsior",
     "Gil Vicente vs Sporting CP"
   ],
   "sportErrors": [],
