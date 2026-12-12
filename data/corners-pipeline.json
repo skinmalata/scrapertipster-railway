@@ -1,299 +1,350 @@
 {
-  "targetDate": "2026-12-11",
+  "targetDate": "2026-12-12",
   "season": "2627",
-  "generatedAt": "2026-12-11T17:42:41.843Z",
+  "generatedAt": "2026-12-12T02:02:46.169Z",
   "source": "football-data+espn",
-  "fixturesCount": 16,
-  "matchedCount": 14,
+  "fixturesCount": 89,
+  "matchedCount": 80,
   "picks": [
     {
       "id": 0,
-      "match": "Udinese vs Frosinone",
+      "match": "Dynamo Dresden vs Energie Cottbus",
       "tip": "Over 8.5 Corners",
-      "league": "Serie A",
-      "date": "2026-12-11",
-      "time": "20:45",
+      "league": "2. Bundesliga",
+      "date": "2026-12-12",
+      "time": "20:30",
       "odds": null,
-      "probability": 84,
+      "probability": 87,
       "expectedCorners": 12,
       "over85": {
         "season": {
-          "home": 71,
+          "home": 86,
           "away": 93
         },
         "last10": {
-          "home": 70,
+          "home": 80,
           "away": 100
         }
       },
-      "modelScore": 0.802,
+      "modelScore": 0.863,
       "insights": [
         "Expected 12.0 corners",
-        "Udinese: 71% over 8.5 season, 70% last 10",
-        "Frosinone: 93% over 8.5 season, 100% last 10",
-        "Serie A"
+        "Dresden: 86% over 8.5 season, 80% last 10",
+        "Cottbus: 93% over 8.5 season, 100% last 10",
+        "2. Bundesliga"
       ]
     },
     {
       "id": 1,
-      "match": "Nantes vs Annecy",
+      "match": "Oxford United vs Blackpool",
       "tip": "Over 8.5 Corners",
-      "league": "Ligue 2",
-      "date": "2026-12-11",
-      "time": "20:00",
+      "league": "League One",
+      "date": "2026-12-12",
+      "time": "16:00",
       "odds": null,
-      "probability": 71,
-      "expectedCorners": 11.3,
+      "probability": 87,
+      "expectedCorners": 13.1,
       "over85": {
         "season": {
-          "home": 64,
-          "away": 64
+          "home": 82,
+          "away": 82
         },
         "last10": {
-          "home": 60,
-          "away": 60
+          "home": 90,
+          "away": 80
         }
       },
-      "modelScore": 0.68,
+      "modelScore": 0.851,
       "insights": [
-        "Expected 11.3 corners",
-        "Nantes: 64% over 8.5 season, 60% last 10",
-        "Annecy: 64% over 8.5 season, 60% last 10",
-        "Ligue 2"
+        "Expected 13.1 corners",
+        "Oxford: 82% over 8.5 season, 90% last 10",
+        "Blackpool: 82% over 8.5 season, 80% last 10",
+        "League One"
       ]
     },
     {
       "id": 2,
-      "match": "Arminia Bielefeld vs Kaiserslautern",
+      "match": "Falkirk vs Aberdeen",
       "tip": "Over 8.5 Corners",
-      "league": "2. Bundesliga",
-      "date": "2026-12-11",
-      "time": "18:30",
+      "league": "Scottish Premiership",
+      "date": "2026-12-12",
+      "time": "16:00",
       "odds": null,
-      "probability": 67,
-      "expectedCorners": 9.9,
+      "probability": 85,
+      "expectedCorners": 11.9,
       "over85": {
         "season": {
-          "home": 64,
-          "away": 79
+          "home": 88,
+          "away": 82
         },
         "last10": {
-          "home": 60,
-          "away": 70
+          "home": 100,
+          "away": 80
         }
       },
-      "modelScore": 0.663,
+      "modelScore": 0.844,
       "insights": [
-        "Expected 9.9 corners",
-        "Bielefeld: 64% over 8.5 season, 60% last 10",
-        "Kaiserslautern: 79% over 8.5 season, 70% last 10",
-        "2. Bundesliga"
+        "Expected 11.9 corners",
+        "Falkirk: 88% over 8.5 season, 100% last 10",
+        "Aberdeen: 82% over 8.5 season, 80% last 10",
+        "Scottish Premiership"
       ]
     },
     {
       "id": 3,
-      "match": "Bolton Wanderers vs Wrexham",
+      "match": "Luton Town vs Wigan Athletic",
       "tip": "Over 8.5 Corners",
-      "league": "Championship",
-      "date": "2026-12-11",
-      "time": "21:00",
+      "league": "League One",
+      "date": "2026-12-12",
+      "time": "16:00",
       "odds": null,
-      "probability": 67,
-      "expectedCorners": 10.6,
+      "probability": 81,
+      "expectedCorners": 11.2,
       "over85": {
         "season": {
-          "home": 65,
-          "away": 60
+          "home": 82,
+          "away": 83
         },
         "last10": {
-          "home": 60,
-          "away": 60
+          "home": 90,
+          "away": 80
         }
       },
-      "modelScore": 0.648,
+      "modelScore": 0.814,
       "insights": [
-        "Expected 10.6 corners",
-        "Bolton: 65% over 8.5 season, 60% last 10",
-        "Wrexham: 60% over 8.5 season, 60% last 10",
-        "Championship"
+        "Expected 11.2 corners",
+        "Luton: 82% over 8.5 season, 90% last 10",
+        "Wigan: 83% over 8.5 season, 80% last 10",
+        "League One"
       ]
     },
     {
       "id": 4,
-      "match": "Almería vs Albacete",
+      "match": "Real Betis vs Racing Santander",
       "tip": "Over 8.5 Corners",
-      "league": "La Liga 2",
-      "date": "2026-12-11",
-      "time": "20:30",
+      "league": "La Liga",
+      "date": "2026-12-12",
+      "time": "21:00",
       "odds": null,
-      "probability": 64,
-      "expectedCorners": 9.5,
+      "probability": 83,
+      "expectedCorners": 11.6,
       "over85": {
         "season": {
-          "home": 59,
-          "away": 71
+          "home": 80,
+          "away": 93
         },
         "last10": {
           "home": 70,
-          "away": 70
+          "away": 90
         }
       },
-      "modelScore": 0.637,
+      "modelScore": 0.812,
       "insights": [
-        "Expected 9.5 corners",
-        "Almeria: 59% over 8.5 season, 70% last 10",
-        "Albacete: 71% over 8.5 season, 70% last 10",
-        "La Liga 2"
+        "Expected 11.6 corners",
+        "Betis: 80% over 8.5 season, 70% last 10",
+        "Santander: 93% over 8.5 season, 90% last 10",
+        "La Liga"
       ]
     },
     {
       "id": 5,
-      "match": "1. FC Magdeburg vs 1. FC Nürnberg",
+      "match": "Bradford City vs AFC Wimbledon",
       "tip": "Over 8.5 Corners",
-      "league": "2. Bundesliga",
-      "date": "2026-12-11",
-      "time": "18:30",
+      "league": "League One",
+      "date": "2026-12-12",
+      "time": "16:00",
       "odds": null,
-      "probability": 64,
-      "expectedCorners": 9.5,
+      "probability": 80,
+      "expectedCorners": 10.3,
       "over85": {
         "season": {
-          "home": 57,
-          "away": 79
+          "home": 94,
+          "away": 82
         },
         "last10": {
-          "home": 50,
+          "home": 100,
           "away": 80
         }
       },
-      "modelScore": 0.617,
+      "modelScore": 0.809,
       "insights": [
-        "Expected 9.5 corners",
-        "Magdeburg: 57% over 8.5 season, 50% last 10",
-        "Nurnberg: 79% over 8.5 season, 80% last 10",
-        "2. Bundesliga"
+        "Expected 10.3 corners",
+        "Bradford: 94% over 8.5 season, 100% last 10",
+        "AFC Wimbledon: 82% over 8.5 season, 80% last 10",
+        "League One"
       ]
     },
     {
       "id": 6,
-      "match": "Hamburg SV vs Schalke 04",
+      "match": "Holstein Kiel vs Hannover 96",
       "tip": "Over 8.5 Corners",
-      "league": "Bundesliga",
-      "date": "2026-12-11",
-      "time": "20:30",
+      "league": "2. Bundesliga",
+      "date": "2026-12-12",
+      "time": "13:00",
       "odds": null,
-      "probability": 61,
-      "expectedCorners": 9.5,
+      "probability": 80,
+      "expectedCorners": 11.9,
       "over85": {
         "season": {
-          "home": 58,
-          "away": 67
+          "home": 79,
+          "away": 71
         },
         "last10": {
-          "home": 60,
-          "away": 60
+          "home": 80,
+          "away": 80
         }
       },
-      "modelScore": 0.607,
+      "modelScore": 0.783,
       "insights": [
-        "Expected 9.5 corners",
-        "Hamburg: 58% over 8.5 season, 60% last 10",
-        "Schalke 04: 67% over 8.5 season, 60% last 10",
-        "Bundesliga"
+        "Expected 11.9 corners",
+        "Holstein Kiel: 79% over 8.5 season, 80% last 10",
+        "Hannover: 71% over 8.5 season, 80% last 10",
+        "2. Bundesliga"
       ]
     },
     {
       "id": 7,
-      "match": "Boulogne vs Rodez Aveyron",
+      "match": "Blackburn Rovers vs Derby County",
       "tip": "Over 8.5 Corners",
-      "league": "Ligue 2",
-      "date": "2026-12-11",
-      "time": "20:00",
+      "league": "Championship",
+      "date": "2026-12-12",
+      "time": "16:00",
       "odds": null,
-      "probability": 65,
-      "expectedCorners": 9.9,
+      "probability": 78,
+      "expectedCorners": 10.8,
       "over85": {
         "season": {
-          "home": 36,
-          "away": 86
+          "home": 75,
+          "away": 90
         },
         "last10": {
-          "home": 50,
+          "home": 70,
           "away": 90
         }
       },
-      "modelScore": 0.578,
+      "modelScore": 0.77,
       "insights": [
-        "Expected 9.9 corners",
-        "Boulogne: 36% over 8.5 season, 50% last 10",
-        "Rodez: 86% over 8.5 season, 90% last 10",
-        "Ligue 2"
+        "Expected 10.8 corners",
+        "Blackburn: 75% over 8.5 season, 70% last 10",
+        "Derby: 90% over 8.5 season, 90% last 10",
+        "Championship"
       ]
     },
     {
       "id": 8,
-      "match": "AS Nancy Lorraine vs Clermont Foot",
+      "match": "Bristol Rovers vs Accrington Stanley",
       "tip": "Over 8.5 Corners",
-      "league": "Ligue 2",
-      "date": "2026-12-11",
-      "time": "20:00",
+      "league": "League Two",
+      "date": "2026-12-12",
+      "time": "16:00",
       "odds": null,
-      "probability": 58,
-      "expectedCorners": 9.3,
+      "probability": 77,
+      "expectedCorners": 10.9,
       "over85": {
         "season": {
-          "home": 50,
-          "away": 64
+          "home": 75,
+          "away": 78
         },
         "last10": {
-          "home": 50,
-          "away": 60
+          "home": 80,
+          "away": 80
         }
       },
-      "modelScore": 0.554,
+      "modelScore": 0.768,
       "insights": [
-        "Expected 9.3 corners",
-        "Nancy: 50% over 8.5 season, 50% last 10",
-        "Clermont: 64% over 8.5 season, 60% last 10",
-        "Ligue 2"
+        "Expected 10.9 corners",
+        "Bristol City: 75% over 8.5 season, 80% last 10",
+        "Accrington: 78% over 8.5 season, 80% last 10",
+        "League Two"
       ]
     },
     {
       "id": 9,
-      "match": "Stade Laval vs Dunkerque",
+      "match": "West Ham United vs Bristol City",
       "tip": "Over 8.5 Corners",
-      "league": "Ligue 2",
-      "date": "2026-12-11",
-      "time": "20:00",
+      "league": "Championship",
+      "date": "2026-12-12",
+      "time": "16:00",
       "odds": null,
-      "probability": 55,
-      "expectedCorners": 9,
+      "probability": 77,
+      "expectedCorners": 11.3,
       "over85": {
         "season": {
-          "home": 57,
-          "away": 57
+          "home": 75,
+          "away": 75
         },
         "last10": {
-          "home": 50,
-          "away": 50
+          "home": 70,
+          "away": 80
         }
       },
-      "modelScore": 0.547,
+      "modelScore": 0.76,
       "insights": [
-        "Expected 9.0 corners",
-        "Laval: 57% over 8.5 season, 50% last 10",
-        "Dunkerque: 57% over 8.5 season, 50% last 10",
-        "Ligue 2"
+        "Expected 11.3 corners",
+        "West Ham: 75% over 8.5 season, 70% last 10",
+        "Bristol City: 75% over 8.5 season, 80% last 10",
+        "Championship"
       ]
     }
   ],
   "scored": [
     {
-      "match": "Çorum FK vs Amed SFK",
+      "match": "Erzurum BB vs Kasimpasa",
       "league": "Super Lig",
-      "time": "18:00",
+      "time": "11:30",
       "matched": false,
-      "homeTeam": "corum",
+      "homeTeam": null,
+      "awayTeam": "kasimpasa",
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Hertha Berlin vs SV Darmstadt 98",
+      "league": "2. Bundesliga",
+      "time": "13:00",
+      "matched": true,
+      "homeTeam": "Hertha",
+      "awayTeam": "Darmstadt",
+      "expectedCorners": 11.58,
+      "modelProb": 82,
+      "over85Season": {
+        "home": 50,
+        "away": 86
+      },
+      "over85Last10": {
+        "home": 50,
+        "away": 80
+      },
+      "score": 0.668
+    },
+    {
+      "match": "Holstein Kiel vs Hannover 96",
+      "league": "2. Bundesliga",
+      "time": "13:00",
+      "matched": true,
+      "homeTeam": "Holstein Kiel",
+      "awayTeam": "Hannover",
+      "expectedCorners": 11.86,
+      "modelProb": 84,
+      "over85Season": {
+        "home": 79,
+        "away": 71
+      },
+      "over85Last10": {
+        "home": 80,
+        "away": 80
+      },
+      "score": 0.783
+    },
+    {
+      "match": "TSV Eintracht Braunschweig vs Karlsruher SC",
+      "league": "2. Bundesliga",
+      "time": "13:00",
+      "matched": false,
+      "homeTeam": "braunschweig",
       "awayTeam": null,
       "expectedCorners": null,
       "modelProb": null,
@@ -302,221 +353,1172 @@
       "score": null
     },
     {
-      "match": "1. FC Magdeburg vs 1. FC Nürnberg",
-      "league": "2. Bundesliga",
-      "time": "18:30",
+      "match": "Preston North End vs Middlesbrough",
+      "league": "Championship",
+      "time": "13:30",
       "matched": true,
-      "homeTeam": "Magdeburg",
-      "awayTeam": "Nurnberg",
-      "expectedCorners": 9.55,
-      "modelProb": 61,
+      "homeTeam": "Preston",
+      "awayTeam": "Middlesbrough",
+      "expectedCorners": 10.8,
+      "modelProb": 75,
       "over85Season": {
-        "home": 57,
-        "away": 79
-      },
-      "over85Last10": {
-        "home": 50,
-        "away": 80
-      },
-      "score": 0.617
-    },
-    {
-      "match": "Arminia Bielefeld vs Kaiserslautern",
-      "league": "2. Bundesliga",
-      "time": "18:30",
-      "matched": true,
-      "homeTeam": "Bielefeld",
-      "awayTeam": "Kaiserslautern",
-      "expectedCorners": 9.93,
-      "modelProb": 66,
-      "over85Season": {
-        "home": 64,
-        "away": 79
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 70
-      },
-      "score": 0.663
-    },
-    {
-      "match": "AS Nancy Lorraine vs Clermont Foot",
-      "league": "Ligue 2",
-      "time": "20:00",
-      "matched": true,
-      "homeTeam": "Nancy",
-      "awayTeam": "Clermont",
-      "expectedCorners": 9.35,
-      "modelProb": 59,
-      "over85Season": {
-        "home": 50,
-        "away": 64
-      },
-      "over85Last10": {
-        "home": 50,
+        "home": 75,
         "away": 60
       },
-      "score": 0.554
+      "over85Last10": {
+        "home": 90,
+        "away": 60
+      },
+      "score": 0.688
     },
     {
-      "match": "Boulogne vs Rodez Aveyron",
-      "league": "Ligue 2",
-      "time": "20:00",
+      "match": "Queens Park Rangers vs Watford",
+      "league": "Championship",
+      "time": "13:30",
       "matched": true,
-      "homeTeam": "Boulogne",
-      "awayTeam": "Rodez",
-      "expectedCorners": 9.86,
-      "modelProb": 65,
+      "homeTeam": "Rangers",
+      "awayTeam": "Watford",
+      "expectedCorners": 9.8,
+      "modelProb": 64,
       "over85Season": {
-        "home": 36,
-        "away": 86
+        "home": 82,
+        "away": 55
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 60
+      },
+      "score": 0.635
+    },
+    {
+      "match": "Stoke City vs West Bromwich Albion",
+      "league": "Championship",
+      "time": "13:30",
+      "matched": false,
+      "homeTeam": "stoke",
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Chesterfield vs Grimsby Town",
+      "league": "League Two",
+      "time": "13:30",
+      "matched": true,
+      "homeTeam": "Chesterfield",
+      "awayTeam": "Grimsby",
+      "expectedCorners": 10.89,
+      "modelProb": 76,
+      "over85Season": {
+        "home": 50,
+        "away": 94
       },
       "over85Last10": {
         "home": 50,
         "away": 90
       },
-      "score": 0.578
+      "score": 0.668
     },
     {
-      "match": "Guingamp vs Dijon FCO",
-      "league": "Ligue 2",
-      "time": "20:00",
+      "match": "Tranmere Rovers vs York City",
+      "league": "League Two",
+      "time": "13:30",
       "matched": true,
-      "homeTeam": "Guingamp",
-      "awayTeam": "Dijon",
-      "expectedCorners": 9.07,
-      "modelProb": 55,
+      "homeTeam": "Tranmere",
+      "awayTeam": "York",
+      "expectedCorners": 9.83,
+      "modelProb": 65,
       "over85Season": {
-        "home": 36,
-        "away": 50
+        "home": 56,
+        "away": 67
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 70
+      },
+      "score": 0.617
+    },
+    {
+      "match": "Burton Albion vs Reading",
+      "league": "League One",
+      "time": "13:30",
+      "matched": true,
+      "homeTeam": "Burton",
+      "awayTeam": "Reading",
+      "expectedCorners": 10.22,
+      "modelProb": 69,
+      "over85Season": {
+        "home": 56,
+        "away": 72
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 80
+      },
+      "score": 0.662
+    },
+    {
+      "match": "Stevenage vs Stockport County",
+      "league": "League One",
+      "time": "13:30",
+      "matched": true,
+      "homeTeam": "Stevenage",
+      "awayTeam": "Stockport",
+      "expectedCorners": 10.55,
+      "modelProb": 73,
+      "over85Season": {
+        "home": 75,
+        "away": 78
+      },
+      "over85Last10": {
+        "home": 90,
+        "away": 70
+      },
+      "score": 0.748
+    },
+    {
+      "match": "Pau vs Saint-Étienne",
+      "league": "Ligue 2",
+      "time": "14:00",
+      "matched": true,
+      "homeTeam": "Pau FC",
+      "awayTeam": "St Etienne",
+      "expectedCorners": 8.14,
+      "modelProb": 43,
+      "over85Season": {
+        "home": 43,
+        "away": 43
       },
       "over85Last10": {
         "home": 40,
-        "away": 60
+        "away": 50
       },
-      "score": 0.463
+      "score": 0.428
     },
     {
-      "match": "Nantes vs Annecy",
+      "match": "Red Star FC 93 vs Grenoble",
       "league": "Ligue 2",
-      "time": "20:00",
+      "time": "14:00",
       "matched": true,
-      "homeTeam": "Nantes",
-      "awayTeam": "Annecy",
-      "expectedCorners": 11.29,
-      "modelProb": 79,
+      "homeTeam": "Red Star",
+      "awayTeam": "Grenoble",
+      "expectedCorners": 11.13,
+      "modelProb": 78,
+      "over85Season": {
+        "home": 64,
+        "away": 71
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 90
+      },
+      "score": 0.707
+    },
+    {
+      "match": "Levante vs Alavés",
+      "league": "La Liga",
+      "time": "14:00",
+      "matched": true,
+      "homeTeam": "Levante",
+      "awayTeam": "Alaves",
+      "expectedCorners": 9.5,
+      "modelProb": 61,
+      "over85Season": {
+        "home": 40,
+        "away": 60
+      },
+      "over85Last10": {
+        "home": 30,
+        "away": 60
+      },
+      "score": 0.49
+    },
+    {
+      "match": "Alanyaspor vs Samsunspor",
+      "league": "Super Lig",
+      "time": "14:00",
+      "matched": true,
+      "homeTeam": "Alanyaspor",
+      "awayTeam": "Samsunspor",
+      "expectedCorners": 10.82,
+      "modelProb": 75,
+      "over85Season": {
+        "home": 43,
+        "away": 64
+      },
+      "over85Last10": {
+        "home": 40,
+        "away": 70
+      },
+      "score": 0.574
+    },
+    {
+      "match": "Leganés vs Ceuta",
+      "league": "La Liga 2",
+      "time": "14:00",
+      "matched": true,
+      "homeTeam": "Leganes",
+      "awayTeam": "Ceuta",
+      "expectedCorners": 9.94,
+      "modelProb": 66,
+      "over85Season": {
+        "home": 71,
+        "away": 59
+      },
+      "over85Last10": {
+        "home": 90,
+        "away": 70
+      },
+      "score": 0.667
+    },
+    {
+      "match": "Cagliari vs Venezia",
+      "league": "Serie A",
+      "time": "15:00",
+      "matched": true,
+      "homeTeam": "Cagliari",
+      "awayTeam": "Venezia",
+      "expectedCorners": 10.25,
+      "modelProb": 69,
       "over85Season": {
         "home": 64,
         "away": 64
       },
       "over85Last10": {
-        "home": 60,
-        "away": 60
+        "home": 70,
+        "away": 90
       },
-      "score": 0.68
+      "score": 0.687
     },
     {
-      "match": "Stade Laval vs Dunkerque",
-      "league": "Ligue 2",
-      "time": "20:00",
+      "match": "Juve Stabia vs Padova",
+      "league": "Serie B",
+      "time": "15:00",
       "matched": true,
-      "homeTeam": "Laval",
-      "awayTeam": "Dunkerque",
-      "expectedCorners": 9.04,
-      "modelProb": 55,
+      "homeTeam": "Juve Stabia",
+      "awayTeam": "Padova",
+      "expectedCorners": 10.09,
+      "modelProb": 68,
       "over85Season": {
-        "home": 57,
-        "away": 57
+        "home": 56,
+        "away": 69
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 80
+      },
+      "score": 0.638
+    },
+    {
+      "match": "Mantova vs Benevento",
+      "league": "Serie B",
+      "time": "15:00",
+      "matched": true,
+      "homeTeam": "Mantova",
+      "awayTeam": "Benevento",
+      "expectedCorners": 9.54,
+      "modelProb": 61,
+      "over85Season": {
+        "home": 56,
+        "away": 81
+      },
+      "over85Last10": {
+        "home": 40,
+        "away": 70
+      },
+      "score": 0.593
+    },
+    {
+      "match": "Pisa vs Ascoli",
+      "league": "Serie B",
+      "time": "15:00",
+      "matched": true,
+      "homeTeam": "Pisa",
+      "awayTeam": "Ascoli",
+      "expectedCorners": 10.57,
+      "modelProb": 73,
+      "over85Season": {
+        "home": 81,
+        "away": 75
+      },
+      "over85Last10": {
+        "home": 80,
+        "away": 70
+      },
+      "score": 0.746
+    },
+    {
+      "match": "Borussia Dortmund vs FC Augsburg",
+      "league": "Bundesliga",
+      "time": "15:30",
+      "matched": true,
+      "homeTeam": "Dortmund",
+      "awayTeam": "Augsburg",
+      "expectedCorners": 10.12,
+      "modelProb": 68,
+      "over85Season": {
+        "home": 58,
+        "away": 58
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 50
+      },
+      "score": 0.601
+    },
+    {
+      "match": "FC Cologne vs RB Leipzig",
+      "league": "Bundesliga",
+      "time": "15:30",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "rb leipzig",
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "SC Paderborn 07 vs SV Elversberg",
+      "league": "Bundesliga",
+      "time": "15:30",
+      "matched": true,
+      "homeTeam": "Paderborn",
+      "awayTeam": "Elversberg",
+      "expectedCorners": 10.5,
+      "modelProb": 72,
+      "over85Season": {
+        "home": 75,
+        "away": 75
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 80
+      },
+      "score": 0.736
+    },
+    {
+      "match": "VfB Stuttgart vs 1. FC Union Berlin",
+      "league": "Bundesliga",
+      "time": "15:30",
+      "matched": true,
+      "homeTeam": "Stuttgart",
+      "awayTeam": "Union Berlin",
+      "expectedCorners": 10.4,
+      "modelProb": 71,
+      "over85Season": {
+        "home": 83,
+        "away": 58
+      },
+      "over85Last10": {
+        "home": 80,
+        "away": 60
+      },
+      "score": 0.674
+    },
+    {
+      "match": "Blackburn Rovers vs Derby County",
+      "league": "Championship",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Blackburn",
+      "awayTeam": "Derby",
+      "expectedCorners": 10.75,
+      "modelProb": 75,
+      "over85Season": {
+        "home": 75,
+        "away": 90
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 90
+      },
+      "score": 0.77
+    },
+    {
+      "match": "Cardiff City vs Southampton",
+      "league": "Championship",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Cardiff",
+      "awayTeam": "Southampton",
+      "expectedCorners": 11.1,
+      "modelProb": 78,
+      "over85Season": {
+        "home": 75,
+        "away": 60
+      },
+      "over85Last10": {
+        "home": 80,
+        "away": 80
+      },
+      "score": 0.724
+    },
+    {
+      "match": "Charlton Athletic vs Swansea City",
+      "league": "Championship",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Charlton",
+      "awayTeam": "Swansea",
+      "expectedCorners": 10.35,
+      "modelProb": 71,
+      "over85Season": {
+        "home": 75,
+        "away": 60
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 60
+      },
+      "score": 0.66
+    },
+    {
+      "match": "Portsmouth vs Birmingham City",
+      "league": "Championship",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Portsmouth",
+      "awayTeam": "Birmingham",
+      "expectedCorners": 11.15,
+      "modelProb": 78,
+      "over85Season": {
+        "home": 70,
+        "away": 60
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 40
+      },
+      "score": 0.637
+    },
+    {
+      "match": "Sheffield United vs Burnley",
+      "league": "Championship",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Sheffield United",
+      "awayTeam": "Burnley",
+      "expectedCorners": 9.35,
+      "modelProb": 59,
+      "over85Season": {
+        "home": 65,
+        "away": 60
+      },
+      "over85Last10": {
+        "home": 40,
+        "away": 70
+      },
+      "score": 0.576
+    },
+    {
+      "match": "West Ham United vs Bristol City",
+      "league": "Championship",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "West Ham",
+      "awayTeam": "Bristol City",
+      "expectedCorners": 11.35,
+      "modelProb": 80,
+      "over85Season": {
+        "home": 75,
+        "away": 75
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 80
+      },
+      "score": 0.76
+    },
+    {
+      "match": "Wolverhampton Wanderers vs Millwall",
+      "league": "Championship",
+      "time": "16:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "millwall",
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Barnet vs Northampton Town",
+      "league": "League Two",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Barnet",
+      "awayTeam": "Northampton",
+      "expectedCorners": 11.44,
+      "modelProb": 81,
+      "over85Season": {
+        "home": 71,
+        "away": 72
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 90
+      },
+      "score": 0.735
+    },
+    {
+      "match": "Bristol Rovers vs Accrington Stanley",
+      "league": "League Two",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Bristol City",
+      "awayTeam": "Accrington",
+      "expectedCorners": 10.87,
+      "modelProb": 76,
+      "over85Season": {
+        "home": 75,
+        "away": 78
+      },
+      "over85Last10": {
+        "home": 80,
+        "away": 80
+      },
+      "score": 0.768
+    },
+    {
+      "match": "Cheltenham Town vs Crewe Alexandra",
+      "league": "League Two",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Cheltenham",
+      "awayTeam": "Crewe",
+      "expectedCorners": 8.28,
+      "modelProb": 45,
+      "over85Season": {
+        "home": 67,
+        "away": 50
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 40
+      },
+      "score": 0.494
+    },
+    {
+      "match": "Crawley Town vs Newport County",
+      "league": "League Two",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Crawley Town",
+      "awayTeam": "Newport County",
+      "expectedCorners": 8.28,
+      "modelProb": 45,
+      "over85Season": {
+        "home": 47,
+        "away": 61
       },
       "over85Last10": {
         "home": 50,
-        "away": 50
+        "away": 40
       },
-      "score": 0.547
+      "score": 0.471
     },
     {
-      "match": "Hamburg SV vs Schalke 04",
-      "league": "Bundesliga",
-      "time": "20:30",
+      "match": "Exeter City vs Rochdale",
+      "league": "League Two",
+      "time": "16:00",
       "matched": true,
-      "homeTeam": "Hamburg",
-      "awayTeam": "Schalke 04",
-      "expectedCorners": 9.53,
-      "modelProb": 61,
+      "homeTeam": "Exeter",
+      "awayTeam": "Rochdale",
+      "expectedCorners": 10.11,
+      "modelProb": 68,
       "over85Season": {
-        "home": 58,
+        "home": 72,
+        "away": 56
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 60
+      },
+      "score": 0.635
+    },
+    {
+      "match": "Fleetwood Town vs Swindon Town",
+      "league": "League Two",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Fleetwood Town",
+      "awayTeam": "Swindon",
+      "expectedCorners": 11.33,
+      "modelProb": 80,
+      "over85Season": {
+        "home": 72,
+        "away": 67
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 60
+      },
+      "score": 0.706
+    },
+    {
+      "match": "Oldham Athletic vs Gillingham",
+      "league": "League Two",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Oldham",
+      "awayTeam": "Gillingham",
+      "expectedCorners": 10,
+      "modelProb": 67,
+      "over85Season": {
+        "home": 61,
         "away": 67
       },
       "over85Last10": {
         "home": 60,
-        "away": 60
+        "away": 70
       },
-      "score": 0.607
+      "score": 0.641
     },
     {
-      "match": "Almería vs Albacete",
-      "league": "La Liga 2",
-      "time": "20:30",
+      "match": "Rotherham United vs Walsall",
+      "league": "League Two",
+      "time": "16:00",
       "matched": true,
-      "homeTeam": "Almeria",
-      "awayTeam": "Albacete",
-      "expectedCorners": 9.51,
+      "homeTeam": "Rotherham",
+      "awayTeam": "Walsall",
+      "expectedCorners": 8.82,
+      "modelProb": 52,
+      "over85Season": {
+        "home": 47,
+        "away": 76
+      },
+      "over85Last10": {
+        "home": 40,
+        "away": 70
+      },
+      "score": 0.529
+    },
+    {
+      "match": "Salford City vs Colchester United",
+      "league": "League Two",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Salford",
+      "awayTeam": "Colchester",
+      "expectedCorners": 10.56,
+      "modelProb": 73,
+      "over85Season": {
+        "home": 72,
+        "away": 65
+      },
+      "over85Last10": {
+        "home": 80,
+        "away": 70
+      },
+      "score": 0.702
+    },
+    {
+      "match": "Shrewsbury Town vs Port Vale",
+      "league": "League Two",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Shrewsbury",
+      "awayTeam": "Port Vale",
+      "expectedCorners": 9.77,
+      "modelProb": 64,
+      "over85Season": {
+        "home": 61,
+        "away": 59
+      },
+      "over85Last10": {
+        "home": 80,
+        "away": 60
+      },
+      "score": 0.625
+    },
+    {
+      "match": "Kalamata vs Panetolikos",
+      "league": "Super League Greece",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Kalamata",
+      "awayTeam": "Panetolikos",
+      "expectedCorners": 9.38,
+      "modelProb": 59,
+      "over85Season": {
+        "home": 77,
+        "away": 46
+      },
+      "over85Last10": {
+        "home": 80,
+        "away": 50
+      },
+      "score": 0.574
+    },
+    {
+      "match": "Fulham vs Brentford",
+      "league": "Premier League",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Fulham",
+      "awayTeam": "Brentford",
+      "expectedCorners": 8.83,
+      "modelProb": 52,
+      "over85Season": {
+        "home": 57,
+        "away": 64
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 70
+      },
+      "score": 0.579
+    },
+    {
+      "match": "Ipswich Town vs Newcastle United",
+      "league": "Premier League",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Ipswich",
+      "awayTeam": "Newcastle",
+      "expectedCorners": 8.83,
+      "modelProb": 52,
+      "over85Season": {
+        "home": 50,
+        "away": 57
+      },
+      "over85Last10": {
+        "home": 50,
+        "away": 60
+      },
+      "score": 0.523
+    },
+    {
+      "match": "Liverpool vs Leeds United",
+      "league": "Premier League",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Liverpool",
+      "awayTeam": "Leeds",
+      "expectedCorners": 9.79,
+      "modelProb": 64,
+      "over85Season": {
+        "home": 64,
+        "away": 50
+      },
+      "over85Last10": {
+        "home": 80,
+        "away": 40
+      },
+      "score": 0.568
+    },
+    {
+      "match": "Bradford City vs AFC Wimbledon",
+      "league": "League One",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Bradford",
+      "awayTeam": "AFC Wimbledon",
+      "expectedCorners": 10.33,
+      "modelProb": 70,
+      "over85Season": {
+        "home": 94,
+        "away": 82
+      },
+      "over85Last10": {
+        "home": 100,
+        "away": 80
+      },
+      "score": 0.809
+    },
+    {
+      "match": "Doncaster Rovers vs Bromley",
+      "league": "League One",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Doncaster",
+      "awayTeam": "Bromley",
+      "expectedCorners": 11.04,
+      "modelProb": 77,
+      "over85Season": {
+        "home": 81,
+        "away": 59
+      },
+      "over85Last10": {
+        "home": 90,
+        "away": 70
+      },
+      "score": 0.717
+    },
+    {
+      "match": "Huddersfield Town vs Leyton Orient",
+      "league": "League One",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Huddersfield",
+      "awayTeam": "Leyton Orient",
+      "expectedCorners": 9.48,
       "modelProb": 61,
       "over85Season": {
         "home": 59,
+        "away": 81
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 90
+      },
+      "score": 0.664
+    },
+    {
+      "match": "Luton Town vs Wigan Athletic",
+      "league": "League One",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Luton",
+      "awayTeam": "Wigan",
+      "expectedCorners": 11.22,
+      "modelProb": 79,
+      "over85Season": {
+        "home": 82,
+        "away": 83
+      },
+      "over85Last10": {
+        "home": 90,
+        "away": 80
+      },
+      "score": 0.814
+    },
+    {
+      "match": "Mansfield Town vs Wycombe Wanderers",
+      "league": "League One",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Mansfield",
+      "awayTeam": "Wycombe",
+      "expectedCorners": 10.92,
+      "modelProb": 76,
+      "over85Season": {
+        "home": 50,
+        "away": 100
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 100
+      },
+      "score": 0.701
+    },
+    {
+      "match": "Milton Keynes Dons vs Cambridge United",
+      "league": "League One",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Milton Keynes Dons",
+      "awayTeam": "Cambridge",
+      "expectedCorners": 11.19,
+      "modelProb": 78,
+      "over85Season": {
+        "home": 76,
         "away": 71
       },
       "over85Last10": {
         "home": 70,
         "away": 70
       },
-      "score": 0.637
+      "score": 0.737
     },
     {
-      "match": "AJ Auxerre vs Toulouse",
-      "league": "Ligue 1",
-      "time": "20:45",
+      "match": "Notts County vs Plymouth Argyle",
+      "league": "League One",
+      "time": "16:00",
       "matched": true,
-      "homeTeam": "Auxerre",
-      "awayTeam": "Toulouse",
-      "expectedCorners": 9.67,
-      "modelProb": 63,
+      "homeTeam": "Notts County",
+      "awayTeam": "Plymouth",
+      "expectedCorners": 10.31,
+      "modelProb": 70,
       "over85Season": {
-        "home": 69,
-        "away": 46
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 40
-      },
-      "score": 0.544
-    },
-    {
-      "match": "Udinese vs Frosinone",
-      "league": "Serie A",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Udinese",
-      "awayTeam": "Frosinone",
-      "expectedCorners": 12,
-      "modelProb": 84,
-      "over85Season": {
-        "home": 71,
-        "away": 93
+        "home": 67,
+        "away": 83
       },
       "over85Last10": {
         "home": 70,
-        "away": 100
+        "away": 90
       },
-      "score": 0.802
+      "score": 0.721
     },
     {
-      "match": "Racing Genk vs OH Leuven",
+      "match": "Oxford United vs Blackpool",
+      "league": "League One",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Oxford",
+      "awayTeam": "Blackpool",
+      "expectedCorners": 13.08,
+      "modelProb": 90,
+      "over85Season": {
+        "home": 82,
+        "away": 82
+      },
+      "over85Last10": {
+        "home": 90,
+        "away": 80
+      },
+      "score": 0.851
+    },
+    {
+      "match": "Peterborough United vs Barnsley",
+      "league": "League One",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Peterboro",
+      "awayTeam": "Barnsley",
+      "expectedCorners": 10.44,
+      "modelProb": 71,
+      "over85Season": {
+        "home": 65,
+        "away": 88
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 90
+      },
+      "score": 0.709
+    },
+    {
+      "match": "Dundee United vs St Mirren",
+      "league": "Scottish Premiership",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Dundee United",
+      "awayTeam": "St Mirren",
+      "expectedCorners": 12.79,
+      "modelProb": 89,
+      "over85Season": {
+        "home": 88,
+        "away": 65
+      },
+      "over85Last10": {
+        "home": 90,
+        "away": 50
+      },
+      "score": 0.747
+    },
+    {
+      "match": "Falkirk vs Aberdeen",
+      "league": "Scottish Premiership",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Falkirk",
+      "awayTeam": "Aberdeen",
+      "expectedCorners": 11.88,
+      "modelProb": 84,
+      "over85Season": {
+        "home": 88,
+        "away": 82
+      },
+      "over85Last10": {
+        "home": 100,
+        "away": 80
+      },
+      "score": 0.844
+    },
+    {
+      "match": "Kilmarnock vs Dundee",
+      "league": "Scottish Premiership",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Kilmarnock",
+      "awayTeam": "Dundee",
+      "expectedCorners": 10.75,
+      "modelProb": 75,
+      "over85Season": {
+        "home": 71,
+        "away": 76
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 80
+      },
+      "score": 0.732
+    },
+    {
+      "match": "KV Kortrijk vs Lommel SK",
       "league": "Belgian Pro League",
-      "time": "20:45",
+      "time": "16:00",
+      "matched": true,
+      "homeTeam": "Kortrijk",
+      "awayTeam": "Lommel SK",
+      "expectedCorners": 11.25,
+      "modelProb": 79,
+      "over85Season": {
+        "home": 62,
+        "away": 77
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 80
+      },
+      "score": 0.701
+    },
+    {
+      "match": "Villarreal vs Rayo Vallecano",
+      "league": "La Liga",
+      "time": "16:15",
+      "matched": true,
+      "homeTeam": "Villarreal",
+      "awayTeam": "Vallecano",
+      "expectedCorners": 11.43,
+      "modelProb": 80,
+      "over85Season": {
+        "home": 73,
+        "away": 67
+      },
+      "over85Last10": {
+        "home": 80,
+        "away": 60
+      },
+      "score": 0.717
+    },
+    {
+      "match": "Cádiz vs CD Sabadell",
+      "league": "La Liga 2",
+      "time": "16:15",
+      "matched": true,
+      "homeTeam": "Cadiz",
+      "awayTeam": "Sabadell",
+      "expectedCorners": 10.06,
+      "modelProb": 67,
+      "over85Season": {
+        "home": 65,
+        "away": 59
+      },
+      "over85Last10": {
+        "home": 80,
+        "away": 70
+      },
+      "score": 0.657
+    },
+    {
+      "match": "FC Utrecht vs Fortuna Sittard",
+      "league": "Eredivisie",
+      "time": "16:30",
+      "matched": true,
+      "homeTeam": "Utrecht",
+      "awayTeam": "For Sittard",
+      "expectedCorners": 9.64,
+      "modelProb": 63,
+      "over85Season": {
+        "home": 73,
+        "away": 73
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 70
+      },
+      "score": 0.691
+    },
+    {
+      "match": "Iraklis vs Aris",
+      "league": "Super League Greece",
+      "time": "16:30",
+      "matched": true,
+      "homeTeam": "Iraklis",
+      "awayTeam": "Aris",
+      "expectedCorners": 6.09,
+      "modelProb": 16,
+      "over85Season": {
+        "home": 31,
+        "away": 54
+      },
+      "over85Last10": {
+        "home": 30,
+        "away": 60
+      },
+      "score": 0.31
+    },
+    {
+      "match": "Estoril vs Santa Clara",
+      "league": "Primeira Liga",
+      "time": "16:30",
+      "matched": true,
+      "homeTeam": "Estoril",
+      "awayTeam": "Santa Clara",
+      "expectedCorners": 9.92,
+      "modelProb": 66,
+      "over85Season": {
+        "home": 75,
+        "away": 62
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 70
+      },
+      "score": 0.667
+    },
+    {
+      "match": "Eyupspor vs Galatasaray",
+      "league": "Super Lig",
+      "time": "17:00",
+      "matched": true,
+      "homeTeam": "Eyupspor",
+      "awayTeam": "Galatasaray",
+      "expectedCorners": 8.74,
+      "modelProb": 51,
+      "over85Season": {
+        "home": 71,
+        "away": 71
+      },
+      "over85Last10": {
+        "home": 80,
+        "away": 80
+      },
+      "score": 0.669
+    },
+    {
+      "match": "Cesena vs Palermo",
+      "league": "Serie B",
+      "time": "17:15",
+      "matched": true,
+      "homeTeam": "Cesena",
+      "awayTeam": "Palermo",
+      "expectedCorners": 9.56,
+      "modelProb": 62,
+      "over85Season": {
+        "home": 75,
+        "away": 31
+      },
+      "over85Last10": {
+        "home": 80,
+        "away": 20
+      },
+      "score": 0.481
+    },
+    {
+      "match": "Paris Saint-Germain vs Paris FC",
+      "league": "Ligue 1",
+      "time": "17:15",
+      "matched": true,
+      "homeTeam": "Paris FC",
+      "awayTeam": "Paris FC",
+      "expectedCorners": 7.45,
+      "modelProb": 33,
+      "over85Season": {
+        "home": 23,
+        "away": 23
+      },
+      "over85Last10": {
+        "home": 20,
+        "away": 20
+      },
+      "score": 0.256
+    },
+    {
+      "match": "Levadiakos vs Asteras Tripoli",
+      "league": "Super League Greece",
+      "time": "17:30",
       "matched": false,
-      "homeTeam": "genk",
-      "awayTeam": null,
+      "homeTeam": null,
+      "awayTeam": "asteras tripolis",
       "expectedCorners": null,
       "modelProb": null,
       "over85Season": null,
@@ -524,66 +1526,416 @@
       "score": null
     },
     {
-      "match": "Bolton Wanderers vs Wrexham",
-      "league": "Championship",
-      "time": "21:00",
+      "match": "Lecce vs Sassuolo",
+      "league": "Serie A",
+      "time": "18:00",
       "matched": true,
-      "homeTeam": "Bolton",
-      "awayTeam": "Wrexham",
-      "expectedCorners": 10.6,
+      "homeTeam": "Lecce",
+      "awayTeam": "Sassuolo",
+      "expectedCorners": 10.3,
+      "modelProb": 70,
+      "over85Season": {
+        "home": 64,
+        "away": 57
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 60
+      },
+      "score": 0.636
+    },
+    {
+      "match": "RAAL La Louvière vs Antwerp",
+      "league": "Belgian Pro League",
+      "time": "18:15",
+      "matched": true,
+      "homeTeam": "RAAL La Louviere",
+      "awayTeam": "Antwerp",
+      "expectedCorners": 9.5,
+      "modelProb": 61,
+      "over85Season": {
+        "home": 46,
+        "away": 62
+      },
+      "over85Last10": {
+        "home": 40,
+        "away": 60
+      },
+      "score": 0.528
+    },
+    {
+      "match": "Borussia Mönchengladbach vs Eintracht Frankfurt",
+      "league": "Bundesliga",
+      "time": "18:30",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "ein frankfurt",
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Málaga vs Barcelona",
+      "league": "La Liga",
+      "time": "18:30",
+      "matched": true,
+      "homeTeam": "Malaga",
+      "awayTeam": "Barcelona",
+      "expectedCorners": 8.64,
+      "modelProb": 50,
+      "over85Season": {
+        "home": 80,
+        "away": 50
+      },
+      "over85Last10": {
+        "home": 90,
+        "away": 50
+      },
+      "score": 0.566
+    },
+    {
+      "match": "Real Oviedo vs Real Sociedad II",
+      "league": "La Liga 2",
+      "time": "18:30",
+      "matched": true,
+      "homeTeam": "Real Madrid",
+      "awayTeam": "Real Madrid",
+      "expectedCorners": 10.97,
+      "modelProb": 77,
+      "over85Season": {
+        "home": 69,
+        "away": 69
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 70
+      },
+      "score": 0.715
+    },
+    {
+      "match": "Manchester City vs Chelsea",
+      "league": "Premier League",
+      "time": "18:30",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "chelsea",
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Heerenveen vs Go Ahead Eagles",
+      "league": "Eredivisie",
+      "time": "18:45",
+      "matched": true,
+      "homeTeam": "Heerenveen",
+      "awayTeam": "Go Ahead Eagles",
+      "expectedCorners": 10.56,
       "modelProb": 73,
       "over85Season": {
-        "home": 65,
+        "home": 67,
+        "away": 73
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 80
+      },
+      "score": 0.71
+    },
+    {
+      "match": "Maritimo vs Rio Ave",
+      "league": "Primeira Liga",
+      "time": "19:00",
+      "matched": true,
+      "homeTeam": "Maritimo",
+      "awayTeam": "Rio Ave",
+      "expectedCorners": 8.92,
+      "modelProb": 53,
+      "over85Season": {
+        "home": 33,
+        "away": 62
+      },
+      "over85Last10": {
+        "home": 40,
         "away": 60
+      },
+      "score": 0.464
+    },
+    {
+      "match": "Sampdoria vs Vicenza",
+      "league": "Serie B",
+      "time": "19:30",
+      "matched": true,
+      "homeTeam": "Sampdoria",
+      "awayTeam": "Vicenza",
+      "expectedCorners": 9.29,
+      "modelProb": 58,
+      "over85Season": {
+        "home": 63,
+        "away": 56
       },
       "over85Last10": {
         "home": 60,
-        "away": 60
+        "away": 50
       },
-      "score": 0.648
+      "score": 0.569
     },
     {
-      "match": "Elche vs Sevilla",
-      "league": "La Liga",
-      "time": "21:00",
+      "match": "Metz vs Stade de Reims",
+      "league": "Ligue 2",
+      "time": "20:00",
       "matched": true,
-      "homeTeam": "Elche",
-      "awayTeam": "Sevilla",
-      "expectedCorners": 7.57,
-      "modelProb": 35,
+      "homeTeam": "Metz",
+      "awayTeam": "Reims",
+      "expectedCorners": 10,
+      "modelProb": 67,
       "over85Season": {
-        "home": 33,
-        "away": 40
+        "home": 64,
+        "away": 57
       },
       "over85Last10": {
-        "home": 30,
-        "away": 40
+        "home": 70,
+        "away": 60
       },
-      "score": 0.346
+      "score": 0.625
     },
     {
-      "match": "Académico de Viseu vs Arouca",
-      "league": "Primeira Liga",
-      "time": "21:15",
+      "match": "Dynamo Dresden vs Energie Cottbus",
+      "league": "2. Bundesliga",
+      "time": "20:30",
       "matched": true,
-      "homeTeam": "Academico Viseu",
-      "awayTeam": "Arouca",
-      "expectedCorners": 8.9,
+      "homeTeam": "Dresden",
+      "awayTeam": "Cottbus",
+      "expectedCorners": 11.99,
+      "modelProb": 84,
+      "over85Season": {
+        "home": 86,
+        "away": 93
+      },
+      "over85Last10": {
+        "home": 80,
+        "away": 100
+      },
+      "score": 0.863
+    },
+    {
+      "match": "Como vs Bologna",
+      "league": "Serie A",
+      "time": "20:45",
+      "matched": true,
+      "homeTeam": "Como",
+      "awayTeam": "Bologna",
+      "expectedCorners": 9.67,
+      "modelProb": 63,
+      "over85Season": {
+        "home": 71,
+        "away": 57
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 50
+      },
+      "score": 0.598
+    },
+    {
+      "match": "Angers vs Strasbourg",
+      "league": "Ligue 1",
+      "time": "20:45",
+      "matched": true,
+      "homeTeam": "Angers",
+      "awayTeam": "Strasbourg",
+      "expectedCorners": 8.93,
       "modelProb": 53,
       "over85Season": {
-        "home": 54,
-        "away": 54
+        "home": 77,
+        "away": 46
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 40
+      },
+      "score": 0.531
+    },
+    {
+      "match": "Brest vs Troyes",
+      "league": "Ligue 1",
+      "time": "20:45",
+      "matched": true,
+      "homeTeam": "Brest",
+      "awayTeam": "Troyes",
+      "expectedCorners": 8.58,
+      "modelProb": 49,
+      "over85Season": {
+        "home": 69,
+        "away": 38
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 40
+      },
+      "score": 0.475
+    },
+    {
+      "match": "Le Havre AC vs Le Mans",
+      "league": "Ligue 1",
+      "time": "20:45",
+      "matched": true,
+      "homeTeam": "Le Havre",
+      "awayTeam": "Le Mans",
+      "expectedCorners": 8.5,
+      "modelProb": 48,
+      "over85Season": {
+        "home": 62,
+        "away": 38
       },
       "over85Last10": {
         "home": 50,
-        "away": 60
+        "away": 30
       },
-      "score": 0.534
+      "score": 0.438
+    },
+    {
+      "match": "Nice vs Lens",
+      "league": "Ligue 1",
+      "time": "20:45",
+      "matched": true,
+      "homeTeam": "Nice",
+      "awayTeam": "Lens",
+      "expectedCorners": 9.48,
+      "modelProb": 61,
+      "over85Season": {
+        "home": 69,
+        "away": 77
+      },
+      "over85Last10": {
+        "home": 80,
+        "away": 80
+      },
+      "score": 0.7
+    },
+    {
+      "match": "Waasland-Beveren vs Cercle Brugge KSV",
+      "league": "Belgian Pro League",
+      "time": "20:45",
+      "matched": true,
+      "homeTeam": "Beveren",
+      "awayTeam": "Cercle Brugge",
+      "expectedCorners": 12.33,
+      "modelProb": 87,
+      "over85Season": {
+        "home": 54,
+        "away": 62
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 50
+      },
+      "score": 0.651
+    },
+    {
+      "match": "Zulte-Waregem vs Standard Liege",
+      "league": "Belgian Pro League",
+      "time": "20:45",
+      "matched": true,
+      "homeTeam": "Waregem",
+      "awayTeam": "Standard",
+      "expectedCorners": 9.83,
+      "modelProb": 65,
+      "over85Season": {
+        "home": 77,
+        "away": 62
+      },
+      "over85Last10": {
+        "home": 80,
+        "away": 70
+      },
+      "score": 0.673
+    },
+    {
+      "match": "Real Betis vs Racing Santander",
+      "league": "La Liga",
+      "time": "21:00",
+      "matched": true,
+      "homeTeam": "Betis",
+      "awayTeam": "Santander",
+      "expectedCorners": 11.57,
+      "modelProb": 81,
+      "over85Season": {
+        "home": 80,
+        "away": 93
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 90
+      },
+      "score": 0.812
+    },
+    {
+      "match": "Las Palmas vs RC Celta Fortuna",
+      "league": "La Liga 2",
+      "time": "21:00",
+      "matched": true,
+      "homeTeam": "Las Palmas",
+      "awayTeam": "Celta",
+      "expectedCorners": 8.62,
+      "modelProb": 49,
+      "over85Season": {
+        "home": 59,
+        "away": 20
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 10
+      },
+      "score": 0.355
+    },
+    {
+      "match": "PEC Zwolle vs Excelsior",
+      "league": "Eredivisie",
+      "time": "21:00",
+      "matched": true,
+      "homeTeam": "Zwolle",
+      "awayTeam": "Excelsior",
+      "expectedCorners": 10.64,
+      "modelProb": 73,
+      "over85Season": {
+        "home": 93,
+        "away": 57
+      },
+      "over85Last10": {
+        "home": 100,
+        "away": 50
+      },
+      "score": 0.689
+    },
+    {
+      "match": "Gil Vicente vs Sporting CP",
+      "league": "Primeira Liga",
+      "time": "21:30",
+      "matched": false,
+      "homeTeam": "gil vicente",
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
     }
   ],
   "unmatched": [
-    "Çorum FK vs Amed SFK",
-    "Racing Genk vs OH Leuven"
+    "Erzurum BB vs Kasimpasa",
+    "TSV Eintracht Braunschweig vs Karlsruher SC",
+    "Stoke City vs West Bromwich Albion",
+    "FC Cologne vs RB Leipzig",
+    "Wolverhampton Wanderers vs Millwall",
+    "Levadiakos vs Asteras Tripoli",
+    "Borussia Mönchengladbach vs Eintracht Frankfurt",
+    "Manchester City vs Chelsea",
+    "Gil Vicente vs Sporting CP"
   ],
   "sportErrors": [],
   "csv": [
