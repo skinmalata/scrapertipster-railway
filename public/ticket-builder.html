@@ -1987,7 +1987,7 @@ body > header .hamburger { display: block; }
       }
 
       if (fromChat) {
-        addChatMessage('bot', 'Booked ' + data.legCount + ' legs at ' + Number(data.totalOdds).toFixed(2) + 'x. SportyBet code: ' + data.code + (data.fallbackNote ? ' ' + data.fallbackNote : ''));
+        addChatMessage('bot', 'Booked ' + data.legCount + ' legs at ' + Number(data.totalOdds).toFixed(2) + 'x' + (data.oddsVerified ? '' : ' (estimated; code odds could not be verified)') + '. SportyBet code: ' + data.code + (data.fallbackNote ? ' ' + data.fallbackNote : ''));
         finishChatProgress(true);
       }
 
@@ -2023,7 +2023,7 @@ body > header .hamburger { display: block; }
     statOdds.textContent = (data.totalOdds || 0).toFixed(2);
     statMatches.textContent = (data.legs ? data.legs.length : 0);
     var oddsNote = document.getElementById('ticketOddsNote');
-    if (oddsNote) oddsNote.textContent = 'Odds are indicative prices, not calibrated win probabilities. Higher combined odds generally mean a lower chance that every selection wins.' + (data.fallbackNote ? ' ' + data.fallbackNote : '');
+    if (oddsNote) oddsNote.textContent = (data.oddsVerified ? 'Odds shown are decoded from the generated SportyBet code. ' : 'Odds shown are estimates because the generated code prices could not be verified. ') + 'Higher combined odds generally mean a lower chance that every selection wins.' + (data.fallbackNote ? ' ' + data.fallbackNote : '');
 
     // Render matches
     matchesList.innerHTML = '';

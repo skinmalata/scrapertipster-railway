@@ -791,7 +791,7 @@
           '<span class="shb-code-val" id="shbCodeVal">' + escapeHtml(data.code) + '</span>' +
           '<button type="button" class="shb-copy-btn" onclick="copyShbCode()">📋 Copy</button>' +
         '</div>' +
-        '<div class="shb-meta">Total Odds: <strong>' + (data.totalOdds || 0).toFixed(2) + '</strong></div>' +
+        '<div class="shb-meta">' + (data.oddsVerified ? 'SportyBet code odds' : 'Estimated odds (not verified)') + ': <strong>' + (data.totalOdds || 0).toFixed(2) + '</strong></div>' +
       '</div>';
   }
 

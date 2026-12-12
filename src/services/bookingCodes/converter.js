@@ -212,12 +212,26 @@ async function createCodeFromLegs(input) {
     code = await createSportybetCode(resolved);
   }
 
+  let decodedOdds = null;
+  if (bookmaker === 'sportybet' && input && input.verifyOdds === true) {
+    try {
+      const decoded = await decodeSportybet(code);
+      if (decoded.length === resolved.length && decoded.every(function (leg) { return Number.isFinite(Number(leg.odds)) && Number(leg.odds) > 1; })) {
+        decodedOdds = decoded.map(function (leg) { return Number(leg.odds); });
+      }
+    } catch (e) {
+      // A valid code remains useful if the follow-up price lookup is unavailable.
+    }
+  }
+
   return {
     code: code,
     bookmaker: bookmaker,
     bookmakerName: LABELS[bookmaker],
     legCount: resolved.length,
-    totalOdds: totalOdds(resolved)
+    totalOdds: decodedOdds ? totalOdds(decodedOdds.map(function (odds) { return { odds: odds }; })) : totalOdds(resolved),
+    oddsVerified: !!decodedOdds,
+    legOdds: decodedOdds
   };
 }
 

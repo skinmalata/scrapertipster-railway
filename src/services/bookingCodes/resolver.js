@@ -75,11 +75,10 @@ const LEAGUE_REFRESH_MS = 20 * 60 * 1000;
 const OU_REFRESH_MS = 60 * 60 * 1000;
 const LEAGUE_CONCURRENCY = parseInt(process.env.EVENT_INDEX_CONCURRENCY || '6', 10);
 const NEAR_DAYS = 3;
-// Basketball alternate totals only need a bounded slice of the upcoming fixtures:
-// reading detail pages for every league would double a cold-index build for legs
-// that are far outside the builder's 36-hour window anyway.
-const BASKETBALL_DETAIL_LIMIT = 60;
-const BASKETBALL_DETAIL_CONCURRENCY = parseInt(process.env.BASKETBALL_DETAIL_CONCURRENCY || '4', 10);
+// The league schedule already supplies basketball moneyline prices and priced
+// points totals with their native ids. Skip a second detail-page crawl here;
+// lazy resolution still fetches a detail page if a selected line needs one.
+const BASKETBALL_DETAIL_LIMIT = 0;
 
 let eventIndexCache = null;
 let eventIndexAt = 0;

@@ -579,12 +579,15 @@ async function buildSportyCandidatePool(options = {}) {
   const hasExplicitMarkets = explicitMarkets.length > 0;
   const hasMinOdds = filters.minOddsPerLeg !== null;
   const minLegOdds = hasMinOdds ? Math.max(MIN_LEG_ODDS, filters.minOddsPerLeg) : MIN_LEG_ODDS;
-  const defaultMaxLegOdds = targetOddsNum >= 20 ? 2.20 : targetOddsNum >= 10 ? 2.00 : targetOddsNum >= 5 ? 1.80 : 1.55;
+  const defaultMaxLegOdds = targetOddsNum >= 20 ? 2.80 : targetOddsNum >= 10 ? 2.40 : targetOddsNum >= 5 ? 1.95 : 1.65;
   const maxLegOdds = filters.maxOddsPerLeg !== null
     ? Math.min(Math.max(defaultMaxLegOdds, minLegOdds), filters.maxOddsPerLeg)
     : Math.max(defaultMaxLegOdds, hasMinOdds ? Math.min(MAX_FILTER_ODDS, minLegOdds + 1.2) : defaultMaxLegOdds);
-  const relaxedMaxLegOdds = Math.max(maxLegOdds, 2.30);
-  const allowHigherOddsMarkets = isPro && (targetOddsNum > 5.0 || explicitMarkets.some(m => HIGHER_ODDS_MARKETS.includes(m)));
+  const relaxedMaxLegOdds = filters.maxOddsPerLeg !== null
+    ? maxLegOdds
+    : Math.max(maxLegOdds, targetOddsNum >= 20 ? 3.00 : 2.30);
+  const allowHigherOddsMarkets = sportFilter === 'all' ||
+    (isPro && (targetOddsNum > 5.0 || explicitMarkets.some(m => HIGHER_ODDS_MARKETS.includes(m))));
 
   function addCandidate(c) {
     if (!c || !c.match || !c.tip || !c.odds) return;
@@ -1376,9 +1379,11 @@ async function buildSportyCandidatePool(options = {}) {
     // Only add corners backed by a live SportyBet line. The site cache is a
     // forecast source and often has no bookmaker price of its own.
     const cornerMarketsByEvent = new Map();
-    const cornerEventIds = Array.from(new Set(cornerRows.map(row => row.match.eventId)));
-    for (let i = 0; i < cornerEventIds.length; i += 4) {
-      await Promise.all(cornerEventIds.slice(i, i + 4).map(async eventId => {
+    cornerRows.sort((a, b) => b.probability - a.probability);
+    const selectedCornerRows = cornerRows.slice(0, 16);
+    const cornerEventIds = Array.from(new Set(selectedCornerRows.map(row => row.match.eventId)));
+    for (let i = 0; i < cornerEventIds.length; i += 8) {
+      await Promise.all(cornerEventIds.slice(i, i + 8).map(async eventId => {
         try {
           cornerMarketsByEvent.set(eventId, await getSportybetCornerMarkets(eventId));
         } catch (e) {
@@ -1387,7 +1392,7 @@ async function buildSportyCandidatePool(options = {}) {
       }));
     }
 
-    for (const row of cornerRows) {
+    for (const row of selectedCornerRows) {
       const c = row.prediction;
       const sm = row.match;
       const totalMatch = /\b(over|under)\s+(\d+(?:\.\d+)?)\s+corners?\b/i.exec(c.tip);
@@ -1530,10 +1535,13 @@ function findOptimalCombination(candidates, targetOdds, options = {}) {
     return avoidList.some(a => a === nm || a === nh || a === na || nm.includes(a) || (a.length > 3 && nh.includes(a)));
   };
 
-  // Prefer lower priced selections, which represent higher raw market-implied
-  // probabilities. Stable tie breaking makes the same inputs reproducible.
+  // Balance market-implied probability against prices that can reach the
+  // requested total in fewer legs. Stable tie breaking keeps results reproducible.
   const scored = availableCandidates.map(c => {
-    let score = selectionAccuracyScore(c);
+    const targetLegOdds = Math.min(3.00, Math.max(1.35, Math.pow(targetOdds, 0.25)));
+    const oddsFit = Math.exp(-Math.abs(Math.log(Number(c.odds) / targetLegOdds)));
+    const oddsFocus = targetOdds >= 20 ? 0.60 : targetOdds >= 10 ? 0.45 : targetOdds >= 5 ? 0.30 : 0.15;
+    let score = selectionAccuracyScore(c) * (1 - oddsFocus) + oddsFit * oddsFocus;
 
     // If this match was in the previous generation, penalize it heavily so completely fresh matches are picked
     if (isAvoided(c)) {
@@ -1585,10 +1593,10 @@ function findOptimalCombination(candidates, targetOdds, options = {}) {
         closestAnywhere = currentLegs.slice();
       }
       if (sportOk && currentOdds >= minAcceptable && currentOdds <= maxAcceptable) {
-        if (diff < minDiff) {
+        if (!bestCombo || currentLegs.length < bestCombo.length ||
+            (currentLegs.length === bestCombo.length && diff < minDiff)) {
           minDiff = diff;
           bestCombo = currentLegs.slice();
-          if (diff < 0.05) return; // tight match
         }
       }
     }
@@ -1679,6 +1687,7 @@ async function generateSportyTicket(options = {}) {
   const avoidMatches = Array.isArray(options.avoidMatches) ? options.avoidMatches : [];
   const allCandidates = await buildSportyCandidatePool({
     date: options.date, targetOdds: targetOdds, sport: sport,
+    isPro: options.isPro === true,
     markets: filters.markets, leagues: filters.leagues,
     minOddsPerLeg: filters.minOddsPerLeg, maxOddsPerLeg: filters.maxOddsPerLeg,
     straightWinsOnly: filters.straightWinsOnly, windowHours: filters.windowHours
@@ -1773,6 +1782,7 @@ async function generateSportyTicket(options = {}) {
     try {
       codeResult = await createCodeFromLegs({
         bookmaker: 'sportybet',
+        verifyOdds: true,
         legs: requestLegs
       });
     } catch (err) {
@@ -1800,7 +1810,12 @@ async function generateSportyTicket(options = {}) {
     throw new Error(lastError ? lastError.message : 'Could not generate a SportyBet booking code for the selected odds. Please try another odds range (e.g. 2 to 5 odds).');
   }
 
-  const finalTotalOdds = Number(chosenLegs.reduce((acc, l) => acc * l.odds, 1.0).toFixed(2));
+  if (codeResult.oddsVerified && Array.isArray(codeResult.legOdds) && codeResult.legOdds.length === chosenLegs.length) {
+    chosenLegs = chosenLegs.map((leg, index) => Object.assign({}, leg, { odds: codeResult.legOdds[index] }));
+  }
+  const finalTotalOdds = codeResult.oddsVerified && Number.isFinite(Number(codeResult.totalOdds))
+    ? Number(codeResult.totalOdds)
+    : Number(chosenLegs.reduce((acc, l) => acc * l.odds, 1.0).toFixed(2));
   const oddsTargetMet = finalTotalOdds >= targetOdds * 0.90 && finalTotalOdds <= targetOdds * 1.10;
 
   return {
@@ -1811,6 +1826,7 @@ async function generateSportyTicket(options = {}) {
     totalOdds: finalTotalOdds,
     targetOdds: targetOdds,
     oddsTargetMet: oddsTargetMet,
+    oddsVerified: codeResult.oddsVerified === true,
     fallbackNote: oddsTargetMet ? null : `The closest valid SportyBet ticket was ${finalTotalOdds.toFixed(2)} odds; the requested target was ${targetOdds.toFixed(2)}.`,
     sport: sport,
     filters: {
