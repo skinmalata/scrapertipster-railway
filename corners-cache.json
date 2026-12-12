@@ -1,7 +1,7 @@
 {
   "success": true,
   "source": "football-data+espn",
-  "generatedAt": "2026-12-12T06:31:10.649Z",
+  "generatedAt": "2026-12-12T07:16:32.455Z",
   "season": "2627",
   "date": "2026-12-12",
   "totalMatches": 10,
@@ -204,86 +204,86 @@
     },
     {
       "id": 7,
-      "match": "Blackburn Rovers vs Derby County",
+      "match": "Stevenage vs Stockport County",
       "tip": "Over 8.5 Corners",
-      "league": "Championship",
+      "league": "League One",
       "date": "2026-12-12",
-      "time": "16:00",
+      "time": "13:30",
       "odds": null,
-      "probability": 78,
-      "expectedCorners": 10.8,
-      "over85": {
-        "season": {
-          "home": 75,
-          "away": 90
-        },
-        "last10": {
-          "home": 70,
-          "away": 90
-        }
-      },
-      "modelScore": 0.77,
-      "insights": [
-        "Expected 10.8 corners",
-        "Blackburn: 75% over 8.5 season, 70% last 10",
-        "Derby: 90% over 8.5 season, 90% last 10",
-        "Championship"
-      ]
-    },
-    {
-      "id": 8,
-      "match": "Bristol Rovers vs Accrington Stanley",
-      "tip": "Over 8.5 Corners",
-      "league": "League Two",
-      "date": "2026-12-12",
-      "time": "16:00",
-      "odds": null,
-      "probability": 77,
-      "expectedCorners": 10.9,
+      "probability": 75,
+      "expectedCorners": 10.5,
       "over85": {
         "season": {
           "home": 75,
           "away": 78
         },
         "last10": {
-          "home": 80,
-          "away": 80
+          "home": 90,
+          "away": 70
         }
       },
-      "modelScore": 0.768,
+      "modelScore": 0.748,
       "insights": [
-        "Expected 10.9 corners",
-        "Bristol City: 75% over 8.5 season, 80% last 10",
-        "Accrington: 78% over 8.5 season, 80% last 10",
-        "League Two"
+        "Expected 10.5 corners",
+        "Stevenage: 75% over 8.5 season, 90% last 10",
+        "Stockport: 78% over 8.5 season, 70% last 10",
+        "League One"
+      ]
+    },
+    {
+      "id": 8,
+      "match": "Dundee United vs St Mirren",
+      "tip": "Over 8.5 Corners",
+      "league": "Scottish Premiership",
+      "date": "2026-12-12",
+      "time": "16:00",
+      "odds": null,
+      "probability": 81,
+      "expectedCorners": 12.8,
+      "over85": {
+        "season": {
+          "home": 88,
+          "away": 65
+        },
+        "last10": {
+          "home": 90,
+          "away": 50
+        }
+      },
+      "modelScore": 0.747,
+      "insights": [
+        "Expected 12.8 corners",
+        "Dundee United: 88% over 8.5 season, 90% last 10",
+        "St Mirren: 65% over 8.5 season, 50% last 10",
+        "Scottish Premiership"
       ]
     },
     {
       "id": 9,
-      "match": "West Ham United vs Bristol City",
+      "match": "Pisa vs Ascoli",
       "tip": "Over 8.5 Corners",
-      "league": "Championship",
+      "league": "Serie B",
       "date": "2026-12-12",
-      "time": "16:00",
+      "time": "15:00",
       "odds": null,
-      "probability": 77,
-      "expectedCorners": 11.3,
+      "probability": 75,
+      "expectedCorners": 10.6,
       "over85": {
         "season": {
-          "home": 75,
+          "home": 81,
           "away": 75
         },
         "last10": {
-          "home": 70,
-          "away": 80
+          "home": 80,
+          "away": 70
         }
       },
-      "modelScore": 0.76,
+      "modelScore": 0.746,
       "insights": [
-        "Expected 11.3 corners",
-        "West Ham: 75% over 8.5 season, 70% last 10",
-        "Bristol City: 75% over 8.5 season, 80% last 10",
-        "Championship"
+        "Expected 10.6 corners",
+        "Pisa: 81% over 8.5 season, 80% last 10",
+        "Ascoli: 75% over 8.5 season, 70% last 10",
+        "Serie B"
       ]
     }
   ]
