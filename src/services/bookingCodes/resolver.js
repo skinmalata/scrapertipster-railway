@@ -166,8 +166,11 @@ function cacheSet(map, key, value) {
 
 function normaliseTeam(value) {
   return String(value || '').toLowerCase()
-    .replace(/\b(fc|afc|cf|sc|ac|the|united)\b/g, '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/\b(fc|afc|cf|sc|ac|as|ss|cd|ud|sd|rc|rcd|fk|bk|if|ff|sv|vfl|vfb|tsg|spvgg|club|the|united|de|do|da|del)\b/g, '')
     .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/^\d+\s+/, '')
+    .replace(/\s+(18|19|20)\d{2}$/, '')
     .replace(/\s+/g, ' ').trim();
 }
 
@@ -628,6 +631,7 @@ function findEvent(events, home, away, sport) {
   for (let i = 0; i < events.length; i++) {
     const ev = events[i];
     if ((ev.sport || 'football') !== wanted) continue;
+    if (/simulated reality/i.test(ev.league || '')) continue;
     if (normaliseTeam(ev.home) === nh && normaliseTeam(ev.away) === na) return ev;
   }
   return null;

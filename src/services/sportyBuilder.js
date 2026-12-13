@@ -147,8 +147,11 @@ function withinTargetWindow(dateStr, timeStr, hours) {
 
 function normaliseTeam(value) {
   return String(value || '').toLowerCase()
-    .replace(/\b(fc|afc|cf|sc|ac|the|united|club)\b/g, '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/\b(fc|afc|cf|sc|ac|as|ss|cd|ud|sd|rc|rcd|fk|bk|if|ff|sv|vfl|vfb|tsg|spvgg|club|the|united|de|do|da|del)\b/g, '')
     .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/^\d+\s+/, '')
+    .replace(/\s+(18|19|20)\d{2}$/, '')
     .replace(/\s+/g, ' ').trim();
 }
 
@@ -421,6 +424,43 @@ function loadCardsCache() {
   return [];
 }
 
+// Load the full scored fixture list from a pipeline diagnostics file. The
+// daily pick caches only expose ~10 fixtures, which is too few once early
+// kickoffs have started; the diagnostics hold every scored fixture for the day.
+function loadPipelineScored(fileName, targetDate) {
+  try {
+    const raw = fs.readFileSync(path.join(process.cwd(), 'data', fileName), 'utf8');
+    const data = JSON.parse(raw);
+    if (!data) return [];
+    if (targetDate && data.targetDate && data.targetDate !== targetDate) return [];
+    return Array.isArray(data.scored) ? data.scored : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+// Choose a live Over line for a corner/cards total model. Prefer the line the
+// model was built around, then the closest live alternative, adjusting the
+// probability down as the line moves above the model total.
+function pickModelTotalLine(lines, baseLine, baseProbability, expected, maxOdds) {
+  const options = [];
+  const lambda = Number.isFinite(Number(expected)) && Number(expected) > 0 ? Number(expected) : baseLine;
+  const baseProb = Number(baseProbability) / 100 || 0.55;
+  for (const specifier of Object.keys(lines || {})) {
+    const total = Number(String(specifier).replace('total=', ''));
+    if (!Number.isFinite(total)) continue;
+    const row = lines[specifier] && lines[specifier].over;
+    if (!row || !row.marketId || !row.outcomeId) continue;
+    const odds = Number(row.odds);
+    if (!Number.isFinite(odds) || odds < 1.40 || odds > (Number.isFinite(maxOdds) ? maxOdds : 8)) continue;
+    const probability = Math.max(0.35, Math.min(0.95, baseProb - (total - baseLine) * 0.11));
+    const distance = Math.abs(total - baseLine) + Math.abs(total - lambda) * 0.35;
+    options.push({ side: 'over', total, specifier, row, odds, probability, distance });
+  }
+  options.sort((a, b) => a.distance - b.distance || b.probability - a.probability || a.odds - b.odds);
+  return options[0] || null;
+}
+
 // Pick the team-corner line with the strongest model probability at a
 // sensible price. Lines are half-goals, so P(over total) is P(X > total).
 function pickTeamCornerLine(lines, expected) {
@@ -608,6 +648,7 @@ async function buildSportyCandidatePool(options = {}) {
   const sportyEventByKey = new Map();
   for (const m of sportyMatches) {
     if (!m || !m.home || !m.away) continue;
+    if (/simulated reality/i.test(m.league || '')) continue;
     sportyEventByKey.set(matchKey(m.home, m.away), m);
     if ((m.sport || 'football') !== 'football') continue;
     if (isInvalidFixture(m.home, m.away)) continue;
@@ -1519,33 +1560,88 @@ async function buildSportyCandidatePool(options = {}) {
     const corners1x2List = loadCorners1x2Cache();
     const cornerRows = [];
     const corners1x2Rows = [];
+    const seenCornerFixtures = new Set();
+    const seenCorners1x2Fixtures = new Set();
     for (const c of cornersList) {
-      if (!c || !c.match || !c.tip) continue;
+      if (!c || !c.match) continue;
       const prob = Number(c.probability);
       if (!Number.isFinite(prob) || prob < 68) continue;
       const sides = c.match.split(/\s+(?:vs|-)\s+/i);
       if (sides.length !== 2) continue;
       const sm = findSportyMatch(sportyByKey, sides[0], sides[1]);
       if (!sm || !sm.eventId || (c.date && sm.date && c.date !== sm.date)) continue;
+      const key = matchKey(sm.home, sm.away);
+      if (seenCornerFixtures.has(key)) continue;
+      seenCornerFixtures.add(key);
       cornerRows.push({ prediction: c, probability: prob, match: sm });
+    }
+    for (const s of loadPipelineScored('corners-pipeline.json', today)) {
+      if (!s || !s.matched || !s.match) continue;
+      const prob = Number(s.modelProb);
+      const expected = Number(s.expectedCorners);
+      if (!Number.isFinite(prob) || prob < 58) continue;
+      if (!Number.isFinite(expected) || expected < 7) continue;
+      const sides = s.match.split(/\s+(?:vs|-)\s+/i);
+      if (sides.length !== 2) continue;
+      const sm = findSportyMatch(sportyByKey, sides[0], sides[1]);
+      if (!sm || !sm.eventId) continue;
+      const key = matchKey(sm.home, sm.away);
+      if (seenCornerFixtures.has(key)) continue;
+      seenCornerFixtures.add(key);
+      cornerRows.push({
+        prediction: {
+          match: s.match, tip: null, expectedCorners: expected, probability: prob,
+          league: s.league, source: 'Football-Data corner model'
+        },
+        probability: prob, match: sm
+      });
     }
     for (const c of corners1x2List) {
       if (!c || !c.match || !c.selection) continue;
       const prob = Number(c.probability);
-      if (!Number.isFinite(prob) || prob < 68) continue;
+      if (!Number.isFinite(prob) || prob < 62) continue;
       const sides = c.match.split(/\s+(?:vs|-)\s+/i);
       if (sides.length !== 2) continue;
       const sm = findSportyMatch(sportyByKey, sides[0], sides[1]);
       if (!sm || !sm.eventId || (c.date && sm.date && c.date !== sm.date)) continue;
+      const key = matchKey(sm.home, sm.away);
+      if (seenCorners1x2Fixtures.has(key)) continue;
+      seenCorners1x2Fixtures.add(key);
       corners1x2Rows.push({ prediction: c, probability: prob, match: sm });
+    }
+    for (const s of loadPipelineScored('corners-1x2-pipeline.json', today)) {
+      if (!s || !s.matched || !s.match || !s.selection) continue;
+      const prob = Math.round(Number(s.selectionProb) * 100);
+      if (!Number.isFinite(prob) || prob < 60) continue;
+      const home = Number(s.expectedHome);
+      const away = Number(s.expectedAway);
+      if (!Number.isFinite(home) || !Number.isFinite(away)) continue;
+      const sides = s.match.split(/\s+(?:vs|-)\s+/i);
+      if (sides.length !== 2) continue;
+      const sm = findSportyMatch(sportyByKey, sides[0], sides[1]);
+      if (!sm || !sm.eventId) continue;
+      const key = matchKey(sm.home, sm.away);
+      if (seenCorners1x2Fixtures.has(key)) continue;
+      seenCorners1x2Fixtures.add(key);
+      const code = String(s.selection).toUpperCase();
+      corners1x2Rows.push({
+        prediction: {
+          match: s.match, selection: code,
+          tip: code === '1' ? 'Home' : code === '2' ? 'Away' : 'Draw',
+          probability: prob, expectedCorners: home + away,
+          corners1x2: { expected: { home, away }, probabilities: s.probabilities || {} },
+          league: s.league, source: 'Football-Data corners 1X2 model'
+        },
+        probability: prob, match: sm
+      });
     }
 
     // Only add corners backed by a live SportyBet line. The site cache is a
     // forecast source and often has no bookmaker price of its own.
     cornerRows.sort((a, b) => b.probability - a.probability);
     corners1x2Rows.sort((a, b) => b.probability - a.probability);
-    const selectedCornerRows = cornerRows.slice(0, 12);
-    const selectedCorners1x2Rows = corners1x2Rows.slice(0, 12);
+    const selectedCornerRows = cornerRows.slice(0, 16);
+    const selectedCorners1x2Rows = corners1x2Rows.slice(0, 16);
     const cornerEventRank = new Map();
     for (const row of selectedCornerRows.concat(selectedCorners1x2Rows)) {
       const eventId = row.match.eventId;
@@ -1570,15 +1666,24 @@ async function buildSportyCandidatePool(options = {}) {
     for (const row of selectedCornerRows) {
       const c = row.prediction;
       const sm = row.match;
-      const totalMatch = /\b(over|under)\s+(\d+(?:\.\d+)?)\s+corners?\b/i.exec(c.tip);
-      if (!totalMatch) continue;
-      const side = totalMatch[1].toLowerCase();
-      const specifier = 'total=' + totalMatch[2];
       const bundle = cornerMarketsByEvent.get(sm.eventId) || {};
       const lines = bundle.corners || {};
-      const selection = lines[specifier] && lines[specifier][side];
-      const odds = Number(selection && selection.odds);
-      if (!selection || !selection.marketId || !selection.outcomeId || !Number.isFinite(odds) || odds < 1.40 || odds > MAX_FILTER_ODDS) continue;
+      const tipMatch = c.tip ? /\b(over|under)\s+(\d+(?:\.\d+)?)\s+corners?\b/i.exec(c.tip) : null;
+      const baseLine = tipMatch ? Number(tipMatch[2]) : 8.5;
+      let pick = null;
+      if (tipMatch) {
+        const side = tipMatch[1].toLowerCase();
+        const specifier = 'total=' + tipMatch[2];
+        const selection = lines[specifier] && lines[specifier][side];
+        const odds = Number(selection && selection.odds);
+        if (selection && selection.marketId && selection.outcomeId && Number.isFinite(odds) && odds >= 1.40 && odds <= relaxedMaxLegOdds) {
+          pick = { side, total: baseLine, specifier: selection.specifier || specifier, row: selection, odds, probability: row.probability / 100 };
+        }
+      }
+      if (!pick) pick = pickModelTotalLine(lines, baseLine, row.probability, c.expectedCorners, relaxedMaxLegOdds);
+      if (!pick) continue;
+      const direction = pick.side === 'over' ? 'Over' : 'Under';
+      const tip = `${direction} ${pick.total} Corners`;
       const expectedCorners = Number(c.expectedCorners);
       addCandidate({
         match: `${sm.home} - ${sm.away}`,
@@ -1588,16 +1693,16 @@ async function buildSportyCandidatePool(options = {}) {
         date: sm.date,
         time: sm.time,
         category: 'corners',
-        tip: c.tip,
-        odds: odds,
-        selection: { marketId: selection.marketId, outcomeId: selection.outcomeId, specifier: selection.specifier || specifier },
-        confidence: row.probability,
+        tip: tip,
+        odds: pick.odds,
+        selection: { marketId: pick.row.marketId, outcomeId: pick.row.outcomeId, specifier: pick.specifier },
+        confidence: Math.round(pick.probability * 100),
         qualityScore: 78,
         source: c.source || 'Football-Data / ESPN corners model',
         reason: Number.isFinite(expectedCorners)
-          ? `Corner forecast: ${c.tip}; ${expectedCorners.toFixed(1)} expected total corners`
-          : `Corner forecast: ${c.tip}`,
-        marketLabel: c.tip
+          ? `Corner forecast: ${tip}; ${expectedCorners.toFixed(1)} expected total corners`
+          : `Corner forecast: ${tip}`,
+        marketLabel: tip
       });
     }
 
@@ -1678,18 +1783,45 @@ async function buildSportyCandidatePool(options = {}) {
     if (includeCardMarkets) {
     const cardsList = loadCardsCache();
     const cardRows = [];
+    const seenCardFixtures = new Set();
+    let cardCandidateCount = 0;
+    const cardCandidateIds = new Set();
     for (const c of cardsList) {
-      if (!c || !c.match || !c.tip) continue;
+      if (!c || !c.match) continue;
       const prob = Number(c.probability);
-      if (!Number.isFinite(prob) || prob < 68) continue;
+      if (!Number.isFinite(prob) || prob < 48) continue;
       const sides = c.match.split(/\s+(?:vs|-)\s+/i);
       if (sides.length !== 2) continue;
       const sm = findSportyMatch(sportyByKey, sides[0], sides[1]);
       if (!sm || !sm.eventId || (c.date && sm.date && c.date !== sm.date)) continue;
+      const key = matchKey(sm.home, sm.away);
+      if (seenCardFixtures.has(key)) continue;
+      seenCardFixtures.add(key);
       cardRows.push({ prediction: c, probability: prob, match: sm });
     }
+    for (const s of loadPipelineScored('cards-pipeline.json', today)) {
+      if (!s || !s.matched || !s.match) continue;
+      const prob = Number(s.modelProb);
+      const expected = Number(s.expectedCards);
+      if (!Number.isFinite(prob) || prob < 45) continue;
+      if (!Number.isFinite(expected) || expected < 4) continue;
+      const sides = s.match.split(/\s+(?:vs|-)\s+/i);
+      if (sides.length !== 2) continue;
+      const sm = findSportyMatch(sportyByKey, sides[0], sides[1]);
+      if (!sm || !sm.eventId) continue;
+      const key = matchKey(sm.home, sm.away);
+      if (seenCardFixtures.has(key)) continue;
+      seenCardFixtures.add(key);
+      cardRows.push({
+        prediction: {
+          match: s.match, tip: null, expectedCards: expected, probability: prob,
+          league: s.league, source: 'Football-Data referee cards model'
+        },
+        probability: prob, match: sm
+      });
+    }
     cardRows.sort((a, b) => b.probability - a.probability);
-    const selectedCardRows = cardRows.slice(0, 12);
+    const selectedCardRows = cardRows.slice(0, 16);
     const cardEventIds = Array.from(new Set(selectedCardRows.map(row => row.match.eventId)));
     const cardMarketsByEvent = new Map();
     for (let i = 0; i < cardEventIds.length; i += 8) {
@@ -1705,14 +1837,23 @@ async function buildSportyCandidatePool(options = {}) {
     for (const row of selectedCardRows) {
       const c = row.prediction;
       const sm = row.match;
-      const totalMatch = /\b(over|under)\s+(\d+(?:\.\d+)?)\s+cards?\b/i.exec(c.tip);
-      if (!totalMatch) continue;
-      const side = totalMatch[1].toLowerCase();
-      const specifier = 'total=' + totalMatch[2];
       const lines = cardMarketsByEvent.get(sm.eventId) || {};
-      const selection = lines[specifier] && lines[specifier][side];
-      const odds = Number(selection && selection.odds);
-      if (!selection || !selection.marketId || !selection.outcomeId || !Number.isFinite(odds) || odds < 1.40 || odds > MAX_FILTER_ODDS) continue;
+      const tipMatch = c.tip ? /\b(over|under)\s+(\d+(?:\.\d+)?)\s+cards?\b/i.exec(c.tip) : null;
+      const baseLine = tipMatch ? Number(tipMatch[2]) : 4.5;
+      let pick = null;
+      if (tipMatch) {
+        const side = tipMatch[1].toLowerCase();
+        const specifier = 'total=' + tipMatch[2];
+        const selection = lines[specifier] && lines[specifier][side];
+        const odds = Number(selection && selection.odds);
+        if (selection && selection.marketId && selection.outcomeId && Number.isFinite(odds) && odds >= 1.40 && odds <= relaxedMaxLegOdds) {
+          pick = { side, total: baseLine, specifier: selection.specifier || specifier, row: selection, odds, probability: row.probability / 100 };
+        }
+      }
+      if (!pick) pick = pickModelTotalLine(lines, baseLine, row.probability, c.expectedCards, relaxedMaxLegOdds);
+      if (!pick) continue;
+      const direction = pick.side === 'over' ? 'Over' : 'Under';
+      const tip = `${direction} ${pick.total} Cards`;
       const expectedCards = Number(c.expectedCards);
       addCandidate({
         match: `${sm.home} - ${sm.away}`,
@@ -1722,17 +1863,82 @@ async function buildSportyCandidatePool(options = {}) {
         date: sm.date,
         time: sm.time,
         category: 'cards',
-        tip: c.tip,
-        odds: odds,
-        selection: { marketId: selection.marketId, outcomeId: selection.outcomeId, specifier: selection.specifier || specifier },
-        confidence: row.probability,
+        tip: tip,
+        odds: pick.odds,
+        selection: { marketId: pick.row.marketId, outcomeId: pick.row.outcomeId, specifier: pick.specifier },
+        confidence: Math.round(pick.probability * 100),
         qualityScore: 78,
         source: c.source || 'Football-Data / referee cards model',
         reason: Number.isFinite(expectedCards)
-          ? `Card forecast: ${c.tip}; ${expectedCards.toFixed(1)} expected cards`
-          : `Card forecast: ${c.tip}`,
-        marketLabel: c.tip
+          ? `Card forecast: ${tip}; ${expectedCards.toFixed(1)} expected cards`
+          : `Card forecast: ${tip}`,
+        marketLabel: tip
       });
+      cardCandidateCount += 1;
+      cardCandidateIds.add(sm.eventId);
+    }
+
+    // The cards model only covers a small slice of fixtures, and several of
+    // those do not carry a SportyBet bookings market. Fall back to live
+    // bookings lines on upcoming major-league fixtures so the cards section
+    // still produces legs when the model pool is thin.
+    if (cardCandidateCount < 3) {
+      const preferredLeague = /premier league|la ?liga|serie a|bundesliga|ligue 1|eredivisie|primeira liga|champions league|europa league|super lig|liga mx|saudi pro league/i;
+      const upcoming = Array.from(sportyByKey.values()).filter(sm => sm && sm.eventId);
+      upcoming.sort((a, b) => String(a.time || '').localeCompare(String(b.time || '')));
+      const ordered = upcoming.filter(sm => preferredLeague.test(sm.league || ''))
+        .concat(upcoming.filter(sm => !preferredLeague.test(sm.league || '')));
+      const scan = [];
+      for (const sm of ordered) {
+        if (cardCandidateIds.has(sm.eventId)) continue;
+        scan.push(sm);
+        if (scan.length >= 16) break;
+      }
+      const fallbackMarkets = new Map();
+      for (let i = 0; i < scan.length; i += 8) {
+        await Promise.all(scan.slice(i, i + 8).map(async sm => {
+          try {
+            fallbackMarkets.set(sm.eventId, await getSportybetBookingsMarkets(sm.eventId, { fast: true }));
+          } catch (e) {
+            fallbackMarkets.set(sm.eventId, {});
+          }
+        }));
+      }
+      for (const sm of scan) {
+        if (cardCandidateCount >= 4) break;
+        const lines = fallbackMarkets.get(sm.eventId) || {};
+        let best = null;
+        for (const specifier of Object.keys(lines)) {
+          const total = Number(String(specifier).replace('total=', ''));
+          if (!Number.isFinite(total) || total < 3.5 || total > 6.5) continue;
+          const selection = lines[specifier] && lines[specifier].over;
+          const odds = Number(selection && selection.odds);
+          if (!selection || !selection.marketId || !selection.outcomeId || !Number.isFinite(odds) || odds < 1.55 || odds > 2.35) continue;
+          const distance = Math.abs(odds - 1.90) + Math.abs(total - 4.5) * 0.05;
+          if (!best || distance < best.distance) best = { total, specifier, row: selection, odds, distance };
+        }
+        if (!best) continue;
+        const implied = Math.max(50, Math.min(68, Math.round((1 / best.odds) * 100 * 0.95)));
+        addCandidate({
+          match: `${sm.home} - ${sm.away}`,
+          home: sm.home,
+          away: sm.away,
+          league: sm.league,
+          date: sm.date,
+          time: sm.time,
+          category: 'cards',
+          tip: `Over ${best.total} Cards`,
+          odds: best.odds,
+          selection: { marketId: best.row.marketId, outcomeId: best.row.outcomeId, specifier: best.row.specifier || best.specifier },
+          confidence: implied,
+          qualityScore: 64,
+          source: 'SportyBet bookings market',
+          reason: `Live bookings line: Over ${best.total} cards at ${best.odds.toFixed(2)}`,
+          marketLabel: `Over ${best.total} Cards`
+        });
+        cardCandidateCount += 1;
+        cardCandidateIds.add(sm.eventId);
+      }
     }
     }
   }
