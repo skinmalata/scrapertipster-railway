@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-13",
   "season": "2627",
-  "generatedAt": "2026-12-13T00:48:56.514Z",
+  "generatedAt": "2026-12-13T04:10:23.963Z",
   "source": "football-data+espn",
   "fixturesCount": 54,
   "matchedCount": 44,
@@ -524,6 +524,25 @@
       "score": 0.649
     },
     {
+      "match": "Lincoln City vs Norwich City",
+      "league": "Championship",
+      "time": "15:00",
+      "matched": true,
+      "homeTeam": "Lincoln",
+      "awayTeam": "Norwich",
+      "expectedCorners": 9.65,
+      "modelProb": 63,
+      "over85Season": {
+        "home": 75,
+        "away": 50
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 60
+      },
+      "score": 0.604
+    },
+    {
       "match": "Cremonese vs Carrarese",
       "league": "Serie B",
       "time": "15:00",
@@ -581,25 +600,6 @@
       "score": 0.426
     },
     {
-      "match": "Lorient vs Lille",
-      "league": "Ligue 1",
-      "time": "15:00",
-      "matched": true,
-      "homeTeam": "Lorient",
-      "awayTeam": "Lille",
-      "expectedCorners": 9.08,
-      "modelProb": 56,
-      "over85Season": {
-        "home": 54,
-        "away": 62
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 70
-      },
-      "score": 0.576
-    },
-    {
       "match": "Arsenal vs AFC Bournemouth",
       "league": "Premier League",
       "time": "15:00",
@@ -651,23 +651,23 @@
       "score": null
     },
     {
-      "match": "Lincoln City vs Norwich City",
-      "league": "Championship",
+      "match": "Lorient vs Lille",
+      "league": "Ligue 1",
       "time": "15:00",
       "matched": true,
-      "homeTeam": "Lincoln",
-      "awayTeam": "Norwich",
-      "expectedCorners": 9.65,
-      "modelProb": 63,
+      "homeTeam": "Lorient",
+      "awayTeam": "Lille",
+      "expectedCorners": 9.08,
+      "modelProb": 56,
       "over85Season": {
-        "home": 75,
-        "away": 50
+        "home": 54,
+        "away": 62
       },
       "over85Last10": {
-        "home": 70,
-        "away": 60
+        "home": 60,
+        "away": 70
       },
-      "score": 0.604
+      "score": 0.576
     },
     {
       "match": "Internazionale vs Torino",
@@ -702,19 +702,6 @@
       "score": 0.458
     },
     {
-      "match": "Atromitos vs Olympiacos",
-      "league": "Super League Greece",
-      "time": "16:00",
-      "matched": false,
-      "homeTeam": "atromitos",
-      "awayTeam": null,
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
       "match": "Club Brugge vs KVC Westerlo",
       "league": "Belgian Pro League",
       "time": "16:00",
@@ -740,6 +727,19 @@
       "matched": false,
       "homeTeam": null,
       "awayTeam": "motherwell",
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Atromitos vs Olympiacos",
+      "league": "Super League Greece",
+      "time": "16:00",
+      "matched": false,
+      "homeTeam": "atromitos",
+      "awayTeam": null,
       "expectedCorners": null,
       "modelProb": null,
       "over85Season": null,
@@ -925,25 +925,6 @@
       "score": 0.777
     },
     {
-      "match": "AEK Athens vs Volos NFC",
-      "league": "Super League Greece",
-      "time": "18:00",
-      "matched": true,
-      "homeTeam": "AEK",
-      "awayTeam": "Volos NFC",
-      "expectedCorners": 8.86,
-      "modelProb": 53,
-      "over85Season": {
-        "home": 55,
-        "away": 62
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 70
-      },
-      "score": 0.568
-    },
-    {
       "match": "Parma vs Fiorentina",
       "league": "Serie A",
       "time": "18:00",
@@ -961,6 +942,25 @@
         "away": 60
       },
       "score": 0.539
+    },
+    {
+      "match": "AEK Athens vs Volos NFC",
+      "league": "Super League Greece",
+      "time": "18:00",
+      "matched": true,
+      "homeTeam": "AEK",
+      "awayTeam": "Volos NFC",
+      "expectedCorners": 8.86,
+      "modelProb": 53,
+      "over85Season": {
+        "home": 55,
+        "away": 62
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 70
+      },
+      "score": 0.568
     },
     {
       "match": "Córdoba vs Castellón",
@@ -1001,23 +1001,23 @@
       "score": 0.699
     },
     {
-      "match": "PAOK vs Panathinaikos",
-      "league": "Super League Greece",
+      "match": "KV Mechelen vs Union St.-Gilloise",
+      "league": "Belgian Pro League",
       "time": "18:30",
       "matched": true,
-      "homeTeam": "PAOK",
-      "awayTeam": "Panathinaikos",
-      "expectedCorners": 8.54,
-      "modelProb": 48,
+      "homeTeam": "Mechelen",
+      "awayTeam": "St. Gilloise",
+      "expectedCorners": 9.67,
+      "modelProb": 63,
       "over85Season": {
         "home": 62,
-        "away": 69
+        "away": 77
       },
       "over85Last10": {
         "home": 80,
-        "away": 70
+        "away": 80
       },
-      "score": 0.61
+      "score": 0.684
     },
     {
       "match": "Real Sociedad vs Getafe",
@@ -1039,23 +1039,23 @@
       "score": 0.576
     },
     {
-      "match": "KV Mechelen vs Union St.-Gilloise",
-      "league": "Belgian Pro League",
+      "match": "PAOK vs Panathinaikos",
+      "league": "Super League Greece",
       "time": "18:30",
       "matched": true,
-      "homeTeam": "Mechelen",
-      "awayTeam": "St. Gilloise",
-      "expectedCorners": 9.67,
-      "modelProb": 63,
+      "homeTeam": "PAOK",
+      "awayTeam": "Panathinaikos",
+      "expectedCorners": 8.54,
+      "modelProb": 48,
       "over85Season": {
         "home": 62,
-        "away": 77
+        "away": 69
       },
       "over85Last10": {
         "home": 80,
-        "away": 80
+        "away": 70
       },
-      "score": 0.684
+      "score": 0.61
     },
     {
       "match": "Vitória de Guimaraes vs Alverca",
@@ -1260,8 +1260,8 @@
     "Goztepe vs Konyaspor",
     "Sunderland vs Nottingham Forest",
     "Internazionale vs Torino",
-    "Atromitos vs Olympiacos",
     "Heart of Midlothian vs Motherwell",
+    "Atromitos vs Olympiacos",
     "Deportivo vs Athletic Club",
     "Stade Rennais vs AS Monaco",
     "KAA Gent vs Sint-Truidense",
