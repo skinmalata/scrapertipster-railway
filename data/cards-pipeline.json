@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-13",
   "season": "2627",
-  "generatedAt": "2026-12-13T04:10:24.377Z",
+  "generatedAt": "2026-12-13T05:18:20.543Z",
   "source": "football-data+espn",
   "fixturesCount": 54,
   "matchedCount": 44,
@@ -392,6 +392,27 @@
       "score": 0.4
     },
     {
+      "match": "Anderlecht vs Royal Charleroi SC",
+      "league": "Belgian Pro League",
+      "time": "13:30",
+      "matched": true,
+      "homeTeam": "Anderlecht",
+      "awayTeam": "Charleroi",
+      "expectedCards": 3.42,
+      "modelProb": 26,
+      "over35Season": {
+        "home": 46,
+        "away": 31
+      },
+      "over35Last10": {
+        "home": 50,
+        "away": 40
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.341
+    },
+    {
       "match": "SpVgg Greuther Fürth vs VfL Wolfsburg",
       "league": "2. Bundesliga",
       "time": "13:30",
@@ -455,27 +476,6 @@
       "score": 0.398
     },
     {
-      "match": "Anderlecht vs Royal Charleroi SC",
-      "league": "Belgian Pro League",
-      "time": "13:30",
-      "matched": true,
-      "homeTeam": "Anderlecht",
-      "awayTeam": "Charleroi",
-      "expectedCards": 3.42,
-      "modelProb": 26,
-      "over35Season": {
-        "home": 46,
-        "away": 31
-      },
-      "over35Last10": {
-        "home": 50,
-        "away": 40
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.341
-    },
-    {
       "match": "Eibar vs Sporting Gijón",
       "league": "La Liga 2",
       "time": "14:00",
@@ -495,6 +495,27 @@
       "refereeFactor": 1,
       "referee": null,
       "score": 0.632
+    },
+    {
+      "match": "Atlético Madrid vs Valencia",
+      "league": "La Liga",
+      "time": "14:00",
+      "matched": true,
+      "homeTeam": "Ath Madrid",
+      "awayTeam": "Valencia",
+      "expectedCards": 4.29,
+      "modelProb": 43,
+      "over35Season": {
+        "home": 50,
+        "away": 60
+      },
+      "over35Last10": {
+        "home": 60,
+        "away": 80
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.528
     },
     {
       "match": "Caykur Rizespor vs Istanbul Basaksehir",
@@ -525,27 +546,6 @@
       "refereeFactor": null,
       "referee": null,
       "score": null
-    },
-    {
-      "match": "Atlético Madrid vs Valencia",
-      "league": "La Liga",
-      "time": "14:00",
-      "matched": true,
-      "homeTeam": "Ath Madrid",
-      "awayTeam": "Valencia",
-      "expectedCards": 4.29,
-      "modelProb": 43,
-      "over35Season": {
-        "home": 50,
-        "away": 60
-      },
-      "over35Last10": {
-        "home": 60,
-        "away": 80
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.528
     },
     {
       "match": "FC Groningen vs Feyenoord Rotterdam",
@@ -603,6 +603,48 @@
       "refereeFactor": null,
       "referee": null,
       "score": null
+    },
+    {
+      "match": "Lincoln City vs Norwich City",
+      "league": "Championship",
+      "time": "15:00",
+      "matched": true,
+      "homeTeam": "Lincoln",
+      "awayTeam": "Norwich",
+      "expectedCards": 3.85,
+      "modelProb": 34,
+      "over35Season": {
+        "home": 40,
+        "away": 40
+      },
+      "over35Last10": {
+        "home": 50,
+        "away": 40
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.388
+    },
+    {
+      "match": "Lorient vs Lille",
+      "league": "Ligue 1",
+      "time": "15:00",
+      "matched": true,
+      "homeTeam": "Lorient",
+      "awayTeam": "Lille",
+      "expectedCards": 3.92,
+      "modelProb": 35,
+      "over35Season": {
+        "home": 38,
+        "away": 31
+      },
+      "over35Last10": {
+        "home": 40,
+        "away": 40
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.355
     },
     {
       "match": "Arsenal vs AFC Bournemouth",
@@ -723,48 +765,6 @@
       "refereeFactor": 1,
       "referee": null,
       "score": 0.436
-    },
-    {
-      "match": "Lincoln City vs Norwich City",
-      "league": "Championship",
-      "time": "15:00",
-      "matched": true,
-      "homeTeam": "Lincoln",
-      "awayTeam": "Norwich",
-      "expectedCards": 3.85,
-      "modelProb": 34,
-      "over35Season": {
-        "home": 40,
-        "away": 40
-      },
-      "over35Last10": {
-        "home": 50,
-        "away": 40
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.388
-    },
-    {
-      "match": "Lorient vs Lille",
-      "league": "Ligue 1",
-      "time": "15:00",
-      "matched": true,
-      "homeTeam": "Lorient",
-      "awayTeam": "Lille",
-      "expectedCards": 3.92,
-      "modelProb": 35,
-      "over35Season": {
-        "home": 38,
-        "away": 31
-      },
-      "over35Last10": {
-        "home": 40,
-        "away": 40
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.355
     },
     {
       "match": "Mainz vs SC Freiburg",
@@ -959,6 +959,21 @@
       "score": 0.33
     },
     {
+      "match": "Stade Rennais vs AS Monaco",
+      "league": "Ligue 1",
+      "time": "17:15",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "monaco",
+      "expectedCards": null,
+      "modelProb": null,
+      "over35Season": null,
+      "over35Last10": null,
+      "refereeFactor": null,
+      "referee": null,
+      "score": null
+    },
+    {
       "match": "US Avellino vs Empoli",
       "league": "Serie B",
       "time": "17:15",
@@ -980,19 +995,25 @@
       "score": 0.303
     },
     {
-      "match": "Stade Rennais vs AS Monaco",
-      "league": "Ligue 1",
-      "time": "17:15",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "monaco",
-      "expectedCards": null,
-      "modelProb": null,
-      "over35Season": null,
-      "over35Last10": null,
-      "refereeFactor": null,
+      "match": "TSG Hoffenheim vs Bayern Munich",
+      "league": "Bundesliga",
+      "time": "17:30",
+      "matched": true,
+      "homeTeam": "Hoffenheim",
+      "awayTeam": "Bayern Munich",
+      "expectedCards": 3.33,
+      "modelProb": 24,
+      "over35Season": {
+        "home": 33,
+        "away": 0
+      },
+      "over35Last10": {
+        "home": 30,
+        "away": 0
+      },
+      "refereeFactor": 1,
       "referee": null,
-      "score": null
+      "score": 0.142
     },
     {
       "match": "Coventry City vs Aston Villa",
@@ -1014,27 +1035,6 @@
       "refereeFactor": 1,
       "referee": null,
       "score": 0.268
-    },
-    {
-      "match": "TSG Hoffenheim vs Bayern Munich",
-      "league": "Bundesliga",
-      "time": "17:30",
-      "matched": true,
-      "homeTeam": "Hoffenheim",
-      "awayTeam": "Bayern Munich",
-      "expectedCards": 3.33,
-      "modelProb": 24,
-      "over35Season": {
-        "home": 33,
-        "away": 0
-      },
-      "over35Last10": {
-        "home": 30,
-        "away": 0
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.142
     },
     {
       "match": "Parma vs Fiorentina",
@@ -1079,6 +1079,27 @@
       "score": 0.512
     },
     {
+      "match": "PAOK vs Panathinaikos",
+      "league": "Super League Greece",
+      "time": "18:30",
+      "matched": true,
+      "homeTeam": "PAOK",
+      "awayTeam": "Panathinaikos",
+      "expectedCards": 5.27,
+      "modelProb": 61,
+      "over35Season": {
+        "home": 62,
+        "away": 54
+      },
+      "over35Last10": {
+        "home": 70,
+        "away": 40
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.558
+    },
+    {
       "match": "Córdoba vs Castellón",
       "league": "La Liga 2",
       "time": "18:30",
@@ -1119,27 +1140,6 @@
       "refereeFactor": 1,
       "referee": null,
       "score": 0.623
-    },
-    {
-      "match": "PAOK vs Panathinaikos",
-      "league": "Super League Greece",
-      "time": "18:30",
-      "matched": true,
-      "homeTeam": "PAOK",
-      "awayTeam": "Panathinaikos",
-      "expectedCards": 5.27,
-      "modelProb": 61,
-      "over35Season": {
-        "home": 62,
-        "away": 54
-      },
-      "over35Last10": {
-        "home": 70,
-        "away": 40
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.558
     },
     {
       "match": "Real Sociedad vs Getafe",
@@ -1220,27 +1220,6 @@
       "score": null
     },
     {
-      "match": "Modena vs Catanzaro",
-      "league": "Serie B",
-      "time": "19:30",
-      "matched": true,
-      "homeTeam": "Modena",
-      "awayTeam": "Catanzaro",
-      "expectedCards": 4.48,
-      "modelProb": 46,
-      "over35Season": {
-        "home": 56,
-        "away": 56
-      },
-      "over35Last10": {
-        "home": 80,
-        "away": 60
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.554
-    },
-    {
       "match": "Werder Bremen vs Bayer Leverkusen",
       "league": "Bundesliga",
       "time": "19:30",
@@ -1260,6 +1239,27 @@
       "refereeFactor": 1,
       "referee": null,
       "score": 0.318
+    },
+    {
+      "match": "Modena vs Catanzaro",
+      "league": "Serie B",
+      "time": "19:30",
+      "matched": true,
+      "homeTeam": "Modena",
+      "awayTeam": "Catanzaro",
+      "expectedCards": 4.48,
+      "modelProb": 46,
+      "over35Season": {
+        "home": 56,
+        "away": 56
+      },
+      "over35Last10": {
+        "home": 80,
+        "away": 60
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.554
     },
     {
       "match": "Ajax Amsterdam vs SC Cambuur",

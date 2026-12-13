@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-13",
   "season": "2627",
-  "generatedAt": "2026-12-13T04:10:24.261Z",
+  "generatedAt": "2026-12-13T05:18:20.479Z",
   "source": "football-data+espn",
   "fixturesCount": 54,
   "matchedCount": 30,
@@ -510,19 +510,6 @@
       "selectionProb": 0.489
     },
     {
-      "match": "Anderlecht vs Royal Charleroi SC",
-      "league": "Belgian Pro League",
-      "time": "13:30",
-      "matched": false,
-      "homeTeam": "anderlecht",
-      "awayTeam": null,
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
-    },
-    {
       "match": "SpVgg Greuther Fürth vs VfL Wolfsburg",
       "league": "2. Bundesliga",
       "time": "13:30",
@@ -562,6 +549,19 @@
       "selectionProb": null
     },
     {
+      "match": "Anderlecht vs Royal Charleroi SC",
+      "league": "Belgian Pro League",
+      "time": "13:30",
+      "matched": false,
+      "homeTeam": "anderlecht",
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
       "match": "Caykur Rizespor vs Istanbul Basaksehir",
       "league": "Super Lig",
       "time": "14:00",
@@ -588,6 +588,19 @@
       "selectionProb": null
     },
     {
+      "match": "Eibar vs Sporting Gijón",
+      "league": "La Liga 2",
+      "time": "14:00",
+      "matched": false,
+      "homeTeam": "eibar",
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
       "match": "Atlético Madrid vs Valencia",
       "league": "La Liga",
       "time": "14:00",
@@ -603,19 +616,6 @@
       },
       "selection": "1",
       "selectionProb": 0.782
-    },
-    {
-      "match": "Eibar vs Sporting Gijón",
-      "league": "La Liga 2",
-      "time": "14:00",
-      "matched": false,
-      "homeTeam": "eibar",
-      "awayTeam": null,
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
     },
     {
       "match": "FC Groningen vs Feyenoord Rotterdam",
@@ -665,6 +665,40 @@
       "selectionProb": null
     },
     {
+      "match": "Lorient vs Lille",
+      "league": "Ligue 1",
+      "time": "15:00",
+      "matched": true,
+      "homeTeam": "Lorient",
+      "awayTeam": "Lille",
+      "expectedHome": 5.25,
+      "expectedAway": 3.83,
+      "probabilities": {
+        "home": 64,
+        "draw": 7,
+        "away": 29
+      },
+      "selection": "1",
+      "selectionProb": 0.644
+    },
+    {
+      "match": "Lincoln City vs Norwich City",
+      "league": "Championship",
+      "time": "15:00",
+      "matched": true,
+      "homeTeam": "Lincoln",
+      "awayTeam": "Norwich",
+      "expectedHome": 4.3,
+      "expectedAway": 5.35,
+      "probabilities": {
+        "home": 30,
+        "draw": 11,
+        "away": 58
+      },
+      "selection": "2",
+      "selectionProb": 0.583
+    },
+    {
       "match": "Arsenal vs AFC Bournemouth",
       "league": "Premier League",
       "time": "15:00",
@@ -706,40 +740,6 @@
       "probabilities": null,
       "selection": null,
       "selectionProb": null
-    },
-    {
-      "match": "Lorient vs Lille",
-      "league": "Ligue 1",
-      "time": "15:00",
-      "matched": true,
-      "homeTeam": "Lorient",
-      "awayTeam": "Lille",
-      "expectedHome": 5.25,
-      "expectedAway": 3.83,
-      "probabilities": {
-        "home": 64,
-        "draw": 7,
-        "away": 29
-      },
-      "selection": "1",
-      "selectionProb": 0.644
-    },
-    {
-      "match": "Lincoln City vs Norwich City",
-      "league": "Championship",
-      "time": "15:00",
-      "matched": true,
-      "homeTeam": "Lincoln",
-      "awayTeam": "Norwich",
-      "expectedHome": 4.3,
-      "expectedAway": 5.35,
-      "probabilities": {
-        "home": 30,
-        "draw": 11,
-        "away": 58
-      },
-      "selection": "2",
-      "selectionProb": 0.583
     },
     {
       "match": "Cremonese vs Carrarese",
@@ -819,19 +819,6 @@
       "selectionProb": null
     },
     {
-      "match": "Club Brugge vs KVC Westerlo",
-      "league": "Belgian Pro League",
-      "time": "16:00",
-      "matched": false,
-      "homeTeam": "brugge",
-      "awayTeam": null,
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
-    },
-    {
       "match": "Heart of Midlothian vs Motherwell",
       "league": "Scottish Premiership",
       "time": "16:00",
@@ -845,12 +832,12 @@
       "selectionProb": null
     },
     {
-      "match": "Deportivo vs Athletic Club",
-      "league": "La Liga",
-      "time": "16:15",
+      "match": "Club Brugge vs KVC Westerlo",
+      "league": "Belgian Pro League",
+      "time": "16:00",
       "matched": false,
-      "homeTeam": null,
-      "awayTeam": "ath madrid",
+      "homeTeam": "brugge",
+      "awayTeam": null,
       "expectedHome": null,
       "expectedAway": null,
       "probabilities": null,
@@ -873,6 +860,19 @@
       },
       "selection": "1",
       "selectionProb": 0.474
+    },
+    {
+      "match": "Deportivo vs Athletic Club",
+      "league": "La Liga",
+      "time": "16:15",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "ath madrid",
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
     },
     {
       "match": "Casa Pia vs C.D. Nacional",
@@ -965,6 +965,19 @@
       "selectionProb": 0.542
     },
     {
+      "match": "TSG Hoffenheim vs Bayern Munich",
+      "league": "Bundesliga",
+      "time": "17:30",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "bayern munich",
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
       "match": "Coventry City vs Aston Villa",
       "league": "Premier League",
       "time": "17:30",
@@ -980,19 +993,6 @@
       },
       "selection": "2",
       "selectionProb": 0.469
-    },
-    {
-      "match": "TSG Hoffenheim vs Bayern Munich",
-      "league": "Bundesliga",
-      "time": "17:30",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "bayern munich",
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
     },
     {
       "match": "AEK Athens vs Volos NFC",
@@ -1046,36 +1046,6 @@
       "selectionProb": 0.536
     },
     {
-      "match": "KV Mechelen vs Union St.-Gilloise",
-      "league": "Belgian Pro League",
-      "time": "18:30",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "st gilloise",
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
-    },
-    {
-      "match": "Real Sociedad vs Getafe",
-      "league": "La Liga",
-      "time": "18:30",
-      "matched": true,
-      "homeTeam": "Real Madrid",
-      "awayTeam": "Getafe",
-      "expectedHome": 6.36,
-      "expectedAway": 3.5,
-      "probabilities": {
-        "home": 77,
-        "draw": 5,
-        "away": 18
-      },
-      "selection": "1",
-      "selectionProb": 0.775
-    },
-    {
       "match": "Córdoba vs Castellón",
       "league": "La Liga 2",
       "time": "18:30",
@@ -1110,6 +1080,36 @@
       "selectionProb": 0.651
     },
     {
+      "match": "Real Sociedad vs Getafe",
+      "league": "La Liga",
+      "time": "18:30",
+      "matched": true,
+      "homeTeam": "Real Madrid",
+      "awayTeam": "Getafe",
+      "expectedHome": 6.36,
+      "expectedAway": 3.5,
+      "probabilities": {
+        "home": 77,
+        "draw": 5,
+        "away": 18
+      },
+      "selection": "1",
+      "selectionProb": 0.775
+    },
+    {
+      "match": "KV Mechelen vs Union St.-Gilloise",
+      "league": "Belgian Pro League",
+      "time": "18:30",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "st gilloise",
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
       "match": "Vitória de Guimaraes vs Alverca",
       "league": "Primeira Liga",
       "time": "19:00",
@@ -1136,6 +1136,19 @@
       "selectionProb": null
     },
     {
+      "match": "Werder Bremen vs Bayer Leverkusen",
+      "league": "Bundesliga",
+      "time": "19:30",
+      "matched": false,
+      "homeTeam": "werder bremen",
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
       "match": "Modena vs Catanzaro",
       "league": "Serie B",
       "time": "19:30",
@@ -1153,32 +1166,6 @@
       "selectionProb": 0.593
     },
     {
-      "match": "Werder Bremen vs Bayer Leverkusen",
-      "league": "Bundesliga",
-      "time": "19:30",
-      "matched": false,
-      "homeTeam": "werder bremen",
-      "awayTeam": null,
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
-    },
-    {
-      "match": "Crystal Palace vs Manchester United",
-      "league": "Premier League",
-      "time": "20:00",
-      "matched": false,
-      "homeTeam": "crystal palace",
-      "awayTeam": null,
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
-    },
-    {
       "match": "Ajax Amsterdam vs SC Cambuur",
       "league": "Eredivisie",
       "time": "20:00",
@@ -1194,6 +1181,19 @@
       },
       "selection": "1",
       "selectionProb": 0.662
+    },
+    {
+      "match": "Crystal Palace vs Manchester United",
+      "league": "Premier League",
+      "time": "20:00",
+      "matched": false,
+      "homeTeam": "crystal palace",
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
     },
     {
       "match": "Napoli vs AC Milan",
@@ -1230,23 +1230,6 @@
       "selectionProb": 0.636
     },
     {
-      "match": "Real Madrid vs Osasuna",
-      "league": "La Liga",
-      "time": "21:00",
-      "matched": true,
-      "homeTeam": "Real Madrid",
-      "awayTeam": "Osasuna",
-      "expectedHome": 7.21,
-      "expectedAway": 3.29,
-      "probabilities": {
-        "home": 87,
-        "draw": 3,
-        "away": 10
-      },
-      "selection": "1",
-      "selectionProb": 0.866
-    },
-    {
       "match": "Real Valladolid vs Tenerife",
       "league": "La Liga 2",
       "time": "21:00",
@@ -1262,6 +1245,23 @@
       },
       "selection": "1",
       "selectionProb": 0.485
+    },
+    {
+      "match": "Real Madrid vs Osasuna",
+      "league": "La Liga",
+      "time": "21:00",
+      "matched": true,
+      "homeTeam": "Real Madrid",
+      "awayTeam": "Osasuna",
+      "expectedHome": 7.21,
+      "expectedAway": 3.29,
+      "probabilities": {
+        "home": 87,
+        "draw": 3,
+        "away": 10
+      },
+      "selection": "1",
+      "selectionProb": 0.866
     },
     {
       "match": "FC Porto vs Estrela",
@@ -1282,10 +1282,10 @@
     }
   ],
   "unmatched": [
-    "Anderlecht vs Royal Charleroi SC",
     "SpVgg Greuther Fürth vs VfL Wolfsburg",
     "VfL Bochum vs 1. FC Heidenheim 1846",
     "VfL Osnabruck vs St. Pauli",
+    "Anderlecht vs Royal Charleroi SC",
     "Caykur Rizespor vs Istanbul Basaksehir",
     "Goztepe vs Konyaspor",
     "Eibar vs Sporting Gijón",
@@ -1294,8 +1294,8 @@
     "Sunderland vs Nottingham Forest",
     "Sudtirol vs Hellas Verona",
     "Atromitos vs Olympiacos",
-    "Club Brugge vs KVC Westerlo",
     "Heart of Midlothian vs Motherwell",
+    "Club Brugge vs KVC Westerlo",
     "Deportivo vs Athletic Club",
     "Casa Pia vs C.D. Nacional",
     "AZ Alkmaar vs NEC Nijmegen",

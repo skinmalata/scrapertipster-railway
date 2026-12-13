@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-13",
   "season": "2627",
-  "generatedAt": "2026-12-13T04:10:23.963Z",
+  "generatedAt": "2026-12-13T05:18:20.158Z",
   "source": "football-data+espn",
   "fixturesCount": 54,
   "matchedCount": 44,
@@ -524,23 +524,68 @@
       "score": 0.649
     },
     {
-      "match": "Lincoln City vs Norwich City",
-      "league": "Championship",
+      "match": "Internazionale vs Torino",
+      "league": "Serie A",
+      "time": "15:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "torino",
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Arsenal vs AFC Bournemouth",
+      "league": "Premier League",
       "time": "15:00",
       "matched": true,
-      "homeTeam": "Lincoln",
-      "awayTeam": "Norwich",
-      "expectedCorners": 9.65,
+      "homeTeam": "Arsenal",
+      "awayTeam": "AFC Wimbledon",
+      "expectedCorners": 9.69,
       "modelProb": 63,
       "over85Season": {
-        "home": 75,
-        "away": 50
+        "home": 57,
+        "away": 82
       },
       "over85Last10": {
         "home": 70,
-        "away": 60
+        "away": 80
       },
-      "score": 0.604
+      "score": 0.661
+    },
+    {
+      "match": "Brighton & Hove Albion vs Everton",
+      "league": "Premier League",
+      "time": "15:00",
+      "matched": true,
+      "homeTeam": "Brighton",
+      "awayTeam": "Everton",
+      "expectedCorners": 11.52,
+      "modelProb": 81,
+      "over85Season": {
+        "home": 57,
+        "away": 71
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 80
+      },
+      "score": 0.688
+    },
+    {
+      "match": "Sunderland vs Nottingham Forest",
+      "league": "Premier League",
+      "time": "15:00",
+      "matched": false,
+      "homeTeam": "sunderland",
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
     },
     {
       "match": "Cremonese vs Carrarese",
@@ -600,57 +645,6 @@
       "score": 0.426
     },
     {
-      "match": "Arsenal vs AFC Bournemouth",
-      "league": "Premier League",
-      "time": "15:00",
-      "matched": true,
-      "homeTeam": "Arsenal",
-      "awayTeam": "AFC Wimbledon",
-      "expectedCorners": 9.69,
-      "modelProb": 63,
-      "over85Season": {
-        "home": 57,
-        "away": 82
-      },
-      "over85Last10": {
-        "home": 70,
-        "away": 80
-      },
-      "score": 0.661
-    },
-    {
-      "match": "Brighton & Hove Albion vs Everton",
-      "league": "Premier League",
-      "time": "15:00",
-      "matched": true,
-      "homeTeam": "Brighton",
-      "awayTeam": "Everton",
-      "expectedCorners": 11.52,
-      "modelProb": 81,
-      "over85Season": {
-        "home": 57,
-        "away": 71
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 80
-      },
-      "score": 0.688
-    },
-    {
-      "match": "Sunderland vs Nottingham Forest",
-      "league": "Premier League",
-      "time": "15:00",
-      "matched": false,
-      "homeTeam": "sunderland",
-      "awayTeam": null,
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
       "match": "Lorient vs Lille",
       "league": "Ligue 1",
       "time": "15:00",
@@ -670,17 +664,23 @@
       "score": 0.576
     },
     {
-      "match": "Internazionale vs Torino",
-      "league": "Serie A",
+      "match": "Lincoln City vs Norwich City",
+      "league": "Championship",
       "time": "15:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "torino",
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
+      "matched": true,
+      "homeTeam": "Lincoln",
+      "awayTeam": "Norwich",
+      "expectedCorners": 9.65,
+      "modelProb": 63,
+      "over85Season": {
+        "home": 75,
+        "away": 50
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 60
+      },
+      "score": 0.604
     },
     {
       "match": "Mainz vs SC Freiburg",
@@ -702,6 +702,32 @@
       "score": 0.458
     },
     {
+      "match": "Atromitos vs Olympiacos",
+      "league": "Super League Greece",
+      "time": "16:00",
+      "matched": false,
+      "homeTeam": "atromitos",
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Heart of Midlothian vs Motherwell",
+      "league": "Scottish Premiership",
+      "time": "16:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "motherwell",
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
       "match": "Club Brugge vs KVC Westerlo",
       "league": "Belgian Pro League",
       "time": "16:00",
@@ -719,32 +745,6 @@
         "away": 60
       },
       "score": 0.677
-    },
-    {
-      "match": "Heart of Midlothian vs Motherwell",
-      "league": "Scottish Premiership",
-      "time": "16:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "motherwell",
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "Atromitos vs Olympiacos",
-      "league": "Super League Greece",
-      "time": "16:00",
-      "matched": false,
-      "homeTeam": "atromitos",
-      "awayTeam": null,
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
     },
     {
       "match": "Granada vs Girona",
@@ -887,25 +887,6 @@
       "score": null
     },
     {
-      "match": "Coventry City vs Aston Villa",
-      "league": "Premier League",
-      "time": "17:30",
-      "matched": true,
-      "homeTeam": "Coventry",
-      "awayTeam": "Aston Villa",
-      "expectedCorners": 9.08,
-      "modelProb": 56,
-      "over85Season": {
-        "home": 50,
-        "away": 64
-      },
-      "over85Last10": {
-        "home": 50,
-        "away": 90
-      },
-      "score": 0.564
-    },
-    {
       "match": "TSG Hoffenheim vs Bayern Munich",
       "league": "Bundesliga",
       "time": "17:30",
@@ -923,6 +904,25 @@
         "away": 70
       },
       "score": 0.777
+    },
+    {
+      "match": "Coventry City vs Aston Villa",
+      "league": "Premier League",
+      "time": "17:30",
+      "matched": true,
+      "homeTeam": "Coventry",
+      "awayTeam": "Aston Villa",
+      "expectedCorners": 9.08,
+      "modelProb": 56,
+      "over85Season": {
+        "home": 50,
+        "away": 64
+      },
+      "over85Last10": {
+        "home": 50,
+        "away": 90
+      },
+      "score": 0.564
     },
     {
       "match": "Parma vs Fiorentina",
@@ -1001,25 +1001,6 @@
       "score": 0.699
     },
     {
-      "match": "KV Mechelen vs Union St.-Gilloise",
-      "league": "Belgian Pro League",
-      "time": "18:30",
-      "matched": true,
-      "homeTeam": "Mechelen",
-      "awayTeam": "St. Gilloise",
-      "expectedCorners": 9.67,
-      "modelProb": 63,
-      "over85Season": {
-        "home": 62,
-        "away": 77
-      },
-      "over85Last10": {
-        "home": 80,
-        "away": 80
-      },
-      "score": 0.684
-    },
-    {
       "match": "Real Sociedad vs Getafe",
       "league": "La Liga",
       "time": "18:30",
@@ -1058,6 +1039,25 @@
       "score": 0.61
     },
     {
+      "match": "KV Mechelen vs Union St.-Gilloise",
+      "league": "Belgian Pro League",
+      "time": "18:30",
+      "matched": true,
+      "homeTeam": "Mechelen",
+      "awayTeam": "St. Gilloise",
+      "expectedCorners": 9.67,
+      "modelProb": 63,
+      "over85Season": {
+        "home": 62,
+        "away": 77
+      },
+      "over85Last10": {
+        "home": 80,
+        "away": 80
+      },
+      "score": 0.684
+    },
+    {
       "match": "Vitória de Guimaraes vs Alverca",
       "league": "Primeira Liga",
       "time": "19:00",
@@ -1090,25 +1090,6 @@
       "score": null
     },
     {
-      "match": "Modena vs Catanzaro",
-      "league": "Serie B",
-      "time": "19:30",
-      "matched": true,
-      "homeTeam": "Modena",
-      "awayTeam": "Catanzaro",
-      "expectedCorners": 9.72,
-      "modelProb": 64,
-      "over85Season": {
-        "home": 63,
-        "away": 63
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 60
-      },
-      "score": 0.622
-    },
-    {
       "match": "Werder Bremen vs Bayer Leverkusen",
       "league": "Bundesliga",
       "time": "19:30",
@@ -1126,6 +1107,25 @@
         "away": 50
       },
       "score": 0.554
+    },
+    {
+      "match": "Modena vs Catanzaro",
+      "league": "Serie B",
+      "time": "19:30",
+      "matched": true,
+      "homeTeam": "Modena",
+      "awayTeam": "Catanzaro",
+      "expectedCorners": 9.72,
+      "modelProb": 64,
+      "over85Season": {
+        "home": 63,
+        "away": 63
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 60
+      },
+      "score": 0.622
     },
     {
       "match": "Crystal Palace vs Manchester United",
@@ -1160,25 +1160,6 @@
       "score": 0.715
     },
     {
-      "match": "Lyon vs Marseille",
-      "league": "Ligue 1",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Lyon",
-      "awayTeam": "Marseille",
-      "expectedCorners": 9.67,
-      "modelProb": 63,
-      "over85Season": {
-        "home": 69,
-        "away": 54
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 50
-      },
-      "score": 0.585
-    },
-    {
       "match": "Napoli vs AC Milan",
       "league": "Serie A",
       "time": "20:45",
@@ -1196,6 +1177,25 @@
         "away": 50
       },
       "score": 0.571
+    },
+    {
+      "match": "Lyon vs Marseille",
+      "league": "Ligue 1",
+      "time": "20:45",
+      "matched": true,
+      "homeTeam": "Lyon",
+      "awayTeam": "Marseille",
+      "expectedCorners": 9.67,
+      "modelProb": 63,
+      "over85Season": {
+        "home": 69,
+        "away": 54
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 50
+      },
+      "score": 0.585
     },
     {
       "match": "Real Valladolid vs Tenerife",
@@ -1258,10 +1258,10 @@
   "unmatched": [
     "Caykur Rizespor vs Istanbul Basaksehir",
     "Goztepe vs Konyaspor",
-    "Sunderland vs Nottingham Forest",
     "Internazionale vs Torino",
-    "Heart of Midlothian vs Motherwell",
+    "Sunderland vs Nottingham Forest",
     "Atromitos vs Olympiacos",
+    "Heart of Midlothian vs Motherwell",
     "Deportivo vs Athletic Club",
     "Stade Rennais vs AS Monaco",
     "KAA Gent vs Sint-Truidense",
