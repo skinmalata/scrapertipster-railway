@@ -415,7 +415,7 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
   margin-bottom: 20px;
 }
 .sport-pills {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
   margin-bottom: 16px;
 }
 .odds-pill,
@@ -1330,7 +1330,9 @@ body > header .hamburger { display: block; }
       <button type="button" class="sport-pill active" data-sport="all">All Sports</button>
       <button type="button" class="sport-pill" data-sport="football">Football Only</button>
       <button type="button" class="sport-pill" data-sport="basketball">Basketball Only</button>
+      <button type="button" class="sport-pill" id="pillCornersCards" data-market="corners,cards" title="Build a football-only ticket from corner and card markets">Corners &amp; Cards</button>
     </div>
+    <div id="cornersCardsHint" class="range-hint" style="display:none;margin:-8px 0 16px;">Corners &amp; Cards builds football tickets from live SportyBet corner and card markets (totals, corners 1X2 and team corners). Free up to 5.0 odds.</div>
 
     <div class="builder-label">
       <span>Select Target Odds</span>
@@ -1580,13 +1582,16 @@ body > header .hamburger { display: block; }
   var SPORTY_REQUEST_TIMEOUT_MS = 120000;
   var currentOdds = 3.0;
   var selectedSport = 'all';
+  var cornersCards = false;
   var previousMatches = [];
   var isGenerating = false;
   var SPORTY_CHAT_ENABLED = false;
   var SPORTYBUILDER_ENABLED = true;
 
   var pills = document.querySelectorAll('.odds-pill');
-  var sportPills = document.querySelectorAll('.sport-pill');
+  var sportPills = document.querySelectorAll('.sport-pill[data-sport]');
+  var cornersCardsPill = document.getElementById('pillCornersCards');
+  var cornersCardsHint = document.getElementById('cornersCardsHint');
   var slider = document.getElementById('oddsSlider');
   var display = document.getElementById('oddsValueDisplay');
   var btnGen = document.getElementById('btnGenerate');
@@ -1772,6 +1777,9 @@ body > header .hamburger { display: block; }
 
   sportPills.forEach(function(pill) {
     pill.addEventListener('click', function() {
+      cornersCards = false;
+      if (cornersCardsPill) cornersCardsPill.classList.remove('active');
+      if (cornersCardsHint) cornersCardsHint.style.display = 'none';
       selectedSport = this.getAttribute('data-sport') || 'all';
       sportPills.forEach(function(p) {
         if (p === pill) {
@@ -1782,6 +1790,23 @@ body > header .hamburger { display: block; }
       });
     });
   });
+
+  if (cornersCardsPill) {
+    cornersCardsPill.addEventListener('click', function() {
+      cornersCards = !cornersCards;
+      cornersCardsPill.classList.toggle('active', cornersCards);
+      if (cornersCards) {
+        selectedSport = 'football';
+        sportPills.forEach(function(p) { p.classList.remove('active'); });
+      } else {
+        selectedSport = 'all';
+        sportPills.forEach(function(p) {
+          p.classList.toggle('active', (p.getAttribute('data-sport') || 'all') === selectedSport);
+        });
+      }
+      if (cornersCardsHint) cornersCardsHint.style.display = cornersCards ? 'block' : 'none';
+    });
+  }
 
   function setOdds(val, updatePill) {
     var requested = parseFloat(val) || 3.0;
@@ -1890,7 +1915,8 @@ body > header .hamburger { display: block; }
     var fromChat = opts.source === 'chat';
     var effectiveOdds = opts.targetOdds != null ? opts.targetOdds : currentOdds;
     var activeFilters = fromChat ? (opts.filters || chatFilters) : emptyChatFilters();
-    var effectiveSport = fromChat ? (opts.sport || activeFilters.sport || selectedSport) : selectedSport;
+    var effectiveSport = cornersCards ? 'football' : (fromChat ? (opts.sport || activeFilters.sport || selectedSport) : selectedSport);
+    var effectiveMarkets = cornersCards ? ['corners', 'cards'] : (activeFilters.markets || []);
 
     if (effectiveOdds > FREE_ODDS_LIMIT && !isUserPro()) {
       showProBanner();
@@ -1913,7 +1939,7 @@ body > header .hamburger { display: block; }
       source: opts.source,
       targetOdds: effectiveOdds,
       sport: effectiveSport,
-      markets: activeFilters.markets || [],
+      markets: effectiveMarkets,
       leagues: activeFilters.leagues || [],
       minOddsPerLeg: activeFilters.minOddsPerLeg != null ? activeFilters.minOddsPerLeg : undefined,
       maxOddsPerLeg: activeFilters.maxOddsPerLeg != null ? activeFilters.maxOddsPerLeg : undefined,

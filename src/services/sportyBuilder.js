@@ -2,20 +2,22 @@
 
 const fs = require('fs');
 const path = require('path');
-const { getAvailableMatches, getSportybetCornerMarkets, isMarketTemporarilyUnavailable } = require('./bookingCodes/resolver');
+const { getAvailableMatches, getSportybetCornerMarketBundle, getSportybetBookingsMarkets, isMarketTemporarilyUnavailable } = require('./bookingCodes/resolver');
 const { createCodeFromLegs } = require('./bookingCodes/converter');
 const { fetchTodayStreaks } = require('./h2hWinningStreaks');
 const { watDate } = require('./twoOddsOfDay');
+const { poissonOver } = require('./cornersPipeline');
 
 const SPORTYBUILDER_MARKETS = Object.freeze([
   '1x2', 'dc12', 'over15', 'over25', 'over35', 'under15', 'under25',
-  'btts', 'bttsno', 'highestscoringhalf', 'dnb', 'corners', 'basketball-total'
+  'btts', 'bttsno', 'highestscoringhalf', 'dnb', 'corners', 'cards', 'basketball-total'
 ]);
 const FOOTBALL_ONLY_MARKETS = Object.freeze([
   'dc12', 'over15', 'over25', 'over35', 'under15', 'under25',
-  'btts', 'bttsno', 'highestscoringhalf', 'dnb', 'corners'
+  'btts', 'bttsno', 'highestscoringhalf', 'dnb', 'corners', 'cards'
 ]);
-const HIGHER_ODDS_MARKETS = Object.freeze(['over35', 'bttsno', 'highestscoringhalf', 'corners']);
+const HIGHER_ODDS_MARKETS = Object.freeze(['over35', 'bttsno', 'highestscoringhalf', 'corners', 'cards']);
+const CORNER_VARIANT_CATEGORIES = Object.freeze(['corners1x2', 'teamcorners']);
 const HSH_LOOKAHEAD_HOURS = 7 * 24;
 const MIN_LEG_ODDS = 1.06;
 const MIN_FILTER_ODDS = 1.06;
@@ -170,6 +172,7 @@ const MARKET_ALIASES = {
   highestscoringhalf: 'highestscoringhalf', hsh: 'highestscoringhalf', 'highest scoring half': 'highestscoringhalf',
   dnb: 'dnb', 'draw no bet': 'dnb',
   corners: 'corners', corner: 'corners', 'over 9 5 corners': 'corners',
+  cards: 'cards', card: 'cards', bookings: 'cards', booking: 'cards', 'over 4 5 cards': 'cards',
   'basketball-total': 'basketball-total', 'basketball total': 'basketball-total', 'points total': 'basketball-total'
 };
 
@@ -271,7 +274,10 @@ function validateSportyFilters(input) {
 
 function matchesSportyFilters(candidate, filters) {
   if (!filters) return true;
-  if (filters.markets && filters.markets.length && !filters.markets.includes(candidate.category)) return false;
+  if (filters.markets && filters.markets.length) {
+    const category = CORNER_VARIANT_CATEGORIES.includes(candidate.category) ? 'corners' : candidate.category;
+    if (!filters.markets.includes(candidate.category) && !filters.markets.includes(category)) return false;
+  }
   if (filters.leagues && filters.leagues.length) {
     const league = normaliseFilterText(candidate.league);
     if (!filters.leagues.some(l => league === l || league.indexOf(l) !== -1)) return false;
@@ -389,6 +395,57 @@ function loadCornersCache() {
     }
   } catch (e) {}
   return [];
+}
+
+// Load Corners 1X2 Cache
+function loadCorners1x2Cache() {
+  const cachePath = path.join(process.cwd(), 'corners-1x2-cache.json');
+  try {
+    if (fs.existsSync(cachePath)) {
+      const data = JSON.parse(fs.readFileSync(cachePath, 'utf8')) || {};
+      return Array.isArray(data.matches) ? data.matches : [];
+    }
+  } catch (e) {}
+  return [];
+}
+
+// Load Cards Cache
+function loadCardsCache() {
+  const cachePath = path.join(process.cwd(), 'cards-cache.json');
+  try {
+    if (fs.existsSync(cachePath)) {
+      const data = JSON.parse(fs.readFileSync(cachePath, 'utf8')) || {};
+      return Array.isArray(data.matches) ? data.matches : [];
+    }
+  } catch (e) {}
+  return [];
+}
+
+// Pick the team-corner line with the strongest model probability at a
+// sensible price. Lines are half-goals, so P(over total) is P(X > total).
+function pickTeamCornerLine(lines, expected) {
+  const lambda = Number(expected);
+  if (!Number.isFinite(lambda) || lambda <= 0) return null;
+  const options = [];
+  for (const specifier of Object.keys(lines || {})) {
+    const total = Number(specifier.replace('total=', ''));
+    if (!Number.isFinite(total) || Math.abs(total - lambda) > 2.6) continue;
+    for (const side of ['over', 'under']) {
+      const row = lines[specifier] && lines[specifier][side];
+      if (!row || !row.marketId || !row.outcomeId) continue;
+      const odds = Number(row.odds);
+      if (!Number.isFinite(odds) || odds < 1.30 || odds > 8) continue;
+      const overProbability = poissonOver(total, lambda);
+      const probability = side === 'over' ? overProbability : 1 - overProbability;
+      if (!Number.isFinite(probability) || probability < 0.66) continue;
+      options.push({ specifier: specifier, side: side, row: row, odds: odds, probability: probability, total: total });
+    }
+  }
+  options.sort(function (a, b) {
+    return b.probability - a.probability || a.odds - b.odds;
+  });
+  const best = options[0];
+  return best ? { side: best.side, total: best.total, odds: best.odds, probability: best.probability, row: best.row } : null;
 }
 
 // Helper to locate a SportyBet match corresponding to home & away teams
@@ -599,7 +656,18 @@ async function buildSportyCandidatePool(options = {}) {
   const relaxedMaxLegOdds = filters.maxOddsPerLeg !== null
     ? maxLegOdds
     : Math.max(maxLegOdds, targetOddsNum >= 20 ? 5.00 : 2.60);
-  const allowHigherOddsMarkets = sportFilter === 'all' || targetOddsNum >= 20 ||
+  // Corners and cards can be requested directly (the dedicated Corners & Cards
+  // toggle), including on free tickets up to the free odds cap. The market
+  // filter still keeps every other market out, so enabling this block only
+  // exposes corners and cards.
+  const explicitCorners = explicitMarkets.includes('corners');
+  const explicitCards = explicitMarkets.includes('cards');
+  // Empty market filters mean "all markets"; only skip the extra SportyBet
+  // fetches when a caller explicitly asked for markets that exclude corners or
+  // cards.
+  const includeCornerMarkets = explicitMarkets.length === 0 || explicitCorners;
+  const includeCardMarkets = explicitMarkets.length === 0 || explicitCards;
+  const allowHigherOddsMarkets = explicitCorners || explicitCards || sportFilter === 'all' || targetOddsNum >= 20 ||
     (isPro && (targetOddsNum > 5.0 || explicitMarkets.some(m => HIGHER_ODDS_MARKETS.includes(m))));
 
   function addCandidate(c) {
@@ -610,7 +678,8 @@ async function buildSportyCandidatePool(options = {}) {
     const scheduledEvent = sportyEventByKey.get(matchKey(c.home, c.away));
     const eventId = c.eventId || (scheduledEvent && scheduledEvent.eventId);
     if (eventId && isMarketTemporarilyUnavailable(eventId, c.category, c.tip)) return;
-    const relaxHigherMarket = allowHigherOddsMarkets && HIGHER_ODDS_MARKETS.includes(c.category);
+    const relaxHigherMarket = allowHigherOddsMarkets &&
+      (HIGHER_ODDS_MARKETS.includes(c.category) || CORNER_VARIANT_CATEGORIES.includes(c.category));
     const ceiling = relaxHigherMarket ? relaxedMaxLegOdds : maxLegOdds;
     if (c.odds < minLegOdds || c.odds > ceiling) return;
     const uid = `${matchKey(c.home, c.away)}|${c.category}|${c.tip}`;
@@ -1445,8 +1514,11 @@ async function buildSportyCandidatePool(options = {}) {
       }
     }
 
+    if (includeCornerMarkets) {
     const cornersList = loadCornersCache();
+    const corners1x2List = loadCorners1x2Cache();
     const cornerRows = [];
+    const corners1x2Rows = [];
     for (const c of cornersList) {
       if (!c || !c.match || !c.tip) continue;
       const prob = Number(c.probability);
@@ -1457,19 +1529,40 @@ async function buildSportyCandidatePool(options = {}) {
       if (!sm || !sm.eventId || (c.date && sm.date && c.date !== sm.date)) continue;
       cornerRows.push({ prediction: c, probability: prob, match: sm });
     }
+    for (const c of corners1x2List) {
+      if (!c || !c.match || !c.selection) continue;
+      const prob = Number(c.probability);
+      if (!Number.isFinite(prob) || prob < 68) continue;
+      const sides = c.match.split(/\s+(?:vs|-)\s+/i);
+      if (sides.length !== 2) continue;
+      const sm = findSportyMatch(sportyByKey, sides[0], sides[1]);
+      if (!sm || !sm.eventId || (c.date && sm.date && c.date !== sm.date)) continue;
+      corners1x2Rows.push({ prediction: c, probability: prob, match: sm });
+    }
 
     // Only add corners backed by a live SportyBet line. The site cache is a
     // forecast source and often has no bookmaker price of its own.
-    const cornerMarketsByEvent = new Map();
     cornerRows.sort((a, b) => b.probability - a.probability);
-    const selectedCornerRows = cornerRows.slice(0, 16);
-    const cornerEventIds = Array.from(new Set(selectedCornerRows.map(row => row.match.eventId)));
+    corners1x2Rows.sort((a, b) => b.probability - a.probability);
+    const selectedCornerRows = cornerRows.slice(0, 12);
+    const selectedCorners1x2Rows = corners1x2Rows.slice(0, 12);
+    const cornerEventRank = new Map();
+    for (const row of selectedCornerRows.concat(selectedCorners1x2Rows)) {
+      const eventId = row.match.eventId;
+      const previous = cornerEventRank.get(eventId);
+      if (!previous || row.probability > previous.probability) cornerEventRank.set(eventId, row);
+    }
+    const cornerEventIds = Array.from(cornerEventRank.values())
+      .sort((a, b) => b.probability - a.probability)
+      .slice(0, 16)
+      .map(row => row.match.eventId);
+    const cornerMarketsByEvent = new Map();
     for (let i = 0; i < cornerEventIds.length; i += 8) {
       await Promise.all(cornerEventIds.slice(i, i + 8).map(async eventId => {
         try {
-          cornerMarketsByEvent.set(eventId, await getSportybetCornerMarkets(eventId, { fast: true }));
+          cornerMarketsByEvent.set(eventId, await getSportybetCornerMarketBundle(eventId, { fast: true }));
         } catch (e) {
-          cornerMarketsByEvent.set(eventId, {});
+          cornerMarketsByEvent.set(eventId, { corners: {}, corners1x2: {}, teamCorners: { home: {}, away: {} } });
         }
       }));
     }
@@ -1481,8 +1574,9 @@ async function buildSportyCandidatePool(options = {}) {
       if (!totalMatch) continue;
       const side = totalMatch[1].toLowerCase();
       const specifier = 'total=' + totalMatch[2];
-      const lines = cornerMarketsByEvent.get(sm.eventId);
-      const selection = lines && lines[specifier] && lines[specifier][side];
+      const bundle = cornerMarketsByEvent.get(sm.eventId) || {};
+      const lines = bundle.corners || {};
+      const selection = lines[specifier] && lines[specifier][side];
       const odds = Number(selection && selection.odds);
       if (!selection || !selection.marketId || !selection.outcomeId || !Number.isFinite(odds) || odds < 1.40 || odds > MAX_FILTER_ODDS) continue;
       const expectedCorners = Number(c.expectedCorners);
@@ -1505,6 +1599,141 @@ async function buildSportyCandidatePool(options = {}) {
           : `Corner forecast: ${c.tip}`,
         marketLabel: c.tip
       });
+    }
+
+    for (const row of selectedCorners1x2Rows) {
+      const c = row.prediction;
+      const sm = row.match;
+      const code = String(c.selection || '').toUpperCase();
+      if (code !== '1' && code !== 'X' && code !== '2') continue;
+      const bundle = cornerMarketsByEvent.get(sm.eventId) || {};
+      const selection = bundle.corners1x2 && bundle.corners1x2[code];
+      const odds = Number(selection && selection.odds);
+      if (!selection || !selection.marketId || !selection.outcomeId || !Number.isFinite(odds) || odds < 1.30 || odds > MAX_FILTER_ODDS) continue;
+      const tip = c.tip || (code === '1' ? 'Home' : code === '2' ? 'Away' : 'Draw');
+      const expectedCorners = Number(c.expectedCorners);
+      addCandidate({
+        match: `${sm.home} - ${sm.away}`,
+        home: sm.home,
+        away: sm.away,
+        league: sm.league || c.league,
+        date: sm.date,
+        time: sm.time,
+        category: 'corners1x2',
+        tip: tip,
+        odds: odds,
+        selection: { marketId: selection.marketId, outcomeId: selection.outcomeId, specifier: null },
+        confidence: row.probability,
+        qualityScore: 79,
+        source: c.source || 'Football-Data / ESPN corners 1X2 model',
+        reason: Number.isFinite(expectedCorners)
+          ? `Corners 1X2: ${tip} (${row.probability}% model probability); ${expectedCorners.toFixed(1)} expected total corners`
+          : `Corners 1X2: ${tip} (${row.probability}% model probability)`,
+        marketLabel: `Corners 1X2 (${tip})`
+      });
+    }
+
+    let teamCornerCandidates = 0;
+    for (const row of selectedCorners1x2Rows) {
+      if (teamCornerCandidates >= 10) break;
+      const c = row.prediction;
+      const sm = row.match;
+      const expected = c.corners1x2 && c.corners1x2.expected;
+      if (!expected) continue;
+      const bundle = cornerMarketsByEvent.get(sm.eventId) || {};
+      const sides = [
+        { side: 'home', label: 'Home', teamName: sm.home, lambda: Number(expected.home) },
+        { side: 'away', label: 'Away', teamName: sm.away, lambda: Number(expected.away) }
+      ];
+      for (const entry of sides) {
+        if (teamCornerCandidates >= 10) break;
+        if (!Number.isFinite(entry.lambda) || entry.lambda <= 0) continue;
+        const lines = bundle.teamCorners && bundle.teamCorners[entry.side];
+        const pick = pickTeamCornerLine(lines, entry.lambda);
+        if (!pick) continue;
+        const direction = pick.side === 'over' ? 'Over' : 'Under';
+        const tip = `${entry.label} ${direction} ${pick.total} Corners`;
+        addCandidate({
+          match: `${sm.home} - ${sm.away}`,
+          home: sm.home,
+          away: sm.away,
+          league: sm.league || c.league,
+          date: sm.date,
+          time: sm.time,
+          category: 'teamcorners',
+          tip: tip,
+          odds: pick.odds,
+          selection: { marketId: pick.row.marketId, outcomeId: pick.row.outcomeId, specifier: pick.row.specifier || 'total=' + pick.total },
+          confidence: Math.round(pick.probability * 100),
+          qualityScore: 77,
+          source: c.source || 'Football-Data / ESPN team corners model',
+          reason: `Team corner forecast: ${entry.teamName} projected ${entry.lambda.toFixed(1)} corners; ${tip} at ${Math.round(pick.probability * 100)}% model probability`,
+          marketLabel: tip
+        });
+        teamCornerCandidates++;
+      }
+    }
+    }
+
+    if (includeCardMarkets) {
+    const cardsList = loadCardsCache();
+    const cardRows = [];
+    for (const c of cardsList) {
+      if (!c || !c.match || !c.tip) continue;
+      const prob = Number(c.probability);
+      if (!Number.isFinite(prob) || prob < 68) continue;
+      const sides = c.match.split(/\s+(?:vs|-)\s+/i);
+      if (sides.length !== 2) continue;
+      const sm = findSportyMatch(sportyByKey, sides[0], sides[1]);
+      if (!sm || !sm.eventId || (c.date && sm.date && c.date !== sm.date)) continue;
+      cardRows.push({ prediction: c, probability: prob, match: sm });
+    }
+    cardRows.sort((a, b) => b.probability - a.probability);
+    const selectedCardRows = cardRows.slice(0, 12);
+    const cardEventIds = Array.from(new Set(selectedCardRows.map(row => row.match.eventId)));
+    const cardMarketsByEvent = new Map();
+    for (let i = 0; i < cardEventIds.length; i += 8) {
+      await Promise.all(cardEventIds.slice(i, i + 8).map(async eventId => {
+        try {
+          cardMarketsByEvent.set(eventId, await getSportybetBookingsMarkets(eventId, { fast: true }));
+        } catch (e) {
+          cardMarketsByEvent.set(eventId, {});
+        }
+      }));
+    }
+
+    for (const row of selectedCardRows) {
+      const c = row.prediction;
+      const sm = row.match;
+      const totalMatch = /\b(over|under)\s+(\d+(?:\.\d+)?)\s+cards?\b/i.exec(c.tip);
+      if (!totalMatch) continue;
+      const side = totalMatch[1].toLowerCase();
+      const specifier = 'total=' + totalMatch[2];
+      const lines = cardMarketsByEvent.get(sm.eventId) || {};
+      const selection = lines[specifier] && lines[specifier][side];
+      const odds = Number(selection && selection.odds);
+      if (!selection || !selection.marketId || !selection.outcomeId || !Number.isFinite(odds) || odds < 1.40 || odds > MAX_FILTER_ODDS) continue;
+      const expectedCards = Number(c.expectedCards);
+      addCandidate({
+        match: `${sm.home} - ${sm.away}`,
+        home: sm.home,
+        away: sm.away,
+        league: sm.league || c.league,
+        date: sm.date,
+        time: sm.time,
+        category: 'cards',
+        tip: c.tip,
+        odds: odds,
+        selection: { marketId: selection.marketId, outcomeId: selection.outcomeId, specifier: selection.specifier || specifier },
+        confidence: row.probability,
+        qualityScore: 78,
+        source: c.source || 'Football-Data / referee cards model',
+        reason: Number.isFinite(expectedCards)
+          ? `Card forecast: ${c.tip}; ${expectedCards.toFixed(1)} expected cards`
+          : `Card forecast: ${c.tip}`,
+        marketLabel: c.tip
+      });
+    }
     }
   }
 
