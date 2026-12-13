@@ -1968,7 +1968,7 @@ body > header .hamburger { display: block; }
         }
       }
 
-      if (data && (data.code === 'PRO_REQUIRED' || data.__status === 403)) {
+      if (data && data.code === 'PRO_REQUIRED') {
         showProBanner();
         if (fromChat) {
           addChatMessage('bot', 'Above 5x is a Pro feature. Upgrade at /pricing.html or lower the target odds.', true);

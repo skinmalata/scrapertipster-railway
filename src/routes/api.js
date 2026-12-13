@@ -2213,15 +2213,21 @@ var SPORTY_CHAT_ENABLED = false;
 var SPORTYBUILDER_ENABLED = true;
 
 function isSportyChatRequest(body) {
-  if (body.source === 'chat') return true;
-  var fields = ['markets', 'leagues', 'minOddsPerLeg', 'maxOddsPerLeg', 'numLegs', 'straightWinsOnly'];
+  return body.source === 'chat';
+}
+
+function hasAdvancedSportyFilters(body) {
+  var fields = ['leagues', 'minOddsPerLeg', 'maxOddsPerLeg', 'numLegs', 'straightWinsOnly'];
   return fields.some(function (field) {
     var value = body[field];
     if (value === undefined || value === null || value === '') return false;
     if (Array.isArray(value)) return value.length > 0;
     if (typeof value === 'boolean') return value;
     return true;
-  });
+  }) || (Array.isArray(body.markets) && body.markets.length > 0 &&
+    !body.markets.every(function (market) {
+      return market === 'corners' || market === 'cards';
+    }));
 }
 
 // Code generation calls the SportyBet API, so cap it per IP in addition to the
@@ -2247,6 +2253,7 @@ router.post('/sportybuilder/generate', optionalAuth, codeBuilderLimiter, async f
   try {
     var body = req.body || {};
     var chatRequest = isSportyChatRequest(body);
+    var advancedFilterRequest = hasAdvancedSportyFilters(body);
     if (!SPORTY_CHAT_ENABLED && chatRequest) {
       return res.status(403).json({
         success: false,
@@ -2275,10 +2282,12 @@ router.post('/sportybuilder/generate', optionalAuth, codeBuilderLimiter, async f
     // Gating: Only Pro / VIP members can select more than 5 odds, choose a
     // custom kickoff time window, or use chat/advanced filters.
     var isPro = await resolveIsPro(req);
-    if (chatRequest && !isPro) {
+    if ((chatRequest || advancedFilterRequest) && !isPro) {
       return res.status(403).json({
         success: false,
-        error: 'Chat ticket booking and advanced filters are exclusive Pro features. Upgrade to Pro to describe your ticket in plain English.',
+        error: chatRequest
+          ? 'Chat ticket booking is an exclusive Pro feature. Upgrade to Pro to describe your ticket in plain English.'
+          : 'Advanced ticket filters are an exclusive Pro feature. Upgrade to Pro to use them.',
         code: 'PRO_REQUIRED',
         isPro: false,
         upgradeUrl: '/pricing.html'
