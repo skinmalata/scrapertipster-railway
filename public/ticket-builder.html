@@ -1050,6 +1050,117 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
 .builder-chat-hint {
   color: #ffffff;
 }
+
+/* Mobile-first layout for the SportyBet builder. */
+@media (max-width: 640px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body > header .header-content { min-height: 56px; padding: 9px 14px; }
+  body > header .logo { min-width: 0; }
+  body > header .hamburger { padding: 10px; }
+
+  main.container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 14px 32px;
+    gap: 0;
+  }
+  main.container > .tabs-container {
+    width: calc(100% + 28px);
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding: 8px 14px 12px;
+    margin: 0 -14px 14px;
+    scroll-snap-type: x proximity;
+  }
+  main.container > .tabs-container::-webkit-scrollbar { display: none; }
+  .tabs-container .tab-btn {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    padding: 9px 13px;
+    border-radius: 999px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  main.container > nav.breadcrumbs { margin: 0 0 12px; }
+
+  main.container > .sporty-hero {
+    width: 100%;
+    max-width: none;
+    padding: 8px 2px 18px;
+    text-align: left;
+  }
+  .sporty-badge { margin-bottom: 10px; font-size: 10px; }
+  .sporty-hero h1 { font-size: clamp(25px, 8vw, 32px); line-height: 1.12; margin-bottom: 8px; }
+  .sporty-hero p { font-size: 13px; line-height: 1.55; margin-bottom: 0; }
+  .builder-vip-cta { width: 100%; min-height: 44px; margin-top: 12px; }
+
+  main.container > .builder-card,
+  main.container > #resultsSection {
+    width: 100%;
+    max-width: none !important;
+    min-width: 0;
+  }
+  .builder-card {
+    padding: 18px 15px;
+    margin: 0 0 18px;
+    border-radius: 16px;
+  }
+  .builder-label {
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .builder-label .range-hint { text-align: right; font-size: 11px; }
+  .sport-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px; }
+  .sport-pill { min-height: 48px; padding: 10px 8px; font-size: 12px; line-height: 1.25; }
+  #pillCornersCards { grid-column: 1 / -1; }
+  .odds-pills { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .odds-pill { min-height: 48px; padding: 9px 4px; font-size: 12px; }
+  .pill-pro-tag { margin-left: 2px; font-size: 8px; }
+  .odds-slider-container { gap: 10px; padding: 11px 12px; margin-bottom: 18px; }
+  .odds-slider { min-width: 0; height: 8px; }
+  .odds-slider::-webkit-slider-thumb { width: 24px; height: 24px; }
+  .slider-value { min-width: 48px; font-size: 16px; }
+  .action-buttons { gap: 8px; }
+  .btn-generate { min-height: 52px; padding: 13px 10px; font-size: 14px; }
+  .btn-shuffle { min-height: 52px; padding: 10px; font-size: 12px; }
+  .pro-upgrade-card { padding: 14px; }
+  .pro-upgrade-actions { flex-wrap: wrap; }
+
+  #resultsSection { margin: 0 auto 22px !important; }
+  .code-banner { padding: 18px 13px; margin-bottom: 14px; border-radius: 14px; }
+  .code-box { flex-wrap: wrap; gap: 9px; margin: 10px 0 13px; }
+  .code-text {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: clamp(27px, 9vw, 38px);
+    letter-spacing: 2px;
+    padding: 9px 13px;
+  }
+  .btn-copy { min-height: 44px; justify-content: center; }
+  .code-meta-stats { gap: 9px; font-size: 12px; }
+  .match-card { padding: 13px; gap: 9px; }
+  .match-top { gap: 8px; align-items: flex-start; }
+  .match-league { min-width: 0; overflow-wrap: anywhere; }
+  .match-main { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .match-teams { font-size: 14px; overflow-wrap: anywhere; }
+  .match-pick-badge { text-align: left; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+  .pick-odds { margin-left: 0; }
+  .match-bottom { align-items: flex-start; line-height: 1.45; }
+  .seo-content { margin-top: 24px !important; }
+}
+
+@media (max-width: 380px) {
+  main.container { padding-right: 11px; padding-left: 11px; }
+  main.container > .tabs-container { width: calc(100% + 22px); margin-right: -11px; margin-left: -11px; padding-right: 11px; padding-left: 11px; }
+  .builder-card { padding-right: 12px; padding-left: 12px; }
+  .odds-pill { font-size: 11px; }
+  .btn-generate { font-size: 13px; }
+}
 </style>
 <link rel="alternate" type="application/rss+xml" title="WinFulltime Football Predictions RSS" href="/feed.xml">
 <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
