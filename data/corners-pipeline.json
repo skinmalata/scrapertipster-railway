@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-13",
   "season": "2627",
-  "generatedAt": "2026-12-13T06:09:51.164Z",
+  "generatedAt": "2026-12-13T12:07:10.822Z",
   "source": "football-data+espn",
   "fixturesCount": 54,
   "matchedCount": 44,
@@ -422,32 +422,6 @@
       "score": 0.682
     },
     {
-      "match": "Caykur Rizespor vs Istanbul Basaksehir",
-      "league": "Super Lig",
-      "time": "14:00",
-      "matched": false,
-      "homeTeam": "rizespor",
-      "awayTeam": null,
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "Goztepe vs Konyaspor",
-      "league": "Super Lig",
-      "time": "14:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "konyaspor",
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
       "match": "Atlético Madrid vs Valencia",
       "league": "La Liga",
       "time": "14:00",
@@ -486,6 +460,32 @@
       "score": 0.516
     },
     {
+      "match": "Caykur Rizespor vs Istanbul Basaksehir",
+      "league": "Super Lig",
+      "time": "14:00",
+      "matched": false,
+      "homeTeam": "rizespor",
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Goztepe vs Konyaspor",
+      "league": "Super Lig",
+      "time": "14:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "konyaspor",
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
       "match": "FC Groningen vs Feyenoord Rotterdam",
       "league": "Eredivisie",
       "time": "14:30",
@@ -522,25 +522,6 @@
         "away": 60
       },
       "score": 0.649
-    },
-    {
-      "match": "Lorient vs Lille",
-      "league": "Ligue 1",
-      "time": "15:00",
-      "matched": true,
-      "homeTeam": "Lorient",
-      "awayTeam": "Lille",
-      "expectedCorners": 9.08,
-      "modelProb": 56,
-      "over85Season": {
-        "home": 54,
-        "away": 62
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 70
-      },
-      "score": 0.576
     },
     {
       "match": "Arsenal vs AFC Bournemouth",
@@ -587,6 +568,38 @@
       "matched": false,
       "homeTeam": "sunderland",
       "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Lincoln City vs Norwich City",
+      "league": "Championship",
+      "time": "15:00",
+      "matched": true,
+      "homeTeam": "Lincoln",
+      "awayTeam": "Norwich",
+      "expectedCorners": 9.65,
+      "modelProb": 63,
+      "over85Season": {
+        "home": 75,
+        "away": 50
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 60
+      },
+      "score": 0.604
+    },
+    {
+      "match": "Internazionale vs Torino",
+      "league": "Serie A",
+      "time": "15:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "torino",
       "expectedCorners": null,
       "modelProb": null,
       "over85Season": null,
@@ -651,36 +664,23 @@
       "score": 0.426
     },
     {
-      "match": "Internazionale vs Torino",
-      "league": "Serie A",
-      "time": "15:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "torino",
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "Lincoln City vs Norwich City",
-      "league": "Championship",
+      "match": "Lorient vs Lille",
+      "league": "Ligue 1",
       "time": "15:00",
       "matched": true,
-      "homeTeam": "Lincoln",
-      "awayTeam": "Norwich",
-      "expectedCorners": 9.65,
-      "modelProb": 63,
+      "homeTeam": "Lorient",
+      "awayTeam": "Lille",
+      "expectedCorners": 9.08,
+      "modelProb": 56,
       "over85Season": {
-        "home": 75,
-        "away": 50
+        "home": 54,
+        "away": 62
       },
       "over85Last10": {
-        "home": 70,
-        "away": 60
+        "home": 60,
+        "away": 70
       },
-      "score": 0.604
+      "score": 0.576
     },
     {
       "match": "Mainz vs SC Freiburg",
@@ -855,19 +855,6 @@
       "score": 0.66
     },
     {
-      "match": "Stade Rennais vs AS Monaco",
-      "league": "Ligue 1",
-      "time": "17:15",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "monaco",
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
       "match": "US Avellino vs Empoli",
       "league": "Serie B",
       "time": "17:15",
@@ -887,23 +874,17 @@
       "score": 0.612
     },
     {
-      "match": "Coventry City vs Aston Villa",
-      "league": "Premier League",
-      "time": "17:30",
-      "matched": true,
-      "homeTeam": "Coventry",
-      "awayTeam": "Aston Villa",
-      "expectedCorners": 9.08,
-      "modelProb": 56,
-      "over85Season": {
-        "home": 50,
-        "away": 64
-      },
-      "over85Last10": {
-        "home": 50,
-        "away": 90
-      },
-      "score": 0.564
+      "match": "Stade Rennais vs AS Monaco",
+      "league": "Ligue 1",
+      "time": "17:15",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "monaco",
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
     },
     {
       "match": "TSG Hoffenheim vs Bayern Munich",
@@ -923,6 +904,25 @@
         "away": 70
       },
       "score": 0.777
+    },
+    {
+      "match": "Coventry City vs Aston Villa",
+      "league": "Premier League",
+      "time": "17:30",
+      "matched": true,
+      "homeTeam": "Coventry",
+      "awayTeam": "Aston Villa",
+      "expectedCorners": 9.08,
+      "modelProb": 56,
+      "over85Season": {
+        "home": 50,
+        "away": 64
+      },
+      "over85Last10": {
+        "home": 50,
+        "away": 90
+      },
+      "score": 0.564
     },
     {
       "match": "Parma vs Fiorentina",
@@ -1090,25 +1090,6 @@
       "score": null
     },
     {
-      "match": "Modena vs Catanzaro",
-      "league": "Serie B",
-      "time": "19:30",
-      "matched": true,
-      "homeTeam": "Modena",
-      "awayTeam": "Catanzaro",
-      "expectedCorners": 9.72,
-      "modelProb": 64,
-      "over85Season": {
-        "home": 63,
-        "away": 63
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 60
-      },
-      "score": 0.622
-    },
-    {
       "match": "Werder Bremen vs Bayer Leverkusen",
       "league": "Bundesliga",
       "time": "19:30",
@@ -1126,6 +1107,25 @@
         "away": 50
       },
       "score": 0.554
+    },
+    {
+      "match": "Modena vs Catanzaro",
+      "league": "Serie B",
+      "time": "19:30",
+      "matched": true,
+      "homeTeam": "Modena",
+      "awayTeam": "Catanzaro",
+      "expectedCorners": 9.72,
+      "modelProb": 64,
+      "over85Season": {
+        "home": 63,
+        "away": 63
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 60
+      },
+      "score": 0.622
     },
     {
       "match": "Crystal Palace vs Manchester United",
@@ -1160,25 +1160,6 @@
       "score": 0.715
     },
     {
-      "match": "Lyon vs Marseille",
-      "league": "Ligue 1",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Lyon",
-      "awayTeam": "Marseille",
-      "expectedCorners": 9.67,
-      "modelProb": 63,
-      "over85Season": {
-        "home": 69,
-        "away": 54
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 50
-      },
-      "score": 0.585
-    },
-    {
       "match": "Napoli vs AC Milan",
       "league": "Serie A",
       "time": "20:45",
@@ -1196,6 +1177,25 @@
         "away": 50
       },
       "score": 0.571
+    },
+    {
+      "match": "Lyon vs Marseille",
+      "league": "Ligue 1",
+      "time": "20:45",
+      "matched": true,
+      "homeTeam": "Lyon",
+      "awayTeam": "Marseille",
+      "expectedCorners": 9.67,
+      "modelProb": 63,
+      "over85Season": {
+        "home": 69,
+        "away": 54
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 50
+      },
+      "score": 0.585
     },
     {
       "match": "Real Madrid vs Osasuna",
