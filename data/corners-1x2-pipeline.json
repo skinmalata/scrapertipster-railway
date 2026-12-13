@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-13",
   "season": "2627",
-  "generatedAt": "2026-12-13T05:18:20.479Z",
+  "generatedAt": "2026-12-13T05:44:42.075Z",
   "source": "football-data+espn",
   "fixturesCount": 54,
   "matchedCount": 30,
@@ -652,19 +652,6 @@
       "selectionProb": 0.77
     },
     {
-      "match": "Internazionale vs Torino",
-      "league": "Serie A",
-      "time": "15:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "torino",
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
-    },
-    {
       "match": "Lorient vs Lille",
       "league": "Ligue 1",
       "time": "15:00",
@@ -682,59 +669,12 @@
       "selectionProb": 0.644
     },
     {
-      "match": "Lincoln City vs Norwich City",
-      "league": "Championship",
-      "time": "15:00",
-      "matched": true,
-      "homeTeam": "Lincoln",
-      "awayTeam": "Norwich",
-      "expectedHome": 4.3,
-      "expectedAway": 5.35,
-      "probabilities": {
-        "home": 30,
-        "draw": 11,
-        "away": 58
-      },
-      "selection": "2",
-      "selectionProb": 0.583
-    },
-    {
-      "match": "Arsenal vs AFC Bournemouth",
-      "league": "Premier League",
-      "time": "15:00",
-      "matched": true,
-      "homeTeam": "Arsenal",
-      "awayTeam": "AFC Wimbledon",
-      "expectedHome": 5.67,
-      "expectedAway": 4.03,
-      "probabilities": {
-        "home": 63,
-        "draw": 6,
-        "away": 30
-      },
-      "selection": "1",
-      "selectionProb": 0.634
-    },
-    {
-      "match": "Brighton & Hove Albion vs Everton",
-      "league": "Premier League",
+      "match": "Internazionale vs Torino",
+      "league": "Serie A",
       "time": "15:00",
       "matched": false,
       "homeTeam": null,
-      "awayTeam": "everton",
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
-    },
-    {
-      "match": "Sunderland vs Nottingham Forest",
-      "league": "Premier League",
-      "time": "15:00",
-      "matched": false,
-      "homeTeam": "sunderland",
-      "awayTeam": null,
+      "awayTeam": "torino",
       "expectedHome": null,
       "expectedAway": null,
       "probabilities": null,
@@ -789,6 +729,66 @@
       "selectionProb": 0.651
     },
     {
+      "match": "Arsenal vs AFC Bournemouth",
+      "league": "Premier League",
+      "time": "15:00",
+      "matched": true,
+      "homeTeam": "Arsenal",
+      "awayTeam": "AFC Wimbledon",
+      "expectedHome": 5.67,
+      "expectedAway": 4.03,
+      "probabilities": {
+        "home": 63,
+        "draw": 6,
+        "away": 30
+      },
+      "selection": "1",
+      "selectionProb": 0.634
+    },
+    {
+      "match": "Brighton & Hove Albion vs Everton",
+      "league": "Premier League",
+      "time": "15:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "everton",
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
+      "match": "Sunderland vs Nottingham Forest",
+      "league": "Premier League",
+      "time": "15:00",
+      "matched": false,
+      "homeTeam": "sunderland",
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
+      "match": "Lincoln City vs Norwich City",
+      "league": "Championship",
+      "time": "15:00",
+      "matched": true,
+      "homeTeam": "Lincoln",
+      "awayTeam": "Norwich",
+      "expectedHome": 4.3,
+      "expectedAway": 5.35,
+      "probabilities": {
+        "home": 30,
+        "draw": 11,
+        "away": 58
+      },
+      "selection": "2",
+      "selectionProb": 0.583
+    },
+    {
       "match": "Mainz vs SC Freiburg",
       "league": "Bundesliga",
       "time": "15:30",
@@ -806,12 +806,12 @@
       "selectionProb": 0.508
     },
     {
-      "match": "Atromitos vs Olympiacos",
-      "league": "Super League Greece",
+      "match": "Heart of Midlothian vs Motherwell",
+      "league": "Scottish Premiership",
       "time": "16:00",
       "matched": false,
-      "homeTeam": "atromitos",
-      "awayTeam": null,
+      "homeTeam": null,
+      "awayTeam": "motherwell",
       "expectedHome": null,
       "expectedAway": null,
       "probabilities": null,
@@ -819,12 +819,12 @@
       "selectionProb": null
     },
     {
-      "match": "Heart of Midlothian vs Motherwell",
-      "league": "Scottish Premiership",
+      "match": "Atromitos vs Olympiacos",
+      "league": "Super League Greece",
       "time": "16:00",
       "matched": false,
-      "homeTeam": null,
-      "awayTeam": "motherwell",
+      "homeTeam": "atromitos",
+      "awayTeam": null,
       "expectedHome": null,
       "expectedAway": null,
       "probabilities": null,
@@ -1080,6 +1080,19 @@
       "selectionProb": 0.651
     },
     {
+      "match": "KV Mechelen vs Union St.-Gilloise",
+      "league": "Belgian Pro League",
+      "time": "18:30",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "st gilloise",
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
       "match": "Real Sociedad vs Getafe",
       "league": "La Liga",
       "time": "18:30",
@@ -1095,19 +1108,6 @@
       },
       "selection": "1",
       "selectionProb": 0.775
-    },
-    {
-      "match": "KV Mechelen vs Union St.-Gilloise",
-      "league": "Belgian Pro League",
-      "time": "18:30",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "st gilloise",
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
     },
     {
       "match": "Vitória de Guimaraes vs Alverca",
@@ -1136,19 +1136,6 @@
       "selectionProb": null
     },
     {
-      "match": "Werder Bremen vs Bayer Leverkusen",
-      "league": "Bundesliga",
-      "time": "19:30",
-      "matched": false,
-      "homeTeam": "werder bremen",
-      "awayTeam": null,
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
-    },
-    {
       "match": "Modena vs Catanzaro",
       "league": "Serie B",
       "time": "19:30",
@@ -1164,6 +1151,19 @@
       },
       "selection": "1",
       "selectionProb": 0.593
+    },
+    {
+      "match": "Werder Bremen vs Bayer Leverkusen",
+      "league": "Bundesliga",
+      "time": "19:30",
+      "matched": false,
+      "homeTeam": "werder bremen",
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
     },
     {
       "match": "Ajax Amsterdam vs SC Cambuur",
@@ -1196,23 +1196,6 @@
       "selectionProb": null
     },
     {
-      "match": "Napoli vs AC Milan",
-      "league": "Serie A",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Napoli",
-      "awayTeam": "Milan",
-      "expectedHome": 5,
-      "expectedAway": 4.43,
-      "probabilities": {
-        "home": 53,
-        "draw": 12,
-        "away": 36
-      },
-      "selection": "1",
-      "selectionProb": 0.527
-    },
-    {
       "match": "Lyon vs Marseille",
       "league": "Ligue 1",
       "time": "20:45",
@@ -1228,6 +1211,23 @@
       },
       "selection": "2",
       "selectionProb": 0.636
+    },
+    {
+      "match": "Napoli vs AC Milan",
+      "league": "Serie A",
+      "time": "20:45",
+      "matched": true,
+      "homeTeam": "Napoli",
+      "awayTeam": "Milan",
+      "expectedHome": 5,
+      "expectedAway": 4.43,
+      "probabilities": {
+        "home": 53,
+        "draw": 12,
+        "away": 36
+      },
+      "selection": "1",
+      "selectionProb": 0.527
     },
     {
       "match": "Real Valladolid vs Tenerife",
@@ -1290,11 +1290,11 @@
     "Goztepe vs Konyaspor",
     "Eibar vs Sporting Gijón",
     "Internazionale vs Torino",
+    "Sudtirol vs Hellas Verona",
     "Brighton & Hove Albion vs Everton",
     "Sunderland vs Nottingham Forest",
-    "Sudtirol vs Hellas Verona",
-    "Atromitos vs Olympiacos",
     "Heart of Midlothian vs Motherwell",
+    "Atromitos vs Olympiacos",
     "Club Brugge vs KVC Westerlo",
     "Deportivo vs Athletic Club",
     "Casa Pia vs C.D. Nacional",
