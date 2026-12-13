@@ -1,189 +1,105 @@
 {
   "success": true,
   "source": "football-data+espn",
-  "generatedAt": "2026-12-12T08:11:52.698Z",
+  "generatedAt": "2026-12-13T00:48:56.514Z",
   "season": "2627",
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "totalMatches": 10,
   "matches": [
     {
       "id": 0,
-      "match": "Dynamo Dresden vs Energie Cottbus",
+      "match": "SpVgg Greuther Fürth vs VfL Wolfsburg",
       "tip": "Over 8.5 Corners",
       "league": "2. Bundesliga",
-      "date": "2026-12-12",
-      "time": "20:30",
+      "date": "2026-12-13",
+      "time": "13:30",
       "odds": null,
       "probability": 87,
-      "expectedCorners": 12,
+      "expectedCorners": 11.9,
       "over85": {
         "season": {
           "home": 86,
           "away": 93
         },
         "last10": {
-          "home": 80,
-          "away": 100
+          "home": 90,
+          "away": 90
         }
       },
-      "modelScore": 0.863,
+      "modelScore": 0.872,
       "insights": [
-        "Expected 12.0 corners",
-        "Dresden: 86% over 8.5 season, 80% last 10",
-        "Cottbus: 93% over 8.5 season, 100% last 10",
+        "Expected 11.9 corners",
+        "Greuther Furth: 86% over 8.5 season, 90% last 10",
+        "Wolfsburg: 93% over 8.5 season, 90% last 10",
         "2. Bundesliga"
       ]
     },
     {
       "id": 1,
-      "match": "Oxford United vs Blackpool",
+      "match": "VfL Bochum vs 1. FC Heidenheim 1846",
       "tip": "Over 8.5 Corners",
-      "league": "League One",
-      "date": "2026-12-12",
-      "time": "16:00",
+      "league": "2. Bundesliga",
+      "date": "2026-12-13",
+      "time": "13:30",
       "odds": null,
-      "probability": 87,
-      "expectedCorners": 13.1,
+      "probability": 82,
+      "expectedCorners": 10.7,
       "over85": {
         "season": {
-          "home": 82,
-          "away": 82
+          "home": 79,
+          "away": 93
         },
         "last10": {
           "home": 90,
-          "away": 80
+          "away": 100
         }
       },
-      "modelScore": 0.851,
+      "modelScore": 0.825,
       "insights": [
-        "Expected 13.1 corners",
-        "Oxford: 82% over 8.5 season, 90% last 10",
-        "Blackpool: 82% over 8.5 season, 80% last 10",
-        "League One"
+        "Expected 10.7 corners",
+        "Bochum: 79% over 8.5 season, 90% last 10",
+        "Heidenheim: 93% over 8.5 season, 100% last 10",
+        "2. Bundesliga"
       ]
     },
     {
       "id": 2,
-      "match": "Falkirk vs Aberdeen",
+      "match": "TSG Hoffenheim vs Bayern Munich",
       "tip": "Over 8.5 Corners",
-      "league": "Scottish Premiership",
-      "date": "2026-12-12",
-      "time": "16:00",
+      "league": "Bundesliga",
+      "date": "2026-12-13",
+      "time": "17:30",
       "odds": null,
-      "probability": 85,
-      "expectedCorners": 11.9,
+      "probability": 80,
+      "expectedCorners": 11.6,
       "over85": {
         "season": {
-          "home": 88,
-          "away": 82
+          "home": 83,
+          "away": 75
         },
         "last10": {
-          "home": 100,
-          "away": 80
+          "home": 80,
+          "away": 70
         }
       },
-      "modelScore": 0.844,
+      "modelScore": 0.777,
       "insights": [
-        "Expected 11.9 corners",
-        "Falkirk: 88% over 8.5 season, 100% last 10",
-        "Aberdeen: 82% over 8.5 season, 80% last 10",
-        "Scottish Premiership"
+        "Expected 11.6 corners",
+        "Hoffenheim: 83% over 8.5 season, 80% last 10",
+        "Bayern Munich: 75% over 8.5 season, 70% last 10",
+        "Bundesliga"
       ]
     },
     {
       "id": 3,
-      "match": "Luton Town vs Wigan Athletic",
-      "tip": "Over 8.5 Corners",
-      "league": "League One",
-      "date": "2026-12-12",
-      "time": "16:00",
-      "odds": null,
-      "probability": 81,
-      "expectedCorners": 11.2,
-      "over85": {
-        "season": {
-          "home": 82,
-          "away": 83
-        },
-        "last10": {
-          "home": 90,
-          "away": 80
-        }
-      },
-      "modelScore": 0.814,
-      "insights": [
-        "Expected 11.2 corners",
-        "Luton: 82% over 8.5 season, 90% last 10",
-        "Wigan: 83% over 8.5 season, 80% last 10",
-        "League One"
-      ]
-    },
-    {
-      "id": 4,
-      "match": "Real Betis vs Racing Santander",
-      "tip": "Over 8.5 Corners",
-      "league": "La Liga",
-      "date": "2026-12-12",
-      "time": "21:00",
-      "odds": null,
-      "probability": 83,
-      "expectedCorners": 11.6,
-      "over85": {
-        "season": {
-          "home": 80,
-          "away": 93
-        },
-        "last10": {
-          "home": 70,
-          "away": 90
-        }
-      },
-      "modelScore": 0.812,
-      "insights": [
-        "Expected 11.6 corners",
-        "Betis: 80% over 8.5 season, 70% last 10",
-        "Santander: 93% over 8.5 season, 90% last 10",
-        "La Liga"
-      ]
-    },
-    {
-      "id": 5,
-      "match": "Bradford City vs AFC Wimbledon",
-      "tip": "Over 8.5 Corners",
-      "league": "League One",
-      "date": "2026-12-12",
-      "time": "16:00",
-      "odds": null,
-      "probability": 80,
-      "expectedCorners": 10.3,
-      "over85": {
-        "season": {
-          "home": 94,
-          "away": 82
-        },
-        "last10": {
-          "home": 100,
-          "away": 80
-        }
-      },
-      "modelScore": 0.809,
-      "insights": [
-        "Expected 10.3 corners",
-        "Bradford: 94% over 8.5 season, 100% last 10",
-        "AFC Wimbledon: 82% over 8.5 season, 80% last 10",
-        "League One"
-      ]
-    },
-    {
-      "id": 6,
-      "match": "Holstein Kiel vs Hannover 96",
+      "match": "VfL Osnabruck vs St. Pauli",
       "tip": "Over 8.5 Corners",
       "league": "2. Bundesliga",
-      "date": "2026-12-12",
-      "time": "13:00",
+      "date": "2026-12-13",
+      "time": "13:30",
       "odds": null,
-      "probability": 80,
-      "expectedCorners": 11.9,
+      "probability": 73,
+      "expectedCorners": 10.4,
       "over85": {
         "season": {
           "home": 79,
@@ -191,99 +107,183 @@
         },
         "last10": {
           "home": 80,
-          "away": 80
+          "away": 70
         }
       },
-      "modelScore": 0.783,
+      "modelScore": 0.727,
       "insights": [
-        "Expected 11.9 corners",
-        "Holstein Kiel: 79% over 8.5 season, 80% last 10",
-        "Hannover: 71% over 8.5 season, 80% last 10",
+        "Expected 10.4 corners",
+        "Osnabruck: 79% over 8.5 season, 80% last 10",
+        "St Pauli: 71% over 8.5 season, 70% last 10",
         "2. Bundesliga"
       ]
     },
     {
-      "id": 7,
-      "match": "Blackburn Rovers vs Derby County",
+      "id": 4,
+      "match": "Ajax Amsterdam vs SC Cambuur",
       "tip": "Over 8.5 Corners",
-      "league": "Championship",
-      "date": "2026-12-12",
-      "time": "16:00",
+      "league": "Eredivisie",
+      "date": "2026-12-13",
+      "time": "20:00",
       "odds": null,
-      "probability": 78,
-      "expectedCorners": 10.8,
+      "probability": 73,
+      "expectedCorners": 10.4,
       "over85": {
         "season": {
-          "home": 75,
-          "away": 90
+          "home": 80,
+          "away": 67
         },
         "last10": {
-          "home": 70,
-          "away": 90
+          "home": 80,
+          "away": 70
         }
       },
-      "modelScore": 0.77,
+      "modelScore": 0.715,
       "insights": [
-        "Expected 10.8 corners",
-        "Blackburn: 75% over 8.5 season, 70% last 10",
-        "Derby: 90% over 8.5 season, 90% last 10",
-        "Championship"
+        "Expected 10.4 corners",
+        "Ajax: 80% over 8.5 season, 80% last 10",
+        "Cambuur: 67% over 8.5 season, 70% last 10",
+        "Eredivisie"
       ]
     },
     {
-      "id": 8,
-      "match": "Bristol Rovers vs Accrington Stanley",
+      "id": 5,
+      "match": "Mallorca vs Burgos",
       "tip": "Over 8.5 Corners",
-      "league": "League Two",
-      "date": "2026-12-12",
-      "time": "16:00",
+      "league": "La Liga 2",
+      "date": "2026-12-13",
+      "time": "18:30",
       "odds": null,
-      "probability": 77,
-      "expectedCorners": 10.9,
+      "probability": 70,
+      "expectedCorners": 10,
       "over85": {
         "season": {
-          "home": 75,
-          "away": 78
+          "home": 65,
+          "away": 65
+        },
+        "last10": {
+          "home": 90,
+          "away": 80
+        }
+      },
+      "modelScore": 0.699,
+      "insights": [
+        "Expected 10.0 corners",
+        "Mallorca: 65% over 8.5 season, 90% last 10",
+        "Burgos: 65% over 8.5 season, 80% last 10",
+        "La Liga 2"
+      ]
+    },
+    {
+      "id": 6,
+      "match": "Brighton & Hove Albion vs Everton",
+      "tip": "Over 8.5 Corners",
+      "league": "Premier League",
+      "date": "2026-12-13",
+      "time": "15:00",
+      "odds": null,
+      "probability": 74,
+      "expectedCorners": 11.5,
+      "over85": {
+        "season": {
+          "home": 57,
+          "away": 71
+        },
+        "last10": {
+          "home": 60,
+          "away": 80
+        }
+      },
+      "modelScore": 0.688,
+      "insights": [
+        "Expected 11.5 corners",
+        "Brighton: 57% over 8.5 season, 60% last 10",
+        "Everton: 71% over 8.5 season, 80% last 10",
+        "Premier League"
+      ]
+    },
+    {
+      "id": 7,
+      "match": "KV Mechelen vs Union St.-Gilloise",
+      "tip": "Over 8.5 Corners",
+      "league": "Belgian Pro League",
+      "date": "2026-12-13",
+      "time": "18:30",
+      "odds": null,
+      "probability": 68,
+      "expectedCorners": 9.7,
+      "over85": {
+        "season": {
+          "home": 62,
+          "away": 77
         },
         "last10": {
           "home": 80,
           "away": 80
         }
       },
-      "modelScore": 0.768,
+      "modelScore": 0.684,
       "insights": [
-        "Expected 10.9 corners",
-        "Bristol City: 75% over 8.5 season, 80% last 10",
-        "Accrington: 78% over 8.5 season, 80% last 10",
-        "League Two"
+        "Expected 9.7 corners",
+        "Mechelen: 62% over 8.5 season, 80% last 10",
+        "St. Gilloise: 77% over 8.5 season, 80% last 10",
+        "Belgian Pro League"
+      ]
+    },
+    {
+      "id": 8,
+      "match": "Anderlecht vs Royal Charleroi SC",
+      "tip": "Over 8.5 Corners",
+      "league": "Belgian Pro League",
+      "date": "2026-12-13",
+      "time": "13:30",
+      "odds": null,
+      "probability": 70,
+      "expectedCorners": 10.1,
+      "over85": {
+        "season": {
+          "home": 77,
+          "away": 62
+        },
+        "last10": {
+          "home": 80,
+          "away": 70
+        }
+      },
+      "modelScore": 0.682,
+      "insights": [
+        "Expected 10.1 corners",
+        "Anderlecht: 77% over 8.5 season, 80% last 10",
+        "Charleroi: 62% over 8.5 season, 70% last 10",
+        "Belgian Pro League"
       ]
     },
     {
       "id": 9,
-      "match": "West Ham United vs Bristol City",
+      "match": "Club Brugge vs KVC Westerlo",
       "tip": "Over 8.5 Corners",
-      "league": "Championship",
-      "date": "2026-12-12",
+      "league": "Belgian Pro League",
+      "date": "2026-12-13",
       "time": "16:00",
       "odds": null,
-      "probability": 77,
-      "expectedCorners": 11.3,
+      "probability": 68,
+      "expectedCorners": 9.8,
       "over85": {
         "season": {
-          "home": 75,
-          "away": 75
+          "home": 77,
+          "away": 69
         },
         "last10": {
-          "home": 70,
-          "away": 80
+          "home": 80,
+          "away": 60
         }
       },
-      "modelScore": 0.76,
+      "modelScore": 0.677,
       "insights": [
-        "Expected 11.3 corners",
-        "West Ham: 75% over 8.5 season, 70% last 10",
-        "Bristol City: 75% over 8.5 season, 80% last 10",
-        "Championship"
+        "Expected 9.8 corners",
+        "Club Brugge: 77% over 8.5 season, 80% last 10",
+        "Westerlo: 69% over 8.5 season, 60% last 10",
+        "Belgian Pro League"
       ]
     }
   ]
