@@ -2883,11 +2883,26 @@ router.get('/best-picks', optionalAuth, async function (req, res) {
 });
 
 async function resolveIsPro(req) {
-  if (!req.user) return false;
+  if (!req.user || !supabase) return false;
   try {
-    var prof = await supabase.from('profiles').select('vip_status, vip_expires_at').eq('id', req.user.id).single();
-    return !!(prof.data && (prof.data.vip_status === 'vip' || prof.data.vip_status === 'admin') && (!prof.data.vip_expires_at || new Date(prof.data.vip_expires_at) > new Date()));
-  } catch (e) { return false; }
+    var prof = await supabase.from('profiles').select('id, vip_status, vip_expires_at').eq('id', req.user.id).maybeSingle();
+    if (prof.error) throw prof.error;
+    var profile = prof.data;
+    // Match /api/me/subscription: some older accounts have a profile keyed by
+    // email but not by the current Supabase auth UUID. Only use the verified
+    // token email, never a caller-supplied email or user-id header.
+    if (!profile && req.user.email) {
+      var byEmail = await supabase.from('profiles').select('id, vip_status, vip_expires_at')
+        .ilike('email', String(req.user.email)).maybeSingle();
+      if (byEmail.error) throw byEmail.error;
+      profile = byEmail.data;
+    }
+    return !!(profile && (profile.vip_status === 'vip' || profile.vip_status === 'admin') &&
+      (!profile.vip_expires_at || new Date(profile.vip_expires_at) > new Date()));
+  } catch (e) {
+    console.warn('[vip-auth] Builder membership check failed:', e.message);
+    return false;
+  }
 }
 
 // GET /api/author-picks — all today's fixtures with best tip per match.

@@ -56,6 +56,7 @@ function httpPost(url, body) {
         catch (e) { resolve({ ok: false, error: chunks }); }
       });
     });
+    req.setTimeout(15000, function() { req.destroy(new Error('Telegram request timed out')); });
     req.on('error', reject);
     req.write(data);
     req.end();
@@ -108,7 +109,6 @@ async function postNewTips(opportunities, botToken, chatId) {
   var newTips = (opportunities || []).filter(function(tip) {
     var k = tipKey(tip);
     if (sentKeys.has(k)) return false;
-    sentKeys.set(k, Date.now());
     return true;
   });
   if (!newTips.length) {
@@ -118,6 +118,8 @@ async function postNewTips(opportunities, botToken, chatId) {
   var message = formatSummary(newTips);
   var result = await sendToChannel(botToken, chatId, message);
   if (result && result.ok) {
+    newTips.forEach(function(tip) { sentKeys.set(tipKey(tip), Date.now()); });
+    pruneSentKeys();
     console.log('[telegram] Posted', newTips.length, 'new tip(s) to channel');
   }
 }

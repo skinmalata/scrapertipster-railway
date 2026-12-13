@@ -1351,7 +1351,7 @@ body > header .hamburger { display: block; }
 
     <!-- Slider for fine control -->
     <div class="odds-slider-container">
-      <input type="range" id="oddsSlider" class="odds-slider" min="2.0" max="5.0" step="0.5" value="3.0">
+      <input type="range" id="oddsSlider" class="odds-slider" min="2.0" max="50.0" step="0.5" value="3.0">
       <div class="slider-value"><span id="oddsValueDisplay">3.0</span>x</div>
     </div>
 
@@ -1810,15 +1810,9 @@ body > header .hamburger { display: block; }
 
   function setOdds(val, updatePill) {
     var requested = parseFloat(val) || 3.0;
-    var pro = isUserPro();
-
-    if (requested > FREE_ODDS_LIMIT && !pro) {
-      showProBanner();
-      val = FREE_ODDS_LIMIT;
-    } else {
-      var maxAllowed = pro ? PRO_ODDS_LIMIT : FREE_ODDS_LIMIT;
-      val = Math.min(maxAllowed, Math.max(2.0, requested));
-    }
+    // Local membership state can be stale while Supabase refreshes a session.
+    // Let the authenticated API make the final Pro decision.
+    val = Math.min(PRO_ODDS_LIMIT, Math.max(2.0, requested));
 
     currentOdds = val;
     slider.value = val;
@@ -1838,10 +1832,6 @@ body > header .hamburger { display: block; }
   pills.forEach(function(pill) {
     pill.addEventListener('click', function() {
       var o = parseFloat(this.getAttribute('data-odds'));
-      if (o > FREE_ODDS_LIMIT && !isUserPro()) {
-        showProBanner();
-        return; // Non-pro members cannot select more than 5 odds
-      }
       hideProBanner();
       setOdds(o);
     });
@@ -1849,13 +1839,7 @@ body > header .hamburger { display: block; }
 
   slider.addEventListener('input', function() {
     var val = parseFloat(this.value);
-    if (val > FREE_ODDS_LIMIT && !isUserPro()) {
-      val = FREE_ODDS_LIMIT;
-      this.value = FREE_ODDS_LIMIT;
-      showProBanner();
-    } else {
-      hideProBanner();
-    }
+    hideProBanner();
     display.textContent = val.toFixed(val % 1 === 0 ? 0 : 1);
     currentOdds = val;
     pills.forEach(function(p) {
@@ -1882,7 +1866,7 @@ body > header .hamburger { display: block; }
         }
       }
     });
-    slider.max = pro ? PRO_ODDS_LIMIT : FREE_ODDS_LIMIT;
+    slider.max = PRO_ODDS_LIMIT;
     if (pro) hideProBanner();
     updateChatAccess();
   }
@@ -1917,15 +1901,6 @@ body > header .hamburger { display: block; }
     var activeFilters = fromChat ? (opts.filters || chatFilters) : emptyChatFilters();
     var effectiveSport = cornersCards ? 'football' : (fromChat ? (opts.sport || activeFilters.sport || selectedSport) : selectedSport);
     var effectiveMarkets = cornersCards ? ['corners', 'cards'] : (activeFilters.markets || []);
-
-    if (effectiveOdds > FREE_ODDS_LIMIT && !isUserPro()) {
-      showProBanner();
-      if (fromChat) {
-        addChatMessage('bot', 'That target is above 5x, which is a Pro feature. Try fewer matches or lower odds, or upgrade at /pricing.html.', true);
-        finishChatProgress(false);
-      }
-      return null;
-    }
 
     isGenerating = true;
     btnGen.disabled = true;
@@ -2153,12 +2128,6 @@ body > header .hamburger { display: block; }
     applyChatIntent(result.intent);
 
     var target = result.intent.targetOdds != null ? result.intent.targetOdds : result.intent.suggestedTargetOdds;
-    if (target != null && target > FREE_ODDS_LIMIT && !isUserPro()) {
-      showProBanner();
-      addChatMessage('bot', 'That would need about ' + target.toFixed(2) + 'x, above the 5x free limit. Try fewer matches or lower odds, or upgrade at /pricing.html.', true);
-      return;
-    }
-
     if (target != null) setOdds(target);
     addChatMessage('bot', 'Booking ' + result.summary + '…');
     startChatProgress();

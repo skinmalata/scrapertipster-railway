@@ -130,15 +130,22 @@ function parseScore(status) {
   return { home: parseInt(m[1], 10), away: parseInt(m[2], 10) };
 }
 
-function httpGet(url, timeoutMs) {
-  var timeout = timeoutMs || HTTP_TIMEOUT_MS;
+const fotmobAuth = require('./fotmobAuth');
+
+async function fotmobSignedHeaders(url) {
+  try {
+    var parsed = new URL(url);
+    if (!/(^|\.)fotmob\.com$/i.test(parsed.hostname)) return {};
+    return await fotmobAuth.headersFor(parsed.pathname + parsed.search);
+  } catch (e) {
+    return {};
+  }
+}
+
+function httpGetOnce(url, headers, timeout) {
   return new Promise(function (resolve, reject) {
     var req = https.get(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-        'Accept': 'application/json, text/plain, */*',
-        'Accept-Language': 'en-US,en;q=0.9'
-      },
+      headers: headers,
       timeout: timeout
     }, function (res) {
       var body = '';
@@ -152,6 +159,27 @@ function httpGet(url, timeoutMs) {
     req.on('timeout', function () { req.destroy(); reject(new Error('Request timeout for ' + url)); });
     req.on('error', reject);
   });
+}
+
+async function httpGet(url, timeoutMs) {
+  var timeout = timeoutMs || HTTP_TIMEOUT_MS;
+  var headers = {
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+    'Accept': 'application/json, text/plain, */*',
+    'Accept-Language': 'en-US,en;q=0.9'
+  };
+  Object.assign(headers, await fotmobSignedHeaders(url));
+  var result = await httpGetOnce(url, headers, timeout);
+  // FotMob rotates the signing constants with each deploy. If a cached token
+  // is rejected, re-extract from the live bundle and retry once.
+  if (result && result.status === 401 && headers['x-mas']) {
+    fotmobAuth.invalidate();
+    var retryHeaders = Object.assign({}, headers);
+    delete retryHeaders['x-mas'];
+    Object.assign(retryHeaders, await fotmobSignedHeaders(url));
+    if (retryHeaders['x-mas']) result = await httpGetOnce(url, retryHeaders, timeout);
+  }
+  return result;
 }
 
 function addFotMobResults(data) {
