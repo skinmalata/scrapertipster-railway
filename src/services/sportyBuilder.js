@@ -2191,7 +2191,7 @@ function findOptimalCombination(candidates, targetOdds, options = {}) {
 }
 
 /**
- * Main Auto SportyBet Code Builder entry point:
+ * Main Sporty Code Generator entry point:
  * Builds the ticket, auto-generates the SportyBet booking code, and auto-heals if any leg is rejected.
  */
 async function generateSportyTicket(options = {}) {

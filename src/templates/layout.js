@@ -20,7 +20,7 @@ const NAV_LINKS = [
       { href: '/code-merger.html', label: 'AI Code Merger', match: (p) => p.startsWith('/code-merger') },
       { href: '/code-splitter.html', label: 'AI Code Splitter', match: (p) => p.startsWith('/code-splitter') },
       { href: '/predictions/in-play', label: 'In-Play', match: (p) => p.startsWith('/predictions/in-play') },
-      { href: '/ticket-builder.html', label: 'Auto SportyBet Code Builder', match: (p) => p.startsWith('/ticket-builder') },
+      { href: '/ticket-builder.html', label: 'Sporty Code Generator', match: (p) => p.startsWith('/ticket-builder') },
       { href: '/code-analyzer.html', label: 'AI Code Analyzer', match: (p) => p.startsWith('/code-analyzer') }
     ]
   },
@@ -109,7 +109,7 @@ const FOOTER_HTML = `
     <li><a href="/best-picks.html">Best Picks</a></li>
     <li><a href="/2-odds-of-the-day.html">2 Odds</a></li>
     <li><a href="/author-picks.html">H2H Picks</a></li>
-    <li><a href="/ticket-builder.html">Auto SportyBet Code Builder</a></li>
+    <li><a href="/ticket-builder.html">Sporty Code Generator</a></li>
     <li><a href="/betpawa-builder.html">Auto betPawa Code Builder</a></li>
     <li><a href="/1xbet-builder.html">Auto 1xBet Code Builder</a></li>
     <li><a href="/converter.html">AI Code Converter</a></li>
