@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-14",
   "season": "2627",
-  "generatedAt": "2026-12-14T04:00:17.866Z",
+  "generatedAt": "2026-12-14T05:13:35.130Z",
   "source": "football-data+espn",
   "fixturesCount": 9,
   "matchedCount": 8,
@@ -221,27 +221,6 @@
       "score": 0.7
     },
     {
-      "match": "Juventus vs Monza",
-      "league": "Serie A",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Juventus",
-      "awayTeam": "Monza",
-      "expectedCards": 3.36,
-      "modelProb": 25,
-      "over35Season": {
-        "home": 14,
-        "away": 29
-      },
-      "over35Last10": {
-        "home": 10,
-        "away": 40
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.206
-    },
-    {
       "match": "Sochaux vs Montpellier",
       "league": "Ligue 2",
       "time": "20:45",
@@ -261,6 +240,27 @@
       "refereeFactor": 1,
       "referee": null,
       "score": 0.375
+    },
+    {
+      "match": "Juventus vs Monza",
+      "league": "Serie A",
+      "time": "20:45",
+      "matched": true,
+      "homeTeam": "Juventus",
+      "awayTeam": "Monza",
+      "expectedCards": 3.36,
+      "modelProb": 25,
+      "over35Season": {
+        "home": 14,
+        "away": 29
+      },
+      "over35Last10": {
+        "home": 10,
+        "away": 40
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.206
     },
     {
       "match": "Hull City vs Tottenham Hotspur",
