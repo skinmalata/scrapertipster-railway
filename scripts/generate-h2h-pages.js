@@ -4,12 +4,14 @@ const fs = require('fs');
 const path = require('path');
 
 const H2H_CACHE_FILE = path.join(__dirname, '..', 'h2h-unbeaten-cache.json');
+const PUBLIC_PREDICTIONS_FILE = path.join(__dirname, '..', 'public', 'data', 'predictions.json');
 const PREDICTIONS_FILE = path.join(__dirname, '..', 'predictions-cache.json');
 const OUTPUT_DIR = path.join(__dirname, '..', 'public', 'h2h');
 const TEAMS_OUTPUT_DIR = path.join(__dirname, '..', 'public', 'teams');
 const LEAGUE_OUTPUT_DIR = path.join(__dirname, '..', 'public', 'predictions', 'league');
 const PREDICTIONS_OUTPUT_DIR = path.join(__dirname, '..', 'public', 'predictions');
 const ANALYSIS_LINKS_FILE = path.join(__dirname, '..', 'public', 'data', 'analysis-links.json');
+const ANALYSIS_ARCHIVE_FILE = path.join(__dirname, '..', 'data', 'analysis-archive.json');
 const H2H_REGISTRY_FILE = path.join(__dirname, '..', 'data', 'h2h-registry.json');
 const { canonicalName, canonicalPair, aliasVariantSlugs, deprecatePage } = require('./lib/team-aliases');
 
@@ -146,22 +148,180 @@ function generateH2hBreadcrumbSchema(home, away) {
   }, null, 2);
 }
 
-function generateH2hPage(home, away, slug, streaks, league, country, links) {
+function hasNonEmptyLast10(last10) {
+  return !!(last10 && (Number(last10.wins) + Number(last10.draws) + Number(last10.losses)) > 0);
+}
+
+function loadArchiveH2hData() {
+  const bySlug = new Map();
+  const byTeam = new Map();
+  if (!fs.existsSync(ANALYSIS_ARCHIVE_FILE)) return { bySlug, byTeam };
+  try {
+    const rows = JSON.parse(fs.readFileSync(ANALYSIS_ARCHIVE_FILE, 'utf8'));
+    if (!Array.isArray(rows)) return { bySlug, byTeam };
+    rows.forEach(row => {
+      if (!row || !row.home || !row.away || !row.analysis) return;
+      const ch = canonicalName(row.home);
+      const ca = canonicalName(row.away);
+      const slug = matchupSlug(ch, ca);
+      const a = row.analysis;
+      const date = String(row.date || '');
+      const hasH2h = Array.isArray(a.h2h) && a.h2h.length > 0;
+      const hasHomeStats = !!(a.homeForm || hasNonEmptyLast10(a.homeLast10) || a.homeLeagueTable);
+      const hasAwayStats = !!(a.awayForm || hasNonEmptyLast10(a.awayLast10) || a.awayLeagueTable);
+
+      if (slug && (hasH2h || hasHomeStats || hasAwayStats)) {
+        const prev = bySlug.get(slug);
+        const score = (hasH2h ? 10 : 0) + (hasHomeStats && hasAwayStats ? 5 : 0);
+        const prevScore = prev ? ((prev.h2h.length > 0 ? 10 : 0) + (prev.hasBothStats ? 5 : 0)) : -1;
+        if (!prev || date > prev.date || (date === prev.date && score > prevScore)) {
+          bySlug.set(slug, {
+            date,
+            league: row.league || '',
+            country: row.country || '',
+            h2h: hasH2h ? a.h2h : [],
+            homeForm: a.homeForm || '',
+            awayForm: a.awayForm || '',
+            homeLast10: hasNonEmptyLast10(a.homeLast10) ? a.homeLast10 : null,
+            awayLast10: hasNonEmptyLast10(a.awayLast10) ? a.awayLast10 : null,
+            homeTable: a.homeLeagueTable || null,
+            awayTable: a.awayLeagueTable || null,
+            hasBothStats: hasHomeStats && hasAwayStats
+          });
+        }
+      }
+
+      const updateTeam = (teamName, form, last10, table) => {
+        const ts = slugifyTeam(teamName);
+        if (!ts || (!form && !hasNonEmptyLast10(last10) && !table)) return;
+        const prevT = byTeam.get(ts);
+        if (!prevT || date > prevT.date) {
+          byTeam.set(ts, {
+            date,
+            league: row.league || '',
+            country: row.country || '',
+            form: form || '',
+            last10: hasNonEmptyLast10(last10) ? last10 : null,
+            table: table || null
+          });
+        }
+      };
+      updateTeam(ch, a.homeForm, a.homeLast10, a.homeLeagueTable);
+      updateTeam(ca, a.awayForm, a.awayLast10, a.awayLeagueTable);
+    });
+  } catch (e) {
+    console.warn('[h2h-pages] Failed to read analysis archive:', e.message);
+  }
+  return { bySlug, byTeam };
+}
+
+function renderFormBadges(form) {
+  return String(form || '').split('').filter(c => c === 'W' || c === 'D' || c === 'L').map(l => {
+    const color = l === 'W' ? '#2AD572' : l === 'L' ? '#FF4646' : '#FFD908';
+    return `<span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:${color};color:#111;font-weight:800;font-size:12px;margin-right:4px;">${l}</span>`;
+  }).join('');
+}
+
+function renderH2hMeetingsHtml(home, away, meetings, snapshotDate) {
+  if (!Array.isArray(meetings) || meetings.length === 0) return '';
+  let homeWins = 0;
+  let awayWins = 0;
+  let draws = 0;
+  let totalGoals = 0;
+  const homeNorm = slugifyTeam(canonicalName(home));
+  const awayNorm = slugifyTeam(canonicalName(away));
+
+  const rowsHtml = meetings.slice(0, 10).map(m => {
+    const hg = Number(m.homeGoals) || 0;
+    const ag = Number(m.awayGoals) || 0;
+    totalGoals += hg + ag;
+    if (hg === ag) {
+      draws++;
+    } else {
+      const mHomeNorm = slugifyTeam(canonicalName(m.homeTeam || ''));
+      const homeWonMatch = hg > ag;
+      if (mHomeNorm && mHomeNorm === homeNorm) {
+        if (homeWonMatch) homeWins++; else awayWins++;
+      } else if (mHomeNorm && mHomeNorm === awayNorm) {
+        if (homeWonMatch) awayWins++; else homeWins++;
+      } else if (homeWonMatch) {
+        homeWins++;
+      } else {
+        awayWins++;
+      }
+    }
+    return `<div style="display:flex;justify-content:space-between;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:8px;font-size:14px;">
+      <span style="flex:1;font-weight:600;color:var(--text-primary);">${escapeHtml(m.homeTeam || '')}</span>
+      <span style="font-weight:800;color:var(--accent);padding:2px 10px;border-radius:6px;background:rgba(255,36,72,0.12);margin:0 10px;">${hg} - ${ag}</span>
+      <span style="flex:1;text-align:right;font-weight:600;color:var(--text-primary);">${escapeHtml(m.awayTeam || '')}</span>
+    </div>`;
+  }).join('\n');
+
+  const count = Math.min(meetings.length, 10);
+  const avgGoals = (totalGoals / count).toFixed(1);
+  return `
+<h2 style="font-size:20px;font-weight:700;margin-bottom:16px;">Head-to-Head Meetings (${count} Recorded)</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:16px;text-align:center;">
+  <div><div style="font-size:11px;color:var(--text-secondary);text-transform:uppercase;">${escapeHtml(home)} Wins</div><div style="font-size:18px;font-weight:800;color:#2AD572;">${homeWins}</div></div>
+  <div><div style="font-size:11px;color:var(--text-secondary);text-transform:uppercase;">Draws</div><div style="font-size:18px;font-weight:800;color:#FFD908;">${draws}</div></div>
+  <div><div style="font-size:11px;color:var(--text-secondary);text-transform:uppercase;">${escapeHtml(away)} Wins</div><div style="font-size:18px;font-weight:800;color:#60A5FA;">${awayWins}</div></div>
+  <div><div style="font-size:11px;color:var(--text-secondary);text-transform:uppercase;">Avg Goals</div><div style="font-size:18px;font-weight:800;color:var(--text-primary);">${avgGoals}</div></div>
+</div>
+<div style="margin-bottom:28px;">
+  ${rowsHtml}
+  ${snapshotDate ? `<p style="font-size:12px;color:var(--text-secondary);margin-top:8px;">Based on recorded meetings in WinFulltime match data (as of ${escapeHtml(snapshotDate)}).</p>` : ''}
+</div>`;
+}
+
+function renderTeamComparisonHtml(home, away, homeStats, awayStats) {
+  if (!homeStats && !awayStats) return '';
+  const card = (name, s) => {
+    if (!s) return `<div style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:16px;"><h3 style="margin:0 0 8px;font-size:16px;">${escapeHtml(name)}</h3><p style="color:var(--text-secondary);font-size:13px;margin:0;">Recent form snapshot unavailable.</p></div>`;
+    const badges = renderFormBadges(s.form);
+    const l10 = s.last10;
+    const tbl = s.table;
+    return `<div style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:16px;">
+      <h3 style="margin:0 0 10px;font-size:16px;">${escapeHtml(name)}</h3>
+      ${badges ? `<div style="margin-bottom:10px;">${badges}</div>` : ''}
+      ${l10 ? `<div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">Last 10: <strong style="color:var(--text-primary);">${l10.wins}W-${l10.draws}D-${l10.losses}L</strong> &middot; Avg Scored: <strong style="color:var(--text-primary);">${l10.avgScored}</strong> &middot; Avg Conceded: <strong style="color:var(--text-primary);">${l10.avgConceded}</strong></div>` : ''}
+      ${tbl && tbl.position ? `<div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Table: <strong style="color:var(--text-primary);">#${tbl.position}</strong> (${tbl.points} pts${tbl.competition ? ` in ${escapeHtml(tbl.competition)}` : ''})</div>` : ''}
+      ${s.date ? `<div style="font-size:11px;color:var(--text-secondary);margin-top:6px;">Snapshot: ${escapeHtml(s.date)}</div>` : ''}
+    </div>`;
+  };
+  return `
+<h2 style="font-size:20px;font-weight:700;margin-bottom:16px;">Team Form &amp; Performance Snapshot</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:28px;">
+  ${card(home, homeStats)}
+  ${card(away, awayStats)}
+</div>`;
+}
+
+function generateH2hPage(home, away, slug, streaks, league, country, links, archiveCtx) {
   links = links || {};
+  archiveCtx = archiveCtx || {};
   const canonicalUrl = `https://winfulltime.com/h2h/${slug}/`;
   const activeStreaks = (streaks || []).filter(s => Number(s.count) > 0 && String(s.text || '').trim());
-  const hasMatchupData = activeStreaks.length > 0;
-  const metaTitle = `${home} vs ${away} Matchup Streaks | WinFulltime`;
-  const metaDesc = hasMatchupData
-    ? `Current recorded matchup streaks for ${home} vs ${away}, with links to team information and match analysis.`
-    : `Matchup page for ${home} vs ${away}. Current matchup-specific streak data is not available.`;
+  const h2hMeetings = archiveCtx.h2h || [];
+  const hasFormStats = Boolean(archiveCtx.homeStats || archiveCtx.awayStats);
+  const hasMatchupData = activeStreaks.length > 0 || h2hMeetings.length > 0 || hasFormStats || Boolean(links.analysis);
+  const metaTitle = h2hMeetings.length > 0
+    ? `${home} vs ${away} Head to Head Stats & Matchup History | WinFulltime`
+    : `${home} vs ${away} Matchup Stats & Streaks | WinFulltime`;
+  const metaDesc = h2hMeetings.length > 0
+    ? `${home} vs ${away} head-to-head results (${h2hMeetings.length} recorded meetings), recent team form, and matchup statistics on WinFulltime.`
+    : hasMatchupData
+      ? `Matchup statistics, recorded team form, and active streaks for ${home} vs ${away} on WinFulltime.`
+      : `Matchup page for ${home} vs ${away}. Current matchup-specific data is not available.`;
 
   const streakItemsHtml = activeStreaks.map(s => `
     <div class="streak-badge" style="background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin-bottom:10px;">
       <span style="font-weight:700;color:var(--accent);font-size:16px;">🔥 ${s.count || 'Long'} Streak</span>
       <p style="margin:4px 0 0;font-size:14px;color:var(--text-secondary);">${escapeHtml(s.text || 'Unbeaten streak recorded in competitive matches.')}</p>
     </div>
-  `).join('\n') || '<p style="color:var(--text-secondary);">No current matchup-specific streak data is available.</p>';
+  `).join('\n');
+
+  const h2hMeetingsHtml = renderH2hMeetingsHtml(home, away, h2hMeetings, archiveCtx.date);
+  const comparisonHtml = renderTeamComparisonHtml(home, away, archiveCtx.homeStats, archiveCtx.awayStats);
 
   const relatedItems = [];
   if (links.homeTeam) relatedItems.push(`<a href="${links.homeTeam}">${escapeHtml(home)} Team Stats</a>`);
@@ -261,15 +421,25 @@ ${generateH2hBreadcrumbSchema(home, away)}
   ${links.analysis ? `<a href="${links.analysis}" style="display:inline-block;margin-top:16px;background:var(--accent);color:#fff;padding:10px 24px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none;">View Full Match Analysis &rarr;</a>` : ''}
 </div>
 
-<h2 style="font-size:20px;font-weight:700;margin-bottom:16px;">Currently Recorded Streaks</h2>
+${h2hMeetingsHtml}
+
+${comparisonHtml}
+
+${streakItemsHtml ? `<h2 style="font-size:20px;font-weight:700;margin-bottom:16px;">Currently Recorded Streaks</h2>
 <div class="streaks-list" style="margin-bottom:32px;">
   ${streakItemsHtml}
-</div>
+</div>` : (h2hMeetingsHtml || comparisonHtml ? '' : `<h2 style="font-size:20px;font-weight:700;margin-bottom:16px;">Currently Recorded Streaks</h2>
+<div class="streaks-list" style="margin-bottom:32px;">
+  <p style="color:var(--text-secondary);">No current matchup-specific data is available.</p>
+</div>`)}
 
 <section class="seo-content">
-<h2>About this matchup page</h2>
+<h2>About ${escapeHtml(home)} vs ${escapeHtml(away)} Matchup</h2>
 <p style="color:var(--text-secondary);line-height:1.7;margin-bottom:20px;">
-This page shows matchup-specific streaks available in WinFulltime's current fixture data. It does not provide a complete historical head-to-head record. ${links.analysis ? `For this fixture's available prediction and match analysis, use the link above.` : 'A match analysis page is not currently available for this fixture.'}
+${h2hMeetings.length > 0
+  ? `This page summarizes ${h2hMeetings.length} recorded head-to-head meeting${h2hMeetings.length === 1 ? '' : 's'} and team performance metrics for ${escapeHtml(home)} vs ${escapeHtml(away)}.`
+  : `This page shows matchup-specific statistics and recent streaks available in WinFulltime's fixture data for ${escapeHtml(home)} vs ${escapeHtml(away)}.`}
+ ${links.analysis ? `For full match predictions and probability breakdowns, view the <a href="${links.analysis}" style="color:var(--accent);">match analysis page</a>.` : ''}
 </p>
 
 ${relatedHtml}
@@ -408,10 +578,11 @@ function main() {
     }
   }
 
-  // Load from predictions cache file as well
-  if (fs.existsSync(PREDICTIONS_FILE)) {
+  // Load from predictions file (prefer public/data/predictions.json if fresher)
+  const predSource = fs.existsSync(PUBLIC_PREDICTIONS_FILE) ? PUBLIC_PREDICTIONS_FILE : PREDICTIONS_FILE;
+  if (fs.existsSync(predSource)) {
     try {
-      const raw = fs.readFileSync(PREDICTIONS_FILE, 'utf8');
+      const raw = fs.readFileSync(predSource, 'utf8');
       const predData = JSON.parse(raw);
       const matchesArr = predData.matches || [];
 
@@ -493,6 +664,7 @@ function main() {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
   const analysisLinks = loadAnalysisLinksMap();
+  const archiveData = loadArchiveH2hData();
   const teamSlugs = listDirSlugs(TEAMS_OUTPUT_DIR);
   const leagueHubSlugs = listDirSlugs(LEAGUE_OUTPUT_DIR);
   const matrixMarkets = scanMatrixMarkets();
@@ -501,15 +673,36 @@ function main() {
   finalMatchups.forEach(item => {
     const teamHomeSlug = slugifyTeam(item.home);
     const teamAwaySlug = slugifyTeam(item.away);
-    const leagueSlug = '';
+    const canonicalSlug = matchupSlug(item.home, item.away);
+    const reverseSlug = matchupSlug(item.away, item.home);
+    const archived = archiveData.bySlug.get(item.slug) ||
+      archiveData.bySlug.get(canonicalSlug) ||
+      archiveData.bySlug.get(reverseSlug) ||
+      null;
+    const effectiveLeague = item.league || (archived && archived.league) || '';
+    const effectiveCountry = item.country || (archived && archived.country) || '';
+    const leagueSlug = slugifyLeague(effectiveLeague);
     const links = {
       homeTeam: teamHomeSlug && teamSlugs.has(teamHomeSlug) ? `/teams/${teamHomeSlug}/` : '',
       awayTeam: teamAwaySlug && teamSlugs.has(teamAwaySlug) ? `/teams/${teamAwaySlug}/` : '',
       analysis: findAnalysisLink(item.home, item.away, analysisLinks),
-      league: '',
-      categories: []
+      league: leagueSlug && leagueHubSlugs.has(leagueSlug) ? `/predictions/league/${leagueSlug}/` : '',
+      categories: buildCategoryLinks(leagueSlug, matrixMarkets)
     };
-    const pageHtml = generateH2hPage(item.home, item.away, item.slug, item.streaks, item.league, item.country, links);
+    const forwardArchived = archiveData.bySlug.get(item.slug) || archiveData.bySlug.get(canonicalSlug) || null;
+    const homeStats = (forwardArchived && (forwardArchived.homeForm || forwardArchived.homeLast10 || forwardArchived.homeTable))
+      ? { date: forwardArchived.date, form: forwardArchived.homeForm, last10: forwardArchived.homeLast10, table: forwardArchived.homeTable }
+      : (archiveData.byTeam.get(teamHomeSlug) || null);
+    const awayStats = (forwardArchived && (forwardArchived.awayForm || forwardArchived.awayLast10 || forwardArchived.awayTable))
+      ? { date: forwardArchived.date, form: forwardArchived.awayForm, last10: forwardArchived.awayLast10, table: forwardArchived.awayTable }
+      : (archiveData.byTeam.get(teamAwaySlug) || null);
+    const archiveCtx = {
+      h2h: (archived && archived.h2h) || [],
+      date: (archived && archived.date) || '',
+      homeStats,
+      awayStats
+    };
+    const pageHtml = generateH2hPage(item.home, item.away, item.slug, item.streaks, effectiveLeague, effectiveCountry, links, archiveCtx);
     const dir = path.join(OUTPUT_DIR, item.slug);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), pageHtml);

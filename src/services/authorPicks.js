@@ -1,6 +1,6 @@
-var https = require('https');
 var fs = require('fs');
 var path = require('path');
+var fotmobAuth = require('./fotmobAuth');
 var HTTP_TIMEOUT_MS = 10000;
 var MAX_MATCHES = 60;
 var DETAIL_CONCURRENCY = 3;
@@ -41,25 +41,7 @@ function parseScore(status) {
 }
 
 function httpGet(url) {
-  return new Promise(function (resolve, reject) {
-    var req = https.get(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-        'Accept': 'application/json, text/plain, */*',
-        'Accept-Language': 'en-US,en;q=0.9'
-      },
-      timeout: HTTP_TIMEOUT_MS
-    }, function (res) {
-      var body = '';
-      res.on('data', function (c) { body += c; });
-      res.on('end', function () {
-        try { resolve({ status: res.statusCode, data: JSON.parse(body) }); }
-        catch (e) { resolve({ status: res.statusCode, data: null }); }
-      });
-    });
-    req.on('timeout', function () { req.destroy(); reject(new Error('Timeout')); });
-    req.on('error', reject);
-  });
+  return fotmobAuth.httpGetJson(url, HTTP_TIMEOUT_MS);
 }
 
 function extractH2H(matchDetails) {

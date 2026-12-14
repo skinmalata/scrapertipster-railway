@@ -949,8 +949,8 @@ async function main() {
     }
   }
   const regenerators = [
-    require('./generate-team-pages').main,
     require('./generate-h2h-pages').main,
+    require('./generate-team-pages').main,
     require('./generate-league-pages').main,
     require('./generate-matrix-pages').main,
     require('./generate-converter-pages').main

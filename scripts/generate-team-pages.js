@@ -5,15 +5,17 @@ const path = require('path');
 const { escapeHtml, slugifyTeam, matchupSlug, wrapPage } = require('./lib/layout');
 const { canonicalName, aliasVariantSlugs, deprecatePage } = require('./lib/team-aliases');
 
+const PUBLIC_PREDICTIONS_FILE = path.join(__dirname, '..', 'public', 'data', 'predictions.json');
 const PREDICTIONS_FILE = path.join(__dirname, '..', 'predictions-cache.json');
 const H2H_CACHE_FILE = path.join(__dirname, '..', 'h2h-unbeaten-cache.json');
 const RESULTS_FILE = path.join(__dirname, '..', 'results-cache.json');
 const OUTPUT_DIR = path.join(__dirname, '..', 'public', 'teams');
 const H2H_OUTPUT_DIR = path.join(__dirname, '..', 'public', 'h2h');
 const ANALYSIS_LINKS_FILE = path.join(__dirname, '..', 'public', 'data', 'analysis-links.json');
+const ANALYSIS_ARCHIVE_FILE = path.join(__dirname, '..', 'data', 'analysis-archive.json');
 const TEAM_STATS_FILE = path.join(__dirname, '..', 'team-stats-cache.json');
 const TEAM_REGISTRY_FILE = path.join(__dirname, '..', 'data', 'team-registry.json');
-const MAX_TEAM_STATS_AGE_DAYS = 30;
+const MAX_TEAM_STATS_AGE_DAYS = 90;
 const RECENT_STREAK_DAYS = 7;
 
 function isRecentMatchDate(dateKey, now = new Date()) {
@@ -122,19 +124,147 @@ function findAnalysisLink(home, away, analysisLinks) {
   return analysisLinks.normMap.get(analysisSlugifyTeam(away) + '|' + analysisSlugifyTeam(home)) || '';
 }
 
-function loadTeamStatsMap() {
+function hasNonEmptyLast10(last10) {
+  return !!(last10 && (Number(last10.wins) + Number(last10.draws) + Number(last10.losses)) > 0);
+}
+
+function loadRecentResultsByTeam() {
+  const byTeam = new Map();
+  if (!fs.existsSync(RESULTS_FILE)) return byTeam;
+  try {
+    const data = JSON.parse(fs.readFileSync(RESULTS_FILE, 'utf8'));
+    Object.keys(data || {}).sort().reverse().forEach(dateKey => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return;
+      const day = data[dateKey];
+      const matches = Array.isArray(day) ? day : (day && Array.isArray(day.matches) ? day.matches : []);
+      matches.forEach(m => {
+        if (!m) return;
+        const parts = (m.home && m.away)
+          ? [m.home, m.away]
+          : String(m.match || '').split(/\s+-\s+|\s+vs\s+/i);
+        if (parts.length !== 2) return;
+        const scoreStr = String(m.score || m.result || '');
+        const sm = scoreStr.match(/(\d+)\s*[-:]\s*(\d+)/);
+        if (!sm) return;
+        const hg = parseInt(sm[1], 10);
+        const ag = parseInt(sm[2], 10);
+        const home = canonicalName(parts[0].trim());
+        const away = canonicalName(parts[1].trim());
+        const pushResult = (team, opp, gf, ga) => {
+          const slug = slugifyTeam(team);
+          if (!slug) return;
+          if (!byTeam.has(slug)) byTeam.set(slug, []);
+          const list = byTeam.get(slug);
+          if (list.length < 8) {
+            list.push({
+              date: dateKey,
+              opponent: opp,
+              score: gf + '-' + ga,
+              result: gf > ga ? 'W' : gf === ga ? 'D' : 'L'
+            });
+          }
+        };
+        pushResult(home, away, hg, ag);
+        pushResult(away, home, ag, hg);
+      });
+    });
+  } catch (e) {
+    console.warn('[team-pages] Failed to read results cache:', e.message);
+  }
+  return byTeam;
+}
+
+function loadArchiveTeamStatsMap() {
   const map = new Map();
+  if (!fs.existsSync(ANALYSIS_ARCHIVE_FILE)) return map;
+  try {
+    const rows = JSON.parse(fs.readFileSync(ANALYSIS_ARCHIVE_FILE, 'utf8'));
+    if (!Array.isArray(rows)) return map;
+    rows.forEach(row => {
+      if (!row || !row.analysis) return;
+      const a = row.analysis;
+      const date = String(row.date || '');
+      const assignSide = (rawName, form, last10, tbl) => {
+        const name = canonicalName(rawName);
+        const slug = slugifyTeam(name);
+        if (!slug) return;
+        const hasLast10 = hasNonEmptyLast10(last10);
+        const hasTbl = !!(tbl && (tbl.position || tbl.played || tbl.points));
+        if (!form && !hasLast10 && !hasTbl) return;
+        const prev = map.get(slug);
+        if (!prev || date > prev.asOfDate) {
+          map.set(slug, {
+            name,
+            slug,
+            league: (tbl && tbl.competition) || row.league || '',
+            country: row.country || '',
+            table: hasTbl ? {
+              position: tbl.position || null,
+              played: tbl.played,
+              points: tbl.points,
+              league: tbl.competition || row.league || ''
+            } : null,
+            form: form || '',
+            record: hasLast10 ? {
+              wins: Number(last10.wins) || 0,
+              draws: Number(last10.draws) || 0,
+              losses: Number(last10.losses) || 0,
+              avgScored: Number(last10.avgScored) || 0,
+              avgConceded: Number(last10.avgConceded) || 0
+            } : null,
+            recent: [],
+            asOfDate: date
+          });
+        }
+      };
+      if (row.home) assignSide(row.home, a.homeForm, a.homeLast10, a.homeLeagueTable);
+      if (row.away) assignSide(row.away, a.awayForm, a.awayLast10, a.awayLeagueTable);
+    });
+  } catch (e) {
+    console.warn('[team-pages] Failed to read analysis archive for team fallback:', e.message);
+  }
+  return map;
+}
+
+function loadTeamStatsMap() {
+  const map = loadArchiveTeamStatsMap();
+  const recentByTeam = loadRecentResultsByTeam();
+  recentByTeam.forEach((recent, slug) => {
+    if (map.has(slug)) {
+      map.get(slug).recent = recent;
+    } else if (recent.length > 0) {
+      map.set(slug, {
+        slug,
+        league: '',
+        country: '',
+        table: null,
+        form: recent.slice(0, 5).map(r => r.result).reverse().join(''),
+        record: null,
+        recent,
+        asOfDate: recent[0].date || ''
+      });
+    }
+  });
   try {
     if (fs.existsSync(TEAM_STATS_FILE)) {
       const data = JSON.parse(fs.readFileSync(TEAM_STATS_FILE, 'utf8'));
-      const cacheTime = Date.parse(data.cacheTime || '');
-      const ageDays = (Date.now() - cacheTime) / 86400000;
-      if (!Number.isFinite(cacheTime) || ageDays < -2 || ageDays > MAX_TEAM_STATS_AGE_DAYS) {
-        console.warn(`[team-pages] Ignoring team statistics cache older than ${MAX_TEAM_STATS_AGE_DAYS} days or with an invalid timestamp`);
-        return map;
-      }
+      const fallbackTime = Date.parse(data.cacheTime || '') || 0;
       const teams = (data && data.teams) || {};
-      Object.keys(teams).forEach(slug => map.set(slug, teams[slug]));
+      Object.keys(teams).forEach(slug => {
+        const entry = teams[slug];
+        if (!entry || typeof entry !== 'object') return;
+        const entryTime = Date.parse(entry.updatedAt || '') || fallbackTime;
+        const ageDays = (Date.now() - entryTime) / 86400000;
+        if (!Number.isFinite(entryTime) || ageDays < -2 || ageDays > MAX_TEAM_STATS_AGE_DAYS) return;
+        const canonicalSlug = slugifyTeam(canonicalName(entry.name || slug)) || slug;
+        const asOfDate = new Date(entryTime).toISOString().slice(0, 10);
+        const enriched = Object.assign({}, entry, { asOfDate });
+        if ((!enriched.recent || !enriched.recent.length) && recentByTeam.has(canonicalSlug)) {
+          enriched.recent = recentByTeam.get(canonicalSlug);
+        }
+        map.set(canonicalSlug, enriched);
+        if (slug !== canonicalSlug) map.set(slug, enriched);
+      });
     }
   } catch (e) {
     console.warn('[team-pages] Failed to read team stats cache:', e.message);
@@ -223,6 +353,7 @@ function teamStatsHtml(stats, ctx) {
         <div style="font-size:15px;font-weight:700;color:var(--text-primary);">${escapeHtml(r.value)}</div>
       </div>`).join('\n')}
   </div>
+  ${stats.asOfDate ? `<div style="font-size:11px;color:var(--text-secondary);margin-top:12px;">Recorded as of ${escapeHtml(stats.asOfDate)}</div>` : ''}
 </div>
 ${recentRows ? `<div>${recentRows}</div>` : ''}`;
 }
@@ -332,7 +463,7 @@ ${h2hRecordsHtml ? `<h2 style="font-size:20px;font-weight:700;margin:24px 0 16px
     ],
     body
   });
-  const hasSubstantiveData = upcomingCount > 0 || hasStats || streakCount > 0;
+  const hasSubstantiveData = upcomingCount > 0 || hasStats || streakCount > 0 || ((teamData.h2hRecords || []).length > 0 && Boolean(teamData.league));
   return hasSubstantiveData ? html : html.replace('</head>', '<meta name="robots" content="noindex,follow">\n</head>');
 }
 
@@ -375,10 +506,11 @@ function main() {
     }
   }
 
-  // Load predictions cache
-  if (fs.existsSync(PREDICTIONS_FILE)) {
+  // Load predictions file (prefer public/data/predictions.json if present)
+  const predSource = fs.existsSync(PUBLIC_PREDICTIONS_FILE) ? PUBLIC_PREDICTIONS_FILE : PREDICTIONS_FILE;
+  if (fs.existsSync(predSource)) {
     try {
-      const predData = JSON.parse(fs.readFileSync(PREDICTIONS_FILE, 'utf8'));
+      const predData = JSON.parse(fs.readFileSync(predSource, 'utf8'));
       const matches = predData.matches || [];
       matches.forEach(m => {
         if (!isUpcomingMatchDate(m.date)) return;
@@ -451,11 +583,9 @@ function main() {
     const fixtureCountry = consensus(tData.countryVotes);
     const stats = teamStats.get(tData.slug) || null;
     const statsLeague = stats && stats.table && stats.table.league ? stats.table.league : '';
-    const conflict = fixtureLeague && statsLeague && normalizeLabel(fixtureLeague) !== normalizeLabel(statsLeague);
-    tData.competitionConflict = !!conflict;
-    tData.league = conflict ? '' : (fixtureLeague || statsLeague || (stats && stats.league) || '');
-    tData.country = conflict ? '' : (fixtureCountry || (stats && stats.country) || '');
-    tData.stats = conflict ? null : stats;
+    tData.league = statsLeague || fixtureLeague || (stats && stats.league) || '';
+    tData.country = fixtureCountry || (stats && stats.country) || '';
+    tData.stats = stats;
   });
   const fixtureLabel = match => {
     const league = String(match.league || '').trim();

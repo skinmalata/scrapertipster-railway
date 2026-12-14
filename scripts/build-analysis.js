@@ -4,7 +4,7 @@
 // Output: public/data/analysis.json keyed by lowercase "home|away".
 const fs = require('fs');
 const path = require('path');
-const https = require('https');
+const fotmobAuth = require('../src/services/fotmobAuth');
 const { renderBookmakerCTA } = require('./lib/bookmaker-cta');
 
 const HTTP_TIMEOUT_MS = 10000;
@@ -39,31 +39,8 @@ function validDateStr(s) {
 
 const COMMON_WORDS = new Set(['fc', 'sc', 'ac', 'rc', 'us', 'ud', 'utd', 'as', 'ss', 'cf', 'cd', 'de', 'da', 'do', 'el', 'la', 'le', 'il', 'al', 'united', 'city', 'club', 'team', 'sporting', 'athletic', 'association', 'real', 'inter', 'san', 'saint', 'st']);
 
-function httpGet(url) {
-  return new Promise(function (resolve) {
-    const req = https.get(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-        'Accept': 'application/json, text/plain, */*',
-        'Accept-Language': 'en-US,en;q=0.9'
-      },
-      timeout: HTTP_TIMEOUT_MS
-    }, function (res) {
-      let body = '';
-      res.on('data', function (c) { body += c; });
-      res.on('end', function () {
-        try { resolve({ status: res.statusCode, data: JSON.parse(body) }); }
-        catch (e) { resolve({ status: res.statusCode, data: null }); }
-      });
-    });
-    req.on('timeout', function () { req.destroy(); resolve({ status: 0, data: null }); });
-    req.on('error', function () { resolve({ status: 0, data: null }); });
-  });
-}
-
 async function fetchJson(url) {
-  const res = await httpGet(url);
-  return (res && res.status === 200 && res.data) ? res.data : null;
+  return fotmobAuth.fetchJson(url, HTTP_TIMEOUT_MS);
 }
 
 function normalizeTeam(name) {

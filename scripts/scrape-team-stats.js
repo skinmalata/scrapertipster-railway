@@ -6,43 +6,22 @@
 // nightly CI cron keeps the cache fresh. Output: team-stats-cache.json.
 const fs = require('fs');
 const path = require('path');
-const https = require('https');
+const fotmobAuth = require('../src/services/fotmobAuth');
 
 const HTTP_TIMEOUT_MS = 10000;
 const CONCURRENCY = 3;
 const DELAY_MS = 400;
 const MIN_SIMILARITY = 0.7;
 const MAX_RECENT = 8;
+const MAX_CACHE_AGE_DAYS = 90;
+const PUBLIC_PREDICTIONS_FILE = path.join(process.cwd(), 'public', 'data', 'predictions.json');
 const PREDICTIONS_FILE = path.join(process.cwd(), 'predictions-cache.json');
 const CACHE_FILE = path.join(process.cwd(), 'team-stats-cache.json');
 
 const COMMON_WORDS = new Set(['fc', 'sc', 'ac', 'rc', 'us', 'ud', 'utd', 'as', 'ss', 'cf', 'cd', 'de', 'da', 'do', 'el', 'la', 'le', 'il', 'al', 'united', 'city', 'club', 'team', 'sporting', 'athletic', 'association', 'real', 'inter', 'san', 'saint', 'st']);
 
-function httpGet(url) {
-  return new Promise(function (resolve) {
-    const req = https.get(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-        'Accept': 'application/json, text/plain, */*',
-        'Accept-Language': 'en-US,en;q=0.9'
-      },
-      timeout: HTTP_TIMEOUT_MS
-    }, function (res) {
-      let body = '';
-      res.on('data', function (c) { body += c; });
-      res.on('end', function () {
-        try { resolve({ status: res.statusCode, data: JSON.parse(body) }); }
-        catch (e) { resolve({ status: res.statusCode, data: null }); }
-      });
-    });
-    req.on('timeout', function () { req.destroy(); resolve({ status: 0, data: null }); });
-    req.on('error', function () { resolve({ status: 0, data: null }); });
-  });
-}
-
 async function fetchJson(url) {
-  const res = await httpGet(url);
-  return (res && res.status === 200 && res.data) ? res.data : null;
+  return fotmobAuth.fetchJson(url, HTTP_TIMEOUT_MS);
 }
 
 function normalizeTeam(name) {
@@ -146,18 +125,35 @@ async function fetchFixturesForDate(dateStr) {
 function collectTeamNames(predictions) {
   const names = [];
   const byName = new Map();
-  const matches = predictions.matches || [];
-  matches.forEach(m => {
-    const parts = splitMatch(m.match);
-    const home = (parts[0] || '').trim();
-    const away = (parts[1] || '').trim();
-    [home, away].forEach(n => {
-      if (!n) return;
-      if (!byName.has(n)) {
-        byName.set(n, { name: n, league: m.league || '', country: m.country || '', dates: new Set() });
-        names.push(n);
-      }
-      if (m.date) byName.get(n).dates.add(m.date);
+  const marketKeys = [
+    'matches',
+    'over15Matches',
+    'over25Matches',
+    'under25Matches',
+    'bttsMatches',
+    'bttsNoMatches',
+    'cornersMatches',
+    'corners1x2Matches',
+    'cardsMatches',
+    'perfectRecordMatches',
+    'htftMatches',
+    'gg2PlusMatches'
+  ];
+  marketKeys.forEach(key => {
+    const list = predictions[key] || [];
+    list.forEach(m => {
+      if (!m) return;
+      const parts = (m.home && m.away) ? [m.home, m.away] : splitMatch(m.match);
+      const home = (parts[0] || '').trim();
+      const away = (parts[1] || '').trim();
+      [home, away].forEach(n => {
+        if (!n) return;
+        if (!byName.has(n)) {
+          byName.set(n, { name: n, league: m.league || '', country: m.country || '', dates: new Set() });
+          names.push(n);
+        }
+        if (m.date) byName.get(n).dates.add(m.date);
+      });
     });
   });
   return { names, byName };
@@ -250,17 +246,41 @@ function extractFormAndRecord(teamData, teamId) {
   }
 }
 
+function loadExistingCache() {
+  try {
+    if (!fs.existsSync(CACHE_FILE)) return { cacheTime: '', teams: {} };
+    const existing = JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8'));
+    if (!existing || typeof existing !== 'object' || !existing.teams) return { cacheTime: '', teams: {} };
+    const cutoff = Date.now() - MAX_CACHE_AGE_DAYS * 86400000;
+    const fallbackTs = Date.parse(existing.cacheTime || '') || 0;
+    const kept = {};
+    Object.keys(existing.teams).forEach(slug => {
+      const entry = existing.teams[slug];
+      if (!entry || typeof entry !== 'object') return;
+      const entryTs = Date.parse(entry.updatedAt || '') || fallbackTs;
+      if (entryTs >= cutoff) {
+        if (!entry.updatedAt && fallbackTs) entry.updatedAt = new Date(fallbackTs).toISOString();
+        kept[slug] = entry;
+      }
+    });
+    return { cacheTime: existing.cacheTime || '', teams: kept };
+  } catch (e) {
+    return { cacheTime: '', teams: {} };
+  }
+}
+
 async function main() {
-  if (!fs.existsSync(PREDICTIONS_FILE)) {
-    console.log('[team-stats] No predictions-cache.json — skipping team stats scrape');
+  const sourceFile = fs.existsSync(PUBLIC_PREDICTIONS_FILE) ? PUBLIC_PREDICTIONS_FILE : PREDICTIONS_FILE;
+  if (!fs.existsSync(sourceFile)) {
+    console.log('[team-stats] No predictions file found — skipping team stats scrape');
     return;
   }
 
   let predictions;
   try {
-    predictions = JSON.parse(fs.readFileSync(PREDICTIONS_FILE, 'utf8'));
+    predictions = JSON.parse(fs.readFileSync(sourceFile, 'utf8'));
   } catch (e) {
-    console.error('[team-stats] Failed to parse predictions cache:', e.message);
+    console.error('[team-stats] Failed to parse predictions file:', e.message);
     return;
   }
 
@@ -334,15 +354,27 @@ async function main() {
     }
   });
 
-  const cache = {
-    cacheTime: new Date().toISOString(),
-    teams: {}
-  };
+  const nowIso = new Date().toISOString();
+  const existing = loadExistingCache();
+  const mergedTeams = Object.assign({}, existing.teams);
+  let refreshedCount = 0;
   teams.forEach(t => {
-    if (t && t.slug) cache.teams[t.slug] = t;
+    if (t && t.slug) {
+      t.updatedAt = nowIso;
+      mergedTeams[t.slug] = t;
+      refreshedCount++;
+    }
   });
+  if (refreshedCount === 0 && Object.keys(mergedTeams).length === 0) {
+    console.warn('[team-stats] No teams scraped and no existing cache — skipping write');
+    return;
+  }
+  const cache = {
+    cacheTime: refreshedCount > 0 ? nowIso : (existing.cacheTime || nowIso),
+    teams: mergedTeams
+  };
   fs.writeFileSync(CACHE_FILE, JSON.stringify(cache));
-  console.log('[team-stats] Saved', CACHE_FILE, 'with', Object.keys(cache.teams).length, 'teams');
+  console.log('[team-stats] Saved', CACHE_FILE, 'with', Object.keys(cache.teams).length, 'teams (' + refreshedCount + ' refreshed)');
 }
 
 if (require.main === module) {

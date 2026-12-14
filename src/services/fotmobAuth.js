@@ -40,6 +40,24 @@ function fetchText(url) {
   });
 }
 
+function sleep(ms) {
+  return new Promise(function (resolve) { setTimeout(resolve, ms); });
+}
+
+async function fetchTextWithRetry(url, attempts) {
+  const maxAttempts = attempts || 3;
+  let lastErr = null;
+  for (let i = 0; i < maxAttempts; i++) {
+    try {
+      return await fetchText(url);
+    } catch (err) {
+      lastErr = err;
+      if (i < maxAttempts - 1) await sleep(400 * (i + 1));
+    }
+  }
+  throw lastErr;
+}
+
 function parseMaterial(bundle) {
   const bodyLiteral = /\{url:[\w$]+,code:[^,]+,((?:[\w$]+:"[^"]*",?)+)\}/.exec(bundle);
   const extraFields = [];
@@ -68,12 +86,12 @@ function parseMaterial(bundle) {
 }
 
 async function loadMaterial() {
-  const home = await fetchText(HOME_URL);
+  const home = await fetchTextWithRetry(HOME_URL, 3);
   if (home.status !== 200 || !home.body) throw new Error('FotMob home page unavailable (' + home.status + ')');
   const appMatch = /src="([^"]*_app-[^"]+\.js)"/.exec(home.body);
   if (!appMatch) throw new Error('FotMob _app bundle not referenced');
   const appUrl = appMatch[1].indexOf('http') === 0 ? appMatch[1] : HOME_URL + appMatch[1].replace(/^\//, '');
-  const bundle = await fetchText(appUrl);
+  const bundle = await fetchTextWithRetry(appUrl, 3);
   if (bundle.status !== 200 || !bundle.body) throw new Error('FotMob _app bundle unavailable (' + bundle.status + ')');
   return parseMaterial(bundle.body);
 }
@@ -120,4 +138,55 @@ function invalidate() {
   materialFetchedAt = 0;
 }
 
-module.exports = { headersFor, invalidate };
+function getJsonOnce(url, headers, timeoutMs) {
+  return new Promise(function (resolve) {
+    const req = https.get(url, {
+      headers: headers,
+      timeout: timeoutMs || 10000
+    }, function (res) {
+      let body = '';
+      res.on('data', function (chunk) { body += chunk; });
+      res.on('end', function () {
+        try { resolve({ status: res.statusCode, data: JSON.parse(body) }); }
+        catch (e) { resolve({ status: res.statusCode, data: null }); }
+      });
+    });
+    req.on('timeout', function () { req.destroy(); resolve({ status: 0, data: null }); });
+    req.on('error', function () { resolve({ status: 0, data: null }); });
+  });
+}
+
+async function signedHeadersForUrl(url) {
+  try {
+    const parsed = new URL(url);
+    if (!/(^|\.)fotmob\.com$/i.test(parsed.hostname)) return {};
+    return await headersFor(parsed.pathname + parsed.search);
+  } catch (e) {
+    return {};
+  }
+}
+
+/** Fetch JSON with automatic FotMob x-mas signing and a single refresh-retry on 401/transient failure. */
+async function httpGetJson(url, timeoutMs) {
+  const baseHeaders = {
+    'User-Agent': USER_AGENT,
+    'Accept': 'application/json, text/plain, */*',
+    'Accept-Language': 'en-US,en;q=0.9'
+  };
+  let headers = Object.assign({}, baseHeaders, await signedHeadersForUrl(url));
+  let res = await getJsonOnce(url, headers, timeoutMs);
+  if (res && (res.status === 401 || res.status === 0)) {
+    if (res.status === 401) invalidate();
+    await sleep(300);
+    headers = Object.assign({}, baseHeaders, await signedHeadersForUrl(url));
+    res = await getJsonOnce(url, headers, timeoutMs);
+  }
+  return res;
+}
+
+async function fetchJson(url, timeoutMs) {
+  const res = await httpGetJson(url, timeoutMs);
+  return (res && res.status === 200 && res.data) ? res.data : null;
+}
+
+module.exports = { headersFor, invalidate, httpGetJson, fetchJson };
