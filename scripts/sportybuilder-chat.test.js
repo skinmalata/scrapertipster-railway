@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 
 const chat = require('../public/sportybuilder-chat.js');
 const { validateSportyFilters, matchesSportyFilters, withinTargetWindow, parseRecentForm, recordSignalFor, chooseRecordSignal, selectionAccuracyScore, findOptimalCombination, HSH_LOOKAHEAD_HOURS, SPORTYBUILDER_WINDOW_OPTIONS } = require('../src/services/sportyBuilder.js');
@@ -277,6 +278,59 @@ test('builder pages use current branding', () => {
     assert.doesNotMatch(html, /AI-powered/);
     assert.match(html, /Auto (betPawa|1xBet) Code Builder/);
   }
+});
+
+test('sporty code generator page targets its primary SEO keywords', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'ticket-builder.html'), 'utf8');
+  assert.match(html, /<title>Sporty Code Generator — Free SportyBet Booking Code Generator \| WinFulltime<\/title>/);
+  assert.match(html, /<h1>Sporty <span>Code Generator<\/span><\/h1>/);
+  assert.match(html, /Generate a free SportyBet code for today/i);
+  assert.match(html, /SportyBet code builder/i);
+  assert.match(html, /Can I get a Sporty code for today\?/i);
+  const blocks = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g));
+  assert.ok(blocks.length >= 3);
+  blocks.forEach(block => JSON.parse(block[1]));
+});
+
+test('chat widget is reactivated with an active cache-busting version', () => {
+  const js = fs.readFileSync(path.join(__dirname, '..', 'public', 'chat-widget.js'), 'utf8');
+  assert.match(js, /var CHATBOT_ENABLED=true;/);
+  for (const file of ['public/index.html', 'public/ticket-builder.html', 'public/predictions/1x2.html']) {
+    const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+    assert.match(html, /\/chat-widget\.js\?v=active-20261214/);
+  }
+});
+
+test('core free prediction pages add the mobile Sporty Code Generator banner', () => {
+  const js = fs.readFileSync(path.join(__dirname, '..', 'public', 'sponsor-banner.js'), 'utf8');
+  assert.match(js, /sporty-code-generator-banner-600\.webp/);
+  assert.match(js, /max-width:639px/);
+  for (const slug of ['1x2', 'over-1-5', 'over-2-5', 'under-2-5', 'btts']) {
+    assert.ok(js.includes(slug));
+    const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'predictions', `${slug}.html`), 'utf8');
+    assert.match(html, /\/sponsor-banner\.js\?v=8/);
+  }
+  assert.ok(fs.existsSync(path.join(__dirname, '..', 'public', 'images', 'sporty-code-generator-banner.webp')));
+
+  const cards = Array.from({ length: 6 }, (_, i) => `<div class="match-card fade-in">CARD${i + 1}</div>`).join('');
+  const styles = [];
+  const context = {
+    location: { pathname: '/predictions/1x2' },
+    window: { matchMedia: () => ({ matches: true }) },
+    document: {
+      head: { appendChild: style => styles.push(style.textContent) },
+      getElementById: () => null,
+      createElement: () => ({})
+    }
+  };
+  vm.runInNewContext(js, context);
+  const output = context.window.wftSponsor.insertSponsor(cards);
+  assert.ok(output.indexOf('CARD3') < output.indexOf('wft-sporty-banner'));
+  assert.ok(output.indexOf('wft-sporty-banner') < output.indexOf('CARD4'));
+  assert.match(styles.join(''), /max-width:639px/);
+
+  context.location.pathname = '/predictions/corners';
+  assert.ok(!context.window.wftSponsor.insertSponsor(cards).includes('wft-sporty-banner'));
 });
 
 test('sporty builder pages wait for slow generation and retry network failures', () => {
