@@ -798,6 +798,23 @@ async function refreshCornersAndCards() {
   }
 }
 
+function startSportyBuilderSettlement() {
+  function settle() {
+    try {
+      require('./src/services/sportyBuilderHistory').settleHistory()
+        .catch(function (e) { console.error('[sporty-learning] Settlement failed:', e.message); });
+    } catch (e) {
+      console.error('[sporty-learning] Settlement start failed:', e.message);
+    }
+  }
+  const first = setTimeout(settle, 3 * 60 * 1000);
+  if (first.unref) first.unref();
+  const timer = setInterval(settle, 30 * 60 * 1000);
+  if (timer.unref) timer.unref();
+}
+
+if (!HEALTH_ONLY_MODE) startSportyBuilderSettlement();
+
 // Boot: build H2H Picks first, then pre-match predictions, then corners/cards,
 // then start the live scrape loop — never overlapping, so the combined memory
 // of the heavy jobs never sits in the heap at the same time.

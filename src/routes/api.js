@@ -2241,6 +2241,27 @@ var codeBuilderLimiter = enquiryRateLimit({
   message: { success: false, error: 'Too many code requests. Please slow down.' }
 });
 
+router.get('/sportybuilder/performance', function (req, res) {
+  try {
+    var learning = require('../services/sportyBuilderHistory');
+    var days = Math.min(120, Math.max(1, parseInt(req.query.days, 10) || 30));
+    res.json({ success: true, performance: learning.getPerformanceSummary(days) });
+  } catch (e) {
+    res.status(500).json({ success: false, error: 'Could not load Sporty Code Generator performance' });
+  }
+});
+
+router.get('/sportybuilder/history', function (req, res) {
+  try {
+    var learning = require('../services/sportyBuilderHistory');
+    var days = Math.min(120, Math.max(1, parseInt(req.query.days, 10) || 7));
+    var limit = Math.min(100, Math.max(1, parseInt(req.query.limit, 10) || 20));
+    res.json({ success: true, history: learning.getPublicHistory(days, limit) });
+  } catch (e) {
+    res.status(500).json({ success: false, error: 'Could not load Sporty Code Generator history' });
+  }
+});
+
 // POST /api/sportybuilder/generate — Sporty Code Generator: auto SportyBet code for 2–50 odds
 router.post('/sportybuilder/generate', optionalAuth, codeBuilderLimiter, async function (req, res) {
   if (!SPORTYBUILDER_ENABLED) {

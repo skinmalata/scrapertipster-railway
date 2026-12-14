@@ -265,12 +265,17 @@ test('sporty builder pages no longer expose kickoff window controls', () => {
   }
 });
 
-test('builder pages use Auto branding instead of AI', () => {
-  for (const file of ['public/index.html', 'public/ticket-builder.html', 'public/betpawa-builder.html', 'public/1xbet-builder.html']) {
+test('builder pages use current branding', () => {
+  for (const file of ['public/index.html', 'public/ticket-builder.html']) {
     const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
-    assert.doesNotMatch(html, /AI (SportyBet|betPawa|1xBet) Code Builder/);
+    assert.doesNotMatch(html, /AI SportyBet Code Builder|Auto SportyBet Code Builder/);
+    assert.match(html, /Sporty Code Generator/);
+  }
+  for (const file of ['public/betpawa-builder.html', 'public/1xbet-builder.html']) {
+    const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+    assert.doesNotMatch(html, /AI (betPawa|1xBet) Code Builder/);
     assert.doesNotMatch(html, /AI-powered/);
-    assert.match(html, /Auto (SportyBet|betPawa|1xBet) Code Builder/);
+    assert.match(html, /Auto (betPawa|1xBet) Code Builder/);
   }
 });
 

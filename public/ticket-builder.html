@@ -1543,6 +1543,8 @@ body > header .hamburger { display: block; }
         <span>Odds: <strong id="statOdds">0.00</strong></span>
         <span>&bull;</span>
         <span>Matches: <strong id="statMatches">0</strong></span>
+        <span>&bull;</span>
+        <span>Win score: <strong id="statScore">-</strong></span>
       </div>
       <p id="ticketOddsNote" style="margin:10px 0 0;font-size:.82rem;line-height:1.5;color:#cbd5e1"></p>
     </div>
@@ -1557,6 +1559,10 @@ body > header .hamburger { display: block; }
       <details class="faq-item">
         <summary>How does Sporty Code Generator work?</summary>
         <p>Sporty Code Generator connects directly with SportyBet's active 24-hour sportsbook and cross-references each fixture with WinFulltime's statistical models (unbeaten streaks, H2H dominance, Over 1.5, 1X2 win probabilities, basketball moneyline favourites and points Over/Under). It compiles the strongest combination matching your selected odds and registers a real booking code on SportyBet.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Sporty Code Generator learn from previous codes?</summary>
+        <p>Yes. Every generated code is stored with its selections, prices and kickoff time, then settled against final results. The builder reviews rolling 7/30-day performance by market and adjusts future selection weights with conservative limits so a small run of wins or losses cannot distort it.</p>
       </details>
       <details class="faq-item">
         <summary>Does Sporty Code Generator include basketball tips?</summary>
@@ -1711,6 +1717,7 @@ body > header .hamburger { display: block; }
   var codeText = document.getElementById('codeText');
   var statOdds = document.getElementById('statOdds');
   var statMatches = document.getElementById('statMatches');
+  var statScore = document.getElementById('statScore');
   var matchesList = document.getElementById('matchesList');
   var toast = document.getElementById('toast');
   var proBanner = document.getElementById('proUpgradeBanner');
@@ -2136,8 +2143,9 @@ body > header .hamburger { display: block; }
     codeText.textContent = data.code || 'N/A';
     statOdds.textContent = (data.totalOdds || 0).toFixed(2);
     statMatches.textContent = (data.legs ? data.legs.length : 0);
+    if (statScore) statScore.textContent = data.codeQualityScore ? (Number(data.codeQualityScore).toFixed(1) + '/10 (' + (data.codeQualityRating || 'Balanced') + ')') : '-';
     var oddsNote = document.getElementById('ticketOddsNote');
-    if (oddsNote) oddsNote.textContent = (data.oddsVerified ? 'Odds shown are decoded from the generated SportyBet code. ' : 'Odds shown are estimates because the generated code prices could not be verified. ') + 'Higher combined odds generally mean a lower chance that every selection wins.' + (data.fallbackNote ? ' ' + data.fallbackNote : '');
+    if (oddsNote) oddsNote.textContent = (data.oddsVerified ? 'Odds shown are decoded from the generated SportyBet code. ' : 'Odds shown are estimates because the generated code prices could not be verified. ') + 'Higher combined odds generally mean a lower chance that every selection wins.' + (data.codeQualityScore ? ' Win score rates this ticket from 1-10 using selection probability and settled code outcomes.' : '') + (data.fallbackNote ? ' ' + data.fallbackNote : '');
 
     // Render matches
     matchesList.innerHTML = '';

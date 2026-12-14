@@ -7,6 +7,7 @@ const { createCodeFromLegs } = require('./bookingCodes/converter');
 const { fetchTodayStreaks } = require('./h2hWinningStreaks');
 const { watDate } = require('./twoOddsOfDay');
 const { poissonOver } = require('./cornersPipeline');
+const { recordTicket, getLearningWeights, learningAdjustment } = require('./sportyBuilderHistory');
 
 const SPORTYBUILDER_MARKETS = Object.freeze([
   '1x2', 'dc12', 'over15', 'over25', 'over35', 'under15', 'under25',
@@ -2054,13 +2055,15 @@ function findOptimalCombination(candidates, targetOdds, options = {}) {
 
   // Balance market-implied probability against prices that can reach the
   // requested total in fewer legs. Stable tie breaking keeps results reproducible.
+  const learningWeights = getLearningWeights();
   const scored = availableCandidates.map(c => {
     const targetLegOdds = targetOdds >= 20
       ? Math.min(5.00, Math.max(1.50, Math.pow(targetOdds, 1 / 3)))
       : Math.min(3.00, Math.max(1.35, Math.pow(targetOdds, 0.25)));
     const oddsFit = Math.exp(-Math.abs(Math.log(Number(c.odds) / targetLegOdds)));
     const oddsFocus = targetOdds >= 20 ? 0.75 : targetOdds >= 10 ? 0.45 : targetOdds >= 5 ? 0.30 : 0.15;
-    let score = selectionAccuracyScore(c) * (1 - oddsFocus) + oddsFit * oddsFocus;
+    const learned = learningAdjustment(c, learningWeights);
+    let score = Math.max(1e-6, Math.min(1.5, (selectionAccuracyScore(c) * (1 - oddsFocus) + oddsFit * oddsFocus) * (1 + learned)));
 
     // If this match was in the previous generation, penalize it heavily so completely fresh matches are picked
     if (isAvoided(c)) {
@@ -2352,7 +2355,7 @@ async function generateSportyTicket(options = {}) {
     : Number(chosenLegs.reduce((acc, l) => acc * l.odds, 1.0).toFixed(2));
   const oddsTargetMet = finalTotalOdds >= targetOdds * 0.90 && finalTotalOdds <= targetOdds * 1.10;
 
-  return {
+  const result = {
     success: true,
     code: codeResult.code,
     bookmaker: 'sportybet',
@@ -2386,11 +2389,13 @@ async function generateSportyTicket(options = {}) {
       tip: l.tip,
       marketLabel: l.marketLabel,
       odds: l.odds,
+      probability: selectionAccuracyScore(l),
       reason: l.reason,
       sources: l.sources || ['WinFulltime / SportyBet']
     })),
     generatedAt: new Date().toISOString()
   };
+  return recordTicket(result);
 }
 
 module.exports = {

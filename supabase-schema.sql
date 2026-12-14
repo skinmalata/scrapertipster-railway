@@ -81,6 +81,25 @@ CREATE TABLE IF NOT EXISTS public.two_odds_history (
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
+-- 7b. Sporty Code Generator history and outcome feedback.
+-- Client access is disabled: codes and leg-level history are written by the
+-- service role only; public read endpoints expose aggregates without codes.
+CREATE TABLE IF NOT EXISTS public.sportybuilder_history (
+  day TEXT PRIMARY KEY,
+  tickets JSONB NOT NULL DEFAULT '[]'::jsonb,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+  updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+ALTER TABLE public.sportybuilder_history ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "No client access to sportybuilder_history" ON public.sportybuilder_history;
+CREATE POLICY "No client access to sportybuilder_history" ON public.sportybuilder_history
+  FOR ALL USING (false);
+
+REVOKE ALL ON public.sportybuilder_history FROM anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.sportybuilder_history TO service_role;
+
 -- 8. Pending registrations (paywall-first signup: an account is only created
 -- after the payment webhook fires, so no unpaid accounts can exist).
 CREATE TABLE IF NOT EXISTS public.pending_registrations (
