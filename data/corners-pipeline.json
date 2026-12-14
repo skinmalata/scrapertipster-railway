@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-14",
   "season": "2627",
-  "generatedAt": "2026-12-14T08:34:09.526Z",
+  "generatedAt": "2026-12-14T08:57:46.990Z",
   "source": "football-data+espn",
   "fixturesCount": 9,
   "matchedCount": 8,
@@ -233,25 +233,6 @@
   ],
   "scored": [
     {
-      "match": "Kifisia vs OFI Crete",
-      "league": "Super League Greece",
-      "time": "18:00",
-      "matched": true,
-      "homeTeam": "Kifisia",
-      "awayTeam": "OFI Crete",
-      "expectedCorners": 9.5,
-      "modelProb": 61,
-      "over85Season": {
-        "home": 77,
-        "away": 54
-      },
-      "over85Last10": {
-        "home": 80,
-        "away": 60
-      },
-      "score": 0.62
-    },
-    {
       "match": "Gaziantep FK vs Besiktas",
       "league": "Super Lig",
       "time": "18:00",
@@ -269,6 +250,25 @@
         "away": 50
       },
       "score": 0.55
+    },
+    {
+      "match": "Kifisia vs OFI Crete",
+      "league": "Super League Greece",
+      "time": "18:00",
+      "matched": true,
+      "homeTeam": "Kifisia",
+      "awayTeam": "OFI Crete",
+      "expectedCorners": 9.5,
+      "modelProb": 61,
+      "over85Season": {
+        "home": 77,
+        "away": 54
+      },
+      "over85Last10": {
+        "home": 80,
+        "away": 60
+      },
+      "score": 0.62
     },
     {
       "match": "Atalanta vs Genoa",
@@ -309,25 +309,6 @@
       "score": 0.543
     },
     {
-      "match": "Sochaux vs Montpellier",
-      "league": "Ligue 2",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Sochaux",
-      "awayTeam": "Montpellier",
-      "expectedCorners": 10.3,
-      "modelProb": 70,
-      "over85Season": {
-        "home": 86,
-        "away": 64
-      },
-      "over85Last10": {
-        "home": 90,
-        "away": 70
-      },
-      "score": 0.717
-    },
-    {
       "match": "Juventus vs Monza",
       "league": "Serie A",
       "time": "20:45",
@@ -345,6 +326,25 @@
         "away": 50
       },
       "score": 0.596
+    },
+    {
+      "match": "Sochaux vs Montpellier",
+      "league": "Ligue 2",
+      "time": "20:45",
+      "matched": true,
+      "homeTeam": "Sochaux",
+      "awayTeam": "Montpellier",
+      "expectedCorners": 10.3,
+      "modelProb": 70,
+      "over85Season": {
+        "home": 86,
+        "away": 64
+      },
+      "over85Last10": {
+        "home": 90,
+        "away": 70
+      },
+      "score": 0.717
     },
     {
       "match": "Hull City vs Tottenham Hotspur",
