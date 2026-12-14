@@ -2262,6 +2262,15 @@ router.get('/sportybuilder/history', function (req, res) {
   }
 });
 
+router.get('/sportybuilder/persistence', async function (req, res) {
+  try {
+    var learning = require('../services/sportyBuilderHistory');
+    res.json({ success: true, persistence: await learning.ensurePersistence() });
+  } catch (e) {
+    res.status(500).json({ success: false, error: 'Could not load Sporty Code Generator persistence status' });
+  }
+});
+
 // POST /api/sportybuilder/generate — Sporty Code Generator: auto SportyBet code for 2–50 odds
 router.post('/sportybuilder/generate', optionalAuth, codeBuilderLimiter, async function (req, res) {
   if (!SPORTYBUILDER_ENABLED) {

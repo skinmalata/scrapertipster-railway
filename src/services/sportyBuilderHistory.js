@@ -18,9 +18,15 @@ const HISTORY_FILE = process.env.SPORTYBUILDER_HISTORY_FILE || path.join(
   process.env.RAILWAY_VOLUME_MOUNT_PATH || process.env.RENDER_DISK_PATH || process.cwd(),
   'sportybuilder-history.json'
 );
+const STORAGE_BUCKET = process.env.SPORTYBUILDER_STORAGE_BUCKET || 'sporty-learning';
+const STORAGE_OBJECT = process.env.SPORTYBUILDER_STORAGE_OBJECT || 'sportybuilder-history.json';
 
 const ticketsByDay = new Map();
 let supabase = null;
+let supabaseTableAvailable = false;
+let storageReady = false;
+let supabaseLoadPromise = null;
+let storageLoadPromise = null;
 let weightCache = null;
 let weightFetchedAt = 0;
 let fmobResultsCache = new Map();
@@ -285,52 +291,114 @@ function evaluateLeg(leg, result) {
   return 'unresolved';
 }
 
+function ticketTimestamp(ticket) {
+  const value = ticket && (ticket.settledAt || ticket.updatedAt || ticket.generatedAt);
+  const time = value ? Date.parse(value) : 0;
+  return Number.isFinite(time) ? time : 0;
+}
+
+function serializeHistory() {
+  const saved = {};
+  ticketsByDay.forEach(function (tickets, day) { saved[day] = Array.from(tickets.values()); });
+  return saved;
+}
+
+function mergeHistory(saved) {
+  Object.keys(saved || {}).forEach(function (day) {
+    if (!isValidDay(day)) return;
+    const existing = ticketsByDay.get(day) || new Map();
+    (Array.isArray(saved[day]) ? saved[day] : []).forEach(function (ticket) {
+      if (!ticket || !ticket.id) return;
+      const current = existing.get(ticket.id);
+      if (!current || ticketTimestamp(ticket) > ticketTimestamp(current)) existing.set(ticket.id, ticket);
+    });
+    ticketsByDay.set(day, existing);
+  });
+}
+
 function loadHistory() {
   try {
-    const saved = JSON.parse(fs.readFileSync(HISTORY_FILE, 'utf8'));
-    Object.keys(saved || {}).forEach(function (day) {
-      const entries = Array.isArray(saved[day]) ? saved[day] : [];
-      ticketsByDay.set(day, new Map(entries.filter(function (ticket) { return ticket && ticket.id; }).map(function (ticket) { return [ticket.id, ticket]; })));
-    });
+    mergeHistory(JSON.parse(fs.readFileSync(HISTORY_FILE, 'utf8')));
   } catch (error) {
     if (error.code !== 'ENOENT') console.warn('[sporty-learning] Could not load history:', error.message);
   }
-  loadFromSupabase();
+  supabaseLoadPromise = loadFromSupabase();
+  storageLoadPromise = loadFromStorage();
 }
 
 async function loadFromSupabase() {
-  if (!supabase) return;
+  if (!supabase) return false;
   try {
     const { data, error } = await supabase.from('sportybuilder_history').select('day, tickets');
     if (error) throw error;
-    (data || []).forEach(function (row) {
-      const existing = ticketsByDay.get(row.day) || new Map();
-      (Array.isArray(row.tickets) ? row.tickets : []).forEach(function (ticket) {
-        if (ticket && ticket.id && !existing.has(ticket.id)) existing.set(ticket.id, ticket);
-      });
-      ticketsByDay.set(row.day, existing);
-    });
+    const saved = {};
+    (data || []).forEach(function (row) { saved[row.day] = Array.isArray(row.tickets) ? row.tickets : []; });
+    mergeHistory(saved);
+    supabaseTableAvailable = true;
+    return true;
   } catch (err) {
-    console.warn('[sporty-learning] Supabase load failed:', err.message);
+    supabaseTableAvailable = false;
+    console.warn('[sporty-learning] Supabase table unavailable:', err.message);
+    return false;
+  }
+}
+
+async function ensureStorageBucket() {
+  if (!supabase || storageReady) return storageReady;
+  try {
+    const { data, error } = await supabase.storage.listBuckets();
+    if (error) throw error;
+    if ((data || []).some(function (bucket) { return bucket.name === STORAGE_BUCKET; })) {
+      storageReady = true;
+      return true;
+    }
+    const created = await supabase.storage.createBucket(STORAGE_BUCKET, {
+      public: false,
+      fileSizeLimit: '10MB'
+    });
+    if (created.error) throw created.error;
+    storageReady = true;
+    return true;
+  } catch (err) {
+    if (!/already exists/i.test(err.message || '')) {
+      console.warn('[sporty-learning] Supabase storage unavailable:', err.message);
+    }
+    storageReady = /already exists/i.test(err.message || '');
+    return storageReady;
+  }
+}
+
+async function loadFromStorage() {
+  if (!supabase || !await ensureStorageBucket()) return false;
+  try {
+    const { data, error } = await supabase.storage.from(STORAGE_BUCKET).download(STORAGE_OBJECT);
+    if (error) {
+      if (error.statusCode === 404 || /not found/i.test(error.message || '')) return false;
+      throw error;
+    }
+    const saved = JSON.parse(await data.text());
+    mergeHistory(saved);
+    return true;
+  } catch (err) {
+    console.warn('[sporty-learning] Supabase storage load failed:', err.message);
+    return false;
   }
 }
 
 function saveHistory(days) {
   try {
-    const saved = {};
-    ticketsByDay.forEach(function (tickets, day) { saved[day] = Array.from(tickets.values()); });
     const tempFile = HISTORY_FILE + '.tmp';
     fs.mkdirSync(path.dirname(HISTORY_FILE), { recursive: true });
-    fs.writeFileSync(tempFile, JSON.stringify(saved));
+    fs.writeFileSync(tempFile, JSON.stringify(serializeHistory()));
     fs.renameSync(tempFile, HISTORY_FILE);
   } catch (error) {
     if (error.code !== 'EACCES') console.warn('[sporty-learning] Could not save history:', error.message);
   }
-  saveToSupabase(days);
+  persistToSupabase(days);
 }
 
 async function saveToSupabase(days) {
-  if (!supabase) return;
+  if (!supabase || !supabaseTableAvailable) return false;
   const targets = (days && days.length ? days : [dayKey()]).filter(isValidDay);
   for (const day of targets) {
     const tickets = ticketsByDay.get(day);
@@ -343,9 +411,34 @@ async function saveToSupabase(days) {
       }], { onConflict: 'day' });
       if (error) throw error;
     } catch (err) {
-      console.warn('[sporty-learning] Supabase save failed for ' + day + ':', err.message);
+      supabaseTableAvailable = false;
+      console.warn('[sporty-learning] Supabase table save failed:', err.message);
+      return false;
     }
   }
+  return true;
+}
+
+async function saveToStorage() {
+  if (!supabase || !await ensureStorageBucket()) return false;
+  try {
+    const body = new Blob([JSON.stringify(serializeHistory())], { type: 'application/json' });
+    const { error } = await supabase.storage.from(STORAGE_BUCKET).upload(STORAGE_OBJECT, body, {
+      upsert: true,
+      contentType: 'application/json',
+      cacheControl: '3600'
+    });
+    if (error) throw error;
+    return true;
+  } catch (err) {
+    console.warn('[sporty-learning] Supabase storage save failed:', err.message);
+    return false;
+  }
+}
+
+async function persistToSupabase(days) {
+  const saved = await saveToSupabase(days);
+  if (!saved) await saveToStorage();
 }
 
 function prune() {
@@ -901,9 +994,28 @@ function getPublicHistory(days, limit) {
     });
 }
 
+async function ensurePersistence() {
+  if (supabaseLoadPromise) await supabaseLoadPromise;
+  if (storageLoadPromise) await storageLoadPromise;
+  return persistenceStatus();
+}
+
+function persistenceStatus() {
+  return {
+    supabase: !!supabase,
+    table: supabaseTableAvailable,
+    storage: storageReady,
+    trackedTickets: allTickets().length,
+    bucket: STORAGE_BUCKET,
+    object: STORAGE_OBJECT
+  };
+}
+
 loadHistory();
 
 module.exports = {
+  persistenceStatus,
+  ensurePersistence,
   recordTicket,
   attachTicketQuality,
   settleHistory,

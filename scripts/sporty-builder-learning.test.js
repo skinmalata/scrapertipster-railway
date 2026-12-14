@@ -63,3 +63,11 @@ test('recorded tickets receive an id, quality score and pending outcome', () => 
   assert.equal(history.length, 0);
   fs.rmSync(process.env.SPORTYBUILDER_HISTORY_FILE, { force: true });
 });
+
+test('exposes persistence status for deployment verification', () => {
+  const status = learning.persistenceStatus();
+  assert.equal(typeof status.supabase, 'boolean');
+  assert.equal(typeof status.storage, 'boolean');
+  assert.equal(typeof status.trackedTickets, 'number');
+  assert.ok(status.object.endsWith('.json'));
+});
