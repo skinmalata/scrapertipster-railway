@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-14",
   "season": "2627",
-  "generatedAt": "2026-12-14T16:24:10.967Z",
+  "generatedAt": "2026-12-14T17:08:30.683Z",
   "source": "football-data+espn",
   "fixturesCount": 9,
   "matchedCount": 7,
@@ -392,23 +392,6 @@
       "selectionProb": 0.499
     },
     {
-      "match": "Sochaux vs Montpellier",
-      "league": "Ligue 2",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Sochaux",
-      "awayTeam": "Montpellier",
-      "expectedHome": 5.8,
-      "expectedAway": 4.5,
-      "probabilities": {
-        "home": 67,
-        "draw": 12,
-        "away": 21
-      },
-      "selection": "1",
-      "selectionProb": 0.666
-    },
-    {
       "match": "Juventus vs Monza",
       "league": "Serie A",
       "time": "20:45",
@@ -426,6 +409,36 @@
       "selectionProb": 0.66
     },
     {
+      "match": "Sochaux vs Montpellier",
+      "league": "Ligue 2",
+      "time": "20:45",
+      "matched": true,
+      "homeTeam": "Sochaux",
+      "awayTeam": "Montpellier",
+      "expectedHome": 5.8,
+      "expectedAway": 4.5,
+      "probabilities": {
+        "home": 67,
+        "draw": 12,
+        "away": 21
+      },
+      "selection": "1",
+      "selectionProb": 0.666
+    },
+    {
+      "match": "Espanyol vs Celta Vigo",
+      "league": "La Liga",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "celta",
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
       "match": "Hull City vs Tottenham Hotspur",
       "league": "Premier League",
       "time": "21:00",
@@ -441,19 +454,6 @@
       },
       "selection": "2",
       "selectionProb": 0.479
-    },
-    {
-      "match": "Espanyol vs Celta Vigo",
-      "league": "La Liga",
-      "time": "21:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "celta",
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
     },
     {
       "match": "Benfica vs Braga",
