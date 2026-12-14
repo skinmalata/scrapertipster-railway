@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-14",
   "season": "2627",
-  "generatedAt": "2026-12-14T12:42:29.031Z",
+  "generatedAt": "2026-12-14T16:24:11.577Z",
   "source": "football-data+espn",
   "fixturesCount": 9,
   "matchedCount": 8,
@@ -137,27 +137,6 @@
   ],
   "scored": [
     {
-      "match": "Kifisia vs OFI Crete",
-      "league": "Super League Greece",
-      "time": "18:00",
-      "matched": true,
-      "homeTeam": "Kifisia",
-      "awayTeam": "OFI Crete",
-      "expectedCards": 5.33,
-      "modelProb": 62,
-      "over35Season": {
-        "home": 69,
-        "away": 54
-      },
-      "over35Last10": {
-        "home": 70,
-        "away": 60
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.605
-    },
-    {
       "match": "Gaziantep FK vs Besiktas",
       "league": "Super Lig",
       "time": "18:00",
@@ -177,6 +156,27 @@
       "refereeFactor": 1,
       "referee": null,
       "score": 0.413
+    },
+    {
+      "match": "Kifisia vs OFI Crete",
+      "league": "Super League Greece",
+      "time": "18:00",
+      "matched": true,
+      "homeTeam": "Kifisia",
+      "awayTeam": "OFI Crete",
+      "expectedCards": 5.33,
+      "modelProb": 62,
+      "over35Season": {
+        "home": 69,
+        "away": 54
+      },
+      "over35Last10": {
+        "home": 70,
+        "away": 60
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.605
     },
     {
       "match": "Atalanta vs Genoa",
@@ -221,27 +221,6 @@
       "score": 0.7
     },
     {
-      "match": "Juventus vs Monza",
-      "league": "Serie A",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Juventus",
-      "awayTeam": "Monza",
-      "expectedCards": 3.36,
-      "modelProb": 25,
-      "over35Season": {
-        "home": 14,
-        "away": 29
-      },
-      "over35Last10": {
-        "home": 10,
-        "away": 40
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.206
-    },
-    {
       "match": "Sochaux vs Montpellier",
       "league": "Ligue 2",
       "time": "20:45",
@@ -263,6 +242,42 @@
       "score": 0.375
     },
     {
+      "match": "Juventus vs Monza",
+      "league": "Serie A",
+      "time": "20:45",
+      "matched": true,
+      "homeTeam": "Juventus",
+      "awayTeam": "Monza",
+      "expectedCards": 3.36,
+      "modelProb": 25,
+      "over35Season": {
+        "home": 14,
+        "away": 29
+      },
+      "over35Last10": {
+        "home": 10,
+        "away": 40
+      },
+      "refereeFactor": 1,
+      "referee": null,
+      "score": 0.206
+    },
+    {
+      "match": "Espanyol vs Celta Vigo",
+      "league": "La Liga",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "celta",
+      "expectedCards": null,
+      "modelProb": null,
+      "over35Season": null,
+      "over35Last10": null,
+      "refereeFactor": null,
+      "referee": null,
+      "score": null
+    },
+    {
       "match": "Hull City vs Tottenham Hotspur",
       "league": "Premier League",
       "time": "21:00",
@@ -282,21 +297,6 @@
       "refereeFactor": 1,
       "referee": null,
       "score": 0.389
-    },
-    {
-      "match": "Espanyol vs Celta Vigo",
-      "league": "La Liga",
-      "time": "21:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "celta",
-      "expectedCards": null,
-      "modelProb": null,
-      "over35Season": null,
-      "over35Last10": null,
-      "refereeFactor": null,
-      "referee": null,
-      "score": null
     },
     {
       "match": "Benfica vs Braga",
