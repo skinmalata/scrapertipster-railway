@@ -1,25 +1,25 @@
 {
   "success": true,
   "source": "football-data+espn",
-  "generatedAt": "2026-12-13T12:07:11.402Z",
+  "generatedAt": "2026-12-14T00:24:23.912Z",
   "season": "2627",
-  "date": "2026-12-13",
-  "totalMatches": 10,
+  "date": "2026-12-14",
+  "totalMatches": 4,
   "matches": [
     {
       "id": 0,
-      "match": "Córdoba vs Castellón",
+      "match": "Eldense vs FC Andorra",
       "tip": "Over 4.5 Cards",
       "league": "La Liga 2",
-      "date": "2026-12-13",
-      "time": "18:30",
+      "date": "2026-12-14",
+      "time": "20:30",
       "odds": null,
-      "probability": 78,
-      "expectedCards": 6.7,
+      "probability": 71,
+      "expectedCards": 5.8,
       "threshold": "4.5",
       "over35": {
         "season": {
-          "home": 82,
+          "home": 76,
           "away": 65
         },
         "last10": {
@@ -28,303 +28,111 @@
         }
       },
       "referee": null,
-      "modelScore": 0.743,
+      "modelScore": 0.7,
       "insights": [
-        "Expected 6.7 cards",
-        "Cordoba: 82% over 4.5 season, 90% last 10",
-        "Castellon: 65% over 4.5 season, 70% last 10",
+        "Expected 5.8 cards",
+        "Eldense: 76% over 4.5 season, 90% last 10",
+        "Andorra: 65% over 4.5 season, 70% last 10",
         "La Liga 2"
       ],
-      "description": "Expected 6.7 cards; Cordoba and Castellon clear 4.5 in 74% of matches on average.",
-      "teamPattern": "Cordoba"
+      "description": "Expected 5.8 cards; Eldense and Andorra clear 4.5 in 71% of matches on average.",
+      "teamPattern": "Eldense"
     },
     {
       "id": 1,
-      "match": "Granada vs Girona",
+      "match": "Kifisia vs OFI Crete",
       "tip": "Over 4.5 Cards",
-      "league": "La Liga 2",
-      "date": "2026-12-13",
-      "time": "16:15",
-      "odds": null,
-      "probability": 71,
-      "expectedCards": 5.8,
-      "threshold": "4.5",
-      "over35": {
-        "season": {
-          "home": 65,
-          "away": 76
-        },
-        "last10": {
-          "home": 80,
-          "away": 80
-        }
-      },
-      "referee": null,
-      "modelScore": 0.711,
-      "insights": [
-        "Expected 5.8 cards",
-        "Granada: 65% over 4.5 season, 80% last 10",
-        "Girona: 76% over 4.5 season, 80% last 10",
-        "La Liga 2"
-      ],
-      "description": "Expected 5.8 cards; Granada and Girona clear 4.5 in 71% of matches on average.",
-      "teamPattern": "Granada"
-    },
-    {
-      "id": 2,
-      "match": "Eibar vs Sporting Gijón",
-      "tip": "Over 4.5 Cards",
-      "league": "La Liga 2",
-      "date": "2026-12-13",
-      "time": "14:00",
-      "odds": null,
-      "probability": 63,
-      "expectedCards": 5.2,
-      "threshold": "4.5",
-      "over35": {
-        "season": {
-          "home": 65,
-          "away": 65
-        },
-        "last10": {
-          "home": 60,
-          "away": 80
-        }
-      },
-      "referee": null,
-      "modelScore": 0.632,
-      "insights": [
-        "Expected 5.2 cards",
-        "Eibar: 65% over 4.5 season, 60% last 10",
-        "Sp Gijon: 65% over 4.5 season, 80% last 10",
-        "La Liga 2"
-      ],
-      "description": "Expected 5.2 cards; Eibar and Sp Gijon clear 4.5 in 65% of matches on average.",
-      "teamPattern": "Eibar"
-    },
-    {
-      "id": 3,
-      "match": "Mallorca vs Burgos",
-      "tip": "Over 4.5 Cards",
-      "league": "La Liga 2",
-      "date": "2026-12-13",
-      "time": "18:30",
+      "league": "Super League Greece",
+      "date": "2026-12-14",
+      "time": "18:00",
       "odds": null,
       "probability": 62,
-      "expectedCards": 4.9,
+      "expectedCards": 5.3,
       "threshold": "4.5",
       "over35": {
         "season": {
-          "home": 59,
-          "away": 71
+          "home": 69,
+          "away": 54
         },
         "last10": {
           "home": 70,
-          "away": 80
-        }
-      },
-      "referee": null,
-      "modelScore": 0.623,
-      "insights": [
-        "Expected 4.9 cards",
-        "Mallorca: 59% over 4.5 season, 70% last 10",
-        "Burgos: 71% over 4.5 season, 80% last 10",
-        "La Liga 2"
-      ],
-      "description": "Expected 4.9 cards; Mallorca and Burgos clear 4.5 in 65% of matches on average.",
-      "teamPattern": "Mallorca"
-    },
-    {
-      "id": 4,
-      "match": "Real Sociedad vs Getafe",
-      "tip": "Over 4.5 Cards",
-      "league": "La Liga",
-      "date": "2026-12-13",
-      "time": "18:30",
-      "odds": null,
-      "probability": 59,
-      "expectedCards": 4.6,
-      "threshold": "4.5",
-      "over35": {
-        "season": {
-          "home": 63,
-          "away": 73
-        },
-        "last10": {
-          "home": 60,
-          "away": 80
+          "away": 60
         }
       },
       "referee": null,
       "modelScore": 0.605,
       "insights": [
-        "Expected 4.6 cards",
-        "Real Madrid: 63% over 4.5 season, 60% last 10",
-        "Getafe: 73% over 4.5 season, 80% last 10",
-        "La Liga"
+        "Expected 5.3 cards",
+        "Kifisia: 69% over 4.5 season, 70% last 10",
+        "OFI Crete: 54% over 4.5 season, 60% last 10",
+        "Super League Greece"
       ],
-      "description": "Expected 4.6 cards; Real Madrid and Getafe clear 4.5 in 68% of matches on average.",
-      "teamPattern": "Real Madrid"
+      "description": "Expected 5.3 cards; Kifisia and OFI Crete clear 4.5 in 62% of matches on average.",
+      "teamPattern": "Kifisia"
     },
     {
-      "id": 5,
-      "match": "Real Valladolid vs Tenerife",
+      "id": 2,
+      "match": "Benfica vs Braga",
       "tip": "Over 4.5 Cards",
-      "league": "La Liga 2",
-      "date": "2026-12-13",
-      "time": "21:00",
+      "league": "Primeira Liga",
+      "date": "2026-12-14",
+      "time": "21:15",
       "odds": null,
-      "probability": 58,
-      "expectedCards": 4.7,
-      "threshold": "4.5",
-      "over35": {
-        "season": {
-          "home": 63,
-          "away": 65
-        },
-        "last10": {
-          "home": 60,
-          "away": 80
-        }
-      },
-      "referee": null,
-      "modelScore": 0.598,
-      "insights": [
-        "Expected 4.7 cards",
-        "Real Madrid: 63% over 4.5 season, 60% last 10",
-        "Tenerife: 65% over 4.5 season, 80% last 10",
-        "La Liga 2"
-      ],
-      "description": "Expected 4.7 cards; Real Madrid and Tenerife clear 4.5 in 64% of matches on average.",
-      "teamPattern": "Real Madrid"
-    },
-    {
-      "id": 6,
-      "match": "PAOK vs Panathinaikos",
-      "tip": "Over 4.5 Cards",
-      "league": "Super League Greece",
-      "date": "2026-12-13",
-      "time": "18:30",
-      "odds": null,
-      "probability": 59,
-      "expectedCards": 5.3,
+      "probability": 55,
+      "expectedCards": 4.4,
       "threshold": "4.5",
       "over35": {
         "season": {
           "home": 62,
-          "away": 54
+          "away": 69
         },
         "last10": {
           "home": 70,
-          "away": 40
-        }
-      },
-      "referee": null,
-      "modelScore": 0.558,
-      "insights": [
-        "Expected 5.3 cards",
-        "PAOK: 62% over 4.5 season, 70% last 10",
-        "Panathinaikos: 54% over 4.5 season, 40% last 10",
-        "Super League Greece"
-      ],
-      "description": "Expected 5.3 cards; PAOK and Panathinaikos clear 4.5 in 58% of matches on average.",
-      "teamPattern": "PAOK"
-    },
-    {
-      "id": 7,
-      "match": "Modena vs Catanzaro",
-      "tip": "Over 4.5 Cards",
-      "league": "Serie B",
-      "date": "2026-12-13",
-      "time": "19:30",
-      "odds": null,
-      "probability": 54,
-      "expectedCards": 4.5,
-      "threshold": "4.5",
-      "over35": {
-        "season": {
-          "home": 56,
-          "away": 56
-        },
-        "last10": {
-          "home": 80,
           "away": 60
         }
       },
       "referee": null,
-      "modelScore": 0.554,
+      "modelScore": 0.578,
       "insights": [
-        "Expected 4.5 cards",
-        "Modena: 56% over 4.5 season, 80% last 10",
-        "Catanzaro: 56% over 4.5 season, 60% last 10",
-        "Serie B"
+        "Expected 4.4 cards",
+        "Benfica: 62% over 4.5 season, 70% last 10",
+        "Sp Braga: 69% over 4.5 season, 60% last 10",
+        "Primeira Liga"
       ],
-      "description": "Expected 4.5 cards; Modena and Catanzaro clear 4.5 in 56% of matches on average.",
-      "teamPattern": "Modena"
+      "description": "Expected 4.4 cards; Benfica and Sp Braga clear 4.5 in 65% of matches on average.",
+      "teamPattern": "Benfica"
     },
     {
-      "id": 8,
-      "match": "Atlético Madrid vs Valencia",
+      "id": 3,
+      "match": "Gaziantep FK vs Besiktas",
       "tip": "Over 4.5 Cards",
-      "league": "La Liga",
-      "date": "2026-12-13",
-      "time": "14:00",
-      "odds": null,
-      "probability": 52,
-      "expectedCards": 4.3,
-      "threshold": "4.5",
-      "over35": {
-        "season": {
-          "home": 50,
-          "away": 60
-        },
-        "last10": {
-          "home": 60,
-          "away": 80
-        }
-      },
-      "referee": null,
-      "modelScore": 0.528,
-      "insights": [
-        "Expected 4.3 cards",
-        "Ath Madrid: 50% over 4.5 season, 60% last 10",
-        "Valencia: 60% over 4.5 season, 80% last 10",
-        "La Liga"
-      ],
-      "description": "Expected 4.3 cards; Ath Madrid and Valencia clear 4.5 in 55% of matches on average.",
-      "teamPattern": "Ath Madrid"
-    },
-    {
-      "id": 9,
-      "match": "AEK Athens vs Volos NFC",
-      "tip": "Over 4.5 Cards",
-      "league": "Super League Greece",
-      "date": "2026-12-13",
+      "league": "Super Lig",
+      "date": "2026-12-14",
       "time": "18:00",
       "odds": null,
-      "probability": 56,
+      "probability": 45,
       "expectedCards": 4.6,
       "threshold": "4.5",
       "over35": {
         "season": {
           "home": 36,
-          "away": 85
+          "away": 50
         },
         "last10": {
-          "home": 40,
-          "away": 90
+          "home": 30,
+          "away": 40
         }
       },
       "referee": null,
-      "modelScore": 0.512,
+      "modelScore": 0.413,
       "insights": [
         "Expected 4.6 cards",
-        "AEK: 36% over 4.5 season, 40% last 10",
-        "Volos NFC: 85% over 4.5 season, 90% last 10",
-        "Super League Greece"
+        "Gaziantep: 36% over 4.5 season, 30% last 10",
+        "Besiktas: 50% over 4.5 season, 40% last 10",
+        "Super Lig"
       ],
-      "description": "Expected 4.6 cards; AEK and Volos NFC clear 4.5 in 60% of matches on average.",
-      "teamPattern": "AEK"
+      "description": "Expected 4.6 cards; Gaziantep and Besiktas clear 4.5 in 43% of matches on average.",
+      "teamPattern": "Gaziantep"
     }
   ]
 }

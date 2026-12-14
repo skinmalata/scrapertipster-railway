@@ -1,255 +1,7 @@
 {
   "dates": {
-    "2026-12-11": [],
     "2026-12-12": [],
-    "2026-12-13": [
-      {
-        "matchId": 1377585790,
-        "home": "Werder Bremen",
-        "away": "Bayer Leverkusen",
-        "league": "Bundesliga",
-        "leagueName": "Bundesliga",
-        "country": "",
-        "time": "19:30",
-        "probs": {
-          "home": 56,
-          "draw": 19,
-          "away": 25
-        },
-        "avgGoals": 4.17,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.6707,
-          "margin": 0.5047,
-          "firstHalfShare": 0.3297,
-          "firstHalfExp": 1.37,
-          "secondHalfExp": 2.79,
-          "p1": 0.1659,
-          "p2": 0.6707,
-          "tie": 0.1632,
-          "fitErr": 0,
-          "totalExp": 4.17,
-          "referenceFirstHalfProb": 0.166,
-          "referenceDrawProb": 0.163,
-          "referenceSecondHalfProb": 0.671,
-          "reason": "Expected 4.2 goals, split 1.4 in the 1st half vs 2.8 in the 2nd. The 2nd half wins the half race 67% of the time, 50% clear of the other half."
-        },
-        "modelScore": 0.6707,
-        "source": "football-data.co.uk",
-        "meta": {
-          "minProb": 0.55,
-          "maxPicks": 10,
-          "marginMin": 0.05,
-          "minGoals": 2.2
-        }
-      },
-      {
-        "matchId": 1304874185,
-        "home": "Parma",
-        "away": "Fiorentina",
-        "league": "Serie A",
-        "leagueName": "Serie A",
-        "country": "",
-        "time": "18:00",
-        "probs": {
-          "home": 35,
-          "draw": 24,
-          "away": 41
-        },
-        "avgGoals": 3.14,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.6103,
-          "margin": 0.4047,
-          "firstHalfShare": 0.3362,
-          "firstHalfExp": 1.06,
-          "secondHalfExp": 2.09,
-          "p1": 0.1842,
-          "p2": 0.6103,
-          "tie": 0.2055,
-          "fitErr": 0,
-          "totalExp": 3.14,
-          "referenceFirstHalfProb": 0.184,
-          "referenceDrawProb": 0.206,
-          "referenceSecondHalfProb": 0.61,
-          "reason": "Expected 3.1 goals, split 1.1 in the 1st half vs 2.1 in the 2nd. The 2nd half wins the half race 61% of the time, 40% clear of the other half."
-        },
-        "modelScore": 0.6103,
-        "source": "football-data.co.uk",
-        "meta": {
-          "minProb": 0.55,
-          "maxPicks": 10,
-          "marginMin": 0.05,
-          "minGoals": 2.2
-        }
-      },
-      {
-        "matchId": 1321853205,
-        "home": "Willem II",
-        "away": "ADO Den Haag",
-        "league": "Eredivisie",
-        "leagueName": "Eredivisie",
-        "country": "",
-        "time": "14:30",
-        "probs": {
-          "home": 36,
-          "draw": 24,
-          "away": 40
-        },
-        "avgGoals": 3.07,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.5801,
-          "margin": 0.3646,
-          "firstHalfShare": 0.3551,
-          "firstHalfExp": 1.09,
-          "secondHalfExp": 1.98,
-          "p1": 0.2044,
-          "p2": 0.5801,
-          "tie": 0.2155,
-          "fitErr": 0,
-          "totalExp": 3.07,
-          "referenceFirstHalfProb": 0.204,
-          "referenceDrawProb": 0.215,
-          "referenceSecondHalfProb": 0.58,
-          "reason": "Expected 3.1 goals, split 1.1 in the 1st half vs 2.0 in the 2nd. The 2nd half wins the half race 58% of the time, 36% clear of the other half."
-        },
-        "modelScore": 0.5801,
-        "source": "football-data.co.uk",
-        "meta": {
-          "minProb": 0.55,
-          "maxPicks": 10,
-          "marginMin": 0.05,
-          "minGoals": 2.2
-        }
-      },
-      {
-        "matchId": 1276302126,
-        "home": "KV Mechelen",
-        "away": "Union St.-Gilloise",
-        "league": "Belgian Pro League",
-        "leagueName": "Belgian Pro League",
-        "country": "",
-        "time": "18:30",
-        "probs": {
-          "home": 13,
-          "draw": 16,
-          "away": 71
-        },
-        "avgGoals": 3.75,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.577,
-          "margin": 0.3493,
-          "firstHalfShare": 0.3796,
-          "firstHalfExp": 1.42,
-          "secondHalfExp": 2.33,
-          "p1": 0.2277,
-          "p2": 0.577,
-          "tie": 0.1952,
-          "fitErr": 0,
-          "totalExp": 3.75,
-          "referenceFirstHalfProb": 0.228,
-          "referenceDrawProb": 0.195,
-          "referenceSecondHalfProb": 0.577,
-          "reason": "Expected 3.8 goals, split 1.4 in the 1st half vs 2.3 in the 2nd. The 2nd half wins the half race 58% of the time, 35% clear of the other half."
-        },
-        "modelScore": 0.577,
-        "source": "football-data.co.uk",
-        "meta": {
-          "minProb": 0.55,
-          "maxPicks": 10,
-          "marginMin": 0.05,
-          "minGoals": 2.2
-        }
-      },
-      {
-        "matchId": 255738163,
-        "home": "AEK Athens",
-        "away": "Volos NFC",
-        "league": "Super League Greece",
-        "leagueName": "Super League Greece",
-        "country": "",
-        "time": "18:00",
-        "probs": {
-          "home": 86,
-          "draw": 10,
-          "away": 4
-        },
-        "avgGoals": 3.3,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.5675,
-          "margin": 0.3455,
-          "firstHalfShare": 0.3724,
-          "firstHalfExp": 1.23,
-          "secondHalfExp": 2.07,
-          "p1": 0.222,
-          "p2": 0.5675,
-          "tie": 0.2105,
-          "fitErr": 0,
-          "totalExp": 3.3,
-          "referenceFirstHalfProb": 0.222,
-          "referenceDrawProb": 0.21,
-          "referenceSecondHalfProb": 0.568,
-          "reason": "Expected 3.3 goals, split 1.2 in the 1st half vs 2.1 in the 2nd. The 2nd half wins the half race 57% of the time, 35% clear of the other half."
-        },
-        "modelScore": 0.5675,
-        "source": "football-data.co.uk",
-        "meta": {
-          "minProb": 0.55,
-          "maxPicks": 10,
-          "marginMin": 0.05,
-          "minGoals": 2.2
-        }
-      },
-      {
-        "matchId": 129635514,
-        "home": "Mallorca",
-        "away": "Burgos",
-        "league": "La Liga 2",
-        "leagueName": "La Liga 2",
-        "country": "",
-        "time": "18:30",
-        "probs": {
-          "home": 59,
-          "draw": 23,
-          "away": 18
-        },
-        "avgGoals": 2.67,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.5517,
-          "margin": 0.313,
-          "firstHalfShare": 0.3583,
-          "firstHalfExp": 0.96,
-          "secondHalfExp": 1.71,
-          "p1": 0.2096,
-          "p2": 0.5517,
-          "tie": 0.2387,
-          "fitErr": 0,
-          "totalExp": 2.67,
-          "referenceFirstHalfProb": 0.21,
-          "referenceDrawProb": 0.239,
-          "referenceSecondHalfProb": 0.552,
-          "reason": "Expected 2.7 goals, split 1.0 in the 1st half vs 1.7 in the 2nd. The 2nd half wins the half race 55% of the time, 31% clear of the other half."
-        },
-        "modelScore": 0.5517,
-        "source": "football-data.co.uk",
-        "meta": {
-          "minProb": 0.55,
-          "maxPicks": 10,
-          "marginMin": 0.05,
-          "minGoals": 2.2
-        }
-      }
-    ],
+    "2026-12-13": [],
     "2026-12-14": [
       {
         "matchId": "2497630",
@@ -1120,9 +872,52 @@
         "sportybetLeague": "Argentina - Primera Nacional",
         "source": "forebet.com"
       }
+    ],
+    "2026-12-15": [
+      {
+        "matchId": 1831527304,
+        "home": "Doncaster Rovers",
+        "away": "Oxford United",
+        "league": "League One",
+        "leagueName": "League One",
+        "country": "",
+        "time": "20:45",
+        "probs": {
+          "home": 30,
+          "draw": 25,
+          "away": 45
+        },
+        "avgGoals": 2.71,
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.561,
+          "margin": 0.3265,
+          "firstHalfShare": 0.3534,
+          "firstHalfExp": 0.96,
+          "secondHalfExp": 1.76,
+          "p1": 0.2045,
+          "p2": 0.561,
+          "tie": 0.2345,
+          "fitErr": 0,
+          "totalExp": 2.71,
+          "referenceFirstHalfProb": 0.204,
+          "referenceDrawProb": 0.234,
+          "referenceSecondHalfProb": 0.561,
+          "reason": "Expected 2.7 goals, split 1.0 in the 1st half vs 1.8 in the 2nd. The 2nd half wins the half race 56% of the time, 33% clear of the other half."
+        },
+        "modelScore": 0.561,
+        "source": "football-data.co.uk",
+        "meta": {
+          "minProb": 0.55,
+          "maxPicks": 10,
+          "marginMin": 0.05,
+          "minGoals": 2.2
+        }
+      }
     ]
   },
-  "lastFetch": "2026-12-13T12:06:37.957Z",
+  "lastFetch": "2026-12-14T00:23:26.324Z",
   "meta": {
     "source": "football-data.co.uk+forebet.com",
     "minProb": 0.55,

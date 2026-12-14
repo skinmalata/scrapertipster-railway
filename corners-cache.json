@@ -1,289 +1,233 @@
 {
   "success": true,
   "source": "football-data+espn",
-  "generatedAt": "2026-12-13T12:07:10.822Z",
+  "generatedAt": "2026-12-14T00:24:23.631Z",
   "season": "2627",
-  "date": "2026-12-13",
-  "totalMatches": 10,
+  "date": "2026-12-14",
+  "totalMatches": 8,
   "matches": [
     {
       "id": 0,
-      "match": "SpVgg Greuther Fürth vs VfL Wolfsburg",
+      "match": "Sochaux vs Montpellier",
       "tip": "Over 8.5 Corners",
-      "league": "2. Bundesliga",
-      "date": "2026-12-13",
-      "time": "13:30",
+      "league": "Ligue 2",
+      "date": "2026-12-14",
+      "time": "20:45",
       "odds": null,
-      "probability": 87,
-      "expectedCorners": 11.9,
+      "probability": 73,
+      "expectedCorners": 10.3,
       "over85": {
         "season": {
           "home": 86,
-          "away": 93
+          "away": 64
         },
         "last10": {
           "home": 90,
-          "away": 90
+          "away": 70
         }
       },
-      "modelScore": 0.872,
+      "modelScore": 0.717,
       "insights": [
-        "Expected 11.9 corners",
-        "Greuther Furth: 86% over 8.5 season, 90% last 10",
-        "Wolfsburg: 93% over 8.5 season, 90% last 10",
-        "2. Bundesliga"
+        "Expected 10.3 corners",
+        "Sochaux: 86% over 8.5 season, 90% last 10",
+        "Montpellier: 64% over 8.5 season, 70% last 10",
+        "Ligue 2"
       ]
     },
     {
       "id": 1,
-      "match": "VfL Bochum vs 1. FC Heidenheim 1846",
-      "tip": "Over 8.5 Corners",
-      "league": "2. Bundesliga",
-      "date": "2026-12-13",
-      "time": "13:30",
-      "odds": null,
-      "probability": 82,
-      "expectedCorners": 10.7,
-      "over85": {
-        "season": {
-          "home": 79,
-          "away": 93
-        },
-        "last10": {
-          "home": 90,
-          "away": 100
-        }
-      },
-      "modelScore": 0.825,
-      "insights": [
-        "Expected 10.7 corners",
-        "Bochum: 79% over 8.5 season, 90% last 10",
-        "Heidenheim: 93% over 8.5 season, 100% last 10",
-        "2. Bundesliga"
-      ]
-    },
-    {
-      "id": 2,
-      "match": "TSG Hoffenheim vs Bayern Munich",
-      "tip": "Over 8.5 Corners",
-      "league": "Bundesliga",
-      "date": "2026-12-13",
-      "time": "17:30",
-      "odds": null,
-      "probability": 80,
-      "expectedCorners": 11.6,
-      "over85": {
-        "season": {
-          "home": 83,
-          "away": 75
-        },
-        "last10": {
-          "home": 80,
-          "away": 70
-        }
-      },
-      "modelScore": 0.777,
-      "insights": [
-        "Expected 11.6 corners",
-        "Hoffenheim: 83% over 8.5 season, 80% last 10",
-        "Bayern Munich: 75% over 8.5 season, 70% last 10",
-        "Bundesliga"
-      ]
-    },
-    {
-      "id": 3,
-      "match": "VfL Osnabruck vs St. Pauli",
-      "tip": "Over 8.5 Corners",
-      "league": "2. Bundesliga",
-      "date": "2026-12-13",
-      "time": "13:30",
-      "odds": null,
-      "probability": 73,
-      "expectedCorners": 10.4,
-      "over85": {
-        "season": {
-          "home": 79,
-          "away": 71
-        },
-        "last10": {
-          "home": 80,
-          "away": 70
-        }
-      },
-      "modelScore": 0.727,
-      "insights": [
-        "Expected 10.4 corners",
-        "Osnabruck: 79% over 8.5 season, 80% last 10",
-        "St Pauli: 71% over 8.5 season, 70% last 10",
-        "2. Bundesliga"
-      ]
-    },
-    {
-      "id": 4,
-      "match": "Ajax Amsterdam vs SC Cambuur",
-      "tip": "Over 8.5 Corners",
-      "league": "Eredivisie",
-      "date": "2026-12-13",
-      "time": "20:00",
-      "odds": null,
-      "probability": 73,
-      "expectedCorners": 10.4,
-      "over85": {
-        "season": {
-          "home": 80,
-          "away": 67
-        },
-        "last10": {
-          "home": 80,
-          "away": 70
-        }
-      },
-      "modelScore": 0.715,
-      "insights": [
-        "Expected 10.4 corners",
-        "Ajax: 80% over 8.5 season, 80% last 10",
-        "Cambuur: 67% over 8.5 season, 70% last 10",
-        "Eredivisie"
-      ]
-    },
-    {
-      "id": 5,
-      "match": "Mallorca vs Burgos",
-      "tip": "Over 8.5 Corners",
-      "league": "La Liga 2",
-      "date": "2026-12-13",
-      "time": "18:30",
-      "odds": null,
-      "probability": 70,
-      "expectedCorners": 10,
-      "over85": {
-        "season": {
-          "home": 65,
-          "away": 65
-        },
-        "last10": {
-          "home": 90,
-          "away": 80
-        }
-      },
-      "modelScore": 0.699,
-      "insights": [
-        "Expected 10.0 corners",
-        "Mallorca: 65% over 8.5 season, 90% last 10",
-        "Burgos: 65% over 8.5 season, 80% last 10",
-        "La Liga 2"
-      ]
-    },
-    {
-      "id": 6,
-      "match": "Brighton & Hove Albion vs Everton",
+      "match": "Hull City vs Tottenham Hotspur",
       "tip": "Over 8.5 Corners",
       "league": "Premier League",
-      "date": "2026-12-13",
-      "time": "15:00",
+      "date": "2026-12-14",
+      "time": "21:00",
       "odds": null,
-      "probability": 74,
-      "expectedCorners": 11.5,
+      "probability": 63,
+      "expectedCorners": 9.2,
       "over85": {
         "season": {
-          "home": 57,
-          "away": 71
+          "home": 71,
+          "away": 64
         },
         "last10": {
-          "home": 60,
-          "away": 80
+          "home": 90,
+          "away": 50
         }
       },
-      "modelScore": 0.688,
+      "modelScore": 0.624,
       "insights": [
-        "Expected 11.5 corners",
-        "Brighton: 57% over 8.5 season, 60% last 10",
-        "Everton: 71% over 8.5 season, 80% last 10",
+        "Expected 9.2 corners",
+        "Hull: 71% over 8.5 season, 90% last 10",
+        "Tottenham: 64% over 8.5 season, 50% last 10",
         "Premier League"
       ]
     },
     {
-      "id": 7,
-      "match": "KV Mechelen vs Union St.-Gilloise",
+      "id": 2,
+      "match": "Kifisia vs OFI Crete",
       "tip": "Over 8.5 Corners",
-      "league": "Belgian Pro League",
-      "date": "2026-12-13",
-      "time": "18:30",
+      "league": "Super League Greece",
+      "date": "2026-12-14",
+      "time": "18:00",
       "odds": null,
-      "probability": 68,
-      "expectedCorners": 9.7,
-      "over85": {
-        "season": {
-          "home": 62,
-          "away": 77
-        },
-        "last10": {
-          "home": 80,
-          "away": 80
-        }
-      },
-      "modelScore": 0.684,
-      "insights": [
-        "Expected 9.7 corners",
-        "Mechelen: 62% over 8.5 season, 80% last 10",
-        "St. Gilloise: 77% over 8.5 season, 80% last 10",
-        "Belgian Pro League"
-      ]
-    },
-    {
-      "id": 8,
-      "match": "Anderlecht vs Royal Charleroi SC",
-      "tip": "Over 8.5 Corners",
-      "league": "Belgian Pro League",
-      "date": "2026-12-13",
-      "time": "13:30",
-      "odds": null,
-      "probability": 70,
-      "expectedCorners": 10.1,
+      "probability": 64,
+      "expectedCorners": 9.5,
       "over85": {
         "season": {
           "home": 77,
-          "away": 62
-        },
-        "last10": {
-          "home": 80,
-          "away": 70
-        }
-      },
-      "modelScore": 0.682,
-      "insights": [
-        "Expected 10.1 corners",
-        "Anderlecht: 77% over 8.5 season, 80% last 10",
-        "Charleroi: 62% over 8.5 season, 70% last 10",
-        "Belgian Pro League"
-      ]
-    },
-    {
-      "id": 9,
-      "match": "Club Brugge vs KVC Westerlo",
-      "tip": "Over 8.5 Corners",
-      "league": "Belgian Pro League",
-      "date": "2026-12-13",
-      "time": "16:00",
-      "odds": null,
-      "probability": 68,
-      "expectedCorners": 9.8,
-      "over85": {
-        "season": {
-          "home": 77,
-          "away": 69
+          "away": 54
         },
         "last10": {
           "home": 80,
           "away": 60
         }
       },
-      "modelScore": 0.677,
+      "modelScore": 0.62,
       "insights": [
-        "Expected 9.8 corners",
-        "Club Brugge: 77% over 8.5 season, 80% last 10",
-        "Westerlo: 69% over 8.5 season, 60% last 10",
-        "Belgian Pro League"
+        "Expected 9.5 corners",
+        "Kifisia: 77% over 8.5 season, 80% last 10",
+        "OFI Crete: 54% over 8.5 season, 60% last 10",
+        "Super League Greece"
+      ]
+    },
+    {
+      "id": 3,
+      "match": "Juventus vs Monza",
+      "tip": "Over 8.5 Corners",
+      "league": "Serie A",
+      "date": "2026-12-14",
+      "time": "20:45",
+      "odds": null,
+      "probability": 63,
+      "expectedCorners": 9.6,
+      "over85": {
+        "season": {
+          "home": 79,
+          "away": 50
+        },
+        "last10": {
+          "home": 80,
+          "away": 50
+        }
+      },
+      "modelScore": 0.596,
+      "insights": [
+        "Expected 9.6 corners",
+        "Juventus: 79% over 8.5 season, 80% last 10",
+        "Monza: 50% over 8.5 season, 50% last 10",
+        "Serie A"
+      ]
+    },
+    {
+      "id": 4,
+      "match": "Benfica vs Braga",
+      "tip": "Over 8.5 Corners",
+      "league": "Primeira Liga",
+      "date": "2026-12-14",
+      "time": "21:15",
+      "odds": null,
+      "probability": 65,
+      "expectedCorners": 11.1,
+      "over85": {
+        "season": {
+          "home": 62,
+          "away": 38
+        },
+        "last10": {
+          "home": 60,
+          "away": 50
+        }
+      },
+      "modelScore": 0.576,
+      "insights": [
+        "Expected 11.1 corners",
+        "Benfica: 62% over 8.5 season, 60% last 10",
+        "Sp Braga: 38% over 8.5 season, 50% last 10",
+        "Primeira Liga"
+      ]
+    },
+    {
+      "id": 5,
+      "match": "Atalanta vs Genoa",
+      "tip": "Over 8.5 Corners",
+      "league": "Serie A",
+      "date": "2026-12-14",
+      "time": "18:30",
+      "odds": null,
+      "probability": 59,
+      "expectedCorners": 9.2,
+      "over85": {
+        "season": {
+          "home": 71,
+          "away": 50
+        },
+        "last10": {
+          "home": 90,
+          "away": 40
+        }
+      },
+      "modelScore": 0.56,
+      "insights": [
+        "Expected 9.2 corners",
+        "Atalanta: 71% over 8.5 season, 90% last 10",
+        "Genoa: 50% over 8.5 season, 40% last 10",
+        "Serie A"
+      ]
+    },
+    {
+      "id": 6,
+      "match": "Gaziantep FK vs Besiktas",
+      "tip": "Over 8.5 Corners",
+      "league": "Super Lig",
+      "date": "2026-12-14",
+      "time": "18:00",
+      "odds": null,
+      "probability": 57,
+      "expectedCorners": 9.2,
+      "over85": {
+        "season": {
+          "home": 50,
+          "away": 64
+        },
+        "last10": {
+          "home": 60,
+          "away": 50
+        }
+      },
+      "modelScore": 0.55,
+      "insights": [
+        "Expected 9.2 corners",
+        "Gaziantep: 50% over 8.5 season, 60% last 10",
+        "Besiktas: 64% over 8.5 season, 50% last 10",
+        "Super Lig"
+      ]
+    },
+    {
+      "id": 7,
+      "match": "Eldense vs FC Andorra",
+      "tip": "Over 8.5 Corners",
+      "league": "La Liga 2",
+      "date": "2026-12-14",
+      "time": "20:30",
+      "odds": null,
+      "probability": 57,
+      "expectedCorners": 9.1,
+      "over85": {
+        "season": {
+          "home": 65,
+          "away": 47
+        },
+        "last10": {
+          "home": 70,
+          "away": 50
+        }
+      },
+      "modelScore": 0.543,
+      "insights": [
+        "Expected 9.1 corners",
+        "Eldense: 65% over 8.5 season, 70% last 10",
+        "Andorra: 47% over 8.5 season, 50% last 10",
+        "La Liga 2"
       ]
     }
   ]
