@@ -33,32 +33,14 @@ const AUTH_BTN_STYLE = 'background:linear-gradient(135deg,#ff2448,#d41a38);color
 
 const TELEGRAM_BTN_STYLE = 'display:inline-flex;align-items:center;background:linear-gradient(135deg,#1e96c8,#1a7da8);color:#fff;padding:8px 16px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;';
 
-// Floating "message support" button. Points at the public support account (not
-// the broadcast channel) so visitors can report issues directly.
+// Floating Telegram support button removed globally; Telegram CTA lives on pricing page.
 const TELEGRAM_SUPPORT_URL = 'https://t.me/officialwinfulltime';
 
-const TELEGRAM_FAB_HTML = `
-<!-- wf-telegram-fab -->
-<style>
-.wft-tg-fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:99998;display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#2aabee,#229ed9);color:#fff;box-shadow:0 6px 20px rgba(34,158,217,.45);text-decoration:none;transition:transform .18s ease,box-shadow .18s ease;}
-.wft-tg-fab:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 10px 26px rgba(34,158,217,.55);}
-.wft-tg-fab:focus-visible{outline:3px solid #7fd0f5;outline-offset:3px;}
-.wft-tg-fab svg{width:28px;height:28px;display:block;fill:#fff;}
-.wft-tg-fab::after{content:"Chat support on Telegram";position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%) translateX(6px);background:#181e30;color:#e8edf5;font:600 13px/1.2 system-ui,-apple-system,sans-serif;padding:8px 12px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;box-shadow:0 6px 18px rgba(0,0,0,.35);}
-.wft-tg-fab:hover::after,.wft-tg-fab:focus-visible::after{opacity:1;transform:translateY(-50%) translateX(0);}
-@media (max-width:600px){.wft-tg-fab{width:52px;height:52px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));}.wft-tg-fab::after{display:none;}}
-@media (prefers-reduced-motion:reduce){.wft-tg-fab{transition:none;}}
-</style>
-<a class="wft-tg-fab" href="${TELEGRAM_SUPPORT_URL}" target="_blank" rel="noopener noreferrer" aria-label="Chat with WinFulltime support on Telegram" title="Chat support on Telegram">
-<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-</a>`;
-
 function applyTelegramFab(html) {
-  if (/wft-tg-fab/.test(html)) return html;
-  if (/<\/body>/i.test(html)) {
-    return html.replace(/<\/body>/i, TELEGRAM_FAB_HTML + '\n</body>');
-  }
-  return html;
+  // Remove any previously baked/injected floating Telegram button.
+  return html
+    .replace(/\s*<!-- wf-telegram-fab -->[\s\S]*?(?=<\/body>|$)/i, (block) => /wft-tg-fab/.test(block) ? '' : block)
+    .replace(/\s*<a\b[^>]*class="[^"]*\bwft-tg-fab\b[^"]*"[^>]*>[\s\S]*?<\/a>\s*/gi, '');
 }
 
 function navLinksHtml(activePath) {
@@ -564,7 +546,7 @@ function applyLayoutToHtml(html, activePath) {
   // 3. Footer: replace the existing <footer> or inject one before </body>.
   html = applyFooterToHtml(html);
 
-  // 3b. Floating Telegram support button on every page.
+  // 3b. Strip legacy floating Telegram support button (moved to pricing page).
   html = applyTelegramFab(html);
 
   // 4. Ensure the auth stack + theme/hamburger scripts are present so the

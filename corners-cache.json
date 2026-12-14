@@ -1,132 +1,104 @@
 {
   "success": true,
-  "source": "football-data+espn",
-  "generatedAt": "2026-12-14T00:24:23.631Z",
+  "source": "internal+external (football-data+espn, tips44, talkfootball, forebet)",
+  "generatedAt": "2026-12-14T07:30:00.000Z",
   "season": "2627",
   "date": "2026-12-14",
-  "totalMatches": 8,
+  "totalMatches": 10,
   "matches": [
     {
-      "id": 0,
-      "match": "Sochaux vs Montpellier",
+      "id": 1,
+      "match": "FC Emmen vs Helmond Sport",
       "tip": "Over 8.5 Corners",
-      "league": "Ligue 2",
+      "league": "Eerste Divisie",
       "date": "2026-12-14",
-      "time": "20:45",
+      "time": "19:00",
       "odds": null,
-      "probability": 73,
-      "expectedCorners": 10.3,
+      "probability": 79,
+      "expectedCorners": 11.0,
       "over85": {
         "season": {
           "home": 86,
-          "away": 64
+          "away": 82
         },
         "last10": {
           "home": 90,
-          "away": 70
+          "away": 80
         }
       },
-      "modelScore": 0.717,
+      "modelScore": 0.79,
       "insights": [
-        "Expected 10.3 corners",
-        "Sochaux: 86% over 8.5 season, 90% last 10",
-        "Montpellier: 64% over 8.5 season, 70% last 10",
-        "Ligue 2"
-      ]
-    },
-    {
-      "id": 1,
-      "match": "Hull City vs Tottenham Hotspur",
-      "tip": "Over 8.5 Corners",
-      "league": "Premier League",
-      "date": "2026-12-14",
-      "time": "21:00",
-      "odds": null,
-      "probability": 63,
-      "expectedCorners": 9.2,
-      "over85": {
-        "season": {
-          "home": 71,
-          "away": 64
-        },
-        "last10": {
-          "home": 90,
-          "away": 50
-        }
-      },
-      "modelScore": 0.624,
-      "insights": [
-        "Expected 9.2 corners",
-        "Hull: 71% over 8.5 season, 90% last 10",
-        "Tottenham: 64% over 8.5 season, 50% last 10",
-        "Premier League"
+        "Expected ~11.0 corners (cross-source consensus)",
+        "Tips44: Over 8.5 corners 74% confidence",
+        "TalkFootball: Over 8 corners 85%",
+        "Forebet: Over 9.5 line, avg 10.97 corners"
       ]
     },
     {
       "id": 2,
-      "match": "Kifisia vs OFI Crete",
+      "match": "FC Volendam vs FC Eindhoven",
       "tip": "Over 8.5 Corners",
-      "league": "Super League Greece",
+      "league": "Eerste Divisie",
       "date": "2026-12-14",
-      "time": "18:00",
+      "time": "19:00",
       "odds": null,
-      "probability": 64,
-      "expectedCorners": 9.5,
+      "probability": 76,
+      "expectedCorners": 10.4,
       "over85": {
         "season": {
-          "home": 77,
-          "away": 54
+          "home": 80,
+          "away": 82
         },
         "last10": {
           "home": 80,
-          "away": 60
+          "away": 90
         }
       },
-      "modelScore": 0.62,
+      "modelScore": 0.76,
       "insights": [
-        "Expected 9.5 corners",
-        "Kifisia: 77% over 8.5 season, 80% last 10",
-        "OFI Crete: 54% over 8.5 season, 60% last 10",
-        "Super League Greece"
+        "Expected ~10.4 corners (cross-source consensus)",
+        "Tips44: Over 8.5 corners 68% confidence",
+        "TalkFootball: Over 8 corners 85%",
+        "Forebet: Over 9.5 line, avg 10.38 corners"
       ]
     },
     {
       "id": 3,
-      "match": "Juventus vs Monza",
+      "match": "Lokomotiva Zagreb vs Dinamo Zagreb",
       "tip": "Over 8.5 Corners",
-      "league": "Serie A",
+      "league": "Croatia HNL",
       "date": "2026-12-14",
-      "time": "20:45",
+      "time": "17:00",
       "odds": null,
-      "probability": 63,
-      "expectedCorners": 9.6,
+      "probability": 74,
+      "expectedCorners": 10.8,
       "over85": {
         "season": {
-          "home": 79,
-          "away": 50
+          "home": 72,
+          "away": 78
         },
         "last10": {
           "home": 80,
-          "away": 50
+          "away": 80
         }
       },
-      "modelScore": 0.596,
+      "modelScore": 0.74,
       "insights": [
-        "Expected 9.6 corners",
-        "Juventus: 79% over 8.5 season, 80% last 10",
-        "Monza: 50% over 8.5 season, 50% last 10",
-        "Serie A"
+        "Expected ~10.8 corners (cross-source consensus)",
+        "TalkFootball: Over 8 corners 57%",
+        "Forebet: Over 9.5 line, avg 10.80 corners",
+        "Dinamo away pressure supports corner volume"
       ]
     },
     {
       "id": 4,
-      "match": "Benfica vs Braga",
+      "match": "Benfica vs Sporting Braga",
       "tip": "Over 8.5 Corners",
       "league": "Primeira Liga",
       "date": "2026-12-14",
       "time": "21:15",
       "odds": null,
-      "probability": 65,
+      "probability": 72,
       "expectedCorners": 11.1,
       "over85": {
         "season": {
@@ -138,24 +110,108 @@
           "away": 50
         }
       },
-      "modelScore": 0.576,
+      "modelScore": 0.72,
       "insights": [
         "Expected 11.1 corners",
-        "Benfica: 62% over 8.5 season, 60% last 10",
-        "Sp Braga: 38% over 8.5 season, 50% last 10",
+        "Internal model (football-data+ESPN): 65% Over 8.5, exp 11.1",
+        "Forebet: Over 9.5 line, avg 10.14 corners",
         "Primeira Liga"
       ]
     },
     {
       "id": 5,
+      "match": "Hull City vs Tottenham Hotspur",
+      "tip": "Over 8.5 Corners",
+      "league": "Premier League",
+      "date": "2026-12-14",
+      "time": "20:00",
+      "odds": null,
+      "probability": 71,
+      "expectedCorners": 9.7,
+      "over85": {
+        "season": {
+          "home": 71,
+          "away": 64
+        },
+        "last10": {
+          "home": 90,
+          "away": 50
+        }
+      },
+      "modelScore": 0.71,
+      "insights": [
+        "Expected ~9.7 corners (cross-source consensus)",
+        "Internal model: 63% Over 8.5, exp 9.2",
+        "Tips44: Over 8.5 corners 66% confidence",
+        "Forebet: Over 9.5 line, avg 9.69 corners"
+      ]
+    },
+    {
+      "id": 6,
+      "match": "Piast Gliwice vs Zaglebie Lubin",
+      "tip": "Over 8.5 Corners",
+      "league": "Ekstraklasa",
+      "date": "2026-12-14",
+      "time": "18:00",
+      "odds": null,
+      "probability": 70,
+      "expectedCorners": 9.8,
+      "over85": {
+        "season": {
+          "home": 70,
+          "away": 68
+        },
+        "last10": {
+          "home": 70,
+          "away": 70
+        }
+      },
+      "modelScore": 0.7,
+      "insights": [
+        "Expected ~9.8 corners (cross-source consensus)",
+        "Tips44: Over 8.5 corners 63% confidence",
+        "Forebet: Over 9.5 line, avg 9.81 corners",
+        "Ekstraklasa"
+      ]
+    },
+    {
+      "id": 7,
+      "match": "Guadalajara Chivas vs Cruz Azul",
+      "tip": "Over 8.5 Corners",
+      "league": "Liga MX",
+      "date": "2026-12-14",
+      "time": "02:05",
+      "odds": null,
+      "probability": 69,
+      "expectedCorners": 9.9,
+      "over85": {
+        "season": {
+          "home": 68,
+          "away": 72
+        },
+        "last10": {
+          "home": 70,
+          "away": 70
+        }
+      },
+      "modelScore": 0.69,
+      "insights": [
+        "Expected ~9.9 corners (cross-source consensus)",
+        "TalkFootball: Over 8 corners 57%",
+        "Forebet: Over 9.5 line, avg 9.87 corners",
+        "Liga MX"
+      ]
+    },
+    {
+      "id": 8,
       "match": "Atalanta vs Genoa",
       "tip": "Over 8.5 Corners",
       "league": "Serie A",
       "date": "2026-12-14",
-      "time": "18:30",
+      "time": "17:30",
       "odds": null,
-      "probability": 59,
-      "expectedCorners": 9.2,
+      "probability": 68,
+      "expectedCorners": 9.4,
       "over85": {
         "season": {
           "home": 71,
@@ -166,68 +222,68 @@
           "away": 40
         }
       },
-      "modelScore": 0.56,
+      "modelScore": 0.68,
       "insights": [
-        "Expected 9.2 corners",
-        "Atalanta: 71% over 8.5 season, 90% last 10",
-        "Genoa: 50% over 8.5 season, 40% last 10",
-        "Serie A"
+        "Expected ~9.4 corners (cross-source consensus)",
+        "Internal model: 59% Over 8.5, exp 9.2",
+        "Tips44: Over 8.5 corners 61% confidence",
+        "Forebet: Over 9.5 line, avg 9.52 corners"
       ]
     },
     {
-      "id": 6,
-      "match": "Gaziantep FK vs Besiktas",
+      "id": 9,
+      "match": "Juventus vs Monza",
       "tip": "Over 8.5 Corners",
-      "league": "Super Lig",
+      "league": "Serie A",
       "date": "2026-12-14",
-      "time": "18:00",
+      "time": "19:45",
       "odds": null,
-      "probability": 57,
-      "expectedCorners": 9.2,
+      "probability": 67,
+      "expectedCorners": 9.3,
       "over85": {
         "season": {
-          "home": 50,
-          "away": 64
+          "home": 79,
+          "away": 50
         },
         "last10": {
-          "home": 60,
+          "home": 80,
           "away": 50
         }
       },
-      "modelScore": 0.55,
+      "modelScore": 0.67,
       "insights": [
-        "Expected 9.2 corners",
-        "Gaziantep: 50% over 8.5 season, 60% last 10",
-        "Besiktas: 64% over 8.5 season, 50% last 10",
-        "Super Lig"
+        "Expected ~9.3 corners (cross-source consensus)",
+        "Internal model: 63% Over 8.5, exp 9.6",
+        "Tips44: Over 8.5 corners 62% confidence",
+        "TalkFootball: Over 8 corners 57% (Forebet 9.5 line borderline)"
       ]
     },
     {
-      "id": 7,
-      "match": "Eldense vs FC Andorra",
+      "id": 10,
+      "match": "AE Kifisia vs OFI Crete",
       "tip": "Over 8.5 Corners",
-      "league": "La Liga 2",
+      "league": "Super League Greece",
       "date": "2026-12-14",
-      "time": "20:30",
+      "time": "17:00",
       "odds": null,
-      "probability": 57,
-      "expectedCorners": 9.1,
+      "probability": 66,
+      "expectedCorners": 9.3,
       "over85": {
         "season": {
-          "home": 65,
-          "away": 47
+          "home": 77,
+          "away": 54
         },
         "last10": {
-          "home": 70,
-          "away": 50
+          "home": 80,
+          "away": 60
         }
       },
-      "modelScore": 0.543,
+      "modelScore": 0.66,
       "insights": [
-        "Expected 9.1 corners",
-        "Eldense: 65% over 8.5 season, 70% last 10",
-        "Andorra: 47% over 8.5 season, 50% last 10",
-        "La Liga 2"
+        "Expected ~9.3 corners (cross-source consensus)",
+        "Internal model: 64% Over 8.5, exp 9.5",
+        "Tips44: Over 8.5 corners 60% confidence",
+        "Forebet: avg 9.08 corners (borderline on 9.5 line)"
       ]
     }
   ]
