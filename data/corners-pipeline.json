@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-14",
   "season": "2627",
-  "generatedAt": "2026-12-14T08:57:46.990Z",
+  "generatedAt": "2026-12-14T12:42:28.504Z",
   "source": "football-data+espn",
   "fixturesCount": 9,
   "matchedCount": 8,
@@ -233,25 +233,6 @@
   ],
   "scored": [
     {
-      "match": "Gaziantep FK vs Besiktas",
-      "league": "Super Lig",
-      "time": "18:00",
-      "matched": true,
-      "homeTeam": "Gaziantep",
-      "awayTeam": "Besiktas",
-      "expectedCorners": 9.24,
-      "modelProb": 58,
-      "over85Season": {
-        "home": 50,
-        "away": 64
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 50
-      },
-      "score": 0.55
-    },
-    {
       "match": "Kifisia vs OFI Crete",
       "league": "Super League Greece",
       "time": "18:00",
@@ -269,6 +250,25 @@
         "away": 60
       },
       "score": 0.62
+    },
+    {
+      "match": "Gaziantep FK vs Besiktas",
+      "league": "Super Lig",
+      "time": "18:00",
+      "matched": true,
+      "homeTeam": "Gaziantep",
+      "awayTeam": "Besiktas",
+      "expectedCorners": 9.24,
+      "modelProb": 58,
+      "over85Season": {
+        "home": 50,
+        "away": 64
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 50
+      },
+      "score": 0.55
     },
     {
       "match": "Atalanta vs Genoa",
