@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-15",
   "season": "2627",
-  "generatedAt": "2026-12-15T15:00:01.527Z",
+  "generatedAt": "2026-12-15T18:02:40.103Z",
   "source": "football-data+espn",
   "fixturesCount": 4,
   "matchedCount": 3,
@@ -144,6 +144,23 @@
   ],
   "scored": [
     {
+      "match": "Colchester United vs Port Vale",
+      "league": "League Two",
+      "time": "20:45",
+      "matched": true,
+      "homeTeam": "Colchester",
+      "awayTeam": "Port Vale",
+      "expectedHome": 4.64,
+      "expectedAway": 4.9,
+      "probabilities": {
+        "home": 38,
+        "draw": 16,
+        "away": 46
+      },
+      "selection": "2",
+      "selectionProb": 0.46
+    },
+    {
       "match": "Barnsley vs Milton Keynes Dons",
       "league": "League One",
       "time": "20:45",
@@ -189,23 +206,6 @@
       "probabilities": null,
       "selection": null,
       "selectionProb": null
-    },
-    {
-      "match": "Colchester United vs Port Vale",
-      "league": "League Two",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Colchester",
-      "awayTeam": "Port Vale",
-      "expectedHome": 4.64,
-      "expectedAway": 4.9,
-      "probabilities": {
-        "home": 38,
-        "draw": 16,
-        "away": 46
-      },
-      "selection": "2",
-      "selectionProb": 0.46
     }
   ],
   "unmatched": [
