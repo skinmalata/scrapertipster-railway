@@ -1,21 +1,21 @@
 {
   "success": true,
-  "source": "football-data+espn",
-  "generatedAt": "2026-12-15T06:00:21.165Z",
+  "source": "football-data+espn+tips44+corneredge (verified 2026-12-15)",
+  "generatedAt": "2026-12-15T06:21:32.630Z",
   "season": "2627",
   "date": "2026-12-15",
-  "totalMatches": 4,
+  "totalMatches": 9,
   "matches": [
     {
       "id": 0,
-      "match": "Barnsley vs Milton Keynes Dons",
       "tip": "Over 8.5 Corners",
+      "match": "Barnsley vs Milton Keynes Dons",
       "league": "League One",
       "date": "2026-12-15",
       "time": "20:45",
-      "odds": null,
-      "probability": 85,
+      "probability": 77,
       "expectedCorners": 13.1,
+      "modelScore": 0.811,
       "over85": {
         "season": {
           "home": 89,
@@ -26,24 +26,24 @@
           "away": 70
         }
       },
-      "modelScore": 0.811,
       "insights": [
-        "Expected 13.1 corners",
+        "Expected 13.1 corners (football-data model)",
         "Barnsley: 89% over 8.5 season, 90% last 10",
-        "Milton Keynes Dons: 72% over 8.5 season, 70% last 10",
-        "League One"
+        "MK Dons: 72% over 8.5 season, 70% last 10",
+        "External confirmation: Tips44 71%, CornerEdge 74% (Over 8.5)",
+        "Fixture verified: ESPN 2026-12-15 19:45:00 UTC"
       ]
     },
     {
       "id": 1,
-      "match": "Doncaster Rovers vs Oxford United",
       "tip": "Over 8.5 Corners",
+      "match": "Doncaster Rovers vs Oxford United",
       "league": "League One",
       "date": "2026-12-15",
       "time": "20:45",
-      "odds": null,
-      "probability": 79,
+      "probability": 74,
       "expectedCorners": 10.8,
+      "modelScore": 0.787,
       "over85": {
         "season": {
           "home": 82,
@@ -54,24 +54,102 @@
           "away": 80
         }
       },
-      "modelScore": 0.787,
       "insights": [
-        "Expected 10.8 corners",
+        "Expected 10.8 corners (football-data model)",
         "Doncaster: 82% over 8.5 season, 90% last 10",
-        "Oxford: 78% over 8.5 season, 80% last 10",
-        "League One"
+        "Oxford United: 78% over 8.5 season, 80% last 10",
+        "External confirmation: Tips44 69% (Over 8.5)",
+        "Fixture verified: ESPN 2026-12-15 19:45:00 UTC"
       ]
     },
     {
       "id": 2,
-      "match": "Peterborough United vs Notts County",
       "tip": "Over 8.5 Corners",
+      "match": "Al Hazem vs Al Qadsiah",
+      "league": "Saudi Pro League",
+      "date": "2026-12-15",
+      "time": "17:50",
+      "probability": 74,
+      "expectedCorners": null,
+      "modelScore": 0.74,
+      "over85": {
+        "season": {
+          "home": null,
+          "away": null
+        },
+        "last10": {
+          "home": null,
+          "away": null
+        }
+      },
+      "insights": [
+        "External consensus (Over 8.5): Tips44 67%, CornerEdge 80%",
+        "Both sources list Over 8.5 corners for this fixture",
+        "Fixture verified: ESPN 2026-12-15 14:50:00 UTC"
+      ]
+    },
+    {
+      "id": 3,
+      "tip": "Over 8.5 Corners",
+      "match": "Barrow AFC vs Forest Green Rovers",
+      "league": "National League",
+      "date": "2026-12-15",
+      "time": "22:45",
+      "probability": 74,
+      "expectedCorners": null,
+      "modelScore": 0.74,
+      "over85": {
+        "season": {
+          "home": null,
+          "away": null
+        },
+        "last10": {
+          "home": null,
+          "away": null
+        }
+      },
+      "insights": [
+        "External consensus (Over 8.5): Tips44 70%, CornerEdge 77%",
+        "Both sources list Over 8.5 corners for this fixture",
+        "Fixture verified: ESPN 2026-12-15 19:45:00 UTC"
+      ]
+    },
+    {
+      "id": 4,
+      "tip": "Over 8.5 Corners",
+      "match": "Manchester City vs Bradford City",
+      "league": "EFL Cup",
+      "date": "2026-12-15",
+      "time": "23:00",
+      "probability": 73,
+      "expectedCorners": null,
+      "modelScore": 0.73,
+      "over85": {
+        "season": {
+          "home": null,
+          "away": null
+        },
+        "last10": {
+          "home": null,
+          "away": null
+        }
+      },
+      "insights": [
+        "External consensus (Over 8.5): Tips44 68%, CornerEdge 78%",
+        "Both sources list Over 8.5 corners for this fixture",
+        "Fixture verified: ESPN 2026-12-15 20:00:00 UTC"
+      ]
+    },
+    {
+      "id": 5,
+      "tip": "Over 8.5 Corners",
+      "match": "Peterborough United vs Notts County",
       "league": "League One",
       "date": "2026-12-15",
       "time": "20:45",
-      "odds": null,
-      "probability": 67,
+      "probability": 63,
       "expectedCorners": 10.1,
+      "modelScore": 0.665,
       "over85": {
         "season": {
           "home": 67,
@@ -82,24 +160,24 @@
           "away": 70
         }
       },
-      "modelScore": 0.665,
       "insights": [
-        "Expected 10.1 corners",
-        "Peterboro: 67% over 8.5 season, 60% last 10",
+        "Expected 10.1 corners (football-data model)",
+        "Peterborough: 67% over 8.5 season, 60% last 10",
         "Notts County: 69% over 8.5 season, 70% last 10",
-        "League One"
+        "External confirmation: Tips44 63%, CornerEdge 60% (Over 8.5)",
+        "Fixture verified: ESPN 2026-12-15 19:45:00 UTC"
       ]
     },
     {
-      "id": 3,
-      "match": "Colchester United vs Port Vale",
+      "id": 6,
       "tip": "Over 8.5 Corners",
+      "match": "Colchester United vs Port Vale",
       "league": "League Two",
       "date": "2026-12-15",
       "time": "20:45",
-      "odds": null,
-      "probability": 61,
+      "probability": 62,
       "expectedCorners": 9.5,
+      "modelScore": 0.589,
       "over85": {
         "season": {
           "home": 67,
@@ -110,12 +188,64 @@
           "away": 50
         }
       },
-      "modelScore": 0.589,
       "insights": [
-        "Expected 9.5 corners",
+        "Expected 9.5 corners (football-data model)",
         "Colchester: 67% over 8.5 season, 70% last 10",
         "Port Vale: 56% over 8.5 season, 50% last 10",
-        "League Two"
+        "External confirmation: Tips44 61%, CornerEdge 63% (Over 8.5)",
+        "Fixture verified: ESPN 2026-12-15 19:45:00 UTC"
+      ]
+    },
+    {
+      "id": 7,
+      "tip": "Over 8.5 Corners",
+      "match": "Real Zaragoza vs Barcelona",
+      "league": "Copa del Rey",
+      "date": "2026-12-15",
+      "time": "23:00",
+      "probability": 62,
+      "expectedCorners": null,
+      "modelScore": 0.62,
+      "over85": {
+        "season": {
+          "home": null,
+          "away": null
+        },
+        "last10": {
+          "home": null,
+          "away": null
+        }
+      },
+      "insights": [
+        "External signal mixed: Tips44 69% Over 8.5, CornerEdge 56% Over 8.5 (74% Over 7.5)",
+        "Included with caution due lower 8.5-line agreement",
+        "Fixture verified: ESPN 2026-12-15 20:00:00 UTC"
+      ]
+    },
+    {
+      "id": 8,
+      "tip": "Over 8.5 Corners",
+      "match": "Adelaide United vs Brisbane Roar",
+      "league": "A-League",
+      "date": "2026-12-15",
+      "time": "11:30",
+      "probability": 61,
+      "expectedCorners": null,
+      "modelScore": 0.61,
+      "over85": {
+        "season": {
+          "home": null,
+          "away": null
+        },
+        "last10": {
+          "home": null,
+          "away": null
+        }
+      },
+      "insights": [
+        "External consensus (Over 8.5): Tips44 61%, CornerEdge 61%",
+        "Both sources list Over 8.5 corners for this fixture",
+        "Fixture verified: ESPN 2026-12-15 08:30:00 UTC"
       ]
     }
   ]
