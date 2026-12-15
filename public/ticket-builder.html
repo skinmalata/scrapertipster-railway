@@ -1452,7 +1452,7 @@ body > header .hamburger { display: block; }
 </div>
 
   <div class="sporty-hero">
-    <div class="sporty-badge">Auto-powered booking codes</div>
+
     <h1>Sporty <span>Code Generator</span></h1>
     <p>Sporty Code Generator is a free SportyBet code builder for today's games. It turns unbeaten records, H2H dominance, Over 1.5 and 1X2 probabilities, plus basketball moneyline and points Over/Under picks, into a real loadable booking code.</p>
     <a href="/pricing.html" class="builder-vip-cta wft-auth-upgrade">Become VIP for 10x, 20x &amp; 50x odds</a>
@@ -1469,7 +1469,6 @@ body > header .hamburger { display: block; }
       <button type="button" class="sport-pill" data-sport="basketball">Basketball Only</button>
       <button type="button" class="sport-pill" id="pillCornersCards" data-market="corners,cards" title="Build a football-only ticket from corner and card markets">Corners &amp; Cards</button>
     </div>
-    <div id="cornersCardsHint" class="range-hint" style="display:none;margin:-8px 0 16px;">Corners &amp; Cards builds football tickets from high-confidence live SportyBet corner and card lines only (safer totals, corners 1X2 and team corners). Over-goal legs use the same safer filter. Free up to 5.0 odds.</div>
 
     <div class="builder-label">
       <span>Select Target Odds</span>
@@ -1752,7 +1751,6 @@ body > header .hamburger { display: block; }
   var pills = document.querySelectorAll('.odds-pill');
   var sportPills = document.querySelectorAll('.sport-pill[data-sport]');
   var cornersCardsPill = document.getElementById('pillCornersCards');
-  var cornersCardsHint = document.getElementById('cornersCardsHint');
   var slider = document.getElementById('oddsSlider');
   var display = document.getElementById('oddsValueDisplay');
   var btnGen = document.getElementById('btnGenerate');
@@ -1941,7 +1939,6 @@ body > header .hamburger { display: block; }
     pill.addEventListener('click', function() {
       cornersCards = false;
       if (cornersCardsPill) cornersCardsPill.classList.remove('active');
-      if (cornersCardsHint) cornersCardsHint.style.display = 'none';
       selectedSport = this.getAttribute('data-sport') || 'all';
       sportPills.forEach(function(p) {
         if (p === pill) {
@@ -1966,7 +1963,6 @@ body > header .hamburger { display: block; }
           p.classList.toggle('active', (p.getAttribute('data-sport') || 'all') === selectedSport);
         });
       }
-      if (cornersCardsHint) cornersCardsHint.style.display = cornersCards ? 'block' : 'none';
     });
   }
 
@@ -2189,7 +2185,7 @@ body > header .hamburger { display: block; }
     statMatches.textContent = (data.legs ? data.legs.length : 0);
     if (statScore) statScore.textContent = data.codeQualityScore ? (Number(data.codeQualityScore).toFixed(1) + '/10 (' + (data.codeQualityRating || 'Balanced') + ')') : '-';
     var oddsNote = document.getElementById('ticketOddsNote');
-    if (oddsNote) oddsNote.textContent = (data.oddsVerified ? 'Odds shown are decoded from the generated SportyBet code. ' : 'Odds shown are estimates because the generated code prices could not be verified. ') + 'Higher combined odds generally mean a lower chance that every selection wins.' + (data.codeQualityScore ? ' Win score rates this ticket from 1-10 using selection probability and settled code outcomes.' : '') + (data.fallbackNote ? ' ' + data.fallbackNote : '');
+    if (oddsNote) oddsNote.textContent = (data.fallbackNote ? String(data.fallbackNote) : '');
 
     // Render matches
     matchesList.innerHTML = '';
