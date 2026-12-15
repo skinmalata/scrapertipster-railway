@@ -26,6 +26,8 @@ function metaTags({ title, description, keywords, canonicalUrl, extraTags, twitt
 <meta property="og:description" content="${escapeHtml(description)}">
 <meta property="og:image" content="https://winfulltime.com/winfulltimelogo.png">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="WinFulltime">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 ${twitterUrl ? `<meta name="twitter:url" content="${twitterUrl}">` : ''}
 <meta name="twitter:title" content="${escapeHtml(title)}">
@@ -38,7 +40,6 @@ ${extraTags || ''}`;
 function renderHead({ title, description, keywords, canonicalUrl, extraTags, twitterUrl }) {
   return `${GTM_SCRIPT}
 ${HEAD_BOILERPLATE}
-${APPLE_MOBILE_TAGS}
 ${metaTags({ title, description, keywords, canonicalUrl, extraTags, twitterUrl })}`;
 }
 

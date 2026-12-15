@@ -292,6 +292,58 @@ test('sporty code generator page targets its primary SEO keywords', () => {
   blocks.forEach(block => JSON.parse(block[1]));
 });
 
+test('live pages keep favicon and core SEO head tags', () => {
+  const files = [
+    'public/index.html',
+    'public/404.html',
+    'public/admin.html',
+    'public/account.html',
+    'public/app.html',
+    'public/login.html',
+    'public/offline.html',
+    'public/reset-password.html',
+    'public/signup.html',
+    'public/vip.html',
+    'public/policy.html',
+    'public/privacy.html',
+    'public/terms.html',
+    'public/advertise.html',
+    'public/contact.html',
+    'public/author-picks.html',
+    'public/ticket-builder.html',
+    'public/predictions/corners.html',
+    'public/predictions/corners-1x2.html'
+  ];
+  for (const file of files) {
+    const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+    assert.doesNotMatch(html, /^\uFEFF/);
+    const head = (html.match(/<head[\s>][\s\S]*?<\/head>/i) || [''])[0];
+    assert.equal((head.match(/<link[^>]+rel=["']?icon/gi) || []).length, 1, file);
+    assert.equal((head.match(/<meta[^>]+name=["']description["']/gi) || []).length, 1, file);
+    assert.equal((head.match(/<link[^>]+rel=["']canonical["']/gi) || []).length, 1, file);
+    assert.equal((head.match(/<meta[^>]+property=["']og:title["']/gi) || []).length, 1, file);
+    assert.equal((head.match(/<meta[^>]+property=["']og:description["']/gi) || []).length, 1, file);
+    assert.equal((head.match(/<meta[^>]+property=["']og:image["']/gi) || []).length, 1, file);
+    assert.equal((head.match(/<meta[^>]+name=["']twitter:card["']/gi) || []).length, 1, file);
+  }
+});
+
+test('shared head generators emit one favicon and complete open graph tags', () => {
+  const { wrapPage } = require('../scripts/lib/layout');
+  const { renderHead } = require('../scripts/lib/seo-blocks');
+  const opts = { title: 'Test', description: 'Test page', keywords: 'test', canonicalUrl: 'https://winfulltime.com/test/' };
+  const heads = [
+    wrapPage({ ...opts, breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Test', href: '/test/' }], body: '' }),
+    renderHead(opts)
+  ];
+  for (const head of heads) {
+    assert.equal((head.match(/<link[^>]+rel=["']?icon/gi) || []).length, 1);
+    assert.equal((head.match(/<meta[^>]+name=["']apple-mobile-web-app-capable["']/gi) || []).length, 1);
+    assert.equal((head.match(/<meta[^>]+property=["']og:site_name["']/gi) || []).length, 1);
+    assert.equal((head.match(/<meta[^>]+property=["']og:locale["']/gi) || []).length, 1);
+  }
+});
+
 test('chat widget is reactivated with an active cache-busting version', () => {
   const js = fs.readFileSync(path.join(__dirname, '..', 'public', 'chat-widget.js'), 'utf8');
   assert.match(js, /var CHATBOT_ENABLED=true;/);
