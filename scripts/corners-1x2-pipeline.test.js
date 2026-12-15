@@ -6,6 +6,7 @@ const {
   outcomeProbabilities,
   scoreFixture
 } = require('../src/services/corners1x2Pipeline');
+const { shouldPreserveExistingCornersCache } = require('../src/services/cornersPipeline');
 
 const HEADER = 'Div,Date,HomeTeam,AwayTeam,HC,AC';
 
@@ -82,4 +83,25 @@ test('scoreFixture rejects unknown teams', () => {
   );
 
   assert.equal(scored.matched, false);
+});
+
+test('corners pipeline preserves a same-day verified cache', () => {
+  const date = '2026-12-15';
+  const matches = Array.from({ length: 9 }, (_, i) => ({ match: `Verified ${i}` }));
+  const verified = {
+    date,
+    source: 'football-data+espn+tips44+corneredge (verified 2026-12-15)',
+    matches
+  };
+  const insightOnly = {
+    date,
+    source: 'football-data+espn',
+    matches: matches.map((match) => ({ ...match, insights: ['External confirmation: Tips44 70% (Over 8.5)'] }))
+  };
+
+  assert.equal(shouldPreserveExistingCornersCache(verified, date), true);
+  assert.equal(shouldPreserveExistingCornersCache({ ...verified, date: '2026-12-14' }, date), false);
+  assert.equal(shouldPreserveExistingCornersCache(insightOnly, date), true);
+  assert.equal(shouldPreserveExistingCornersCache({ ...verified, source: 'football-data+espn', matches }, date), false);
+  assert.equal(shouldPreserveExistingCornersCache({ ...verified, matches: matches.slice(0, 2) }, date), false);
 });

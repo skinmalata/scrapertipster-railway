@@ -542,6 +542,17 @@ function writeJsonAtomic(file, data) {
   fs.renameSync(tmp, file);
 }
 
+function shouldPreserveExistingCornersCache(existing, targetDate) {
+  if (!existing || existing.date !== targetDate || !Array.isArray(existing.matches)) return false;
+  if (existing.matches.length < 3) return false;
+  const source = String(existing.source || '');
+  const hasSourceSignal = /tips44|corneredge|verified/i.test(source);
+  const hasInsightSignal = existing.matches.some((match) =>
+    Array.isArray(match.insights) && match.insights.some((insight) => /tips44|corneredge|verified/i.test(String(insight)))
+  );
+  return hasSourceSignal || hasInsightSignal;
+}
+
 async function runCornersPipeline(options = {}) {
   const opts = Object.assign({}, DEFAULTS, options);
   if (!opts.apiKey && !opts.fixturesFile) opts.apiKey = process.env.THE_ODDS_API_KEY;
@@ -627,24 +638,32 @@ async function runCornersPipeline(options = {}) {
       try { return JSON.parse(fs.readFileSync(opts.outputFile, 'utf8')); } catch (e) { return null; }
     })();
 
-    if (picks.length >= opts.minPicksToWrite) {
+    const preserveExisting = shouldPreserveExistingCornersCache(existing, opts.targetDate);
+    if (preserveExisting) {
+      console.warn(`[corners-pipeline] preserving ${existing.matches.length} verified picks already cached for ${opts.targetDate}`);
+      result.skippedWrite = true;
+      result.skipReason = 'preserved-richer-verified-cache';
+    } else if (picks.length >= opts.minPicksToWrite) {
       writeJsonAtomic(opts.outputFile, cache);
       console.log(`[corners-pipeline] wrote ${picks.length} picks to ${path.relative(process.cwd(), opts.outputFile)}`);
     } else {
       console.warn(`[corners-pipeline] only ${picks.length} picks qualified (min ${opts.minPicksToWrite}); keeping existing cache`);
       if (existing) console.warn(`[corners-pipeline] existing cache kept for ${existing.date}`);
       result.skippedWrite = true;
+      result.skipReason = 'fewer-picks-than-minimum';
     }
 
     writeJsonAtomic(opts.diagnosticsFile, result);
     console.log(`[corners-pipeline] diagnostics -> ${path.relative(process.cwd(), opts.diagnosticsFile)}`);
   }
 
-  return { cache, diagnostics: result };
+  const finalCache = result.skipReason === 'preserved-richer-verified-cache' && existing ? existing : cache;
+  return { cache: finalCache, diagnostics: result };
 }
 
 module.exports = {
   runCornersPipeline,
+  shouldPreserveExistingCornersCache,
   // exported for tests / reuse
   normalizeTeam,
   seasonCode,

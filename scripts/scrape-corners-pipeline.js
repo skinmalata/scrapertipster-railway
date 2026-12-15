@@ -96,7 +96,7 @@ function parseArgs(argv) {
       console.log(`  ${i + 1}. ${p.match} | ${p.league} | ${p.time || '--:--'} | exp ${p.expectedCorners} | P ${p.probability}% | season ${season} | L10 ${last10}`);
     });
     if (diagnostics.skippedWrite) {
-      console.log('[corners-cli] cache not written (fewer picks than the minimum threshold)');
+      console.log(`[corners-cli] cache not written (${diagnostics.skipReason || 'fewer picks than the minimum threshold'})`);
     } else if (opts.write === false) {
       console.log('[corners-cli] dry run: caches not written');
     } else {
