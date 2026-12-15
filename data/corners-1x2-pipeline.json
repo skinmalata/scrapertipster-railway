@@ -1,33 +1,78 @@
 {
-  "targetDate": "2026-12-14",
+  "targetDate": "2026-12-15",
   "season": "2627",
-  "generatedAt": "2026-12-14T17:25:36.008Z",
+  "generatedAt": "2026-12-15T06:00:21.702Z",
   "source": "football-data+espn",
-  "fixturesCount": 9,
-  "matchedCount": 7,
+  "fixturesCount": 4,
+  "matchedCount": 3,
   "picks": [
     {
       "id": 0,
-      "match": "Kifisia vs OFI Crete",
-      "tip": "Home",
-      "selection": "1",
-      "pickTeam": "Kifisia",
-      "league": "Super League Greece",
-      "date": "2026-12-14",
-      "time": "18:00",
+      "match": "Doncaster Rovers vs Oxford United",
+      "tip": "Away",
+      "selection": "2",
+      "pickTeam": "Oxford",
+      "league": "League One",
+      "date": "2026-12-15",
+      "time": "20:45",
       "odds": null,
-      "probability": 67,
-      "description": "Projected 5.6-3.9 corners. Home 67%, draw 6%, away 27%.",
+      "probability": 61,
+      "description": "Projected 5.3-5.5 corners. Home 32%, draw 7%, away 61%.",
+      "expectedCorners": 10.8,
+      "corners1x2": {
+        "probabilities": {
+          "home": 32,
+          "draw": 7,
+          "away": 61
+        },
+        "expected": {
+          "home": 5.3,
+          "away": 5.5,
+          "total": 10.8
+        },
+        "rates": {
+          "home": {
+            "homeWin": 0,
+            "homeDraw": 0,
+            "awayLoss": 0
+          },
+          "away": {
+            "awayWin": 0,
+            "awayDraw": 0,
+            "homeLoss": 0
+          }
+        }
+      },
+      "modelScore": 0.614,
+      "insights": [
+        "Projected 5.3 - 5.5 corners",
+        "Doncaster: 0% home corner wins",
+        "Oxford: 0% away corner wins",
+        "League One"
+      ]
+    },
+    {
+      "id": 1,
+      "match": "Colchester United vs Port Vale",
+      "tip": "Away",
+      "selection": "2",
+      "pickTeam": "Port Vale",
+      "league": "League Two",
+      "date": "2026-12-15",
+      "time": "20:45",
+      "odds": null,
+      "probability": 46,
+      "description": "Projected 4.6-4.9 corners. Home 38%, draw 16%, away 46%.",
       "expectedCorners": 9.5,
       "corners1x2": {
         "probabilities": {
-          "home": 67,
-          "draw": 6,
-          "away": 27
+          "home": 38,
+          "draw": 16,
+          "away": 46
         },
         "expected": {
-          "home": 5.6,
-          "away": 3.9,
+          "home": 4.6,
+          "away": 4.9,
           "total": 9.5
         },
         "rates": {
@@ -43,82 +88,37 @@
           }
         }
       },
-      "modelScore": 0.671,
+      "modelScore": 0.46,
       "insights": [
-        "Projected 5.6 - 3.9 corners",
-        "Kifisia: 0% home corner wins",
-        "OFI Crete: 0% away corner wins",
-        "Super League Greece"
-      ]
-    },
-    {
-      "id": 1,
-      "match": "Sochaux vs Montpellier",
-      "tip": "Home",
-      "selection": "1",
-      "pickTeam": "Sochaux",
-      "league": "Ligue 2",
-      "date": "2026-12-14",
-      "time": "20:45",
-      "odds": null,
-      "probability": 67,
-      "description": "Projected 5.8-4.5 corners. Home 67%, draw 12%, away 21%.",
-      "expectedCorners": 10.3,
-      "corners1x2": {
-        "probabilities": {
-          "home": 67,
-          "draw": 12,
-          "away": 21
-        },
-        "expected": {
-          "home": 5.8,
-          "away": 4.5,
-          "total": 10.3
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.666,
-      "insights": [
-        "Projected 5.8 - 4.5 corners",
-        "Sochaux: 0% home corner wins",
-        "Montpellier: 0% away corner wins",
-        "Ligue 2"
+        "Projected 4.6 - 4.9 corners",
+        "Colchester: 0% home corner wins",
+        "Port Vale: 0% away corner wins",
+        "League Two"
       ]
     },
     {
       "id": 2,
-      "match": "Juventus vs Monza",
+      "match": "Barnsley vs Milton Keynes Dons",
       "tip": "Home",
       "selection": "1",
-      "pickTeam": "Juventus",
-      "league": "Serie A",
-      "date": "2026-12-14",
+      "pickTeam": "Barnsley",
+      "league": "League One",
+      "date": "2026-12-15",
       "time": "20:45",
       "odds": null,
-      "probability": 66,
-      "description": "Projected 6.1-3.5 corners. Home 66%, draw 5%, away 29%.",
-      "expectedCorners": 9.6,
+      "probability": 44,
+      "description": "Projected 6.8-6.4 corners. Home 44%, draw 17%, away 39%.",
+      "expectedCorners": 13.1,
       "corners1x2": {
         "probabilities": {
-          "home": 66,
-          "draw": 5,
-          "away": 29
+          "home": 44,
+          "draw": 17,
+          "away": 39
         },
         "expected": {
-          "home": 6.1,
-          "away": 3.5,
-          "total": 9.6
+          "home": 6.8,
+          "away": 6.4,
+          "total": 13.1
         },
         "rates": {
           "home": {
@@ -133,335 +133,74 @@
           }
         }
       },
-      "modelScore": 0.66,
+      "modelScore": 0.436,
       "insights": [
-        "Projected 6.1 - 3.5 corners",
-        "Juventus: 0% home corner wins",
-        "Monza: 0% away corner wins",
-        "Serie A"
-      ]
-    },
-    {
-      "id": 3,
-      "match": "Atalanta vs Genoa",
-      "tip": "Home",
-      "selection": "1",
-      "pickTeam": "Atalanta",
-      "league": "Serie A",
-      "date": "2026-12-14",
-      "time": "18:30",
-      "odds": null,
-      "probability": 52,
-      "description": "Projected 4.8-4.3 corners. Home 52%, draw 7%, away 41%.",
-      "expectedCorners": 9.2,
-      "corners1x2": {
-        "probabilities": {
-          "home": 52,
-          "draw": 7,
-          "away": 41
-        },
-        "expected": {
-          "home": 4.8,
-          "away": 4.3,
-          "total": 9.2
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.519,
-      "insights": [
-        "Projected 4.8 - 4.3 corners",
-        "Atalanta: 0% home corner wins",
-        "Genoa: 0% away corner wins",
-        "Serie A"
-      ]
-    },
-    {
-      "id": 4,
-      "match": "Eldense vs FC Andorra",
-      "tip": "Home",
-      "selection": "1",
-      "pickTeam": "Eldense",
-      "league": "La Liga 2",
-      "date": "2026-12-14",
-      "time": "20:30",
-      "odds": null,
-      "probability": 50,
-      "description": "Projected 5.1-4.0 corners. Home 50%, draw 7%, away 43%.",
-      "expectedCorners": 9.1,
-      "corners1x2": {
-        "probabilities": {
-          "home": 50,
-          "draw": 7,
-          "away": 43
-        },
-        "expected": {
-          "home": 5.1,
-          "away": 4,
-          "total": 9.1
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.499,
-      "insights": [
-        "Projected 5.1 - 4.0 corners",
-        "Eldense: 0% home corner wins",
-        "Andorra: 0% away corner wins",
-        "La Liga 2"
-      ]
-    },
-    {
-      "id": 5,
-      "match": "Hull City vs Tottenham Hotspur",
-      "tip": "Away",
-      "selection": "2",
-      "pickTeam": "Tottenham",
-      "league": "Premier League",
-      "date": "2026-12-14",
-      "time": "21:00",
-      "odds": null,
-      "probability": 48,
-      "description": "Projected 4.4-4.9 corners. Home 39%, draw 13%, away 48%.",
-      "expectedCorners": 9.2,
-      "corners1x2": {
-        "probabilities": {
-          "home": 39,
-          "draw": 13,
-          "away": 48
-        },
-        "expected": {
-          "home": 4.4,
-          "away": 4.9,
-          "total": 9.2
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.479,
-      "insights": [
-        "Projected 4.4 - 4.9 corners",
-        "Hull: 0% home corner wins",
-        "Tottenham: 0% away corner wins",
-        "Premier League"
-      ]
-    },
-    {
-      "id": 6,
-      "match": "Gaziantep FK vs Besiktas",
-      "tip": "Away",
-      "selection": "2",
-      "pickTeam": "Besiktas",
-      "league": "Super Lig",
-      "date": "2026-12-14",
-      "time": "18:00",
-      "odds": null,
-      "probability": 46,
-      "description": "Projected 4.5-4.7 corners. Home 42%, draw 12%, away 46%.",
-      "expectedCorners": 9.2,
-      "corners1x2": {
-        "probabilities": {
-          "home": 42,
-          "draw": 12,
-          "away": 46
-        },
-        "expected": {
-          "home": 4.5,
-          "away": 4.7,
-          "total": 9.2
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.464,
-      "insights": [
-        "Projected 4.5 - 4.7 corners",
-        "Gaziantep: 0% home corner wins",
-        "Besiktas: 0% away corner wins",
-        "Super Lig"
+        "Projected 6.8 - 6.4 corners",
+        "Barnsley: 0% home corner wins",
+        "Milton Keynes Dons: 0% away corner wins",
+        "League One"
       ]
     }
   ],
   "scored": [
     {
-      "match": "Gaziantep FK vs Besiktas",
-      "league": "Super Lig",
-      "time": "18:00",
+      "match": "Colchester United vs Port Vale",
+      "league": "League Two",
+      "time": "20:45",
       "matched": true,
-      "homeTeam": "Gaziantep",
-      "awayTeam": "Besiktas",
-      "expectedHome": 4.54,
-      "expectedAway": 4.7,
+      "homeTeam": "Colchester",
+      "awayTeam": "Port Vale",
+      "expectedHome": 4.64,
+      "expectedAway": 4.9,
       "probabilities": {
-        "home": 42,
-        "draw": 12,
+        "home": 38,
+        "draw": 16,
         "away": 46
       },
       "selection": "2",
-      "selectionProb": 0.464
+      "selectionProb": 0.46
     },
     {
-      "match": "Kifisia vs OFI Crete",
-      "league": "Super League Greece",
-      "time": "18:00",
-      "matched": true,
-      "homeTeam": "Kifisia",
-      "awayTeam": "OFI Crete",
-      "expectedHome": 5.58,
-      "expectedAway": 3.92,
-      "probabilities": {
-        "home": 67,
-        "draw": 6,
-        "away": 27
-      },
-      "selection": "1",
-      "selectionProb": 0.671
-    },
-    {
-      "match": "Atalanta vs Genoa",
-      "league": "Serie A",
-      "time": "18:30",
-      "matched": true,
-      "homeTeam": "Atalanta",
-      "awayTeam": "Genoa",
-      "expectedHome": 4.81,
-      "expectedAway": 4.35,
-      "probabilities": {
-        "home": 52,
-        "draw": 7,
-        "away": 41
-      },
-      "selection": "1",
-      "selectionProb": 0.519
-    },
-    {
-      "match": "Eldense vs FC Andorra",
-      "league": "La Liga 2",
-      "time": "20:30",
-      "matched": true,
-      "homeTeam": "Eldense",
-      "awayTeam": "Andorra",
-      "expectedHome": 5.13,
-      "expectedAway": 4,
-      "probabilities": {
-        "home": 50,
-        "draw": 7,
-        "away": 43
-      },
-      "selection": "1",
-      "selectionProb": 0.499
-    },
-    {
-      "match": "Juventus vs Monza",
-      "league": "Serie A",
+      "match": "Barnsley vs Milton Keynes Dons",
+      "league": "League One",
       "time": "20:45",
       "matched": true,
-      "homeTeam": "Juventus",
-      "awayTeam": "Monza",
-      "expectedHome": 6.07,
-      "expectedAway": 3.5,
+      "homeTeam": "Barnsley",
+      "awayTeam": "Milton Keynes Dons",
+      "expectedHome": 6.75,
+      "expectedAway": 6.38,
       "probabilities": {
-        "home": 66,
-        "draw": 5,
-        "away": 29
+        "home": 44,
+        "draw": 17,
+        "away": 39
       },
       "selection": "1",
-      "selectionProb": 0.66
+      "selectionProb": 0.436
     },
     {
-      "match": "Sochaux vs Montpellier",
-      "league": "Ligue 2",
+      "match": "Doncaster Rovers vs Oxford United",
+      "league": "League One",
       "time": "20:45",
       "matched": true,
-      "homeTeam": "Sochaux",
-      "awayTeam": "Montpellier",
-      "expectedHome": 5.8,
-      "expectedAway": 4.5,
+      "homeTeam": "Doncaster",
+      "awayTeam": "Oxford",
+      "expectedHome": 5.31,
+      "expectedAway": 5.5,
       "probabilities": {
-        "home": 67,
-        "draw": 12,
-        "away": 21
-      },
-      "selection": "1",
-      "selectionProb": 0.666
-    },
-    {
-      "match": "Hull City vs Tottenham Hotspur",
-      "league": "Premier League",
-      "time": "21:00",
-      "matched": true,
-      "homeTeam": "Hull",
-      "awayTeam": "Tottenham",
-      "expectedHome": 4.36,
-      "expectedAway": 4.88,
-      "probabilities": {
-        "home": 39,
-        "draw": 13,
-        "away": 48
+        "home": 32,
+        "draw": 7,
+        "away": 61
       },
       "selection": "2",
-      "selectionProb": 0.479
+      "selectionProb": 0.614
     },
     {
-      "match": "Espanyol vs Celta Vigo",
-      "league": "La Liga",
-      "time": "21:00",
+      "match": "Peterborough United vs Notts County",
+      "league": "League One",
+      "time": "20:45",
       "matched": false,
       "homeTeam": null,
-      "awayTeam": "celta",
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
-    },
-    {
-      "match": "Benfica vs Braga",
-      "league": "Primeira Liga",
-      "time": "21:15",
-      "matched": false,
-      "homeTeam": "benfica",
-      "awayTeam": null,
+      "awayTeam": "notts county",
       "expectedHome": null,
       "expectedAway": null,
       "probabilities": null,
@@ -470,8 +209,7 @@
     }
   ],
   "unmatched": [
-    "Espanyol vs Celta Vigo",
-    "Benfica vs Braga"
+    "Peterborough United vs Notts County"
   ],
   "sportErrors": [],
   "csv": [

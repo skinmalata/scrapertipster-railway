@@ -1,233 +1,121 @@
 {
   "success": true,
   "source": "football-data+espn",
-  "generatedAt": "2026-12-14T17:25:35.712Z",
+  "generatedAt": "2026-12-15T06:00:21.165Z",
   "season": "2627",
-  "date": "2026-12-14",
-  "totalMatches": 8,
+  "date": "2026-12-15",
+  "totalMatches": 4,
   "matches": [
     {
       "id": 0,
-      "match": "Sochaux vs Montpellier",
+      "match": "Barnsley vs Milton Keynes Dons",
       "tip": "Over 8.5 Corners",
-      "league": "Ligue 2",
-      "date": "2026-12-14",
+      "league": "League One",
+      "date": "2026-12-15",
       "time": "20:45",
       "odds": null,
-      "probability": 73,
-      "expectedCorners": 10.3,
+      "probability": 85,
+      "expectedCorners": 13.1,
       "over85": {
         "season": {
-          "home": 86,
-          "away": 64
+          "home": 89,
+          "away": 72
         },
         "last10": {
           "home": 90,
           "away": 70
         }
       },
-      "modelScore": 0.717,
+      "modelScore": 0.811,
       "insights": [
-        "Expected 10.3 corners",
-        "Sochaux: 86% over 8.5 season, 90% last 10",
-        "Montpellier: 64% over 8.5 season, 70% last 10",
-        "Ligue 2"
+        "Expected 13.1 corners",
+        "Barnsley: 89% over 8.5 season, 90% last 10",
+        "Milton Keynes Dons: 72% over 8.5 season, 70% last 10",
+        "League One"
       ]
     },
     {
       "id": 1,
-      "match": "Hull City vs Tottenham Hotspur",
+      "match": "Doncaster Rovers vs Oxford United",
       "tip": "Over 8.5 Corners",
-      "league": "Premier League",
-      "date": "2026-12-14",
-      "time": "21:00",
+      "league": "League One",
+      "date": "2026-12-15",
+      "time": "20:45",
       "odds": null,
-      "probability": 63,
-      "expectedCorners": 9.2,
+      "probability": 79,
+      "expectedCorners": 10.8,
       "over85": {
         "season": {
-          "home": 71,
-          "away": 64
+          "home": 82,
+          "away": 78
         },
         "last10": {
           "home": 90,
-          "away": 50
+          "away": 80
         }
       },
-      "modelScore": 0.624,
+      "modelScore": 0.787,
       "insights": [
-        "Expected 9.2 corners",
-        "Hull: 71% over 8.5 season, 90% last 10",
-        "Tottenham: 64% over 8.5 season, 50% last 10",
-        "Premier League"
+        "Expected 10.8 corners",
+        "Doncaster: 82% over 8.5 season, 90% last 10",
+        "Oxford: 78% over 8.5 season, 80% last 10",
+        "League One"
       ]
     },
     {
       "id": 2,
-      "match": "Kifisia vs OFI Crete",
+      "match": "Peterborough United vs Notts County",
       "tip": "Over 8.5 Corners",
-      "league": "Super League Greece",
-      "date": "2026-12-14",
-      "time": "18:00",
+      "league": "League One",
+      "date": "2026-12-15",
+      "time": "20:45",
       "odds": null,
-      "probability": 64,
-      "expectedCorners": 9.5,
+      "probability": 67,
+      "expectedCorners": 10.1,
       "over85": {
         "season": {
-          "home": 77,
-          "away": 54
+          "home": 67,
+          "away": 69
         },
         "last10": {
-          "home": 80,
-          "away": 60
+          "home": 60,
+          "away": 70
         }
       },
-      "modelScore": 0.62,
+      "modelScore": 0.665,
       "insights": [
-        "Expected 9.5 corners",
-        "Kifisia: 77% over 8.5 season, 80% last 10",
-        "OFI Crete: 54% over 8.5 season, 60% last 10",
-        "Super League Greece"
+        "Expected 10.1 corners",
+        "Peterboro: 67% over 8.5 season, 60% last 10",
+        "Notts County: 69% over 8.5 season, 70% last 10",
+        "League One"
       ]
     },
     {
       "id": 3,
-      "match": "Juventus vs Monza",
+      "match": "Colchester United vs Port Vale",
       "tip": "Over 8.5 Corners",
-      "league": "Serie A",
-      "date": "2026-12-14",
+      "league": "League Two",
+      "date": "2026-12-15",
       "time": "20:45",
       "odds": null,
-      "probability": 63,
-      "expectedCorners": 9.6,
+      "probability": 61,
+      "expectedCorners": 9.5,
       "over85": {
         "season": {
-          "home": 79,
-          "away": 50
-        },
-        "last10": {
-          "home": 80,
-          "away": 50
-        }
-      },
-      "modelScore": 0.596,
-      "insights": [
-        "Expected 9.6 corners",
-        "Juventus: 79% over 8.5 season, 80% last 10",
-        "Monza: 50% over 8.5 season, 50% last 10",
-        "Serie A"
-      ]
-    },
-    {
-      "id": 4,
-      "match": "Benfica vs Braga",
-      "tip": "Over 8.5 Corners",
-      "league": "Primeira Liga",
-      "date": "2026-12-14",
-      "time": "21:15",
-      "odds": null,
-      "probability": 65,
-      "expectedCorners": 11.1,
-      "over85": {
-        "season": {
-          "home": 62,
-          "away": 38
-        },
-        "last10": {
-          "home": 60,
-          "away": 50
-        }
-      },
-      "modelScore": 0.576,
-      "insights": [
-        "Expected 11.1 corners",
-        "Benfica: 62% over 8.5 season, 60% last 10",
-        "Sp Braga: 38% over 8.5 season, 50% last 10",
-        "Primeira Liga"
-      ]
-    },
-    {
-      "id": 5,
-      "match": "Atalanta vs Genoa",
-      "tip": "Over 8.5 Corners",
-      "league": "Serie A",
-      "date": "2026-12-14",
-      "time": "18:30",
-      "odds": null,
-      "probability": 59,
-      "expectedCorners": 9.2,
-      "over85": {
-        "season": {
-          "home": 71,
-          "away": 50
-        },
-        "last10": {
-          "home": 90,
-          "away": 40
-        }
-      },
-      "modelScore": 0.56,
-      "insights": [
-        "Expected 9.2 corners",
-        "Atalanta: 71% over 8.5 season, 90% last 10",
-        "Genoa: 50% over 8.5 season, 40% last 10",
-        "Serie A"
-      ]
-    },
-    {
-      "id": 6,
-      "match": "Gaziantep FK vs Besiktas",
-      "tip": "Over 8.5 Corners",
-      "league": "Super Lig",
-      "date": "2026-12-14",
-      "time": "18:00",
-      "odds": null,
-      "probability": 57,
-      "expectedCorners": 9.2,
-      "over85": {
-        "season": {
-          "home": 50,
-          "away": 64
-        },
-        "last10": {
-          "home": 60,
-          "away": 50
-        }
-      },
-      "modelScore": 0.55,
-      "insights": [
-        "Expected 9.2 corners",
-        "Gaziantep: 50% over 8.5 season, 60% last 10",
-        "Besiktas: 64% over 8.5 season, 50% last 10",
-        "Super Lig"
-      ]
-    },
-    {
-      "id": 7,
-      "match": "Eldense vs FC Andorra",
-      "tip": "Over 8.5 Corners",
-      "league": "La Liga 2",
-      "date": "2026-12-14",
-      "time": "20:30",
-      "odds": null,
-      "probability": 57,
-      "expectedCorners": 9.1,
-      "over85": {
-        "season": {
-          "home": 65,
-          "away": 47
+          "home": 67,
+          "away": 56
         },
         "last10": {
           "home": 70,
           "away": 50
         }
       },
-      "modelScore": 0.543,
+      "modelScore": 0.589,
       "insights": [
-        "Expected 9.1 corners",
-        "Eldense: 65% over 8.5 season, 70% last 10",
-        "Andorra: 47% over 8.5 season, 50% last 10",
-        "La Liga 2"
+        "Expected 9.5 corners",
+        "Colchester: 67% over 8.5 season, 70% last 10",
+        "Port Vale: 56% over 8.5 season, 50% last 10",
+        "League Two"
       ]
     }
   ]

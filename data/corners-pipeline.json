@@ -1,406 +1,203 @@
 {
-  "targetDate": "2026-12-14",
+  "targetDate": "2026-12-15",
   "season": "2627",
-  "generatedAt": "2026-12-14T17:25:35.712Z",
+  "generatedAt": "2026-12-15T06:00:21.165Z",
   "source": "football-data+espn",
-  "fixturesCount": 9,
-  "matchedCount": 8,
+  "fixturesCount": 4,
+  "matchedCount": 4,
   "picks": [
     {
       "id": 0,
-      "match": "Sochaux vs Montpellier",
+      "match": "Barnsley vs Milton Keynes Dons",
       "tip": "Over 8.5 Corners",
-      "league": "Ligue 2",
-      "date": "2026-12-14",
+      "league": "League One",
+      "date": "2026-12-15",
       "time": "20:45",
       "odds": null,
-      "probability": 73,
-      "expectedCorners": 10.3,
+      "probability": 85,
+      "expectedCorners": 13.1,
       "over85": {
         "season": {
-          "home": 86,
-          "away": 64
+          "home": 89,
+          "away": 72
         },
         "last10": {
           "home": 90,
           "away": 70
         }
       },
-      "modelScore": 0.717,
+      "modelScore": 0.811,
       "insights": [
-        "Expected 10.3 corners",
-        "Sochaux: 86% over 8.5 season, 90% last 10",
-        "Montpellier: 64% over 8.5 season, 70% last 10",
-        "Ligue 2"
+        "Expected 13.1 corners",
+        "Barnsley: 89% over 8.5 season, 90% last 10",
+        "Milton Keynes Dons: 72% over 8.5 season, 70% last 10",
+        "League One"
       ]
     },
     {
       "id": 1,
-      "match": "Hull City vs Tottenham Hotspur",
+      "match": "Doncaster Rovers vs Oxford United",
       "tip": "Over 8.5 Corners",
-      "league": "Premier League",
-      "date": "2026-12-14",
-      "time": "21:00",
+      "league": "League One",
+      "date": "2026-12-15",
+      "time": "20:45",
       "odds": null,
-      "probability": 63,
-      "expectedCorners": 9.2,
+      "probability": 79,
+      "expectedCorners": 10.8,
       "over85": {
         "season": {
-          "home": 71,
-          "away": 64
+          "home": 82,
+          "away": 78
         },
         "last10": {
           "home": 90,
-          "away": 50
+          "away": 80
         }
       },
-      "modelScore": 0.624,
+      "modelScore": 0.787,
       "insights": [
-        "Expected 9.2 corners",
-        "Hull: 71% over 8.5 season, 90% last 10",
-        "Tottenham: 64% over 8.5 season, 50% last 10",
-        "Premier League"
+        "Expected 10.8 corners",
+        "Doncaster: 82% over 8.5 season, 90% last 10",
+        "Oxford: 78% over 8.5 season, 80% last 10",
+        "League One"
       ]
     },
     {
       "id": 2,
-      "match": "Kifisia vs OFI Crete",
+      "match": "Peterborough United vs Notts County",
       "tip": "Over 8.5 Corners",
-      "league": "Super League Greece",
-      "date": "2026-12-14",
-      "time": "18:00",
+      "league": "League One",
+      "date": "2026-12-15",
+      "time": "20:45",
       "odds": null,
-      "probability": 64,
-      "expectedCorners": 9.5,
+      "probability": 67,
+      "expectedCorners": 10.1,
       "over85": {
         "season": {
-          "home": 77,
-          "away": 54
+          "home": 67,
+          "away": 69
         },
         "last10": {
-          "home": 80,
-          "away": 60
+          "home": 60,
+          "away": 70
         }
       },
-      "modelScore": 0.62,
+      "modelScore": 0.665,
       "insights": [
-        "Expected 9.5 corners",
-        "Kifisia: 77% over 8.5 season, 80% last 10",
-        "OFI Crete: 54% over 8.5 season, 60% last 10",
-        "Super League Greece"
+        "Expected 10.1 corners",
+        "Peterboro: 67% over 8.5 season, 60% last 10",
+        "Notts County: 69% over 8.5 season, 70% last 10",
+        "League One"
       ]
     },
     {
       "id": 3,
-      "match": "Juventus vs Monza",
+      "match": "Colchester United vs Port Vale",
       "tip": "Over 8.5 Corners",
-      "league": "Serie A",
-      "date": "2026-12-14",
+      "league": "League Two",
+      "date": "2026-12-15",
       "time": "20:45",
       "odds": null,
-      "probability": 63,
-      "expectedCorners": 9.6,
+      "probability": 61,
+      "expectedCorners": 9.5,
       "over85": {
         "season": {
-          "home": 79,
-          "away": 50
-        },
-        "last10": {
-          "home": 80,
-          "away": 50
-        }
-      },
-      "modelScore": 0.596,
-      "insights": [
-        "Expected 9.6 corners",
-        "Juventus: 79% over 8.5 season, 80% last 10",
-        "Monza: 50% over 8.5 season, 50% last 10",
-        "Serie A"
-      ]
-    },
-    {
-      "id": 4,
-      "match": "Benfica vs Braga",
-      "tip": "Over 8.5 Corners",
-      "league": "Primeira Liga",
-      "date": "2026-12-14",
-      "time": "21:15",
-      "odds": null,
-      "probability": 65,
-      "expectedCorners": 11.1,
-      "over85": {
-        "season": {
-          "home": 62,
-          "away": 38
-        },
-        "last10": {
-          "home": 60,
-          "away": 50
-        }
-      },
-      "modelScore": 0.576,
-      "insights": [
-        "Expected 11.1 corners",
-        "Benfica: 62% over 8.5 season, 60% last 10",
-        "Sp Braga: 38% over 8.5 season, 50% last 10",
-        "Primeira Liga"
-      ]
-    },
-    {
-      "id": 5,
-      "match": "Atalanta vs Genoa",
-      "tip": "Over 8.5 Corners",
-      "league": "Serie A",
-      "date": "2026-12-14",
-      "time": "18:30",
-      "odds": null,
-      "probability": 59,
-      "expectedCorners": 9.2,
-      "over85": {
-        "season": {
-          "home": 71,
-          "away": 50
-        },
-        "last10": {
-          "home": 90,
-          "away": 40
-        }
-      },
-      "modelScore": 0.56,
-      "insights": [
-        "Expected 9.2 corners",
-        "Atalanta: 71% over 8.5 season, 90% last 10",
-        "Genoa: 50% over 8.5 season, 40% last 10",
-        "Serie A"
-      ]
-    },
-    {
-      "id": 6,
-      "match": "Gaziantep FK vs Besiktas",
-      "tip": "Over 8.5 Corners",
-      "league": "Super Lig",
-      "date": "2026-12-14",
-      "time": "18:00",
-      "odds": null,
-      "probability": 57,
-      "expectedCorners": 9.2,
-      "over85": {
-        "season": {
-          "home": 50,
-          "away": 64
-        },
-        "last10": {
-          "home": 60,
-          "away": 50
-        }
-      },
-      "modelScore": 0.55,
-      "insights": [
-        "Expected 9.2 corners",
-        "Gaziantep: 50% over 8.5 season, 60% last 10",
-        "Besiktas: 64% over 8.5 season, 50% last 10",
-        "Super Lig"
-      ]
-    },
-    {
-      "id": 7,
-      "match": "Eldense vs FC Andorra",
-      "tip": "Over 8.5 Corners",
-      "league": "La Liga 2",
-      "date": "2026-12-14",
-      "time": "20:30",
-      "odds": null,
-      "probability": 57,
-      "expectedCorners": 9.1,
-      "over85": {
-        "season": {
-          "home": 65,
-          "away": 47
+          "home": 67,
+          "away": 56
         },
         "last10": {
           "home": 70,
           "away": 50
         }
       },
-      "modelScore": 0.543,
+      "modelScore": 0.589,
       "insights": [
-        "Expected 9.1 corners",
-        "Eldense: 65% over 8.5 season, 70% last 10",
-        "Andorra: 47% over 8.5 season, 50% last 10",
-        "La Liga 2"
+        "Expected 9.5 corners",
+        "Colchester: 67% over 8.5 season, 70% last 10",
+        "Port Vale: 56% over 8.5 season, 50% last 10",
+        "League Two"
       ]
     }
   ],
   "scored": [
     {
-      "match": "Kifisia vs OFI Crete",
-      "league": "Super League Greece",
-      "time": "18:00",
+      "match": "Colchester United vs Port Vale",
+      "league": "League Two",
+      "time": "20:45",
       "matched": true,
-      "homeTeam": "Kifisia",
-      "awayTeam": "OFI Crete",
-      "expectedCorners": 9.5,
+      "homeTeam": "Colchester",
+      "awayTeam": "Port Vale",
+      "expectedCorners": 9.53,
       "modelProb": 61,
       "over85Season": {
-        "home": 77,
-        "away": 54
-      },
-      "over85Last10": {
-        "home": 80,
-        "away": 60
-      },
-      "score": 0.62
-    },
-    {
-      "match": "Gaziantep FK vs Besiktas",
-      "league": "Super Lig",
-      "time": "18:00",
-      "matched": true,
-      "homeTeam": "Gaziantep",
-      "awayTeam": "Besiktas",
-      "expectedCorners": 9.24,
-      "modelProb": 58,
-      "over85Season": {
-        "home": 50,
-        "away": 64
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 50
-      },
-      "score": 0.55
-    },
-    {
-      "match": "Atalanta vs Genoa",
-      "league": "Serie A",
-      "time": "18:30",
-      "matched": true,
-      "homeTeam": "Atalanta",
-      "awayTeam": "Genoa",
-      "expectedCorners": 9.15,
-      "modelProb": 56,
-      "over85Season": {
-        "home": 71,
-        "away": 50
-      },
-      "over85Last10": {
-        "home": 90,
-        "away": 40
-      },
-      "score": 0.56
-    },
-    {
-      "match": "Eldense vs FC Andorra",
-      "league": "La Liga 2",
-      "time": "20:30",
-      "matched": true,
-      "homeTeam": "Eldense",
-      "awayTeam": "Andorra",
-      "expectedCorners": 9.13,
-      "modelProb": 56,
-      "over85Season": {
-        "home": 65,
-        "away": 47
+        "home": 67,
+        "away": 56
       },
       "over85Last10": {
         "home": 70,
         "away": 50
       },
-      "score": 0.543
+      "score": 0.589
     },
     {
-      "match": "Juventus vs Monza",
-      "league": "Serie A",
+      "match": "Barnsley vs Milton Keynes Dons",
+      "league": "League One",
       "time": "20:45",
       "matched": true,
-      "homeTeam": "Juventus",
-      "awayTeam": "Monza",
-      "expectedCorners": 9.57,
-      "modelProb": 62,
+      "homeTeam": "Barnsley",
+      "awayTeam": "Milton Keynes Dons",
+      "expectedCorners": 13.13,
+      "modelProb": 91,
       "over85Season": {
-        "home": 79,
-        "away": 50
-      },
-      "over85Last10": {
-        "home": 80,
-        "away": 50
-      },
-      "score": 0.596
-    },
-    {
-      "match": "Sochaux vs Montpellier",
-      "league": "Ligue 2",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Sochaux",
-      "awayTeam": "Montpellier",
-      "expectedCorners": 10.3,
-      "modelProb": 70,
-      "over85Season": {
-        "home": 86,
-        "away": 64
+        "home": 89,
+        "away": 72
       },
       "over85Last10": {
         "home": 90,
         "away": 70
       },
-      "score": 0.717
+      "score": 0.811
     },
     {
-      "match": "Espanyol vs Celta Vigo",
-      "league": "La Liga",
-      "time": "21:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "celta",
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "Hull City vs Tottenham Hotspur",
-      "league": "Premier League",
-      "time": "21:00",
+      "match": "Doncaster Rovers vs Oxford United",
+      "league": "League One",
+      "time": "20:45",
       "matched": true,
-      "homeTeam": "Hull",
-      "awayTeam": "Tottenham",
-      "expectedCorners": 9.24,
-      "modelProb": 58,
+      "homeTeam": "Doncaster",
+      "awayTeam": "Oxford",
+      "expectedCorners": 10.81,
+      "modelProb": 75,
       "over85Season": {
-        "home": 71,
-        "away": 64
+        "home": 82,
+        "away": 78
       },
       "over85Last10": {
         "home": 90,
-        "away": 50
+        "away": 80
       },
-      "score": 0.624
+      "score": 0.787
     },
     {
-      "match": "Benfica vs Braga",
-      "league": "Primeira Liga",
-      "time": "21:15",
+      "match": "Peterborough United vs Notts County",
+      "league": "League One",
+      "time": "20:45",
       "matched": true,
-      "homeTeam": "Benfica",
-      "awayTeam": "Sp Braga",
-      "expectedCorners": 11.13,
-      "modelProb": 78,
+      "homeTeam": "Peterboro",
+      "awayTeam": "Notts County",
+      "expectedCorners": 10.13,
+      "modelProb": 68,
       "over85Season": {
-        "home": 62,
-        "away": 38
+        "home": 67,
+        "away": 69
       },
       "over85Last10": {
         "home": 60,
-        "away": 50
+        "away": 70
       },
-      "score": 0.576
+      "score": 0.665
     }
   ],
-  "unmatched": [
-    "Espanyol vs Celta Vigo"
-  ],
+  "unmatched": [],
   "sportErrors": [],
   "csv": [
     {

@@ -1,33 +1,78 @@
 {
   "success": true,
   "source": "football-data+espn",
-  "generatedAt": "2026-12-14T17:25:36.008Z",
+  "generatedAt": "2026-12-15T06:00:21.702Z",
   "season": "2627",
-  "date": "2026-12-14",
-  "totalMatches": 7,
+  "date": "2026-12-15",
+  "totalMatches": 3,
   "matches": [
     {
       "id": 0,
-      "match": "Kifisia vs OFI Crete",
-      "tip": "Home",
-      "selection": "1",
-      "pickTeam": "Kifisia",
-      "league": "Super League Greece",
-      "date": "2026-12-14",
-      "time": "18:00",
+      "match": "Doncaster Rovers vs Oxford United",
+      "tip": "Away",
+      "selection": "2",
+      "pickTeam": "Oxford",
+      "league": "League One",
+      "date": "2026-12-15",
+      "time": "20:45",
       "odds": null,
-      "probability": 67,
-      "description": "Projected 5.6-3.9 corners. Home 67%, draw 6%, away 27%.",
+      "probability": 61,
+      "description": "Projected 5.3-5.5 corners. Home 32%, draw 7%, away 61%.",
+      "expectedCorners": 10.8,
+      "corners1x2": {
+        "probabilities": {
+          "home": 32,
+          "draw": 7,
+          "away": 61
+        },
+        "expected": {
+          "home": 5.3,
+          "away": 5.5,
+          "total": 10.8
+        },
+        "rates": {
+          "home": {
+            "homeWin": 0,
+            "homeDraw": 0,
+            "awayLoss": 0
+          },
+          "away": {
+            "awayWin": 0,
+            "awayDraw": 0,
+            "homeLoss": 0
+          }
+        }
+      },
+      "modelScore": 0.614,
+      "insights": [
+        "Projected 5.3 - 5.5 corners",
+        "Doncaster: 0% home corner wins",
+        "Oxford: 0% away corner wins",
+        "League One"
+      ]
+    },
+    {
+      "id": 1,
+      "match": "Colchester United vs Port Vale",
+      "tip": "Away",
+      "selection": "2",
+      "pickTeam": "Port Vale",
+      "league": "League Two",
+      "date": "2026-12-15",
+      "time": "20:45",
+      "odds": null,
+      "probability": 46,
+      "description": "Projected 4.6-4.9 corners. Home 38%, draw 16%, away 46%.",
       "expectedCorners": 9.5,
       "corners1x2": {
         "probabilities": {
-          "home": 67,
-          "draw": 6,
-          "away": 27
+          "home": 38,
+          "draw": 16,
+          "away": 46
         },
         "expected": {
-          "home": 5.6,
-          "away": 3.9,
+          "home": 4.6,
+          "away": 4.9,
           "total": 9.5
         },
         "rates": {
@@ -43,82 +88,37 @@
           }
         }
       },
-      "modelScore": 0.671,
+      "modelScore": 0.46,
       "insights": [
-        "Projected 5.6 - 3.9 corners",
-        "Kifisia: 0% home corner wins",
-        "OFI Crete: 0% away corner wins",
-        "Super League Greece"
-      ]
-    },
-    {
-      "id": 1,
-      "match": "Sochaux vs Montpellier",
-      "tip": "Home",
-      "selection": "1",
-      "pickTeam": "Sochaux",
-      "league": "Ligue 2",
-      "date": "2026-12-14",
-      "time": "20:45",
-      "odds": null,
-      "probability": 67,
-      "description": "Projected 5.8-4.5 corners. Home 67%, draw 12%, away 21%.",
-      "expectedCorners": 10.3,
-      "corners1x2": {
-        "probabilities": {
-          "home": 67,
-          "draw": 12,
-          "away": 21
-        },
-        "expected": {
-          "home": 5.8,
-          "away": 4.5,
-          "total": 10.3
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.666,
-      "insights": [
-        "Projected 5.8 - 4.5 corners",
-        "Sochaux: 0% home corner wins",
-        "Montpellier: 0% away corner wins",
-        "Ligue 2"
+        "Projected 4.6 - 4.9 corners",
+        "Colchester: 0% home corner wins",
+        "Port Vale: 0% away corner wins",
+        "League Two"
       ]
     },
     {
       "id": 2,
-      "match": "Juventus vs Monza",
+      "match": "Barnsley vs Milton Keynes Dons",
       "tip": "Home",
       "selection": "1",
-      "pickTeam": "Juventus",
-      "league": "Serie A",
-      "date": "2026-12-14",
+      "pickTeam": "Barnsley",
+      "league": "League One",
+      "date": "2026-12-15",
       "time": "20:45",
       "odds": null,
-      "probability": 66,
-      "description": "Projected 6.1-3.5 corners. Home 66%, draw 5%, away 29%.",
-      "expectedCorners": 9.6,
+      "probability": 44,
+      "description": "Projected 6.8-6.4 corners. Home 44%, draw 17%, away 39%.",
+      "expectedCorners": 13.1,
       "corners1x2": {
         "probabilities": {
-          "home": 66,
-          "draw": 5,
-          "away": 29
+          "home": 44,
+          "draw": 17,
+          "away": 39
         },
         "expected": {
-          "home": 6.1,
-          "away": 3.5,
-          "total": 9.6
+          "home": 6.8,
+          "away": 6.4,
+          "total": 13.1
         },
         "rates": {
           "home": {
@@ -133,192 +133,12 @@
           }
         }
       },
-      "modelScore": 0.66,
+      "modelScore": 0.436,
       "insights": [
-        "Projected 6.1 - 3.5 corners",
-        "Juventus: 0% home corner wins",
-        "Monza: 0% away corner wins",
-        "Serie A"
-      ]
-    },
-    {
-      "id": 3,
-      "match": "Atalanta vs Genoa",
-      "tip": "Home",
-      "selection": "1",
-      "pickTeam": "Atalanta",
-      "league": "Serie A",
-      "date": "2026-12-14",
-      "time": "18:30",
-      "odds": null,
-      "probability": 52,
-      "description": "Projected 4.8-4.3 corners. Home 52%, draw 7%, away 41%.",
-      "expectedCorners": 9.2,
-      "corners1x2": {
-        "probabilities": {
-          "home": 52,
-          "draw": 7,
-          "away": 41
-        },
-        "expected": {
-          "home": 4.8,
-          "away": 4.3,
-          "total": 9.2
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.519,
-      "insights": [
-        "Projected 4.8 - 4.3 corners",
-        "Atalanta: 0% home corner wins",
-        "Genoa: 0% away corner wins",
-        "Serie A"
-      ]
-    },
-    {
-      "id": 4,
-      "match": "Eldense vs FC Andorra",
-      "tip": "Home",
-      "selection": "1",
-      "pickTeam": "Eldense",
-      "league": "La Liga 2",
-      "date": "2026-12-14",
-      "time": "20:30",
-      "odds": null,
-      "probability": 50,
-      "description": "Projected 5.1-4.0 corners. Home 50%, draw 7%, away 43%.",
-      "expectedCorners": 9.1,
-      "corners1x2": {
-        "probabilities": {
-          "home": 50,
-          "draw": 7,
-          "away": 43
-        },
-        "expected": {
-          "home": 5.1,
-          "away": 4,
-          "total": 9.1
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.499,
-      "insights": [
-        "Projected 5.1 - 4.0 corners",
-        "Eldense: 0% home corner wins",
-        "Andorra: 0% away corner wins",
-        "La Liga 2"
-      ]
-    },
-    {
-      "id": 5,
-      "match": "Hull City vs Tottenham Hotspur",
-      "tip": "Away",
-      "selection": "2",
-      "pickTeam": "Tottenham",
-      "league": "Premier League",
-      "date": "2026-12-14",
-      "time": "21:00",
-      "odds": null,
-      "probability": 48,
-      "description": "Projected 4.4-4.9 corners. Home 39%, draw 13%, away 48%.",
-      "expectedCorners": 9.2,
-      "corners1x2": {
-        "probabilities": {
-          "home": 39,
-          "draw": 13,
-          "away": 48
-        },
-        "expected": {
-          "home": 4.4,
-          "away": 4.9,
-          "total": 9.2
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.479,
-      "insights": [
-        "Projected 4.4 - 4.9 corners",
-        "Hull: 0% home corner wins",
-        "Tottenham: 0% away corner wins",
-        "Premier League"
-      ]
-    },
-    {
-      "id": 6,
-      "match": "Gaziantep FK vs Besiktas",
-      "tip": "Away",
-      "selection": "2",
-      "pickTeam": "Besiktas",
-      "league": "Super Lig",
-      "date": "2026-12-14",
-      "time": "18:00",
-      "odds": null,
-      "probability": 46,
-      "description": "Projected 4.5-4.7 corners. Home 42%, draw 12%, away 46%.",
-      "expectedCorners": 9.2,
-      "corners1x2": {
-        "probabilities": {
-          "home": 42,
-          "draw": 12,
-          "away": 46
-        },
-        "expected": {
-          "home": 4.5,
-          "away": 4.7,
-          "total": 9.2
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.464,
-      "insights": [
-        "Projected 4.5 - 4.7 corners",
-        "Gaziantep: 0% home corner wins",
-        "Besiktas: 0% away corner wins",
-        "Super Lig"
+        "Projected 6.8 - 6.4 corners",
+        "Barnsley: 0% home corner wins",
+        "Milton Keynes Dons: 0% away corner wins",
+        "League One"
       ]
     }
   ]

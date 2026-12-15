@@ -1,91 +1,7 @@
 {
   "dates": {
-    "2026-12-12": [],
     "2026-12-13": [],
-    "2026-12-14": [
-      {
-        "matchId": 807381235,
-        "home": "Juventus",
-        "away": "Monza",
-        "league": "Serie A",
-        "leagueName": "Serie A",
-        "country": "",
-        "time": "20:45",
-        "probs": {
-          "home": 73,
-          "draw": 16,
-          "away": 11
-        },
-        "avgGoals": 3.36,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.6039,
-          "margin": 0.4035,
-          "firstHalfShare": 0.3492,
-          "firstHalfExp": 1.17,
-          "secondHalfExp": 2.18,
-          "p1": 0.1958,
-          "p2": 0.6039,
-          "tie": 0.2003,
-          "fitErr": 0,
-          "totalExp": 3.36,
-          "referenceFirstHalfProb": 0.196,
-          "referenceDrawProb": 0.2,
-          "referenceSecondHalfProb": 0.604,
-          "reason": "Expected 3.4 goals, split 1.2 in the 1st half vs 2.2 in the 2nd. The 2nd half wins the half race 60% of the time, 40% clear of the other half."
-        },
-        "modelScore": 0.6039,
-        "source": "football-data.co.uk",
-        "meta": {
-          "minProb": 0.55,
-          "maxPicks": 10,
-          "marginMin": 0.05,
-          "minGoals": 2.2
-        }
-      },
-      {
-        "matchId": 1155207688,
-        "home": "Sochaux",
-        "away": "Montpellier",
-        "league": "Ligue 2",
-        "leagueName": "Ligue 2",
-        "country": "",
-        "time": "20:45",
-        "probs": {
-          "home": 21,
-          "draw": 26,
-          "away": 54
-        },
-        "avgGoals": 2.4,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.5622,
-          "margin": 0.3124,
-          "firstHalfShare": 0.3349,
-          "firstHalfExp": 0.81,
-          "secondHalfExp": 1.6,
-          "p1": 0.1879,
-          "p2": 0.5622,
-          "tie": 0.2498,
-          "fitErr": 0,
-          "totalExp": 2.4,
-          "referenceFirstHalfProb": 0.188,
-          "referenceDrawProb": 0.25,
-          "referenceSecondHalfProb": 0.562,
-          "reason": "Expected 2.4 goals, split 0.8 in the 1st half vs 1.6 in the 2nd. The 2nd half wins the half race 56% of the time, 31% clear of the other half."
-        },
-        "modelScore": 0.5622,
-        "source": "football-data.co.uk",
-        "meta": {
-          "minProb": 0.55,
-          "maxPicks": 10,
-          "marginMin": 0.05,
-          "minGoals": 2.2
-        }
-      }
-    ],
+    "2026-12-14": [],
     "2026-12-15": [
       {
         "matchId": "2485755",
@@ -290,51 +206,11 @@
         "h2h": null,
         "sportybetLeague": "Saudi Arabia - Saudi Pro League",
         "source": "forebet.com"
-      },
-      {
-        "matchId": 1831527304,
-        "home": "Doncaster Rovers",
-        "away": "Oxford United",
-        "league": "League One",
-        "leagueName": "League One",
-        "country": "",
-        "time": "20:45",
-        "probs": {
-          "home": 30,
-          "draw": 25,
-          "away": 45
-        },
-        "avgGoals": 2.71,
-        "hsh": {
-          "pick": "2H",
-          "label": "2nd Half",
-          "prob": 0.561,
-          "margin": 0.3265,
-          "firstHalfShare": 0.3534,
-          "firstHalfExp": 0.96,
-          "secondHalfExp": 1.76,
-          "p1": 0.2045,
-          "p2": 0.561,
-          "tie": 0.2345,
-          "fitErr": 0,
-          "totalExp": 2.71,
-          "referenceFirstHalfProb": 0.204,
-          "referenceDrawProb": 0.234,
-          "referenceSecondHalfProb": 0.561,
-          "reason": "Expected 2.7 goals, split 1.0 in the 1st half vs 1.8 in the 2nd. The 2nd half wins the half race 56% of the time, 33% clear of the other half."
-        },
-        "modelScore": 0.561,
-        "source": "football-data.co.uk",
-        "meta": {
-          "minProb": 0.55,
-          "maxPicks": 10,
-          "marginMin": 0.05,
-          "minGoals": 2.2
-        }
       }
-    ]
+    ],
+    "2026-12-16": []
   },
-  "lastFetch": "2026-12-14T17:22:59.293Z",
+  "lastFetch": "2026-12-15T05:58:11.956Z",
   "meta": {
     "source": "football-data.co.uk+forebet.com",
     "minProb": 0.55,

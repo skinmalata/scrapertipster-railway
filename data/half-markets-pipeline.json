@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-14T17:22:51.440Z",
+  "generatedAt": "2026-12-15T05:58:05.863Z",
   "source": "football-data.co.uk",
   "season": "2627",
   "dates": [
-    "2026-12-13",
     "2026-12-14",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-16"
   ],
   "csv": [
     {
@@ -117,140 +117,15 @@
       "error": null
     }
   ],
-  "fixturesCount": 13,
-  "matchedCount": 12,
+  "fixturesCount": 5,
+  "matchedCount": 5,
   "hshCache": {
     "dates": {
-      "2026-12-13": [],
-      "2026-12-14": [
-        {
-          "matchId": 807381235,
-          "home": "Juventus",
-          "away": "Monza",
-          "league": "Serie A",
-          "leagueName": "Serie A",
-          "country": "",
-          "time": "20:45",
-          "probs": {
-            "home": 73,
-            "draw": 16,
-            "away": 11
-          },
-          "avgGoals": 3.36,
-          "hsh": {
-            "pick": "2H",
-            "label": "2nd Half",
-            "prob": 0.6039,
-            "margin": 0.4035,
-            "firstHalfShare": 0.3492,
-            "firstHalfExp": 1.17,
-            "secondHalfExp": 2.18,
-            "p1": 0.1958,
-            "p2": 0.6039,
-            "tie": 0.2003,
-            "fitErr": 0,
-            "totalExp": 3.36,
-            "referenceFirstHalfProb": 0.196,
-            "referenceDrawProb": 0.2,
-            "referenceSecondHalfProb": 0.604,
-            "reason": "Expected 3.4 goals, split 1.2 in the 1st half vs 2.2 in the 2nd. The 2nd half wins the half race 60% of the time, 40% clear of the other half."
-          },
-          "modelScore": 0.6039,
-          "source": "football-data.co.uk",
-          "meta": {
-            "minProb": 0.55,
-            "maxPicks": 10,
-            "marginMin": 0.05,
-            "minGoals": 2.2
-          }
-        },
-        {
-          "matchId": 1155207688,
-          "home": "Sochaux",
-          "away": "Montpellier",
-          "league": "Ligue 2",
-          "leagueName": "Ligue 2",
-          "country": "",
-          "time": "20:45",
-          "probs": {
-            "home": 21,
-            "draw": 26,
-            "away": 54
-          },
-          "avgGoals": 2.4,
-          "hsh": {
-            "pick": "2H",
-            "label": "2nd Half",
-            "prob": 0.5622,
-            "margin": 0.3124,
-            "firstHalfShare": 0.3349,
-            "firstHalfExp": 0.81,
-            "secondHalfExp": 1.6,
-            "p1": 0.1879,
-            "p2": 0.5622,
-            "tie": 0.2498,
-            "fitErr": 0,
-            "totalExp": 2.4,
-            "referenceFirstHalfProb": 0.188,
-            "referenceDrawProb": 0.25,
-            "referenceSecondHalfProb": 0.562,
-            "reason": "Expected 2.4 goals, split 0.8 in the 1st half vs 1.6 in the 2nd. The 2nd half wins the half race 56% of the time, 31% clear of the other half."
-          },
-          "modelScore": 0.5622,
-          "source": "football-data.co.uk",
-          "meta": {
-            "minProb": 0.55,
-            "maxPicks": 10,
-            "marginMin": 0.05,
-            "minGoals": 2.2
-          }
-        }
-      ],
-      "2026-12-15": [
-        {
-          "matchId": 1831527304,
-          "home": "Doncaster Rovers",
-          "away": "Oxford United",
-          "league": "League One",
-          "leagueName": "League One",
-          "country": "",
-          "time": "20:45",
-          "probs": {
-            "home": 30,
-            "draw": 25,
-            "away": 45
-          },
-          "avgGoals": 2.71,
-          "hsh": {
-            "pick": "2H",
-            "label": "2nd Half",
-            "prob": 0.561,
-            "margin": 0.3265,
-            "firstHalfShare": 0.3534,
-            "firstHalfExp": 0.96,
-            "secondHalfExp": 1.76,
-            "p1": 0.2045,
-            "p2": 0.561,
-            "tie": 0.2345,
-            "fitErr": 0,
-            "totalExp": 2.71,
-            "referenceFirstHalfProb": 0.204,
-            "referenceDrawProb": 0.234,
-            "referenceSecondHalfProb": 0.561,
-            "reason": "Expected 2.7 goals, split 1.0 in the 1st half vs 1.8 in the 2nd. The 2nd half wins the half race 56% of the time, 33% clear of the other half."
-          },
-          "modelScore": 0.561,
-          "source": "football-data.co.uk",
-          "meta": {
-            "minProb": 0.55,
-            "maxPicks": 10,
-            "marginMin": 0.05,
-            "minGoals": 2.2
-          }
-        }
-      ]
+      "2026-12-14": [],
+      "2026-12-15": [],
+      "2026-12-16": []
     },
-    "lastFetch": "2026-12-14T17:22:59.291Z",
+    "lastFetch": "2026-12-15T05:58:11.954Z",
     "meta": {
       "source": "football-data.co.uk",
       "minProb": 0.55,
@@ -263,127 +138,10 @@
       "secondHalfOnly": true
     }
   },
-  "htftMatches": [
-    {
-      "id": 0,
-      "league": "Serie A",
-      "country": "",
-      "time": "20:45",
-      "match": "Juventus - Monza",
-      "probabilities": {
-        "htHome": 44,
-        "htDraw": 41,
-        "htAway": 15,
-        "homeWin": 73,
-        "draw": 16,
-        "awayWin": 11,
-        "comboProb": 41
-      },
-      "tip": "1/1",
-      "probability": 41,
-      "date": "2026-12-14",
-      "score": null,
-      "source": "football-data.co.uk"
-    }
-  ],
+  "htftMatches": [],
   "gg2PlusMatches": [
     {
       "id": 0,
-      "league": "Serie A",
-      "country": "",
-      "time": "18:30",
-      "match": "Atalanta - Genoa",
-      "probabilities": {
-        "over15": 85,
-        "over25": 66,
-        "over35": 44,
-        "bttsYes": 66,
-        "bttsNo": 34
-      },
-      "tip": "GG2+",
-      "probability": 25,
-      "date": "2026-12-14",
-      "score": null,
-      "source": "football-data.co.uk"
-    },
-    {
-      "id": 1,
-      "league": "La Liga 2",
-      "country": "",
-      "time": "20:30",
-      "match": "Eldense - FC Andorra",
-      "probabilities": {
-        "over15": 82,
-        "over25": 60,
-        "over35": 38,
-        "bttsYes": 59,
-        "bttsNo": 41
-      },
-      "tip": "GG2+",
-      "probability": 19,
-      "date": "2026-12-14",
-      "score": null,
-      "source": "football-data.co.uk"
-    },
-    {
-      "id": 2,
-      "league": "Super Lig",
-      "country": "",
-      "time": "18:00",
-      "match": "Gaziantep FK - Besiktas",
-      "probabilities": {
-        "over15": 80,
-        "over25": 57,
-        "over35": 34,
-        "bttsYes": 58,
-        "bttsNo": 42
-      },
-      "tip": "GG2+",
-      "probability": 18,
-      "date": "2026-12-14",
-      "score": null,
-      "source": "football-data.co.uk"
-    },
-    {
-      "id": 3,
-      "league": "Super League Greece",
-      "country": "",
-      "time": "18:00",
-      "match": "Kifisia - OFI Crete",
-      "probabilities": {
-        "over15": 76,
-        "over25": 52,
-        "over35": 30,
-        "bttsYes": 55,
-        "bttsNo": 45
-      },
-      "tip": "GG2+",
-      "probability": 15,
-      "date": "2026-12-14",
-      "score": null,
-      "source": "football-data.co.uk"
-    },
-    {
-      "id": 4,
-      "league": "Serie A",
-      "country": "",
-      "time": "20:45",
-      "match": "Juventus - Monza",
-      "probabilities": {
-        "over15": 85,
-        "over25": 65,
-        "over35": 43,
-        "bttsYes": 53,
-        "bttsNo": 47
-      },
-      "tip": "GG2+",
-      "probability": 15,
-      "date": "2026-12-14",
-      "score": null,
-      "source": "football-data.co.uk"
-    },
-    {
-      "id": 5,
       "league": "League One",
       "country": "",
       "time": "20:45",
@@ -400,146 +158,19 @@
       "date": "2026-12-15",
       "score": null,
       "source": "football-data.co.uk"
-    },
-    {
-      "id": 6,
-      "league": "League One",
-      "country": "",
-      "time": "20:45",
-      "match": "Doncaster Rovers - Oxford United",
-      "probabilities": {
-        "over15": 75,
-        "over25": 51,
-        "over35": 29,
-        "bttsYes": 54,
-        "bttsNo": 46
-      },
-      "tip": "GG2+",
-      "probability": 15,
-      "date": "2026-12-15",
-      "score": null,
-      "source": "football-data.co.uk"
     }
   ],
   "scored": [
-    {
-      "date": "2026-12-14",
-      "match": "Kifisia vs OFI Crete",
-      "league": "Super League Greece",
-      "matched": true,
-      "expectedGoals": 2.75,
-      "hsh2H": 0.5124,
-      "hshMargin": 0.2675,
-      "htftTip": "1/1",
-      "htftProb": 0.2297,
-      "gg2Prob": 0.1528
-    },
-    {
-      "date": "2026-12-14",
-      "match": "Gaziantep FK vs Besiktas",
-      "league": "Super Lig",
-      "matched": true,
-      "expectedGoals": 2.96,
-      "hsh2H": 0.4727,
-      "hshMargin": 0.1843,
-      "htftTip": "2/2",
-      "htftProb": 0.3129,
-      "gg2Prob": 0.1778
-    },
-    {
-      "date": "2026-12-14",
-      "match": "Atalanta vs Genoa",
-      "league": "Serie A",
-      "matched": true,
-      "expectedGoals": 3.39,
-      "hsh2H": 0.2998,
-      "hshMargin": -0.179,
-      "htftTip": "1/1",
-      "htftProb": 0.3028,
-      "gg2Prob": 0.2487
-    },
-    {
-      "date": "2026-12-14",
-      "match": "Eldense vs FC Andorra",
-      "league": "La Liga 2",
-      "matched": true,
-      "expectedGoals": 3.13,
-      "hsh2H": 0.5022,
-      "hshMargin": 0.2328,
-      "htftTip": "1/1",
-      "htftProb": 0.3129,
-      "gg2Prob": 0.192
-    },
-    {
-      "date": "2026-12-14",
-      "match": "Sochaux vs Montpellier",
-      "league": "Ligue 2",
-      "matched": true,
-      "expectedGoals": 2.4,
-      "hsh2H": 0.5622,
-      "hshMargin": 0.3124,
-      "htftTip": "2/2",
-      "htftProb": 0.2647,
-      "gg2Prob": 0.097
-    },
-    {
-      "date": "2026-12-14",
-      "match": "Juventus vs Monza",
-      "league": "Serie A",
-      "matched": true,
-      "expectedGoals": 3.36,
-      "hsh2H": 0.6039,
-      "hshMargin": 0.4035,
-      "htftTip": "1/1",
-      "htftProb": 0.4069,
-      "gg2Prob": 0.151
-    },
-    {
-      "date": "2026-12-14",
-      "match": "Espanyol vs Celta Vigo",
-      "league": "La Liga",
-      "matched": false,
-      "expectedGoals": null,
-      "hsh2H": null,
-      "hshMargin": null,
-      "htftTip": null,
-      "htftProb": null,
-      "gg2Prob": null
-    },
-    {
-      "date": "2026-12-14",
-      "match": "Hull City vs Tottenham Hotspur",
-      "league": "Premier League",
-      "matched": true,
-      "expectedGoals": 1.98,
-      "hsh2H": 0.4549,
-      "hshMargin": 0.153,
-      "htftTip": "1/1",
-      "htftProb": 0.2384,
-      "gg2Prob": 0.0648
-    },
-    {
-      "date": "2026-12-14",
-      "match": "Benfica vs Braga",
-      "league": "Primeira Liga",
-      "matched": true,
-      "expectedGoals": 2.5,
-      "hsh2H": 0.5259,
-      "hshMargin": 0.2729,
-      "htftTip": "1/1",
-      "htftProb": 0.3088,
-      "gg2Prob": 0.1009
-    },
     {
       "date": "2026-12-15",
       "match": "Barnsley vs Milton Keynes Dons",
       "league": "League One",
       "matched": true,
       "expectedGoals": 2.81,
-      "hsh2H": 0.4791,
-      "hshMargin": 0.2032,
+      "hsh2H": 0.4981,
+      "hshMargin": 0.2384,
       "htftTip": "1/1",
-      "htftProb": 0.2105,
+      "htftProb": 0.2133,
       "gg2Prob": 0.167
     },
     {
@@ -547,39 +178,49 @@
       "match": "Doncaster Rovers vs Oxford United",
       "league": "League One",
       "matched": true,
-      "expectedGoals": 2.71,
-      "hsh2H": 0.561,
-      "hshMargin": 0.3265,
+      "expectedGoals": 2.69,
+      "hsh2H": 0.5472,
+      "hshMargin": 0.3083,
       "htftTip": "2/2",
-      "htftProb": 0.2361,
-      "gg2Prob": 0.1506
+      "htftProb": 0.2317,
+      "gg2Prob": 0.1472
     },
     {
       "date": "2026-12-15",
       "match": "Peterborough United vs Notts County",
       "league": "League One",
       "matched": true,
-      "expectedGoals": 2.19,
-      "hsh2H": 0.4507,
-      "hshMargin": 0.1651,
-      "htftTip": "2/2",
-      "htftProb": 0.2257,
-      "gg2Prob": 0.0882
+      "expectedGoals": 2.06,
+      "hsh2H": 0.4532,
+      "hshMargin": 0.1577,
+      "htftTip": "X/X",
+      "htftProb": 0.2128,
+      "gg2Prob": 0.0747
     },
     {
       "date": "2026-12-15",
       "match": "Colchester United vs Port Vale",
       "league": "League Two",
       "matched": true,
-      "expectedGoals": 2.25,
-      "hsh2H": 0.3789,
-      "hshMargin": 0.0449,
+      "expectedGoals": 2.4,
+      "hsh2H": 0.4028,
+      "hshMargin": 0.0812,
       "htftTip": "1/1",
-      "htftProb": 0.3258,
-      "gg2Prob": 0.0824
+      "htftProb": 0.3131,
+      "gg2Prob": 0.1033
+    },
+    {
+      "date": "2026-12-16",
+      "match": "Atromitos vs AEK Athens",
+      "league": "Super League Greece",
+      "matched": true,
+      "expectedGoals": 2.5,
+      "hsh2H": 0.3993,
+      "hshMargin": 0.0678,
+      "htftTip": "2/2",
+      "htftProb": 0.2246,
+      "gg2Prob": 0.122
     }
   ],
-  "unmatched": [
-    "2026-12-14 Espanyol vs Celta Vigo"
-  ]
+  "unmatched": []
 }
