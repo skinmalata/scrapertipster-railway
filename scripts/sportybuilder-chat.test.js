@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const chat = require('../public/sportybuilder-chat.js');
-const { validateSportyFilters, matchesSportyFilters, withinTargetWindow, parseRecentForm, recordSignalFor, chooseRecordSignal, selectionAccuracyScore, findOptimalCombination, HSH_LOOKAHEAD_HOURS, SPORTYBUILDER_WINDOW_OPTIONS } = require('../src/services/sportyBuilder.js');
+const { validateSportyFilters, matchesSportyFilters, withinTargetWindow, parseRecentForm, recordSignalFor, chooseRecordSignal, selectionAccuracyScore, selectionSafetyFactor, pickModelTotalLine, pickTeamCornerLine, findOptimalCombination, HSH_LOOKAHEAD_HOURS, SPORTYBUILDER_WINDOW_OPTIONS } = require('../src/services/sportyBuilder.js');
 
 test('parses winning basketball request with minimum odds', () => {
   const result = chat.parseIntent('book 10 winning basketball matches with at least 2 odds each');
@@ -443,4 +443,53 @@ test('combination selection can relax an unattainable target and exclude bookmak
   const fallback = findOptimalCombination(candidates, 10, { strictTarget: false, excludeMatches: ['Alpha - Beta'] });
   assert.ok(fallback.length >= 2);
   assert.ok(fallback.every((pick) => pick.match !== 'Alpha - Beta'));
+});
+
+test('safer total lines need stronger probability and shorter prices', () => {
+  const lines = {
+    'total=8.5': { over: { marketId: 'm1', outcomeId: 'o1', odds: 1.75, specifier: 'total=8.5' } },
+    'total=10.5': { over: { marketId: 'm2', outcomeId: 'o2', odds: 1.55, specifier: 'total=10.5' } }
+  };
+  const safer = pickModelTotalLine(lines, 8.5, 70, 8.7, 2.2, 0.62);
+  assert.equal(safer.total, 8.5);
+  assert.equal(pickModelTotalLine({ 'total=10.5': lines['total=10.5'] }, 8.5, 70, 8.7, 2.2, 0.62), null);
+
+  const lower = {
+    'total=7.5': { over: { marketId: 'm3', outcomeId: 'o3', odds: 1.45, specifier: 'total=7.5' } },
+    'total=8.5': lines['total=8.5']
+  };
+  assert.equal(pickModelTotalLine(lower, 8.5, 70, 8.7, 2.2, 0.62).total, 7.5);
+});
+
+test('safer team corner lines reject thin probabilities and long prices', () => {
+  const lines = {
+    'total=2.5': { over: { marketId: 'm1', outcomeId: 'o1', odds: 3.0, specifier: 'total=2.5' } },
+    'total=3.5': { over: { marketId: 'm2', outcomeId: 'o2', odds: 1.7, specifier: 'total=3.5' } },
+    'total=4.5': { over: { marketId: 'm3', outcomeId: 'o3', odds: 1.5, specifier: 'total=4.5' } }
+  };
+  const pick = pickTeamCornerLine(lines, 5.5);
+  assert.equal(pick.total, 3.5);
+  assert.equal(pick.side, 'over');
+  assert.ok(pick.probability >= 0.72);
+  assert.ok(pick.odds <= 2.2);
+});
+
+test('higher-volatility markets rank below safer markets at the same price', () => {
+  const safe = selectionSafetyFactor({ category: 'over15', qualityScore: 92, confidence: 80, odds: 1.8 });
+  const corners = selectionSafetyFactor({ category: 'corners', qualityScore: 78, confidence: 62, odds: 1.8 });
+  const cards = selectionSafetyFactor({ category: 'cards', qualityScore: 78, confidence: 60, odds: 1.8 });
+  const over35 = selectionSafetyFactor({ category: 'over35', qualityScore: 80, confidence: 68, odds: 1.8 });
+
+  assert.ok(safe > corners);
+  assert.ok(safe > cards);
+  assert.ok(safe > over35);
+  assert.equal(selectionSafetyFactor({ category: 'dc12', qualityScore: 92, confidence: 80, odds: 1.8 }) > corners, true);
+
+  const candidates = [
+    { match: 'Safe FC - Safe United', home: 'Safe FC', away: 'Safe United', category: 'over15', tip: 'Over 1.5', odds: 1.8, qualityScore: 92, confidence: 80 },
+    { match: 'Risky FC - Risky United', home: 'Risky FC', away: 'Risky United', category: 'corners', tip: 'Over 8.5 Corners', odds: 1.8, qualityScore: 78, confidence: 62 }
+  ];
+  const combo = findOptimalCombination(candidates, 2, { allowSingleLeg: true });
+  assert.equal(combo.length, 1);
+  assert.equal(combo[0].category, 'over15');
 });
