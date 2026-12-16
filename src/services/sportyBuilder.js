@@ -642,7 +642,12 @@ function loadForebetVipRows() {
 async function buildSportyCandidatePool(options = {}) {
   const today = options.date || watDate();
   const filters = validateSportyFilters(options).filters;
-  const windowHours = filters.windowHours === null ? DEFAULT_WINDOW_HOURS : filters.windowHours;
+  const explicitCornersOnly = (filters.markets || []).includes('corners');
+  const explicitCardsOnly = (filters.markets || []).includes('cards');
+  const defaultWindow = (filters.windowHours === null && (explicitCornersOnly || explicitCardsOnly))
+    ? 72
+    : DEFAULT_WINDOW_HOURS;
+  const windowHours = filters.windowHours === null ? defaultWindow : filters.windowHours;
   const hshWindowHours = filters.windowHours === null
     ? HSH_LOOKAHEAD_HOURS
     : Math.min(HSH_LOOKAHEAD_HOURS, filters.windowHours);
@@ -2249,9 +2254,11 @@ async function generateSportyTicket(options = {}) {
 
   const requestedLegs = filters.numLegs;
   const scopeLabel = filters.markets.length ? filters.markets.join(', ') : sport;
-  const windowLabel = (filters.windowHours === null ? DEFAULT_WINDOW_HOURS : filters.windowHours) + '-hour window';
+  const windowLabel = (filters.windowHours === null ? defaultWindow : filters.windowHours) + '-hour window';
   const poolError = requestedLegs
     ? `Not enough upcoming ${scopeLabel} matches to build ${requestedLegs} legs. Try fewer matches or wider filters.`
+    : (filters.markets && filters.markets.length)
+      ? `Not enough upcoming ${scopeLabel} matches found in the ${windowLabel}. Please try again shortly as more matches are priced.`
     : sport === 'all'
       ? `Not enough upcoming matches found in the ${windowLabel}. Please try again shortly as more matches are priced.`
       : `Not enough upcoming ${sport} matches found in the ${windowLabel}. Please try again shortly as more matches are priced.`;

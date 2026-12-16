@@ -1445,7 +1445,6 @@ body > header .hamburger { display: block; }
     <a href="/author-picks.html" id="tab-author-picks" class="tab-btn">H2H Picks</a>
     <a href="/predictions/in-play" id="tab-in-play" class="tab-btn">In-Play</a>
     <a href="/vip.html" id="tab-vip" class="tab-btn">Team To Score</a>
-    <a href="/player-shots.html" id="tab-player-shots" class="tab-btn">Player Shots</a>
     <a href="/ticket-builder.html" id="tab-sportybuilder" class="tab-btn active">Sporty Code Generator</a>
     <a href="/betpawa-builder.html" id="tab-betpawa-builder" class="tab-btn">Auto betPawa Code Builder</a>
     <a href="/1xbet-builder.html" id="tab-1xbet-builder" class="tab-btn">Auto 1xBet Code Builder</a>
@@ -2183,7 +2182,7 @@ body > header .hamburger { display: block; }
     codeText.textContent = data.code || 'N/A';
     statOdds.textContent = (data.totalOdds || 0).toFixed(2);
     statMatches.textContent = (data.legs ? data.legs.length : 0);
-    if (statScore) statScore.textContent = data.codeQualityScore ? (Number(data.codeQualityScore).toFixed(1) + '/10 (' + (data.codeQualityRating || 'Balanced') + ')') : '-';
+    if (statScore) statScore.textContent = data.codeQualityScore ? (Number(data.codeQualityScore).toFixed(1) + '/10') : '-';
     var oddsNote = document.getElementById('ticketOddsNote');
     if (oddsNote) oddsNote.textContent = (data.fallbackNote ? String(data.fallbackNote) : '');
 
@@ -2368,8 +2367,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <script src="/consent.js?v=3" defer></script>
 
-<script src="/vip-tab.js?v=20261027" defer></script>
-<script src="/player-shots-tab.js?v=20261018" defer></script>
+<script src="/vip-tab.js?v=20261027" defer></script>
 <script src="/builder-tabs.js?v=20261115b" defer></script>
 <script src="/ads.js?v=20261122-cwv" defer></script>
 </body>
