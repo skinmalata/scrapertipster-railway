@@ -1,11 +1,53 @@
 {
   "dates": {
-    "2026-12-13": [],
     "2026-12-14": [],
     "2026-12-15": [],
-    "2026-12-16": []
+    "2026-12-16": [],
+    "2026-12-17": [
+      {
+        "matchId": 1264966601,
+        "home": "Crewe Alexandra",
+        "away": "Salford City",
+        "league": "League Two",
+        "leagueName": "League Two",
+        "country": "",
+        "time": "21:00",
+        "probs": {
+          "home": 38,
+          "draw": 23,
+          "away": 40
+        },
+        "avgGoals": 3.39,
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.6056,
+          "margin": 0.4066,
+          "firstHalfShare": 0.3491,
+          "firstHalfExp": 1.18,
+          "secondHalfExp": 2.21,
+          "p1": 0.1955,
+          "p2": 0.6056,
+          "tie": 0.1989,
+          "fitErr": 0,
+          "totalExp": 3.39,
+          "referenceFirstHalfProb": 0.195,
+          "referenceDrawProb": 0.199,
+          "referenceSecondHalfProb": 0.606,
+          "reason": "Expected 3.4 goals, split 1.2 in the 1st half vs 2.2 in the 2nd. The 2nd half wins the half race 61% of the time, 41% clear of the other half."
+        },
+        "modelScore": 0.6056,
+        "source": "football-data.co.uk",
+        "meta": {
+          "minProb": 0.55,
+          "maxPicks": 10,
+          "marginMin": 0.05,
+          "minGoals": 2.2
+        }
+      }
+    ]
   },
-  "lastFetch": "2026-12-15T18:02:00.652Z",
+  "lastFetch": "2026-12-16T04:01:24.825Z",
   "meta": {
     "source": "football-data.co.uk+forebet.com",
     "minProb": 0.55,

@@ -1,159 +1,68 @@
 {
-  "targetDate": "2026-12-15",
+  "targetDate": "2026-12-16",
   "season": "2627",
-  "generatedAt": "2026-12-15T18:02:40.191Z",
+  "generatedAt": "2026-12-16T04:01:57.253Z",
   "source": "football-data+espn",
-  "fixturesCount": 4,
-  "matchedCount": 3,
+  "fixturesCount": 1,
+  "matchedCount": 1,
   "picks": [
     {
       "id": 0,
-      "match": "Doncaster Rovers vs Oxford United",
+      "match": "Atromitos vs AEK Athens",
       "tip": "Over 4.5 Cards",
-      "league": "League One",
-      "date": "2026-12-15",
-      "time": "20:45",
+      "league": "Super League Greece",
+      "date": "2026-12-16",
+      "time": "18:00",
       "odds": null,
-      "probability": 45,
-      "expectedCards": 4.4,
+      "probability": 49,
+      "expectedCards": 4.5,
       "threshold": "4.5",
       "over35": {
         "season": {
-          "home": 29,
-          "away": 61
+          "home": 69,
+          "away": 33
         },
         "last10": {
-          "home": 30,
-          "away": 60
-        }
-      },
-      "referee": null,
-      "modelScore": 0.406,
-      "insights": [
-        "Expected 4.4 cards",
-        "Doncaster: 29% over 4.5 season, 30% last 10",
-        "Oxford: 61% over 4.5 season, 60% last 10",
-        "League One"
-      ],
-      "description": "Expected 4.4 cards; Doncaster and Oxford clear 4.5 in 45% of matches on average.",
-      "teamPattern": "Doncaster"
-    },
-    {
-      "id": 1,
-      "match": "Barnsley vs Milton Keynes Dons",
-      "tip": "Over 4.5 Cards",
-      "league": "League One",
-      "date": "2026-12-15",
-      "time": "20:45",
-      "odds": null,
-      "probability": 41,
-      "expectedCards": 4.2,
-      "threshold": "4.5",
-      "over35": {
-        "season": {
-          "home": 56,
-          "away": 22
-        },
-        "last10": {
-          "home": 60,
+          "home": 70,
           "away": 30
         }
       },
       "referee": null,
-      "modelScore": 0.365,
+      "modelScore": 0.444,
       "insights": [
-        "Expected 4.2 cards",
-        "Barnsley: 56% over 4.5 season, 60% last 10",
-        "Milton Keynes Dons: 22% over 4.5 season, 30% last 10",
-        "League One"
+        "Expected 4.5 cards",
+        "Atromitos: 69% over 4.5 season, 70% last 10",
+        "AEK: 33% over 4.5 season, 30% last 10",
+        "Super League Greece"
       ],
-      "description": "Expected 4.2 cards; Barnsley and Milton Keynes Dons clear 4.5 in 39% of matches on average.",
-      "teamPattern": "Barnsley"
+      "description": "Expected 4.5 cards; Atromitos and AEK clear 4.5 in 51% of matches on average.",
+      "teamPattern": "Atromitos"
     }
   ],
   "scored": [
     {
-      "match": "Colchester United vs Port Vale",
-      "league": "League Two",
-      "time": "20:45",
+      "match": "Atromitos vs AEK Athens",
+      "league": "Super League Greece",
+      "time": "18:00",
       "matched": true,
-      "homeTeam": "Colchester",
-      "awayTeam": "Port Vale",
-      "expectedCards": 3.93,
-      "modelProb": 36,
+      "homeTeam": "Atromitos",
+      "awayTeam": "AEK",
+      "expectedCards": 4.52,
+      "modelProb": 47,
       "over35Season": {
-        "home": 22,
-        "away": 56
+        "home": 69,
+        "away": 33
       },
       "over35Last10": {
-        "home": 20,
-        "away": 60
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.332
-    },
-    {
-      "match": "Barnsley vs Milton Keynes Dons",
-      "league": "League One",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Barnsley",
-      "awayTeam": "Milton Keynes Dons",
-      "expectedCards": 4.19,
-      "modelProb": 41,
-      "over35Season": {
-        "home": 56,
-        "away": 22
-      },
-      "over35Last10": {
-        "home": 60,
+        "home": 70,
         "away": 30
       },
       "refereeFactor": 1,
       "referee": null,
-      "score": 0.365
-    },
-    {
-      "match": "Doncaster Rovers vs Oxford United",
-      "league": "League One",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Doncaster",
-      "awayTeam": "Oxford",
-      "expectedCards": 4.38,
-      "modelProb": 44,
-      "over35Season": {
-        "home": 29,
-        "away": 61
-      },
-      "over35Last10": {
-        "home": 30,
-        "away": 60
-      },
-      "refereeFactor": 1,
-      "referee": null,
-      "score": 0.406
-    },
-    {
-      "match": "Peterborough United vs Notts County",
-      "league": "League One",
-      "time": "20:45",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "notts county",
-      "expectedCards": null,
-      "modelProb": null,
-      "over35Season": null,
-      "over35Last10": null,
-      "refereeFactor": null,
-      "referee": null,
-      "score": null
+      "score": 0.444
     }
   ],
-  "unmatched": [
-    "Peterborough United vs Notts County"
-  ],
+  "unmatched": [],
   "sportErrors": [],
   "csv": [
     {

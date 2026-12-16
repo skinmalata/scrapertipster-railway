@@ -1,200 +1,30 @@
 {
-  "targetDate": "2026-12-15",
+  "targetDate": "2026-12-16",
   "season": "2627",
-  "generatedAt": "2026-12-15T18:02:39.567Z",
+  "generatedAt": "2026-12-16T04:01:56.994Z",
   "source": "football-data+espn",
-  "fixturesCount": 4,
-  "matchedCount": 4,
-  "picks": [
-    {
-      "id": 0,
-      "match": "Barnsley vs Milton Keynes Dons",
-      "tip": "Over 8.5 Corners",
-      "league": "League One",
-      "date": "2026-12-15",
-      "time": "20:45",
-      "odds": null,
-      "probability": 85,
-      "expectedCorners": 13.1,
-      "over85": {
-        "season": {
-          "home": 89,
-          "away": 72
-        },
-        "last10": {
-          "home": 90,
-          "away": 70
-        }
-      },
-      "modelScore": 0.811,
-      "insights": [
-        "Expected 13.1 corners",
-        "Barnsley: 89% over 8.5 season, 90% last 10",
-        "Milton Keynes Dons: 72% over 8.5 season, 70% last 10",
-        "League One"
-      ]
-    },
-    {
-      "id": 1,
-      "match": "Doncaster Rovers vs Oxford United",
-      "tip": "Over 8.5 Corners",
-      "league": "League One",
-      "date": "2026-12-15",
-      "time": "20:45",
-      "odds": null,
-      "probability": 79,
-      "expectedCorners": 10.8,
-      "over85": {
-        "season": {
-          "home": 82,
-          "away": 78
-        },
-        "last10": {
-          "home": 90,
-          "away": 80
-        }
-      },
-      "modelScore": 0.787,
-      "insights": [
-        "Expected 10.8 corners",
-        "Doncaster: 82% over 8.5 season, 90% last 10",
-        "Oxford: 78% over 8.5 season, 80% last 10",
-        "League One"
-      ]
-    },
-    {
-      "id": 2,
-      "match": "Peterborough United vs Notts County",
-      "tip": "Over 8.5 Corners",
-      "league": "League One",
-      "date": "2026-12-15",
-      "time": "20:45",
-      "odds": null,
-      "probability": 67,
-      "expectedCorners": 10.1,
-      "over85": {
-        "season": {
-          "home": 67,
-          "away": 69
-        },
-        "last10": {
-          "home": 60,
-          "away": 70
-        }
-      },
-      "modelScore": 0.665,
-      "insights": [
-        "Expected 10.1 corners",
-        "Peterboro: 67% over 8.5 season, 60% last 10",
-        "Notts County: 69% over 8.5 season, 70% last 10",
-        "League One"
-      ]
-    },
-    {
-      "id": 3,
-      "match": "Colchester United vs Port Vale",
-      "tip": "Over 8.5 Corners",
-      "league": "League Two",
-      "date": "2026-12-15",
-      "time": "20:45",
-      "odds": null,
-      "probability": 61,
-      "expectedCorners": 9.5,
-      "over85": {
-        "season": {
-          "home": 67,
-          "away": 56
-        },
-        "last10": {
-          "home": 70,
-          "away": 50
-        }
-      },
-      "modelScore": 0.589,
-      "insights": [
-        "Expected 9.5 corners",
-        "Colchester: 67% over 8.5 season, 70% last 10",
-        "Port Vale: 56% over 8.5 season, 50% last 10",
-        "League Two"
-      ]
-    }
-  ],
+  "fixturesCount": 1,
+  "matchedCount": 1,
+  "picks": [],
   "scored": [
     {
-      "match": "Colchester United vs Port Vale",
-      "league": "League Two",
-      "time": "20:45",
+      "match": "Atromitos vs AEK Athens",
+      "league": "Super League Greece",
+      "time": "18:00",
       "matched": true,
-      "homeTeam": "Colchester",
-      "awayTeam": "Port Vale",
-      "expectedCorners": 9.53,
-      "modelProb": 61,
+      "homeTeam": "Atromitos",
+      "awayTeam": "AEK",
+      "expectedCorners": 8.5,
+      "modelProb": 48,
       "over85Season": {
-        "home": 67,
-        "away": 56
+        "home": 31,
+        "away": 58
       },
       "over85Last10": {
-        "home": 70,
-        "away": 50
-      },
-      "score": 0.589
-    },
-    {
-      "match": "Barnsley vs Milton Keynes Dons",
-      "league": "League One",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Barnsley",
-      "awayTeam": "Milton Keynes Dons",
-      "expectedCorners": 13.13,
-      "modelProb": 91,
-      "over85Season": {
-        "home": 89,
-        "away": 72
-      },
-      "over85Last10": {
-        "home": 90,
+        "home": 20,
         "away": 70
       },
-      "score": 0.811
-    },
-    {
-      "match": "Doncaster Rovers vs Oxford United",
-      "league": "League One",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Doncaster",
-      "awayTeam": "Oxford",
-      "expectedCorners": 10.81,
-      "modelProb": 75,
-      "over85Season": {
-        "home": 82,
-        "away": 78
-      },
-      "over85Last10": {
-        "home": 90,
-        "away": 80
-      },
-      "score": 0.787
-    },
-    {
-      "match": "Peterborough United vs Notts County",
-      "league": "League One",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Peterboro",
-      "awayTeam": "Notts County",
-      "expectedCorners": 10.13,
-      "modelProb": 68,
-      "over85Season": {
-        "home": 67,
-        "away": 69
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 70
-      },
-      "score": 0.665
+      "score": 0.407
     }
   ],
   "unmatched": [],
@@ -310,5 +140,5 @@
     }
   ],
   "skippedWrite": true,
-  "skipReason": "preserved-richer-verified-cache"
+  "skipReason": "fewer-picks-than-minimum"
 }

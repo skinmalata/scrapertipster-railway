@@ -1,34 +1,34 @@
 {
-  "targetDate": "2026-12-15",
+  "targetDate": "2026-12-16",
   "season": "2627",
-  "generatedAt": "2026-12-15T18:02:40.103Z",
+  "generatedAt": "2026-12-16T04:01:57.190Z",
   "source": "football-data+espn",
-  "fixturesCount": 4,
-  "matchedCount": 3,
+  "fixturesCount": 1,
+  "matchedCount": 1,
   "picks": [
     {
       "id": 0,
-      "match": "Doncaster Rovers vs Oxford United",
+      "match": "Atromitos vs AEK Athens",
       "tip": "Away",
       "selection": "2",
-      "pickTeam": "Oxford",
-      "league": "League One",
-      "date": "2026-12-15",
-      "time": "20:45",
+      "pickTeam": "AEK",
+      "league": "Super League Greece",
+      "date": "2026-12-16",
+      "time": "18:00",
       "odds": null,
       "probability": 61,
-      "description": "Projected 5.3-5.5 corners. Home 32%, draw 7%, away 61%.",
-      "expectedCorners": 10.8,
+      "description": "Projected 3.6-4.8 corners. Home 27%, draw 13%, away 61%.",
+      "expectedCorners": 8.5,
       "corners1x2": {
         "probabilities": {
-          "home": 32,
-          "draw": 7,
+          "home": 27,
+          "draw": 13,
           "away": 61
         },
         "expected": {
-          "home": 5.3,
-          "away": 5.5,
-          "total": 10.8
+          "home": 3.6,
+          "away": 4.8,
+          "total": 8.5
         },
         "rates": {
           "home": {
@@ -43,174 +43,35 @@
           }
         }
       },
-      "modelScore": 0.614,
+      "modelScore": 0.608,
       "insights": [
-        "Projected 5.3 - 5.5 corners",
-        "Doncaster: 0% home corner wins",
-        "Oxford: 0% away corner wins",
-        "League One"
-      ]
-    },
-    {
-      "id": 1,
-      "match": "Colchester United vs Port Vale",
-      "tip": "Away",
-      "selection": "2",
-      "pickTeam": "Port Vale",
-      "league": "League Two",
-      "date": "2026-12-15",
-      "time": "20:45",
-      "odds": null,
-      "probability": 46,
-      "description": "Projected 4.6-4.9 corners. Home 38%, draw 16%, away 46%.",
-      "expectedCorners": 9.5,
-      "corners1x2": {
-        "probabilities": {
-          "home": 38,
-          "draw": 16,
-          "away": 46
-        },
-        "expected": {
-          "home": 4.6,
-          "away": 4.9,
-          "total": 9.5
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.46,
-      "insights": [
-        "Projected 4.6 - 4.9 corners",
-        "Colchester: 0% home corner wins",
-        "Port Vale: 0% away corner wins",
-        "League Two"
-      ]
-    },
-    {
-      "id": 2,
-      "match": "Barnsley vs Milton Keynes Dons",
-      "tip": "Home",
-      "selection": "1",
-      "pickTeam": "Barnsley",
-      "league": "League One",
-      "date": "2026-12-15",
-      "time": "20:45",
-      "odds": null,
-      "probability": 44,
-      "description": "Projected 6.8-6.4 corners. Home 44%, draw 17%, away 39%.",
-      "expectedCorners": 13.1,
-      "corners1x2": {
-        "probabilities": {
-          "home": 44,
-          "draw": 17,
-          "away": 39
-        },
-        "expected": {
-          "home": 6.8,
-          "away": 6.4,
-          "total": 13.1
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.436,
-      "insights": [
-        "Projected 6.8 - 6.4 corners",
-        "Barnsley: 0% home corner wins",
-        "Milton Keynes Dons: 0% away corner wins",
-        "League One"
+        "Projected 3.6 - 4.8 corners",
+        "Atromitos: 0% home corner wins",
+        "AEK: 0% away corner wins",
+        "Super League Greece"
       ]
     }
   ],
   "scored": [
     {
-      "match": "Colchester United vs Port Vale",
-      "league": "League Two",
-      "time": "20:45",
+      "match": "Atromitos vs AEK Athens",
+      "league": "Super League Greece",
+      "time": "18:00",
       "matched": true,
-      "homeTeam": "Colchester",
-      "awayTeam": "Port Vale",
-      "expectedHome": 4.64,
-      "expectedAway": 4.9,
+      "homeTeam": "Atromitos",
+      "awayTeam": "AEK",
+      "expectedHome": 3.65,
+      "expectedAway": 4.85,
       "probabilities": {
-        "home": 38,
-        "draw": 16,
-        "away": 46
-      },
-      "selection": "2",
-      "selectionProb": 0.46
-    },
-    {
-      "match": "Barnsley vs Milton Keynes Dons",
-      "league": "League One",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Barnsley",
-      "awayTeam": "Milton Keynes Dons",
-      "expectedHome": 6.75,
-      "expectedAway": 6.38,
-      "probabilities": {
-        "home": 44,
-        "draw": 17,
-        "away": 39
-      },
-      "selection": "1",
-      "selectionProb": 0.436
-    },
-    {
-      "match": "Doncaster Rovers vs Oxford United",
-      "league": "League One",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Doncaster",
-      "awayTeam": "Oxford",
-      "expectedHome": 5.31,
-      "expectedAway": 5.5,
-      "probabilities": {
-        "home": 32,
-        "draw": 7,
+        "home": 27,
+        "draw": 13,
         "away": 61
       },
       "selection": "2",
-      "selectionProb": 0.614
-    },
-    {
-      "match": "Peterborough United vs Notts County",
-      "league": "League One",
-      "time": "20:45",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "notts county",
-      "expectedHome": null,
-      "expectedAway": null,
-      "probabilities": null,
-      "selection": null,
-      "selectionProb": null
+      "selectionProb": 0.608
     }
   ],
-  "unmatched": [
-    "Peterborough United vs Notts County"
-  ],
+  "unmatched": [],
   "sportErrors": [],
   "csv": [
     {
@@ -321,5 +182,6 @@
       "stale": false,
       "error": null
     }
-  ]
+  ],
+  "skippedWrite": true
 }

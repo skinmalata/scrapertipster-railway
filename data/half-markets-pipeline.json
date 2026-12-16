@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-15T18:01:53.700Z",
+  "generatedAt": "2026-12-16T04:01:18.653Z",
   "source": "football-data.co.uk",
   "season": "2627",
   "dates": [
-    "2026-12-14",
     "2026-12-15",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-17"
   ],
   "csv": [
     {
@@ -117,15 +117,57 @@
       "error": null
     }
   ],
-  "fixturesCount": 5,
-  "matchedCount": 5,
+  "fixturesCount": 20,
+  "matchedCount": 7,
   "hshCache": {
     "dates": {
-      "2026-12-14": [],
       "2026-12-15": [],
-      "2026-12-16": []
+      "2026-12-16": [],
+      "2026-12-17": [
+        {
+          "matchId": 1264966601,
+          "home": "Crewe Alexandra",
+          "away": "Salford City",
+          "league": "League Two",
+          "leagueName": "League Two",
+          "country": "",
+          "time": "21:00",
+          "probs": {
+            "home": 38,
+            "draw": 23,
+            "away": 40
+          },
+          "avgGoals": 3.39,
+          "hsh": {
+            "pick": "2H",
+            "label": "2nd Half",
+            "prob": 0.6056,
+            "margin": 0.4066,
+            "firstHalfShare": 0.3491,
+            "firstHalfExp": 1.18,
+            "secondHalfExp": 2.21,
+            "p1": 0.1955,
+            "p2": 0.6056,
+            "tie": 0.1989,
+            "fitErr": 0,
+            "totalExp": 3.39,
+            "referenceFirstHalfProb": 0.195,
+            "referenceDrawProb": 0.199,
+            "referenceSecondHalfProb": 0.606,
+            "reason": "Expected 3.4 goals, split 1.2 in the 1st half vs 2.2 in the 2nd. The 2nd half wins the half race 61% of the time, 41% clear of the other half."
+          },
+          "modelScore": 0.6056,
+          "source": "football-data.co.uk",
+          "meta": {
+            "minProb": 0.55,
+            "maxPicks": 10,
+            "marginMin": 0.05,
+            "minGoals": 2.2
+          }
+        }
+      ]
     },
-    "lastFetch": "2026-12-15T18:02:00.651Z",
+    "lastFetch": "2026-12-16T04:01:24.825Z",
     "meta": {
       "source": "football-data.co.uk",
       "minProb": 0.55,
@@ -138,77 +180,114 @@
       "secondHalfOnly": true
     }
   },
-  "htftMatches": [],
+  "htftMatches": [
+    {
+      "id": 0,
+      "league": "UEFA Conference League",
+      "country": "",
+      "time": "21:00",
+      "match": "Ajax Amsterdam - Getafe",
+      "probabilities": {
+        "htHome": 61,
+        "htDraw": 34,
+        "htAway": 4,
+        "homeWin": 75,
+        "draw": 17,
+        "awayWin": 8,
+        "comboProb": 56
+      },
+      "tip": "1/1",
+      "probability": 56,
+      "date": "2026-12-17",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 1,
+      "league": "UEFA Conference League",
+      "country": "",
+      "time": "21:00",
+      "match": "KAA Gent - SK Brann",
+      "probabilities": {
+        "htHome": 43,
+        "htDraw": 40,
+        "htAway": 16,
+        "homeWin": 57,
+        "draw": 23,
+        "awayWin": 20,
+        "comboProb": 36
+      },
+      "tip": "1/1",
+      "probability": 36,
+      "date": "2026-12-17",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 2,
+      "league": "UEFA Conference League",
+      "country": "",
+      "time": "21:00",
+      "match": "Panathinaikos - Brighton & Hove Albion",
+      "probabilities": {
+        "htHome": 40,
+        "htDraw": 41,
+        "htAway": 20,
+        "homeWin": 61,
+        "draw": 22,
+        "awayWin": 17,
+        "comboProb": 35
+      },
+      "tip": "1/1",
+      "probability": 35,
+      "date": "2026-12-17",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 3,
+      "league": "UEFA Conference League",
+      "country": "",
+      "time": "21:00",
+      "match": "Red Star Belgrade - Trabzonspor",
+      "probabilities": {
+        "htHome": 22,
+        "htDraw": 37,
+        "htAway": 40,
+        "homeWin": 26,
+        "draw": 26,
+        "awayWin": 48,
+        "comboProb": 34
+      },
+      "tip": "2/2",
+      "probability": 34,
+      "date": "2026-12-17",
+      "score": null,
+      "source": "football-data.co.uk"
+    }
+  ],
   "gg2PlusMatches": [
     {
       "id": 0,
-      "league": "League One",
+      "league": "League Two",
       "country": "",
-      "time": "20:45",
-      "match": "Barnsley - Milton Keynes Dons",
+      "time": "21:00",
+      "match": "Crewe Alexandra - Salford City",
       "probabilities": {
-        "over15": 77,
-        "over25": 53,
-        "over35": 31,
-        "bttsYes": 57,
-        "bttsNo": 43
+        "over15": 85,
+        "over25": 66,
+        "over35": 44,
+        "bttsYes": 67,
+        "bttsNo": 33
       },
       "tip": "GG2+",
-      "probability": 17,
-      "date": "2026-12-15",
+      "probability": 25,
+      "date": "2026-12-17",
       "score": null,
       "source": "football-data.co.uk"
     }
   ],
   "scored": [
-    {
-      "date": "2026-12-15",
-      "match": "Colchester United vs Port Vale",
-      "league": "League Two",
-      "matched": true,
-      "expectedGoals": 2.4,
-      "hsh2H": 0.4028,
-      "hshMargin": 0.0812,
-      "htftTip": "1/1",
-      "htftProb": 0.3131,
-      "gg2Prob": 0.1033
-    },
-    {
-      "date": "2026-12-15",
-      "match": "Barnsley vs Milton Keynes Dons",
-      "league": "League One",
-      "matched": true,
-      "expectedGoals": 2.81,
-      "hsh2H": 0.4981,
-      "hshMargin": 0.2384,
-      "htftTip": "1/1",
-      "htftProb": 0.2133,
-      "gg2Prob": 0.167
-    },
-    {
-      "date": "2026-12-15",
-      "match": "Doncaster Rovers vs Oxford United",
-      "league": "League One",
-      "matched": true,
-      "expectedGoals": 2.69,
-      "hsh2H": 0.5472,
-      "hshMargin": 0.3083,
-      "htftTip": "2/2",
-      "htftProb": 0.2317,
-      "gg2Prob": 0.1472
-    },
-    {
-      "date": "2026-12-15",
-      "match": "Peterborough United vs Notts County",
-      "league": "League One",
-      "matched": true,
-      "expectedGoals": 2.06,
-      "hsh2H": 0.4532,
-      "hshMargin": 0.1577,
-      "htftTip": "X/X",
-      "htftProb": 0.2128,
-      "gg2Prob": 0.0747
-    },
     {
       "date": "2026-12-16",
       "match": "Atromitos vs AEK Athens",
@@ -220,7 +299,249 @@
       "htftTip": "2/2",
       "htftProb": 0.2246,
       "gg2Prob": 0.122
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Ajax Amsterdam vs Getafe",
+      "league": "UEFA Conference League",
+      "matched": true,
+      "expectedGoals": 2.72,
+      "hsh2H": 0.4464,
+      "hshMargin": 0.146,
+      "htftTip": "1/1",
+      "htftProb": 0.5579,
+      "gg2Prob": 0.0685
+    },
+    {
+      "date": "2026-12-17",
+      "match": "AS Monaco vs Lincoln Red Imps",
+      "league": "UEFA Conference League",
+      "matched": true,
+      "expectedGoals": 2.63,
+      "hsh2H": 0.4227,
+      "hshMargin": 0.1053,
+      "htftTip": "1/1",
+      "htftProb": 0.3237,
+      "gg2Prob": 0.1233
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Atalanta vs Mjällby AIF",
+      "league": "UEFA Conference League",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Borac Banja Luka vs Riga FC",
+      "league": "UEFA Conference League",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Braga vs Egnatia",
+      "league": "UEFA Conference League",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-17",
+      "match": "CSKA Sofia vs FC Thun",
+      "league": "UEFA Conference League",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-17",
+      "match": "FC Lugano vs Sint-Truidense",
+      "league": "UEFA Conference League",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-17",
+      "match": "FC Midtjylland vs Hajduk Split",
+      "league": "UEFA Conference League",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-17",
+      "match": "FC Nordsjælland vs KuPS Kuopio",
+      "league": "UEFA Conference League",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-17",
+      "match": "FC Twente vs Kairat Almaty",
+      "league": "UEFA Conference League",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Inter D'Escaldes vs AGF",
+      "league": "UEFA Conference League",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Jablonec vs Iberia 1999",
+      "league": "UEFA Conference League",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-17",
+      "match": "KAA Gent vs SK Brann",
+      "league": "UEFA Conference League",
+      "matched": true,
+      "expectedGoals": 2.86,
+      "hsh2H": 0.483,
+      "hshMargin": 0.2084,
+      "htftTip": "1/1",
+      "htftProb": 0.3645,
+      "gg2Prob": 0.1464
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Kauno Zalgiris vs SC Freiburg",
+      "league": "UEFA Conference League",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Pafos vs Heart of Midlothian",
+      "league": "UEFA Conference League",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Panathinaikos vs Brighton & Hove Albion",
+      "league": "UEFA Conference League",
+      "matched": true,
+      "expectedGoals": 2.83,
+      "hsh2H": 0.4641,
+      "hshMargin": 0.1742,
+      "htftTip": "1/1",
+      "htftProb": 0.3544,
+      "gg2Prob": 0.131
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Red Star Belgrade vs Trabzonspor",
+      "league": "UEFA Conference League",
+      "matched": true,
+      "expectedGoals": 2.58,
+      "hsh2H": 0.3105,
+      "hshMargin": -0.1164,
+      "htftTip": "2/2",
+      "htftProb": 0.3354,
+      "gg2Prob": 0.1281
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Universitatea Craiova vs F.C. København",
+      "league": "UEFA Conference League",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Crewe Alexandra vs Salford City",
+      "league": "League Two",
+      "matched": true,
+      "expectedGoals": 3.39,
+      "hsh2H": 0.6056,
+      "hshMargin": 0.4066,
+      "htftTip": "1/1",
+      "htftProb": 0.2144,
+      "gg2Prob": 0.2549
     }
   ],
-  "unmatched": []
+  "unmatched": [
+    "2026-12-17 Atalanta vs Mjällby AIF",
+    "2026-12-17 Borac Banja Luka vs Riga FC",
+    "2026-12-17 Braga vs Egnatia",
+    "2026-12-17 CSKA Sofia vs FC Thun",
+    "2026-12-17 FC Lugano vs Sint-Truidense",
+    "2026-12-17 FC Midtjylland vs Hajduk Split",
+    "2026-12-17 FC Nordsjælland vs KuPS Kuopio",
+    "2026-12-17 FC Twente vs Kairat Almaty",
+    "2026-12-17 Inter D'Escaldes vs AGF",
+    "2026-12-17 Jablonec vs Iberia 1999",
+    "2026-12-17 Kauno Zalgiris vs SC Freiburg",
+    "2026-12-17 Pafos vs Heart of Midlothian",
+    "2026-12-17 Universitatea Craiova vs F.C. København"
+  ]
 }
