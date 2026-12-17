@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-17",
   "season": "2627",
-  "generatedAt": "2026-12-17T06:56:09.041Z",
+  "generatedAt": "2026-12-17T08:08:56.622Z",
   "source": "football-data+espn",
   "fixturesCount": 19,
   "matchedCount": 3,
@@ -143,23 +143,6 @@
     }
   ],
   "scored": [
-    {
-      "match": "Crewe Alexandra vs Salford City",
-      "league": "League Two",
-      "time": "21:00",
-      "matched": true,
-      "homeTeam": "Crewe",
-      "awayTeam": "Salford",
-      "expectedHome": 5.89,
-      "expectedAway": 5.11,
-      "probabilities": {
-        "home": 48,
-        "draw": 16,
-        "away": 36
-      },
-      "selection": "1",
-      "selectionProb": 0.484
-    },
     {
       "match": "Ajax Amsterdam vs Getafe",
       "league": "UEFA Conference League",
@@ -401,6 +384,23 @@
       "probabilities": null,
       "selection": null,
       "selectionProb": null
+    },
+    {
+      "match": "Crewe Alexandra vs Salford City",
+      "league": "League Two",
+      "time": "21:00",
+      "matched": true,
+      "homeTeam": "Crewe",
+      "awayTeam": "Salford",
+      "expectedHome": 5.89,
+      "expectedAway": 5.11,
+      "probabilities": {
+        "home": 48,
+        "draw": 16,
+        "away": 36
+      },
+      "selection": "1",
+      "selectionProb": 0.484
     }
   ],
   "unmatched": [

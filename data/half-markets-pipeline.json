@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T06:55:08.392Z",
+  "generatedAt": "2026-12-17T08:08:07.367Z",
   "source": "football-data.co.uk",
   "season": "2627",
   "dates": [
@@ -10,9 +10,9 @@
   "csv": [
     {
       "code": "E0",
-      "cached": true,
-      "stale": true,
-      "error": "fetch failed"
+      "cached": false,
+      "stale": false,
+      "error": null
     },
     {
       "code": "E1",
@@ -209,7 +209,7 @@
         }
       ]
     },
-    "lastFetch": "2026-12-17T06:55:21.397Z",
+    "lastFetch": "2026-12-17T08:08:15.782Z",
     "meta": {
       "source": "football-data.co.uk",
       "minProb": 0.55,
@@ -507,6 +507,18 @@
   "scored": [
     {
       "date": "2026-12-17",
+      "match": "Crewe Alexandra vs Salford City",
+      "league": "League Two",
+      "matched": true,
+      "expectedGoals": 3.39,
+      "hsh2H": 0.6056,
+      "hshMargin": 0.4066,
+      "htftTip": "1/1",
+      "htftProb": 0.2144,
+      "gg2Prob": 0.2549
+    },
+    {
+      "date": "2026-12-17",
       "match": "Ajax Amsterdam vs Getafe",
       "league": "UEFA Conference League",
       "matched": true,
@@ -722,18 +734,6 @@
       "gg2Prob": null
     },
     {
-      "date": "2026-12-17",
-      "match": "Crewe Alexandra vs Salford City",
-      "league": "League Two",
-      "matched": true,
-      "expectedGoals": 3.39,
-      "hsh2H": 0.6056,
-      "hshMargin": 0.4066,
-      "htftTip": "1/1",
-      "htftProb": 0.2144,
-      "gg2Prob": 0.2549
-    },
-    {
       "date": "2026-12-18",
       "match": "Amed SFK vs Goztepe",
       "league": "Super Lig",
@@ -756,18 +756,6 @@
       "htftTip": "2/2",
       "htftProb": 0.2522,
       "gg2Prob": 0.1832
-    },
-    {
-      "date": "2026-12-18",
-      "match": "Frosinone vs Lazio",
-      "league": "Serie A",
-      "matched": true,
-      "expectedGoals": 3.63,
-      "hsh2H": 0.3748,
-      "hshMargin": -0.0324,
-      "htftTip": "1/1",
-      "htftProb": 0.2647,
-      "gg2Prob": 0.2939
     },
     {
       "date": "2026-12-18",
@@ -795,6 +783,18 @@
     },
     {
       "date": "2026-12-18",
+      "match": "Frosinone vs Lazio",
+      "league": "Serie A",
+      "matched": true,
+      "expectedGoals": 3.63,
+      "hsh2H": 0.3748,
+      "hshMargin": -0.0324,
+      "htftTip": "1/1",
+      "htftProb": 0.2647,
+      "gg2Prob": 0.2939
+    },
+    {
+      "date": "2026-12-18",
       "match": "Telstar vs Willem II",
       "league": "Eredivisie",
       "matched": true,
@@ -807,18 +807,6 @@
     },
     {
       "date": "2026-12-18",
-      "match": "Bayern Munich vs Werder Bremen",
-      "league": "Bundesliga",
-      "matched": true,
-      "expectedGoals": 3.92,
-      "hsh2H": 0.5337,
-      "hshMargin": 0.2659,
-      "htftTip": "1/1",
-      "htftProb": 0.5504,
-      "gg2Prob": 0.2284
-    },
-    {
-      "date": "2026-12-18",
       "match": "Hellas Verona vs Cremonese",
       "league": "Serie B",
       "matched": true,
@@ -828,6 +816,18 @@
       "htftTip": "1/1",
       "htftProb": 0.2618,
       "gg2Prob": 0.1682
+    },
+    {
+      "date": "2026-12-18",
+      "match": "Bayern Munich vs Werder Bremen",
+      "league": "Bundesliga",
+      "matched": true,
+      "expectedGoals": 3.92,
+      "hsh2H": 0.5337,
+      "hshMargin": 0.2659,
+      "htftTip": "1/1",
+      "htftProb": 0.5504,
+      "gg2Prob": 0.2284
     },
     {
       "date": "2026-12-18",
