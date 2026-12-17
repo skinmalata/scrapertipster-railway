@@ -11,9 +11,7 @@ const fs = require('fs');
 const path = require('path');
 
 function getDateStr(offset) {
-  const d = new Date();
-  d.setDate(d.getDate() + offset);
-  return d.toISOString().split('T')[0];
+  return lagosDate(offset);
 }
 
 function normalizeTeam(name) {

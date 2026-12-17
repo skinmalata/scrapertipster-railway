@@ -9,9 +9,8 @@ const CACHE_FILE = path.join(process.cwd(), 'h2h-unbeaten-cache.json');
 const MIN_STREAK = 7;
 
 function getDateStr(offset) {
-  const d = new Date();
-  d.setDate(d.getDate() + offset);
-  return d.toISOString().split('T')[0];
+  const { lagosDate } = require('../src/utils/dates');
+  return lagosDate(offset);
 }
 
 async function fetchOverview(date) {

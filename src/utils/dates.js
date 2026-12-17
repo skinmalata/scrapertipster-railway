@@ -7,12 +7,16 @@
 // (cache dates, "today"/"tomorrow") must come through here.
 
 function dateInZone(offsetDays, timeZone) {
+  const forced = String(process.env.WFT_TARGET_DATE || '').trim();
+  const baseMs = /^\d{4}-\d{2}-\d{2}$/.test(forced)
+    ? Date.parse(forced + 'T12:00:00Z')
+    : Date.now();
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone,
     year: 'numeric',
     month: '2-digit',
     day: '2-digit'
-  }).formatToParts(new Date(Date.now() + (offsetDays || 0) * 86400000));
+  }).formatToParts(new Date(baseMs + (offsetDays || 0) * 86400000));
   const pick = (type) => (parts.find((p) => p.type === type) || {}).value || '';
   return pick('year') + '-' + pick('month') + '-' + pick('day');
 }

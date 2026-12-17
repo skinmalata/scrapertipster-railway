@@ -7,9 +7,8 @@ const API_URL = 'https://www.h2hstats.net/wp-content/themes/h2hstats/lib/call.ph
 const CACHE_FILE = path.join(process.cwd(), 'btts-no-cache.json');
 
 function getDateStr(offset) {
-  const d = new Date();
-  d.setDate(d.getDate() + offset);
-  return d.toISOString().split('T')[0];
+  const { lagosDate } = require('../src/utils/dates');
+  return lagosDate(offset);
 }
 
 async function fetchBttsNo(date) {

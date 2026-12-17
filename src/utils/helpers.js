@@ -17,6 +17,8 @@ function getDateRange() {
 }
 
 function getLocalDateStr() {
+  const forced = String(process.env.WFT_TARGET_DATE || '').trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(forced)) return forced;
   const formatter = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Africa/Lagos',
     year: 'numeric', month: '2-digit', day: '2-digit'

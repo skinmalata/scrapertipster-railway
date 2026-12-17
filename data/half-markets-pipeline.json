@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-16T19:14:36.083Z",
+  "generatedAt": "2026-12-17T06:55:08.392Z",
   "source": "football-data.co.uk",
   "season": "2627",
   "dates": [
-    "2026-12-15",
     "2026-12-16",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-18"
   ],
   "csv": [
     {
       "code": "E0",
-      "cached": false,
-      "stale": false,
-      "error": null
+      "cached": true,
+      "stale": true,
+      "error": "fetch failed"
     },
     {
       "code": "E1",
@@ -117,11 +117,10 @@
       "error": null
     }
   ],
-  "fixturesCount": 19,
-  "matchedCount": 6,
+  "fixturesCount": 31,
+  "matchedCount": 14,
   "hshCache": {
     "dates": {
-      "2026-12-15": [],
       "2026-12-16": [],
       "2026-12-17": [
         {
@@ -165,9 +164,52 @@
             "minGoals": 2.2
           }
         }
+      ],
+      "2026-12-18": [
+        {
+          "matchId": 567417703,
+          "home": "Cambridge United",
+          "away": "Stevenage",
+          "league": "League One",
+          "leagueName": "League One",
+          "country": "",
+          "time": "20:45",
+          "probs": {
+            "home": 37,
+            "draw": 26,
+            "away": 37
+          },
+          "avgGoals": 2.67,
+          "hsh": {
+            "pick": "2H",
+            "label": "2nd Half",
+            "prob": 0.6051,
+            "margin": 0.3801,
+            "firstHalfShare": 0.3171,
+            "firstHalfExp": 0.85,
+            "secondHalfExp": 1.83,
+            "p1": 0.17,
+            "p2": 0.6051,
+            "tie": 0.225,
+            "fitErr": 0,
+            "totalExp": 2.67,
+            "referenceFirstHalfProb": 0.17,
+            "referenceDrawProb": 0.225,
+            "referenceSecondHalfProb": 0.605,
+            "reason": "Expected 2.7 goals, split 0.8 in the 1st half vs 1.8 in the 2nd. The 2nd half wins the half race 61% of the time, 38% clear of the other half."
+          },
+          "modelScore": 0.6051,
+          "source": "football-data.co.uk",
+          "meta": {
+            "minProb": 0.55,
+            "maxPicks": 10,
+            "marginMin": 0.05,
+            "minGoals": 2.2
+          }
+        }
       ]
     },
-    "lastFetch": "2026-12-16T19:14:44.859Z",
+    "lastFetch": "2026-12-17T06:55:21.397Z",
     "meta": {
       "source": "football-data.co.uk",
       "minProb": 0.55,
@@ -264,6 +306,48 @@
       "date": "2026-12-17",
       "score": null,
       "source": "football-data.co.uk"
+    },
+    {
+      "id": 4,
+      "league": "Bundesliga",
+      "country": "",
+      "time": "20:30",
+      "match": "Bayern Munich - Werder Bremen",
+      "probabilities": {
+        "htHome": 62,
+        "htDraw": 29,
+        "htAway": 9,
+        "homeWin": 74,
+        "draw": 15,
+        "awayWin": 12,
+        "comboProb": 55
+      },
+      "tip": "1/1",
+      "probability": 55,
+      "date": "2026-12-18",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 5,
+      "league": "Eredivisie",
+      "country": "",
+      "time": "20:00",
+      "match": "Telstar - Willem II",
+      "probabilities": {
+        "htHome": 52,
+        "htDraw": 29,
+        "htAway": 20,
+        "homeWin": 53,
+        "draw": 19,
+        "awayWin": 28,
+        "comboProb": 40
+      },
+      "tip": "1/1",
+      "probability": 40,
+      "date": "2026-12-18",
+      "score": null,
+      "source": "football-data.co.uk"
     }
   ],
   "gg2PlusMatches": [
@@ -285,21 +369,142 @@
       "date": "2026-12-17",
       "score": null,
       "source": "football-data.co.uk"
+    },
+    {
+      "id": 1,
+      "league": "Eredivisie",
+      "country": "",
+      "time": "20:00",
+      "match": "Telstar - Willem II",
+      "probabilities": {
+        "over15": 93,
+        "over25": 80,
+        "over35": 63,
+        "bttsYes": 77,
+        "bttsNo": 23
+      },
+      "tip": "GG2+",
+      "probability": 39,
+      "date": "2026-12-18",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 2,
+      "league": "Serie A",
+      "country": "",
+      "time": "18:30",
+      "match": "Frosinone - Lazio",
+      "probabilities": {
+        "over15": 88,
+        "over25": 70,
+        "over35": 49,
+        "bttsYes": 70,
+        "bttsNo": 30
+      },
+      "tip": "GG2+",
+      "probability": 29,
+      "date": "2026-12-18",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 3,
+      "league": "Bundesliga",
+      "country": "",
+      "time": "20:30",
+      "match": "Bayern Munich - Werder Bremen",
+      "probabilities": {
+        "over15": 90,
+        "over25": 75,
+        "over35": 55,
+        "bttsYes": 62,
+        "bttsNo": 38
+      },
+      "tip": "GG2+",
+      "probability": 23,
+      "date": "2026-12-18",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 4,
+      "league": "2. Bundesliga",
+      "country": "",
+      "time": "18:30",
+      "match": "1. FC Nürnberg - VfL Osnabruck",
+      "probabilities": {
+        "over15": 82,
+        "over25": 60,
+        "over35": 37,
+        "bttsYes": 60,
+        "bttsNo": 40
+      },
+      "tip": "GG2+",
+      "probability": 20,
+      "date": "2026-12-18",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 5,
+      "league": "Super Lig",
+      "country": "",
+      "time": "18:00",
+      "match": "Kasimpasa - Fenerbahce",
+      "probabilities": {
+        "over15": 79,
+        "over25": 56,
+        "over35": 34,
+        "bttsYes": 59,
+        "bttsNo": 41
+      },
+      "tip": "GG2+",
+      "probability": 18,
+      "date": "2026-12-18",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 6,
+      "league": "Serie B",
+      "country": "",
+      "time": "20:30",
+      "match": "Hellas Verona - Cremonese",
+      "probabilities": {
+        "over15": 77,
+        "over25": 54,
+        "over35": 32,
+        "bttsYes": 57,
+        "bttsNo": 43
+      },
+      "tip": "GG2+",
+      "probability": 17,
+      "date": "2026-12-18",
+      "score": null,
+      "source": "football-data.co.uk"
+    },
+    {
+      "id": 7,
+      "league": "2. Bundesliga",
+      "country": "",
+      "time": "18:30",
+      "match": "Energie Cottbus - Holstein Kiel",
+      "probabilities": {
+        "over15": 75,
+        "over25": 51,
+        "over35": 29,
+        "bttsYes": 55,
+        "bttsNo": 45
+      },
+      "tip": "GG2+",
+      "probability": 15,
+      "date": "2026-12-18",
+      "score": null,
+      "source": "football-data.co.uk"
     }
   ],
   "scored": [
-    {
-      "date": "2026-12-17",
-      "match": "Crewe Alexandra vs Salford City",
-      "league": "League Two",
-      "matched": true,
-      "expectedGoals": 3.39,
-      "hsh2H": 0.6056,
-      "hshMargin": 0.4066,
-      "htftTip": "1/1",
-      "htftProb": 0.2144,
-      "gg2Prob": 0.2549
-    },
     {
       "date": "2026-12-17",
       "match": "Ajax Amsterdam vs Getafe",
@@ -319,7 +524,7 @@
       "matched": true,
       "expectedGoals": 2.63,
       "hsh2H": 0.4227,
-      "hshMargin": 0.1053,
+      "hshMargin": 0.1054,
       "htftTip": "1/1",
       "htftProb": 0.3237,
       "gg2Prob": 0.1233
@@ -515,6 +720,162 @@
       "htftTip": null,
       "htftProb": null,
       "gg2Prob": null
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Crewe Alexandra vs Salford City",
+      "league": "League Two",
+      "matched": true,
+      "expectedGoals": 3.39,
+      "hsh2H": 0.6056,
+      "hshMargin": 0.4066,
+      "htftTip": "1/1",
+      "htftProb": 0.2144,
+      "gg2Prob": 0.2549
+    },
+    {
+      "date": "2026-12-18",
+      "match": "Amed SFK vs Goztepe",
+      "league": "Super Lig",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-18",
+      "match": "Kasimpasa vs Fenerbahce",
+      "league": "Super Lig",
+      "matched": true,
+      "expectedGoals": 2.93,
+      "hsh2H": 0.4611,
+      "hshMargin": 0.1639,
+      "htftTip": "2/2",
+      "htftProb": 0.2522,
+      "gg2Prob": 0.1832
+    },
+    {
+      "date": "2026-12-18",
+      "match": "Frosinone vs Lazio",
+      "league": "Serie A",
+      "matched": true,
+      "expectedGoals": 3.63,
+      "hsh2H": 0.3748,
+      "hshMargin": -0.0324,
+      "htftTip": "1/1",
+      "htftProb": 0.2647,
+      "gg2Prob": 0.2939
+    },
+    {
+      "date": "2026-12-18",
+      "match": "1. FC Nürnberg vs VfL Osnabruck",
+      "league": "2. Bundesliga",
+      "matched": true,
+      "expectedGoals": 3.1,
+      "hsh2H": 0.4573,
+      "hshMargin": 0.1494,
+      "htftTip": "1/1",
+      "htftProb": 0.313,
+      "gg2Prob": 0.1959
+    },
+    {
+      "date": "2026-12-18",
+      "match": "Energie Cottbus vs Holstein Kiel",
+      "league": "2. Bundesliga",
+      "matched": true,
+      "expectedGoals": 2.71,
+      "hsh2H": 0.421,
+      "hshMargin": 0.0977,
+      "htftTip": "1/1",
+      "htftProb": 0.2502,
+      "gg2Prob": 0.1515
+    },
+    {
+      "date": "2026-12-18",
+      "match": "Telstar vs Willem II",
+      "league": "Eredivisie",
+      "matched": true,
+      "expectedGoals": 4.31,
+      "hsh2H": 0.4538,
+      "hshMargin": 0.1048,
+      "htftTip": "1/1",
+      "htftProb": 0.3992,
+      "gg2Prob": 0.3855
+    },
+    {
+      "date": "2026-12-18",
+      "match": "Bayern Munich vs Werder Bremen",
+      "league": "Bundesliga",
+      "matched": true,
+      "expectedGoals": 3.92,
+      "hsh2H": 0.5337,
+      "hshMargin": 0.2659,
+      "htftTip": "1/1",
+      "htftProb": 0.5504,
+      "gg2Prob": 0.2284
+    },
+    {
+      "date": "2026-12-18",
+      "match": "Hellas Verona vs Cremonese",
+      "league": "Serie B",
+      "matched": true,
+      "expectedGoals": 2.83,
+      "hsh2H": 0.4578,
+      "hshMargin": 0.1622,
+      "htftTip": "1/1",
+      "htftProb": 0.2618,
+      "gg2Prob": 0.1682
+    },
+    {
+      "date": "2026-12-18",
+      "match": "Lecce vs Internazionale",
+      "league": "Serie A",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-18",
+      "match": "Cambridge United vs Stevenage",
+      "league": "League One",
+      "matched": true,
+      "expectedGoals": 2.67,
+      "hsh2H": 0.6051,
+      "hshMargin": 0.3801,
+      "htftTip": "2/2",
+      "htftProb": 0.1758,
+      "gg2Prob": 0.1491
+    },
+    {
+      "date": "2026-12-18",
+      "match": "Antwerp vs OH Leuven",
+      "league": "Belgian Pro League",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
+    },
+    {
+      "date": "2026-12-18",
+      "match": "West Bromwich Albion vs Sheffield United",
+      "league": "Championship",
+      "matched": false,
+      "expectedGoals": null,
+      "hsh2H": null,
+      "hshMargin": null,
+      "htftTip": null,
+      "htftProb": null,
+      "gg2Prob": null
     }
   ],
   "unmatched": [
@@ -530,6 +891,10 @@
     "2026-12-17 Jablonec vs Iberia 1999",
     "2026-12-17 Kauno Zalgiris vs SC Freiburg",
     "2026-12-17 Pafos vs Heart of Midlothian",
-    "2026-12-17 Universitatea Craiova vs F.C. København"
+    "2026-12-17 Universitatea Craiova vs F.C. København",
+    "2026-12-18 Amed SFK vs Goztepe",
+    "2026-12-18 Lecce vs Internazionale",
+    "2026-12-18 Antwerp vs OH Leuven",
+    "2026-12-18 West Bromwich Albion vs Sheffield United"
   ]
 }

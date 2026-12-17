@@ -1,34 +1,34 @@
 {
-  "targetDate": "2026-12-16",
+  "targetDate": "2026-12-17",
   "season": "2627",
-  "generatedAt": "2026-12-16T11:10:22.875Z",
+  "generatedAt": "2026-12-17T06:56:09.041Z",
   "source": "football-data+espn",
-  "fixturesCount": 1,
-  "matchedCount": 1,
+  "fixturesCount": 19,
+  "matchedCount": 3,
   "picks": [
     {
       "id": 0,
-      "match": "Atromitos vs AEK Athens",
-      "tip": "Away",
-      "selection": "2",
-      "pickTeam": "AEK",
-      "league": "Super League Greece",
-      "date": "2026-12-16",
-      "time": "18:00",
+      "match": "Ajax Amsterdam vs Getafe",
+      "tip": "Home",
+      "selection": "1",
+      "pickTeam": "Ajax",
+      "league": "UEFA Conference League",
+      "date": "2026-12-17",
+      "time": "21:00",
       "odds": null,
-      "probability": 61,
-      "description": "Projected 3.6-4.8 corners. Home 27%, draw 13%, away 61%.",
-      "expectedCorners": 8.5,
+      "probability": 73,
+      "description": "Projected 6.0-3.1 corners. Home 73%, draw 8%, away 19%.",
+      "expectedCorners": 9,
       "corners1x2": {
         "probabilities": {
-          "home": 27,
-          "draw": 13,
-          "away": 61
+          "home": 73,
+          "draw": 8,
+          "away": 19
         },
         "expected": {
-          "home": 3.6,
-          "away": 4.8,
-          "total": 8.5
+          "home": 6,
+          "away": 3.1,
+          "total": 9
         },
         "rates": {
           "home": {
@@ -43,35 +43,384 @@
           }
         }
       },
-      "modelScore": 0.608,
+      "modelScore": 0.727,
       "insights": [
-        "Projected 3.6 - 4.8 corners",
-        "Atromitos: 0% home corner wins",
-        "AEK: 0% away corner wins",
-        "Super League Greece"
+        "Projected 6.0 - 3.1 corners",
+        "Ajax: 0% home corner wins",
+        "Getafe: 0% away corner wins",
+        "UEFA Conference League"
+      ]
+    },
+    {
+      "id": 1,
+      "match": "Red Star Belgrade vs Trabzonspor",
+      "tip": "Home",
+      "selection": "1",
+      "pickTeam": "Red Star",
+      "league": "UEFA Conference League",
+      "date": "2026-12-17",
+      "time": "21:00",
+      "odds": null,
+      "probability": 65,
+      "description": "Projected 6.6-4.5 corners. Home 65%, draw 10%, away 25%.",
+      "expectedCorners": 11,
+      "corners1x2": {
+        "probabilities": {
+          "home": 65,
+          "draw": 10,
+          "away": 25
+        },
+        "expected": {
+          "home": 6.6,
+          "away": 4.5,
+          "total": 11
+        },
+        "rates": {
+          "home": {
+            "homeWin": 0,
+            "homeDraw": 0,
+            "awayLoss": 0
+          },
+          "away": {
+            "awayWin": 0,
+            "awayDraw": 0,
+            "homeLoss": 0
+          }
+        }
+      },
+      "modelScore": 0.648,
+      "insights": [
+        "Projected 6.6 - 4.5 corners",
+        "Red Star: 0% home corner wins",
+        "Trabzonspor: 0% away corner wins",
+        "UEFA Conference League"
+      ]
+    },
+    {
+      "id": 2,
+      "match": "Crewe Alexandra vs Salford City",
+      "tip": "Home",
+      "selection": "1",
+      "pickTeam": "Crewe",
+      "league": "League Two",
+      "date": "2026-12-17",
+      "time": "21:00",
+      "odds": null,
+      "probability": 48,
+      "description": "Projected 5.9-5.1 corners. Home 48%, draw 16%, away 36%.",
+      "expectedCorners": 11,
+      "corners1x2": {
+        "probabilities": {
+          "home": 48,
+          "draw": 16,
+          "away": 36
+        },
+        "expected": {
+          "home": 5.9,
+          "away": 5.1,
+          "total": 11
+        },
+        "rates": {
+          "home": {
+            "homeWin": 0,
+            "homeDraw": 0,
+            "awayLoss": 0
+          },
+          "away": {
+            "awayWin": 0,
+            "awayDraw": 0,
+            "homeLoss": 0
+          }
+        }
+      },
+      "modelScore": 0.484,
+      "insights": [
+        "Projected 5.9 - 5.1 corners",
+        "Crewe: 0% home corner wins",
+        "Salford: 0% away corner wins",
+        "League Two"
       ]
     }
   ],
   "scored": [
     {
-      "match": "Atromitos vs AEK Athens",
-      "league": "Super League Greece",
-      "time": "18:00",
+      "match": "Crewe Alexandra vs Salford City",
+      "league": "League Two",
+      "time": "21:00",
       "matched": true,
-      "homeTeam": "Atromitos",
-      "awayTeam": "AEK",
-      "expectedHome": 3.65,
-      "expectedAway": 4.85,
+      "homeTeam": "Crewe",
+      "awayTeam": "Salford",
+      "expectedHome": 5.89,
+      "expectedAway": 5.11,
       "probabilities": {
-        "home": 27,
-        "draw": 13,
-        "away": 61
+        "home": 48,
+        "draw": 16,
+        "away": 36
       },
-      "selection": "2",
-      "selectionProb": 0.608
+      "selection": "1",
+      "selectionProb": 0.484
+    },
+    {
+      "match": "Ajax Amsterdam vs Getafe",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": true,
+      "homeTeam": "Ajax",
+      "awayTeam": "Getafe",
+      "expectedHome": 5.97,
+      "expectedAway": 3.06,
+      "probabilities": {
+        "home": 73,
+        "draw": 8,
+        "away": 19
+      },
+      "selection": "1",
+      "selectionProb": 0.727
+    },
+    {
+      "match": "AS Monaco vs Lincoln Red Imps",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": "monaco",
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
+      "match": "Atalanta vs Mjällby AIF",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": "atalanta",
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
+      "match": "Borac Banja Luka vs Riga FC",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
+      "match": "Braga vs Egnatia",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
+      "match": "CSKA Sofia vs FC Thun",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
+      "match": "FC Lugano vs Sint-Truidense",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
+      "match": "FC Midtjylland vs Hajduk Split",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
+      "match": "FC Nordsjælland vs KuPS Kuopio",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
+      "match": "FC Twente vs Kairat Almaty",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": "twente",
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
+      "match": "Inter D'Escaldes vs AGF",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
+      "match": "Jablonec vs Iberia 1999",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
+      "match": "KAA Gent vs SK Brann",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
+      "match": "Kauno Zalgiris vs SC Freiburg",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "freiburg",
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
+      "match": "Pafos vs Heart of Midlothian",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
+      "match": "Panathinaikos vs Brighton & Hove Albion",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": "panathinaikos",
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
+    },
+    {
+      "match": "Red Star Belgrade vs Trabzonspor",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": true,
+      "homeTeam": "Red Star",
+      "awayTeam": "Trabzonspor",
+      "expectedHome": 6.58,
+      "expectedAway": 4.46,
+      "probabilities": {
+        "home": 65,
+        "draw": 10,
+        "away": 25
+      },
+      "selection": "1",
+      "selectionProb": 0.648
+    },
+    {
+      "match": "Universitatea Craiova vs F.C. København",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedHome": null,
+      "expectedAway": null,
+      "probabilities": null,
+      "selection": null,
+      "selectionProb": null
     }
   ],
-  "unmatched": [],
+  "unmatched": [
+    "AS Monaco vs Lincoln Red Imps",
+    "Atalanta vs Mjällby AIF",
+    "Borac Banja Luka vs Riga FC",
+    "Braga vs Egnatia",
+    "CSKA Sofia vs FC Thun",
+    "FC Lugano vs Sint-Truidense",
+    "FC Midtjylland vs Hajduk Split",
+    "FC Nordsjælland vs KuPS Kuopio",
+    "FC Twente vs Kairat Almaty",
+    "Inter D'Escaldes vs AGF",
+    "Jablonec vs Iberia 1999",
+    "KAA Gent vs SK Brann",
+    "Kauno Zalgiris vs SC Freiburg",
+    "Pafos vs Heart of Midlothian",
+    "Panathinaikos vs Brighton & Hove Albion",
+    "Universitatea Craiova vs F.C. København"
+  ],
   "sportErrors": [],
   "csv": [
     {
@@ -182,6 +531,5 @@
       "stale": false,
       "error": null
     }
-  ],
-  "skippedWrite": true
+  ]
 }

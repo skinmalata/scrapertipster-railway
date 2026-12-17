@@ -1,34 +1,34 @@
 {
   "success": true,
   "source": "football-data+espn",
-  "generatedAt": "2026-12-15T18:02:40.103Z",
+  "generatedAt": "2026-12-17T06:56:09.041Z",
   "season": "2627",
-  "date": "2026-12-15",
+  "date": "2026-12-17",
   "totalMatches": 3,
   "matches": [
     {
       "id": 0,
-      "match": "Doncaster Rovers vs Oxford United",
-      "tip": "Away",
-      "selection": "2",
-      "pickTeam": "Oxford",
-      "league": "League One",
-      "date": "2026-12-15",
-      "time": "20:45",
+      "match": "Ajax Amsterdam vs Getafe",
+      "tip": "Home",
+      "selection": "1",
+      "pickTeam": "Ajax",
+      "league": "UEFA Conference League",
+      "date": "2026-12-17",
+      "time": "21:00",
       "odds": null,
-      "probability": 61,
-      "description": "Projected 5.3-5.5 corners. Home 32%, draw 7%, away 61%.",
-      "expectedCorners": 10.8,
+      "probability": 73,
+      "description": "Projected 6.0-3.1 corners. Home 73%, draw 8%, away 19%.",
+      "expectedCorners": 9,
       "corners1x2": {
         "probabilities": {
-          "home": 32,
-          "draw": 7,
-          "away": 61
+          "home": 73,
+          "draw": 8,
+          "away": 19
         },
         "expected": {
-          "home": 5.3,
-          "away": 5.5,
-          "total": 10.8
+          "home": 6,
+          "away": 3.1,
+          "total": 9
         },
         "rates": {
           "home": {
@@ -43,37 +43,37 @@
           }
         }
       },
-      "modelScore": 0.614,
+      "modelScore": 0.727,
       "insights": [
-        "Projected 5.3 - 5.5 corners",
-        "Doncaster: 0% home corner wins",
-        "Oxford: 0% away corner wins",
-        "League One"
+        "Projected 6.0 - 3.1 corners",
+        "Ajax: 0% home corner wins",
+        "Getafe: 0% away corner wins",
+        "UEFA Conference League"
       ]
     },
     {
       "id": 1,
-      "match": "Colchester United vs Port Vale",
-      "tip": "Away",
-      "selection": "2",
-      "pickTeam": "Port Vale",
-      "league": "League Two",
-      "date": "2026-12-15",
-      "time": "20:45",
+      "match": "Red Star Belgrade vs Trabzonspor",
+      "tip": "Home",
+      "selection": "1",
+      "pickTeam": "Red Star",
+      "league": "UEFA Conference League",
+      "date": "2026-12-17",
+      "time": "21:00",
       "odds": null,
-      "probability": 46,
-      "description": "Projected 4.6-4.9 corners. Home 38%, draw 16%, away 46%.",
-      "expectedCorners": 9.5,
+      "probability": 65,
+      "description": "Projected 6.6-4.5 corners. Home 65%, draw 10%, away 25%.",
+      "expectedCorners": 11,
       "corners1x2": {
         "probabilities": {
-          "home": 38,
-          "draw": 16,
-          "away": 46
+          "home": 65,
+          "draw": 10,
+          "away": 25
         },
         "expected": {
-          "home": 4.6,
-          "away": 4.9,
-          "total": 9.5
+          "home": 6.6,
+          "away": 4.5,
+          "total": 11
         },
         "rates": {
           "home": {
@@ -88,37 +88,37 @@
           }
         }
       },
-      "modelScore": 0.46,
+      "modelScore": 0.648,
       "insights": [
-        "Projected 4.6 - 4.9 corners",
-        "Colchester: 0% home corner wins",
-        "Port Vale: 0% away corner wins",
-        "League Two"
+        "Projected 6.6 - 4.5 corners",
+        "Red Star: 0% home corner wins",
+        "Trabzonspor: 0% away corner wins",
+        "UEFA Conference League"
       ]
     },
     {
       "id": 2,
-      "match": "Barnsley vs Milton Keynes Dons",
+      "match": "Crewe Alexandra vs Salford City",
       "tip": "Home",
       "selection": "1",
-      "pickTeam": "Barnsley",
-      "league": "League One",
-      "date": "2026-12-15",
-      "time": "20:45",
+      "pickTeam": "Crewe",
+      "league": "League Two",
+      "date": "2026-12-17",
+      "time": "21:00",
       "odds": null,
-      "probability": 44,
-      "description": "Projected 6.8-6.4 corners. Home 44%, draw 17%, away 39%.",
-      "expectedCorners": 13.1,
+      "probability": 48,
+      "description": "Projected 5.9-5.1 corners. Home 48%, draw 16%, away 36%.",
+      "expectedCorners": 11,
       "corners1x2": {
         "probabilities": {
-          "home": 44,
-          "draw": 17,
-          "away": 39
+          "home": 48,
+          "draw": 16,
+          "away": 36
         },
         "expected": {
-          "home": 6.8,
-          "away": 6.4,
-          "total": 13.1
+          "home": 5.9,
+          "away": 5.1,
+          "total": 11
         },
         "rates": {
           "home": {
@@ -133,12 +133,12 @@
           }
         }
       },
-      "modelScore": 0.436,
+      "modelScore": 0.484,
       "insights": [
-        "Projected 6.8 - 6.4 corners",
-        "Barnsley: 0% home corner wins",
-        "Milton Keynes Dons: 0% away corner wins",
-        "League One"
+        "Projected 5.9 - 5.1 corners",
+        "Crewe: 0% home corner wins",
+        "Salford: 0% away corner wins",
+        "League Two"
       ]
     }
   ]

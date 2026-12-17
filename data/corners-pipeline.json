@@ -1,38 +1,485 @@
 {
-  "targetDate": "2026-12-16",
+  "targetDate": "2026-12-17",
   "season": "2627",
-  "generatedAt": "2026-12-16T11:10:21.846Z",
+  "generatedAt": "2026-12-17T06:56:06.053Z",
   "source": "football-data+espn",
-  "fixturesCount": 1,
-  "matchedCount": 1,
-  "picks": [],
-  "scored": [
+  "fixturesCount": 19,
+  "matchedCount": 6,
+  "picks": [
     {
-      "match": "Atromitos vs AEK Athens",
-      "league": "Super League Greece",
-      "time": "18:00",
-      "matched": true,
-      "homeTeam": "Atromitos",
-      "awayTeam": "AEK",
-      "expectedCorners": 8.5,
-      "modelProb": 48,
-      "over85Season": {
-        "home": 31,
-        "away": 58
+      "id": 0,
+      "match": "Red Star Belgrade vs Trabzonspor",
+      "tip": "Over 8.5 Corners",
+      "league": "UEFA Conference League",
+      "date": "2026-12-17",
+      "time": "21:00",
+      "odds": null,
+      "probability": 68,
+      "expectedCorners": 11,
+      "over85": {
+        "season": {
+          "home": 67,
+          "away": 53
+        },
+        "last10": {
+          "home": 60,
+          "away": 50
+        }
       },
-      "over85Last10": {
-        "home": 20,
-        "away": 70
+      "modelScore": 0.626,
+      "insights": [
+        "Expected 11.0 corners",
+        "Red Star: 67% over 8.5 season, 60% last 10",
+        "Trabzonspor: 53% over 8.5 season, 50% last 10",
+        "UEFA Conference League"
+      ]
+    },
+    {
+      "id": 1,
+      "match": "KAA Gent vs SK Brann",
+      "tip": "Over 8.5 Corners",
+      "league": "UEFA Conference League",
+      "date": "2026-12-17",
+      "time": "21:00",
+      "odds": null,
+      "probability": 66,
+      "expectedCorners": 10.1,
+      "over85": {
+        "season": {
+          "home": 50,
+          "away": 79
+        },
+        "last10": {
+          "home": 50,
+          "away": 80
+        }
       },
-      "score": 0.407
+      "modelScore": 0.617,
+      "insights": [
+        "Expected 10.1 corners",
+        "Gent: 50% over 8.5 season, 50% last 10",
+        "Lommel SK: 79% over 8.5 season, 80% last 10",
+        "UEFA Conference League"
+      ]
+    },
+    {
+      "id": 2,
+      "match": "Crewe Alexandra vs Salford City",
+      "tip": "Over 8.5 Corners",
+      "league": "League Two",
+      "date": "2026-12-17",
+      "time": "21:00",
+      "odds": null,
+      "probability": 69,
+      "expectedCorners": 11,
+      "over85": {
+        "season": {
+          "home": 47,
+          "away": 74
+        },
+        "last10": {
+          "home": 40,
+          "away": 80
+        }
+      },
+      "modelScore": 0.612,
+      "insights": [
+        "Expected 11.0 corners",
+        "Crewe: 47% over 8.5 season, 40% last 10",
+        "Salford: 74% over 8.5 season, 80% last 10",
+        "League Two"
+      ]
+    },
+    {
+      "id": 3,
+      "match": "AS Monaco vs Lincoln Red Imps",
+      "tip": "Over 8.5 Corners",
+      "league": "UEFA Conference League",
+      "date": "2026-12-17",
+      "time": "21:00",
+      "odds": null,
+      "probability": 64,
+      "expectedCorners": 10.4,
+      "over85": {
+        "season": {
+          "home": 50,
+          "away": 71
+        },
+        "last10": {
+          "home": 40,
+          "away": 60
+        }
+      },
+      "modelScore": 0.586,
+      "insights": [
+        "Expected 10.4 corners",
+        "Monaco: 50% over 8.5 season, 40% last 10",
+        "Lincoln: 71% over 8.5 season, 60% last 10",
+        "UEFA Conference League"
+      ]
+    },
+    {
+      "id": 4,
+      "match": "Panathinaikos vs Brighton & Hove Albion",
+      "tip": "Over 8.5 Corners",
+      "league": "UEFA Conference League",
+      "date": "2026-12-17",
+      "time": "21:00",
+      "odds": null,
+      "probability": 61,
+      "expectedCorners": 9.4,
+      "over85": {
+        "season": {
+          "home": 71,
+          "away": 53
+        },
+        "last10": {
+          "home": 70,
+          "away": 50
+        }
+      },
+      "modelScore": 0.584,
+      "insights": [
+        "Expected 9.4 corners",
+        "Panathinaikos: 71% over 8.5 season, 70% last 10",
+        "Brighton: 53% over 8.5 season, 50% last 10",
+        "UEFA Conference League"
+      ]
+    },
+    {
+      "id": 5,
+      "match": "Ajax Amsterdam vs Getafe",
+      "tip": "Over 8.5 Corners",
+      "league": "UEFA Conference League",
+      "date": "2026-12-17",
+      "time": "21:00",
+      "odds": null,
+      "probability": 59,
+      "expectedCorners": 9,
+      "over85": {
+        "season": {
+          "home": 75,
+          "away": 50
+        },
+        "last10": {
+          "home": 70,
+          "away": 60
+        }
+      },
+      "modelScore": 0.579,
+      "insights": [
+        "Expected 9.0 corners",
+        "Ajax: 75% over 8.5 season, 70% last 10",
+        "Getafe: 50% over 8.5 season, 60% last 10",
+        "UEFA Conference League"
+      ]
     }
   ],
-  "unmatched": [],
+  "scored": [
+    {
+      "match": "Crewe Alexandra vs Salford City",
+      "league": "League Two",
+      "time": "21:00",
+      "matched": true,
+      "homeTeam": "Crewe",
+      "awayTeam": "Salford",
+      "expectedCorners": 11,
+      "modelProb": 77,
+      "over85Season": {
+        "home": 47,
+        "away": 74
+      },
+      "over85Last10": {
+        "home": 40,
+        "away": 80
+      },
+      "score": 0.612
+    },
+    {
+      "match": "Ajax Amsterdam vs Getafe",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": true,
+      "homeTeam": "Ajax",
+      "awayTeam": "Getafe",
+      "expectedCorners": 9.03,
+      "modelProb": 55,
+      "over85Season": {
+        "home": 75,
+        "away": 50
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 60
+      },
+      "score": 0.579
+    },
+    {
+      "match": "AS Monaco vs Lincoln Red Imps",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": true,
+      "homeTeam": "Monaco",
+      "awayTeam": "Lincoln",
+      "expectedCorners": 10.42,
+      "modelProb": 71,
+      "over85Season": {
+        "home": 50,
+        "away": 71
+      },
+      "over85Last10": {
+        "home": 40,
+        "away": 60
+      },
+      "score": 0.586
+    },
+    {
+      "match": "Atalanta vs Mjällby AIF",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": "atalanta",
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Borac Banja Luka vs Riga FC",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Braga vs Egnatia",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": "sp braga",
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "CSKA Sofia vs FC Thun",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "FC Lugano vs Sint-Truidense",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "FC Midtjylland vs Hajduk Split",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "FC Nordsjælland vs KuPS Kuopio",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "FC Twente vs Kairat Almaty",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": "twente",
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Inter D'Escaldes vs AGF",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": "inter",
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Jablonec vs Iberia 1999",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "KAA Gent vs SK Brann",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": true,
+      "homeTeam": "Gent",
+      "awayTeam": "Lommel SK",
+      "expectedCorners": 10.14,
+      "modelProb": 68,
+      "over85Season": {
+        "home": 50,
+        "away": 79
+      },
+      "over85Last10": {
+        "home": 50,
+        "away": 80
+      },
+      "score": 0.617
+    },
+    {
+      "match": "Kauno Zalgiris vs SC Freiburg",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": "freiburg",
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Pafos vs Heart of Midlothian",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    },
+    {
+      "match": "Panathinaikos vs Brighton & Hove Albion",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": true,
+      "homeTeam": "Panathinaikos",
+      "awayTeam": "Brighton",
+      "expectedCorners": 9.44,
+      "modelProb": 60,
+      "over85Season": {
+        "home": 71,
+        "away": 53
+      },
+      "over85Last10": {
+        "home": 70,
+        "away": 50
+      },
+      "score": 0.584
+    },
+    {
+      "match": "Red Star Belgrade vs Trabzonspor",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": true,
+      "homeTeam": "Red Star",
+      "awayTeam": "Trabzonspor",
+      "expectedCorners": 11.04,
+      "modelProb": 77,
+      "over85Season": {
+        "home": 67,
+        "away": 53
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 50
+      },
+      "score": 0.626
+    },
+    {
+      "match": "Universitatea Craiova vs F.C. København",
+      "league": "UEFA Conference League",
+      "time": "21:00",
+      "matched": false,
+      "homeTeam": null,
+      "awayTeam": null,
+      "expectedCorners": null,
+      "modelProb": null,
+      "over85Season": null,
+      "over85Last10": null,
+      "score": null
+    }
+  ],
+  "unmatched": [
+    "Atalanta vs Mjällby AIF",
+    "Borac Banja Luka vs Riga FC",
+    "Braga vs Egnatia",
+    "CSKA Sofia vs FC Thun",
+    "FC Lugano vs Sint-Truidense",
+    "FC Midtjylland vs Hajduk Split",
+    "FC Nordsjælland vs KuPS Kuopio",
+    "FC Twente vs Kairat Almaty",
+    "Inter D'Escaldes vs AGF",
+    "Jablonec vs Iberia 1999",
+    "Kauno Zalgiris vs SC Freiburg",
+    "Pafos vs Heart of Midlothian",
+    "Universitatea Craiova vs F.C. København"
+  ],
   "sportErrors": [],
   "csv": [
     {
       "code": "E0",
-      "cached": true,
+      "cached": false,
       "stale": false,
       "error": null
     },
@@ -138,7 +585,5 @@
       "stale": false,
       "error": null
     }
-  ],
-  "skippedWrite": true,
-  "skipReason": "fewer-picks-than-minimum"
+  ]
 }

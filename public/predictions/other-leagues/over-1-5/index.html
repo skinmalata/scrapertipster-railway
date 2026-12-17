@@ -1,13 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HMGZMW9EDP"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HMGZMW9EDP');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="/icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#ff2448">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WinFulltime">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -15,6 +19,7 @@
 <link rel="stylesheet" href="/app.css?v=11">
 <link rel="alternate" type="application/rss+xml" title="WinFulltime Football Predictions RSS" href="/feed.xml">
 <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
+<script src="/analytics-events.js" defer></script>
 <title>Other Leagues Over 1.5 Goals Predictions Today | WinFulltime</title>
 <meta name="description" content="Statistical Other Leagues over 1.5 goals predictions with probability scores. Free at least two goals tips, form analysis, and match previews updated daily for Other Leagues.">
 <meta name="keywords" content="Other Leagues Over 1.5 Goals predictions, Other Leagues over 1.5 goals tips, soccer betting">
@@ -89,29 +94,17 @@
 .related-links a{display:inline-block;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--text-secondary);text-decoration:none;transition:background 0.15s,color 0.15s}
 .related-links a:hover{background:rgba(255,36,72,0.15);color:#fff}
 .matches-grid{margin-top:24px}
+.prediction-tools{position:relative;display:flex;flex-wrap:wrap;justify-content:center;clear:both;width:100%;max-width:900px;box-sizing:border-box;margin:24px auto 8px;padding:20px 12px;gap:12px;z-index:0}
+.prediction-tools .streak-btn{box-sizing:border-box;min-width:min(180px,100%);}
+.prediction-tools .tool-converter{background:linear-gradient(135deg,#059669,#10b981);color:#fff}
+.prediction-tools .tool-merger{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff}
+.prediction-tools .tool-splitter{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff}
+.prediction-tools .tool-inplay{background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff}
+.prediction-tools .tool-ticket{background:linear-gradient(135deg,#0891b2,#22d3ee);color:#fff}
+.prediction-tools .tool-betpawa{background:linear-gradient(135deg,#b45309,#fbbf24);color:#111827}
+.prediction-tools .tool-1xbet{background:linear-gradient(135deg,#1e3a8a,#60a5fa);color:#fff}
+.prediction-tools .tool-analyzer{background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff}
 </style>
-<link rel="stylesheet" href="/consent.css">
-<script data-wft-alt-noindex>
-(function () {
-  var p = location.pathname;
-  var q = location.search;
-  var alt = (q && (/^\/(?:analysis|converter)\.html$/.test(p) || p === '/')) ||
-    p === '/index.html' || p === '/predictions/in-play.html' ||
-    /^\/(?:ticket-builder|privacy|contact|terms)$/.test(p) ||
-    /^\/blog\/[^/.]+$/.test(p);
-  if (!alt) return;
-  var robots = document.querySelector('meta[name="robots"]');
-  if (!robots) {
-    robots = document.createElement('meta');
-    robots.name = 'robots';
-    document.head.appendChild(robots);
-  }
-  robots.setAttribute('content', 'noindex,follow');
-  var canonical = document.querySelector('link[rel="canonical"]');
-  if (canonical) canonical.remove();
-})();
-</script>
-<link rel="stylesheet" href="/footer.css?v=1">
 </head>
 <body>
 <div>
@@ -121,29 +114,18 @@
 <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
 <nav id="nav">
  <a href="/">Home</a>
- <details class="nav-dropdown">
-  <summary>Betting Tools<span class="nav-caret" aria-hidden="true"></span></summary>
-  <div class="nav-dropdown-menu">
-   <a href="/converter.html">AI Code Converter</a>
-   <a href="/code-merger.html">AI Code Merger</a>
-   <a href="/code-splitter.html">AI Code Splitter</a>
-   <a href="/predictions/in-play">In-Play</a>
-   <a href="/ticket-builder.html">Sporty Code Generator</a>
-   <a href="/betpawa-builder.html">AI betPawa Code Builder</a>
-   <a href="/1xbet-builder.html">AI 1xBet Code Builder</a>
-   <a href="/code-analyzer.html">AI Code Analyzer</a>
-  </div>
- </details>
+ <a href="/ticket-builder.html">Sporty Code Generator</a>
+ <a href="/best-picks.html">Best Picks</a>
+ <a href="/author-picks.html">H2H Picks</a>
+ <a href="/predictions/in-play">In-Play</a>
  <a href="/blog/">Blog</a>
- <a href="/contact.html">Contact Us</a>
- <a href="/pricing.html">Become VIP</a>
  <span class="nav-auth" style="margin-left:auto;display:flex;align-items:center;gap:10px;">
   <a href="/login.html" class="wft-auth-login" style="display:inline-block;background:linear-gradient(135deg,#ff2448,#d41a38);color:#fff;padding:8px 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;">Login</a>
   <a href="/account.html" class="wft-auth-account" style="display:none;background:linear-gradient(135deg,#ff2448,#d41a38);color:#fff;padding:8px 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;">Account</a>
- </span></nav>
+ </span>
+</nav>
 </div>
 </header>
-<div class="wft-ad-slot" data-ad-position="global_leaderboard" aria-label="Advertisement"></div>
 <main class="container">
 <nav class="crumbs" aria-label="Breadcrumb">
   <a href="/">Home</a><span>/</span>
@@ -153,21 +135,40 @@
 
 <div class="hero">
 <h1>Other Leagues<br>Over 1.5 Goals Predictions Today</h1>
-<p class="hero-date">61 Active Match Picks Available Today</p>
+<p class="hero-date">43 Active Match Picks Available Today</p>
 </div>
 
 <h2 style="font-size:20px;font-weight:700;margin-bottom:16px;">Today's Other Leagues Over 1.5 Goals Picks</h2>
 <div class="matches-grid">
+  
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>21:00</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">FC Midtjylland </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> HNK Hajduk Split</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">81%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/fc-midtjylland/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">FC Midtjylland </a><a href="/teams/hnk-hajduk-split/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> HNK Hajduk Split</a></div>
+  </div>
 
   <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
     <div class="match-header">
       <span></span>
-      <span>19:45</span>
+      <span>21:00</span>
     </div>
     <div class="match-teams">
-      <span class="team team-home">Hungary </span>
+      <span class="team team-home">FC Nordsjaelland </span>
       <span class="vs-score">vs</span>
-      <span class="team team-away"> Ukraine</span>
+      <span class="team team-away"> KuPS</span>
     </div>
     <div class="match-footer">
       <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
@@ -175,57 +176,76 @@
         <div class="probability">85%</div>
       </div>
     </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/analysis/2026-09-25/hungary-vs-ukraine/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/fc-nordsjaelland/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">FC Nordsjaelland </a><a href="/teams/kups/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> KuPS</a></div>
   </div>
-<div class="wft-sponsor" data-ad-position="sponsored_match_card"></div>
 
   <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
     <div class="match-header">
       <span></span>
-      <span>17:00</span>
+      <span>21:00</span>
     </div>
     <div class="match-teams">
-      <span class="team team-home">Georgia </span>
+      <span class="team team-home">Pafos FC </span>
       <span class="vs-score">vs</span>
-      <span class="team team-away"> Northern Ireland</span>
+      <span class="team team-away"> Hearts</span>
     </div>
     <div class="match-footer">
       <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
         <span class="tip-badge">Over 1.5</span>
-        <div class="probability">85%</div>
+        <div class="probability">89%</div>
       </div>
     </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/georgia/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Georgia </a><a href="/analysis/2026-09-25/georgia-vs-northern-ireland/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/pafos-fc/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Pafos FC </a><a href="/teams/hearts/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Hearts</a></div>
   </div>
+<div class="wft-ad-slot wft-sponsor" data-ad-position="sponsored_match_card" aria-label="Advertisement"></div>
 
   <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
     <div class="match-header">
       <span></span>
-      <span>19:45</span>
+      <span>21:00</span>
     </div>
     <div class="match-teams">
-      <span class="team team-home">Sweden </span>
+      <span class="team team-home">FK Borac Banja Luka </span>
       <span class="vs-score">vs</span>
-      <span class="team team-away"> Romania</span>
+      <span class="team team-away"> Riga FC</span>
     </div>
     <div class="match-footer">
       <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
         <span class="tip-badge">Over 1.5</span>
-        <div class="probability">82%</div>
+        <div class="probability">88%</div>
       </div>
     </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/sweden/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Sweden </a><a href="/teams/romania/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Romania</a><a href="/analysis/2026-09-25/sweden-vs-romania/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/fk-borac-banja-luka/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">FK Borac Banja Luka </a><a href="/teams/riga-fc/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Riga FC</a></div>
   </div>
 
   <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
     <div class="match-header">
       <span></span>
-      <span>19:45</span>
+      <span>21:00</span>
     </div>
     <div class="match-teams">
-      <span class="team team-home">Poland </span>
+      <span class="team team-home">Inter Club dEscaldes </span>
       <span class="vs-score">vs</span>
-      <span class="team team-away"> Bosnia and Herzegovina</span>
+      <span class="team team-away"> AGF</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">90%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/inter-club-descaldes/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Inter Club dEscaldes </a><a href="/teams/agf/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> AGF</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>03:00</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">CD Marathon </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> CD Olimpia</span>
     </div>
     <div class="match-footer">
       <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
@@ -233,7 +253,577 @@
         <div class="probability">83%</div>
       </div>
     </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/poland/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Poland </a><a href="/analysis/2026-09-25/poland-vs-bosnia-and-herzegovina/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/cd-marathon/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">CD Marathon </a><a href="/teams/cd-olimpia/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> CD Olimpia</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>14:30</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Sepahan FC </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Aluminium Arak</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">90%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/sepahan-fc/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Sepahan FC </a><a href="/teams/aluminium-arak/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Aluminium Arak</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>18:00</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Kongsvinger </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Ham</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">92%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/kongsvinger/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Kongsvinger </a><a href="/teams/ham/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Ham</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>11:00</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Thanh Hoa </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Hanoi FC</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">89%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/thanh-hoa/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Thanh Hoa </a><a href="/teams/hanoi-fc/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Hanoi FC</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>21:00</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Arosa SC </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Atletico Madrid</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">95%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/arosa-sc/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Arosa SC </a><a href="/teams/atletico-madrid/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Atletico Madrid</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>19:00</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Reus </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Real Sociedad</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">93%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/real-sociedad/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Real Sociedad</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>21:00</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Rayo Majadahonda </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Osasuna</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">88%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/rayo-majadahonda/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Rayo Majadahonda </a><a href="/teams/osasuna/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Osasuna</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>21:00</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Sant Andreu </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Valencia</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">87%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/valencia/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Valencia</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>18:00</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Atromitos Athinon </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> AEK Athens</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">81%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/atromitos-athinon/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Atromitos Athinon </a><a href="/teams/aek-athens/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> AEK Athens</a><a href="/analysis/2026-12-16/atromitos-athinon-vs-aek-athens/" class="analysis-btn" style="color:var(--accent);font-size:12px;font-weight:600;text-decoration:none;">Analysis &rarr;</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>17:00</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Al</span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away">Feiha </span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">92%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/al/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Al</a><a href="/teams/feiha/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Feiha </a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>19:00</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Maritimo </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Lusitania Lourosa</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">87%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/maritimo/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Maritimo </a><a href="/teams/lusitania-lourosa/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Lusitania Lourosa</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>14:30</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Richards Bay FC </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Orlando Pirates</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">86%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/richards-bay-fc/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Richards Bay FC </a><a href="/teams/orlando-pirates/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Orlando Pirates</a><a href="/analysis/2026-12-16/richards-bay-vs-orlando-pirates/" class="analysis-btn" style="color:var(--accent);font-size:12px;font-weight:600;text-decoration:none;">Analysis &rarr;</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>12:30</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Chennaiyin FC </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Inter Kashi</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">85%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/chennaiyin-fc/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Chennaiyin FC </a><a href="/teams/inter-kashi/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Inter Kashi</a><a href="/analysis/2026-12-16/chennaiyin-vs-inter-kashi/" class="analysis-btn" style="color:var(--accent);font-size:12px;font-weight:600;text-decoration:none;">Analysis &rarr;</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>20:45</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Lecce </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Inter</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">94%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/lecce/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Lecce </a><a href="/teams/inter/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Inter</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>18:30</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Frosinone </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Lazio</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">95%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/frosinone/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Frosinone </a><a href="/teams/lazio/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Lazio</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>20:45</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Bayonne </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Angers</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">87%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/angers/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Angers</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>20:45</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Versailles 78 FC </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Nantes</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">86%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/versailles-78-fc/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Versailles 78 FC </a><a href="/teams/nantes/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Nantes</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>20:45</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Stade Bordelais </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Lorient</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">95%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/stade-bordelais/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Stade Bordelais </a><a href="/teams/lorient/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Lorient</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>18:00</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Kasimpasa </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Fenerbahce</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">90%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/kasimpasa/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Kasimpasa </a><a href="/teams/fenerbahce/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Fenerbahce</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>18:00</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Amedspor </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Goztepe</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">85%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/amedspor/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Amedspor </a><a href="/teams/goztepe/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Goztepe</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>20:30</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Verona </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Cremonese</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">80%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/cremonese/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Cremonese</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>13:45</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Chadormalu Ardakan Sc </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Paykan</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">95%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/paykan/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Paykan</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>12:30</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Kheybar Khorramabad </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Malavan</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">87%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/kheybar-khorramabad/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Kheybar Khorramabad </a><a href="/teams/malavan/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Malavan</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>20:45</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Colwyn Bay </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> The New Saints</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">92%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/colwyn-bay/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Colwyn Bay </a><a href="/teams/the-new-saints/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> The New Saints</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>20:45</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Briton Ferry </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Caernarfon Town</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">92%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/briton-ferry/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Briton Ferry </a><a href="/teams/caernarfon-town/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Caernarfon Town</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>20:45</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Penybont FC </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Holywell Town</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">94%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/penybont-fc/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Penybont FC </a><a href="/teams/holywell-town/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Holywell Town</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>20:45</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Flint Town United </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Trefelin Bgc</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">90%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/flint-town-united/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Flint Town United </a><a href="/teams/trefelin-bgc/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Trefelin Bgc</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>18:30</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Energie Cottbus </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Holstein Kiel</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">93%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/holstein-kiel/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Holstein Kiel</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>18:30</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">FC Nurnberg </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> VfL Osnabruck</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">90%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/fc-nurnberg/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">FC Nurnberg </a><a href="/teams/vfl-osnabruck/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> VfL Osnabruck</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>18:00</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Bursaspor </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Umraniyespor</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">91%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/bursaspor/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Bursaspor </a><a href="/teams/umraniyespor/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Umraniyespor</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>20:30</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Llanelli Town AFC </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Llantwit Major</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">95%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/llanelli-town-afc/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Llanelli Town AFC </a><a href="/teams/llantwit-major/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Llantwit Major</a></div>
   </div>
 
   <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
@@ -242,112 +832,17 @@
       <span>20:15</span>
     </div>
     <div class="match-teams">
-      <span class="team team-home">UD Ibiza </span>
+      <span class="team team-home">FC Aarau </span>
       <span class="vs-score">vs</span>
-      <span class="team team-away"> Zaragoza</span>
+      <span class="team team-away"> FC Winterthur</span>
     </div>
     <div class="match-footer">
       <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
         <span class="tip-badge">Over 1.5</span>
-        <div class="probability">85%</div>
+        <div class="probability">90%</div>
       </div>
     </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/analysis/2026-09-25/ud-ibiza-vs-zaragoza/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>19:45</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">UCD </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Bray Wanderers</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">85%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/ucd/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">UCD </a><a href="/teams/bray-wanderers/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Bray Wanderers</a><a href="/analysis/2026-09-25/ucd-vs-bray-wanderers/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>19:45</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Cobh Ramblers </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Athlone Town</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">84%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/cobh-ramblers/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Cobh Ramblers </a><a href="/teams/athlone-town/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Athlone Town</a><a href="/analysis/2026-09-25/cobh-ramblers-vs-athlone-town/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>19:45</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Raith Rovers </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Livingston</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">88%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/raith-rovers/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Raith Rovers </a><a href="/teams/livingston/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Livingston</a><a href="/analysis/2026-09-25/raith-rovers-vs-livingston/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>19:45</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Montenegro </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Cyprus</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">84%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/montenegro/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Montenegro </a><a href="/teams/cyprus/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Cyprus</a><a href="/analysis/2026-09-25/montenegro-vs-cyprus/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>23:30</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Racing Louisville (w) </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> San Diego Wave FC (w)</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">83%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/analysis/2026-09-25/racing-louisville-vs-san-diego-wave/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/fc-aarau/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">FC Aarau </a><a href="/teams/fc-winterthur/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> FC Winterthur</a></div>
   </div>
 
   <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
@@ -356,9 +851,9 @@
       <span>19:30</span>
     </div>
     <div class="match-teams">
-      <span class="team team-home">Bangor 1876 </span>
+      <span class="team team-home">FC Wil 1900 </span>
       <span class="vs-score">vs</span>
-      <span class="team team-away"> Buckley Town</span>
+      <span class="team team-away"> FC Stade LS Ouchy</span>
     </div>
     <div class="match-footer">
       <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
@@ -366,75 +861,94 @@
         <div class="probability">85%</div>
       </div>
     </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/buckley-town/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Buckley Town</a></div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/fc-wil-1900/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">FC Wil 1900 </a><a href="/teams/fc-stade-ls-ouchy/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> FC Stade LS Ouchy</a></div>
   </div>
 
   <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
     <div class="match-header">
       <span></span>
-      <span>18:00</span>
+      <span>19:30</span>
     </div>
     <div class="match-teams">
-      <span class="team team-home">HIK </span>
+      <span class="team team-home">Stade Nyonnais </span>
       <span class="vs-score">vs</span>
-      <span class="team team-away"> Roskilde</span>
+      <span class="team team-away"> Yverdon</span>
     </div>
     <div class="match-footer">
       <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
         <span class="tip-badge">Over 1.5</span>
-        <div class="probability">95%</div>
+        <div class="probability">88%</div>
       </div>
     </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/hik/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">HIK </a><a href="/teams/roskilde/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Roskilde</a><a href="/analysis/2026-09-25/hik-vs-roskilde/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/stade-nyonnais/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Stade Nyonnais </a><a href="/teams/yverdon/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Yverdon</a></div>
   </div>
 
   <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
     <div class="match-header">
       <span></span>
-      <span>18:15</span>
+      <span>19:30</span>
     </div>
     <div class="match-teams">
-      <span class="team team-home">Vanersborgs IF </span>
+      <span class="team team-home">Rapperswil </span>
       <span class="vs-score">vs</span>
-      <span class="team team-away"> Ahlafors IF</span>
+      <span class="team team-away"> Etoile</span>
     </div>
     <div class="match-footer">
       <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
         <span class="tip-badge">Over 1.5</span>
-        <div class="probability">81%</div>
+        <div class="probability">87%</div>
       </div>
     </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/vanersborgs-if/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Vanersborgs IF </a></div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/rapperswil/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Rapperswil </a><a href="/teams/etoile/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Etoile</a></div>
   </div>
 
   <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
     <div class="match-header">
       <span></span>
-      <span>02:00</span>
+      <span>20:45</span>
     </div>
     <div class="match-teams">
-      <span class="team team-home">Mineros de Zacatecas </span>
+      <span class="team team-home">AFC Fylde </span>
       <span class="vs-score">vs</span>
-      <span class="team team-away"> Piratas Veracruz</span>
+      <span class="team team-away"> Southend</span>
     </div>
     <div class="match-footer">
       <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
         <span class="tip-badge">Over 1.5</span>
-        <div class="probability">82%</div>
+        <div class="probability">93%</div>
       </div>
     </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/mineros-de-zacatecas/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Mineros de Zacatecas </a><a href="/analysis/2026-09-25/mineros-de-zacatecas-vs-piratas-veracruz/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/southend/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Southend</a></div>
   </div>
 
   <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
     <div class="match-header">
       <span></span>
-      <span>19:45</span>
+      <span>20:45</span>
     </div>
     <div class="match-teams">
-      <span class="team team-home">Netherlands </span>
+      <span class="team team-home">Bangor 1876 </span>
       <span class="vs-score">vs</span>
-      <span class="team team-away"> Germany</span>
+      <span class="team team-away"> Holyhead Hotspur</span>
+    </div>
+    <div class="match-footer">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
+        <span class="tip-badge">Over 1.5</span>
+        <div class="probability">90%</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/bangor-1876/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Bangor 1876 </a><a href="/teams/holyhead-hotspur/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Holyhead Hotspur</a></div>
+  </div>
+
+  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
+    <div class="match-header">
+      <span></span>
+      <span>19:00</span>
+    </div>
+    <div class="match-teams">
+      <span class="team team-home">Viktoria Koln </span>
+      <span class="vs-score">vs</span>
+      <span class="team team-away"> Waldhof Mannheim</span>
     </div>
     <div class="match-footer">
       <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
@@ -442,881 +956,7 @@
         <div class="probability">92%</div>
       </div>
     </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/netherlands/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Netherlands </a><a href="/teams/germany/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Germany</a><a href="/analysis/2026-09-24/netherlands-vs-germany/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>11:05</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Japan </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Uruguay</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">84%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/analysis/2026-09-24/japan-vs-uruguay/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>02:30</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Seattle Sounders </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Real Salt Lake</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">86%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/analysis/2026-09-24/seattle-sounders-vs-real-salt-lake/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>19:15</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Ik Kongahaella </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Lindome GIF</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">90%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/ik-kongahaella/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Ik Kongahaella </a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>13:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">AD Ceuta </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Real Sociedad B</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">83%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/ad-ceuta/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">AD Ceuta </a><a href="/analysis/2026-09-26/ad-ceuta-vs-real-sociedad-b/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>14:30</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Barry Town </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> FC Nomads of Connahs</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">89%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/barry-town/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Barry Town </a><a href="/analysis/2026-09-26/barry-town-vs-nomads-of-connahs/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>14:30</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Colwyn Bay </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Haverfordwest County</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">82%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/colwyn-bay/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Colwyn Bay </a><a href="/teams/haverfordwest-county/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Haverfordwest County</a><a href="/analysis/2026-09-26/colwyn-bay-vs-haverfordwest-county/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>15:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Borac Cacak </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> TSC Backa Topola</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">85%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/tsc-backa-topola/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> TSC Backa Topola</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>09:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Omiya Ardija </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Ventforet Kofu</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">80%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/omiya-ardija/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Omiya Ardija </a><a href="/teams/ventforet-kofu/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Ventforet Kofu</a><a href="/analysis/2026-09-26/omiya-ardija-vs-ventforet-kofu/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>09:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Montedio Yamagata </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Sagan Tosu</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">81%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/sagan-tosu/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Sagan Tosu</a><a href="/analysis/2026-09-26/montedio-yamagata-vs-sagan-tosu/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>09:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Jubilo Iwata </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Vanraure Hachinohe</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">80%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/jubilo-iwata/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Jubilo Iwata </a><a href="/analysis/2026-09-26/jubilo-iwata-vs-vanraure-hachinohe/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>09:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Iwaki FC </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Vegalta Sendai</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">88%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/vegalta-sendai/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Vegalta Sendai</a><a href="/analysis/2026-09-26/iwaki-vs-vegalta-sendai/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>09:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Blaublitz Akita </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Albirex Niigata</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">81%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/albirex-niigata/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Albirex Niigata</a><a href="/analysis/2026-09-26/blaublitz-akita-vs-albirex-niigata/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>09:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Kataller Toyama </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Yokohama FC</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">88%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/kataller-toyama/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Kataller Toyama </a><a href="/analysis/2026-09-26/kataller-toyama-vs-yokohama/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>09:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Tokushima Vortis </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Tochigi Uva FC</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">83%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/tokushima-vortis/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Tokushima Vortis </a><a href="/analysis/2026-09-26/tokushima-vortis-vs-tochigi-uva/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>19:30</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Longford Town FC </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Cork City</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">91%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/cork-city/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Cork City</a><a href="/analysis/2026-09-26/longford-town-vs-cork-city/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>19:45</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">North Macedonia </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Switzerland</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">88%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/analysis/2026-09-26/north-macedonia-vs-switzerland/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>14:30</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">STK 1914 Samorin </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Lokomotiva Zvolen</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">87%</div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>19:45</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Quevilly </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Amiens</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">85%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/analysis/2026-09-26/quevilly-vs-amiens/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>15:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Wycombe </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Reading</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">89%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/wycombe/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Wycombe </a><a href="/teams/reading/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Reading</a><a href="/analysis/2026-09-26/wycombe-vs-reading/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>15:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Plymouth </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Burton Albion</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">83%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/plymouth/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Plymouth </a><a href="/teams/burton-albion/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Burton Albion</a><a href="/analysis/2026-09-26/plymouth-vs-burton-albion/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>15:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Stockport </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Peterborough</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">81%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/stockport/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Stockport </a><a href="/teams/peterborough/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Peterborough</a><a href="/analysis/2026-09-26/stockport-vs-peterborough/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>17:45</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Gimnastic Tarragona </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Sant Andreu</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">80%</div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>10:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">FC Chelyabinsk </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Yenisey Krasnoyarsk</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">85%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/analysis/2026-09-26/chelyabinsk-vs-yenisey-krasnoyarsk/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>12:30</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Nantong Zhiyun </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Changchun Yatai</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">85%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/nantong-zhiyun/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Nantong Zhiyun </a><a href="/teams/changchun-yatai/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Changchun Yatai</a><a href="/analysis/2026-09-26/nantong-zhiyun-vs-changchun-yatai/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>18:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">NK Tabor Sezana </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Nk Bistrica</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">87%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/nk-tabor-sezana/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">NK Tabor Sezana </a><a href="/teams/nk-bistrica/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Nk Bistrica</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>19:45</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Slovakia </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Moldova</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">89%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/slovakia/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Slovakia </a><a href="/teams/moldova/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Moldova</a><a href="/analysis/2026-09-26/slovakia-vs-moldova/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>14:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Tacuary </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Benjamin Aceval</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">88%</div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>13:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Pobeda Khasavyurt </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Spartak Nalchik</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">89%</div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>12:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">IFK Ostersund </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Bodens BK</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">90%</div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>12:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">FC Trollhattan </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Tvaakers IF</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">84%</div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>17:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">London City Lionesses (w) </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Brighton &amp; Hove Albion Women (w)</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">84%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/analysis/2026-09-26/london-city-lionesses-vs-brighton-and-hove-albion-women/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>12:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Kristianstads DFF (w) </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Vittsjo Gik (w)</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">82%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/vittsjo-gik-w/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Vittsjo Gik (w)</a><a href="/analysis/2026-09-26/kristianstads-dff-vs-vittsjo-gik/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>17:45</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Deportivo Fabril </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Real Union</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">84%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/analysis/2026-09-26/deportivo-fabril-vs-real-union/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>12:30</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Crawley Town </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Barnet</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">85%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/crawley-town/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Crawley Town </a><a href="/teams/barnet/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Barnet</a><a href="/analysis/2026-09-26/crawley-town-vs-barnet/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>15:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Rotherham </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Crewe</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">83%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/rotherham/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Rotherham </a><a href="/teams/crewe/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Crewe</a><a href="/analysis/2026-09-26/rotherham-vs-crewe/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>15:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Swindon Town </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Accrington St</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">87%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/swindon-town/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Swindon Town </a><a href="/analysis/2026-09-26/swindon-town-vs-accrington-st/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>15:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">York </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Gillingham</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">88%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/york/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">York </a><a href="/teams/gillingham/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Gillingham</a><a href="/analysis/2026-09-26/york-vs-gillingham/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>17:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Klubi</span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away">04 </span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">80%</div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>15:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Aldershot Town </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Tamworth</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">85%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/aldershot-town/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Aldershot Town </a><a href="/teams/tamworth/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Tamworth</a><a href="/analysis/2026-09-26/aldershot-town-vs-tamworth/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>15:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Kidderminster </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Yeovil</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">83%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/kidderminster/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Kidderminster </a><a href="/teams/yeovil/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Yeovil</a><a href="/analysis/2026-09-26/kidderminster-vs-yeovil/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>15:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Sutton Utd </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Forest Green</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">82%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/sutton-utd/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Sutton Utd </a><a href="/teams/forest-green/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Forest Green</a><a href="/analysis/2026-09-26/sutton-utd-vs-forest-green/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>13:30</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Ankaraspor </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Somaspor</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">87%</div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>00:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Hartford Athletic </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Louisville City FC</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">84%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/hartford-athletic/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Hartford Athletic </a><a href="/analysis/2026-09-26/hartford-athletic-vs-louisville-city/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>13:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Brabrand </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Nykobing FC</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">85%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/nykobing-fc/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Nykobing FC</a><a href="/analysis/2026-09-26/brabrand-vs-nykobing/" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">Analysis &rarr;</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>14:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">B93 Copenhagen </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Thisted FC</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">90%</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:8px;"><a href="/teams/thisted-fc/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Thisted FC</a></div>
-  </div>
-
-  <div class="match-card fade-in" data-tip="Over 1.5" data-home="" data-away="">
-    <div class="match-header">
-      <span></span>
-      <span>23:00</span>
-    </div>
-    <div class="match-teams">
-      <span class="team team-home">Tlaxcala FC </span>
-      <span class="vs-score">vs</span>
-      <span class="team team-away"> Cancun FC</span>
-    </div>
-    <div class="match-footer">
-      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <span class="tip-badge">Over 1.5</span>
-        <div class="probability">83%</div>
-      </div>
-    </div>
-
+    <div style="text-align:center;margin-top:8px;"><a href="/teams/viktoria-koln/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;">Viktoria Koln </a><a href="/teams/waldhof-mannheim/" style="color:var(--text-secondary);font-size:11px;text-decoration:none;"> Waldhof Mannheim</a></div>
   </div>
 </div>
 
@@ -1330,25 +970,15 @@
     <a href="/predictions/other-leagues/btts-no/">BTTS No</a>
 </div>
 
-<style>
-.prediction-tools{position:relative;display:flex;flex-wrap:wrap;justify-content:center;clear:both;width:100%;max-width:900px;box-sizing:border-box;margin:24px auto 8px;padding:20px 12px;gap:12px;z-index:0}
-.prediction-tools .streak-btn{box-sizing:border-box;min-width:min(180px,100%);}
-.prediction-tools .tool-converter{background:linear-gradient(135deg,#059669,#10b981);color:#fff}
-.prediction-tools .tool-merger{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff}
-.prediction-tools .tool-splitter{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff}
-.prediction-tools .tool-inplay{background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff}
-.prediction-tools .tool-ticket{background:linear-gradient(135deg,#0891b2,#22d3ee);color:#fff}
-.prediction-tools .tool-analyzer{background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff}
-</style>
 <nav class="streak-buttons prediction-tools" aria-label="More football tools">
 <a class="streak-btn tool-converter" href="/converter.html"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">AI Code Converter</span></a>
 <a class="streak-btn tool-merger" href="/code-merger.html"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">AI Code Merger</span></a>
 <a class="streak-btn tool-splitter" href="/code-splitter.html"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">AI Code Splitter</span></a>
 <a class="streak-btn tool-inplay" href="/predictions/in-play"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">In-Play</span></a>
 <a class="streak-btn tool-ticket" href="/ticket-builder.html"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">Sporty Code Generator</span></a>
-<a class="streak-btn tool-1xbet" href="/1xbet-builder.html" style="background:linear-gradient(135deg,#1e3a8a,#60a5fa);color:#fff;"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">AI 1xBet Code Builder</span></a>
-<a class="streak-btn tool-betpawa" href="/betpawa-builder.html" style="background:linear-gradient(135deg,#b45309,#fbbf24);color:#111827;"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">AI betPawa Code Builder</span></a><a class="streak-btn tool-analyzer" href="/code-analyzer.html"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">AI Code Analyzer</span></a>
+<a class="streak-btn tool-analyzer" href="/code-analyzer.html"><span class="streak-icon" aria-hidden="true"></span><span class="streak-text">AI Code Analyzer</span></a>
 </nav>
+
 <section class="seo-content">
 <h2>About Other Leagues Over 1.5 Goals Predictions</h2>
 <p style="color:var(--text-secondary);line-height:1.7;margin-bottom:20px;">
@@ -1371,98 +1001,42 @@ Our prediction engine processes Other Leagues fixture data specifically for the 
   </details>
 </div>
 </section>
-
-<span data-wft-page-code-start></span>
-<div class="wft-page-code" data-page-sportybet-code data-source="over15" data-league="other-leagues"><section class="wft-page-code-card"><div class="wft-page-code-kicker">SportyBet Code</div><div class="wft-page-code-body"><div class="wft-page-code-error">No predictions from this page are currently available on SportyBet.</div></div></section></div>
-<span data-wft-page-code-end></span>
 </main>
 <footer>
- <div class="footer-grid">
-  <div class="footer-brand">
-   <a href="/" class="footer-brand-link">
-    <img src="/winfulltimelogo.png" alt="WinFulltime" class="footer-logo" width="34" height="34">
-    <span class="footer-brand-name">Win<span>Fulltime</span></span>
-   </a>
-   <p class="footer-about">Data-driven football predictions, in-play alerts and expert analysis — built for smart bettors who want an edge, every single day.</p>
+ <div class="footer-content">
+  <div style="text-align:center;margin-bottom:24px;">
+   <p style="margin:0 0 12px;font-size:14px;color:var(--text-muted);">Catch live matches as they happen. Get golden tips and in-play alerts.</p><a href="/predictions/in-play" style="display:inline-block;background:linear-gradient(135deg,#ff2448,#d41a38);color:white;padding:10px 28px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;">In-Play Tips</a>
   </div>
-
-  <div class="footer-col">
-   <h5>Predictions</h5>
-   <ul>
-    <li><a href="/predictions/1x2.html">1X2</a></li>
-     <li><a href="/predictions/over-2-5.html">Over 2.5</a></li>
-     <li><a href="/predictions/over-1-5.html">Over 1.5</a></li>
-     <li><a href="/predictions/highest-scoring-half.html">Highest Scoring Half</a></li>
-    <li><a href="/predictions/btts.html">BTTS Yes</a></li>
-    <li><a href="/predictions/btts-no.html">BTTS No</a></li>
-    <li><a href="/predictions/unbeaten.html">Unbeaten</a></li>
-    <li><a href="/predictions/in-play.html">In-Play</a></li>
-    <li><a href="/predictions/1x2.html">All Predictions</a></li>
-   </ul>
-  </div>
-
-  <div class="footer-col">
-   <h5>Top Leagues</h5>
-   <ul>
-    <li><a href="/predictions/league/premier-league/">Premier League</a></li>
-    <li><a href="/predictions/league/la-liga/">La Liga</a></li>
-    <li><a href="/predictions/league/serie-a/">Serie A</a></li>
-    <li><a href="/predictions/league/ligue-1/">Ligue 1</a></li>
-    <li><a href="/predictions/league/uefa-champions-league/">Champions League</a></li>
-   </ul>
-  </div>
-
-  <div class="footer-col">
-   <h5>Picks &amp; Tools</h5>
-   <ul>
-    <li><a href="/best-picks.html">Best Picks</a></li>
-    <li><a href="/2-odds-of-the-day.html">2 Odds</a></li>
-    <li><a href="/author-picks.html">H2H Picks</a></li>
-    <li><a href="/ticket-builder.html">Sporty Code Generator</a></li>
-    <li><a href="/betpawa-builder.html">AI betPawa Code Builder</a></li>
-    <li><a href="/1xbet-builder.html">AI 1xBet Code Builder</a></li>
-    <li><a href="/converter.html">AI Code Converter</a></li>
-    <li><a href="/code-splitter.html">AI Code Splitter</a></li>
-    <li><a href="/code-merger.html">AI Code Merger</a></li>
-    <li><a href="/code-analyzer.html">AI Code Analyzer</a></li>
-   </ul>
-  </div>
-
-  <div class="footer-col">
-   <h5>Company</h5>
-   <ul>
-    <li><a href="/about.html">About</a></li>
-    <li><a href="/pricing.html">Pricing</a></li>
-    <li><a href="/login.html">Login</a></li>
-    <li><a href="/signup.html">Sign up</a></li>
-    <li><a href="/blog/">Blog</a></li>
-    <li><a href="/advertise.html">Advertise</a></li>
-    <li><a href="/contact.html">Contact</a></li>
-   </ul>
-  </div>
- </div>
-
- <div class="footer-bottom">
-  <span>&copy; <span class="js-year">2026</span> <a href="/">WinFulltime</a>. All rights reserved.</span>
-  <span class="footer-bottom-links">
+  <div class="footer-links">
+   <a href="/">Home</a>
+   <a href="/ticket-builder.html">Sporty Code Generator</a>
+   <a href="/2-odds-of-the-day.html">2 Odds</a>
+   <a href="/best-picks.html">Best Picks</a>
+   <a href="/author-picks.html">H2H Picks</a>
+   <a href="/blog/">Blog</a>
+   <a href="/predictions/in-play">In-Play</a>
+   <a href="/predictions/1x2">1X2</a>
+   <a href="/predictions/over-1-5">Over 1.5</a>
+    <a href="/predictions/over-2-5">Over 2.5</a>
+    <a href="/predictions/btts">BTTS Yes</a>
+    <a href="/predictions/btts-no">BTTS No</a>
+    <a href="/predictions/unbeaten">Unbeaten</a>
+    <a href="/predictions/perfect-record">Perfect Record</a>
+    <a href="/advertise.html">Advertise</a>
+   <a href="/contact.html">Contact</a>
    <a href="/terms.html">Terms</a>
    <a href="/privacy.html">Privacy</a>
    <a href="/policy.html">Editorial Policy</a>
-   <a href="https://t.me/winfulltime" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;background:linear-gradient(135deg,#1e96c8,#1a7da8);color:#fff;padding:8px 16px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;">Telegram Channel</a>
-  </span>
-  <span class="kofi-footer">
-   <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script>
-   <script type='text/javascript'>kofiwidget2.init('Support us', '#ff2448', 'winfulltime');kofiwidget2.draw();</script>
-  </span>
-   <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">Light</button>
+  </div>
+  <p class="footer-copyright">&copy; 2026 WinFulltime. All rights reserved.</p>
  </div>
+ <div style="text-align:center;padding:12px 0;"><button id="themeToggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">Light</button></div>
  <div style="text-align:center;padding:0 0 8px;"><div google-add-preferred-source-btn data-theme="dark"></div></div>
- </div>
 </footer>
 </div>
 <script src="/config.js"></script>
 <script src="/supabase-client.js"></script>
-<script src="/auth.js?v=20261104"></script>
+<script src="/auth.js?v=20260801"></script>
 <script>
 (function() {
   const saved = localStorage.getItem("wf-theme");
@@ -1494,9 +1068,5 @@ document.getElementById('hamburger')?.addEventListener('click', function() {
   document.getElementById('nav')?.classList.toggle('open');
 });
 </script>
-<script src="/consent.js?v=3" defer></script>
-
-<script src="/ads.js?v=20261122-cwv" defer></script>
-<script src="/page-sportybet-code.js?v=2" defer></script>
 </body>
 </html>
