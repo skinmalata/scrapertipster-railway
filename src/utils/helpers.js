@@ -2,10 +2,12 @@ const { normalizeTeamName } = require('../data/leagues');
 
 function getDateRange() {
   const dates = [];
+  const forced = String(process.env.WFT_TARGET_DATE || '').trim();
+  const isForcedDate = /^\d{4}-\d{2}-\d{2}$/.test(forced);
   const now = new Date();
   const todayStr = getLocalDateStr();
   const todayDate = new Date(todayStr + 'T12:00:00');
-  for (const offset of [0, -1, 1]) {
+  for (const offset of isForcedDate ? [0, 1] : [0, -1, 1]) {
     const d = new Date(todayDate);
     d.setDate(todayDate.getDate() + offset);
     const year = d.getFullYear();

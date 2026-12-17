@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { buildLeagueLabelBySlug, readableLeagueLabel, formatDateChips } = require('./league-labels');
 const { CHIPS_CSS, chipsSection, faqBlock, renderHead, collectionPageSchema, generateFaqSchema } = require('./lib/seo-blocks');
+const { getLocalDateStr } = require('../src/utils/helpers');
 
 const FAQ_SCHEMA = {
   '1x2': [
@@ -38,11 +39,11 @@ const FAQ_SCHEMA = {
   ],
   'ht-ft': [
     { q: 'What does HT/FT mean in football betting?', a: 'HT/FT (Half Time/Full Time) is a two-part market. The first part predicts the scoreline state at half time (1 = home leading, X = level, 2 = away leading), and the second part predicts the match result at full time. A tip like "1/1" means the home team is ahead at half time and still wins at full time.' },
-    { q: 'Which HT/FT combos are most likely?', a: 'Diagonal combos where the half-time and full-time results match (1/1, X/X, 2/2) are usually the most probable because half-time leaders tend to go on and win. Our Poisson scoreline matrix prices all nine combos, so the most likely pattern naturally rises to the top.' },
+    { q: 'Which HT/FT combos are most likely?', a: 'Diagonal combos where the half-time and full-time results match (1/1, X/X, 2/2) are the most probable because half-time leaders usually go on to win. We always boost these over swing combos where a half-time lead shifts before the final whistle.' },
     { q: 'How likely is a home team that leads at half time to win?', a: 'Historically, roughly 70-80% of teams that hold a lead at half time go on to win the match. This makes diagonal home-win combos like 1/1 among the more reliable HT/FT selections.' },
     { q: 'Are HT/FT odds higher than normal match result odds?', a: 'Yes. Because you must predict two outcomes instead of one, HT/FT odds are substantially higher than a simple 1X2 bet. Diagonal combos pay moderate multiples while swing combos like 2/1 carry much larger odds.' },
     { q: 'Which leagues are best for HT/FT betting?', a: 'Matches in leagues with clear favourite/underdog mismatches (e.g. Eredivisie, Bundesliga, and South American top splits) tend to produce the cleanest diagonal HT/FT patterns. We scan all 50+ covered leagues daily.' },
-    { q: 'How are HT/FT predictions generated?', a: 'We build a Poisson scoring model from football-data.co.uk results, estimate each team\'s first-half and second-half goal rates, enumerate every half-time/full-time scoreline, then rank the nine HT/FT combos by their combined probability before publishing.' }
+    { q: 'How are HT/FT predictions generated?', a: 'We combine Statarea\'s half-time probability matrix with the full-time 1X2 probabilities, then rank combos by their combined likelihood, always favouring diagonal outcomes and confidence thresholds before publishing.' }
   ],
   'gg2': [
     { q: 'What does GG2+ mean in football betting?', a: 'GG2+ (Gol Gol 2+) means you expect both teams to score 2 or more goals each in the match. Winning scorelines include 2-2, 3-2, 2-3, 3-3 and anything else where each side nets at least twice.' },
@@ -50,7 +51,7 @@ const FAQ_SCHEMA = {
     { q: 'Does GG2+ require over 4.5 total goals?', a: 'Yes. Since each team must score 2+, the match always produces 4 or more goals in total. That makes Over 3.5 goals a strict prerequisite and Over 4.5 an implied requirement of every GG2+ ticket.' },
     { q: 'Are GG2+ tips good for accumulators?', a: 'GG2+ pays very high odds, so a single selection is often strong enough for a multi. We recommend pairing GG2+ picks with Over 3.5 goals or lower-stakes legs rather than stacking several GG2+ selections together.' },
     { q: 'Which matches suit GG2+?', a: 'High-scoring fixtures between two attacking teams with vulnerable defences — typically the Eredivisie, Bundesliga, or open South American matchups — suit GG2+ best. Our model looks for strong Over 3.5 and BTTS signals.' },
-    { q: 'How are GG2+ probabilities calculated?', a: 'Using football-data.co.uk full-time and half-time results, we estimate each team\'s scoring and conceding rates, adjust for home advantage and first-half share, then multiply P(home scores 2+) by P(away scores 2+) from a Poisson model. Only picks above a confidence threshold are published.' }
+    { q: 'How are GG2+ probabilities calculated?', a: 'Using Statarea over-lines (Over 1.5/2.5/3.5) we fit a Poisson goal model, split expected goals between home and away from the 1X2 spread, then multiply P(home scores 2+) by P(away scores 2+). Only picks above a confidence threshold are published.' }
   ],
   'btts': [
     { q: 'What does BTTS mean in football betting?', a: 'BTTS stands for Both Teams To Score. A BTTS Yes bet wins if both teams score at least one goal during the 90 minutes of regulation time. It does not matter which team wins or loses.' },
@@ -84,9 +85,9 @@ const FAQ_SCHEMA = {
     { q: 'Can free users see all perfect record picks?', a: 'Yes. Perfect record picks are currently free to view, so every qualifying match for the selected date is shown.' }
   ],
   'corners': [
-    { q: 'What do corner predictions cover?', a: 'Our corner predictions identify matches likely to have a high number of corners. We track Over 8.5 and Over 9.5 corner markets, using historical corner data to find matches with the strongest corner trends.' },
-    { q: 'How are corner predictions calculated?', a: 'Each prediction is based on historical corner statistics. We only show matches where the hit rate exceeds 80%, meaning the Over 8.5 or Over 9.5 corners market has landed in 4 out of the last 5 similar fixtures. Hit rate, odds, and league are shown for each pick.' },
-    { q: 'What does "hit rate" mean for corners?', a: 'Hit rate is the percentage of recent matches in which the corners market landed. A 100% hit rate means the Over 8.5 or Over 9.5 corners line has been exceeded in every recent match for that fixture or league. We only display picks above 80%.' },
+    { q: 'What do corner predictions cover?', a: 'Our corner predictions identify matches likely to have a high number of corners. We track the Over 10.5 corners market, combining team corner trends with current match data to find the strongest daily candidates.' },
+    { q: 'How are corner predictions calculated?', a: 'Each prediction uses historical corner statistics, expected corner totals and current source probabilities. We prioritise matches projected for 10.5 corners or more and show the supporting expected total, confidence and league for each pick.' },
+    { q: 'What does "hit rate" mean for corners?', a: 'Hit rate is the percentage of recent matches in which the selected corners line landed. For Over 10.5, a high hit rate means recent comparable fixtures have regularly finished with 11 corners or more. We show the source confidence and expected total with every pick.' },
     { q: 'Which leagues have the most corners?', a: 'Leagues like the Eredivisie, Allsvenskan, Eliteserien, and Serie B tend to produce higher corner counts due to their attacking styles. Our predictions span 50+ leagues and highlight the highest corner-producing fixtures daily.' },
     { q: 'Can I use corner picks in accumulators?', a: 'Yes. Corner picks with high hit rates make solid accumulator legs. Combine corners with 1X2, Over 2.5, or BTTS picks using our Sporty Code Generator for diversified accumulator tickets.' },
     { q: 'When are corner predictions updated?', a: 'Corner predictions update daily alongside all other markets. The primary refresh runs at 1:00 AM WAT with a secondary update at 6:00 AM WAT to capture fixtures that appear closer to matchday.' }
@@ -140,9 +141,7 @@ ${faqBlock({ heading: 'About These Predictions', intro, faqs })}
 }
 
 function todayStr() {
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Africa/Lagos', year: 'numeric', month: '2-digit', day: '2-digit'
-  }).format(new Date());
+  return getLocalDateStr();
 }
 
 function generateNoscriptFallback(slug, catConfig) {
@@ -297,8 +296,8 @@ const CATEGORIES = {
     dataKey: 'cornersMatches',
     gated: true,
     title: 'Corner Kick Predictions Today',
-    description: 'Corner kick predictions for today. Over 8.5 and Over 9.5 corners tips with 80%+ hit rates. Pro members see the full daily list.',
-    keywords: 'corner predictions, corner kick betting, over 8.5 corners tips, over 9.5 corners, football corner tips',
+    description: 'Corner kick predictions for today. Over 10.5 corners tips with expected totals and source confidence. Pro members see the full daily list.',
+    keywords: 'corner predictions, corner kick betting, over 10.5 corners tips, high corners predictions, football corner tips',
     heading: 'Corner Predictions',
     label: 'Corners',
     linkAnalysis: true
@@ -621,7 +620,7 @@ ${generateFaqHtml(slug)}
 <div style="text-align:center;padding:0 0 8px;"><div google-add-preferred-source-btn data-theme="dark"></div></div>
 </footer>
 <script src="/chat-widget.js?v=active-20261214"></script>
-<script src="/sponsor-banner.js?v=4"></script>
+<script src="/sponsor-banner.js?v=8"></script>
 ${slug === 'under-2-5' ? '<script src="/config.js"></script>' : ''}
 <script>
 (function(){const s=localStorage.getItem("wf-theme");const t=s||"dark";document.documentElement.setAttribute("data-theme",t==="dark"?"":"light");const b=document.getElementById("themeToggle");if(b)b.textContent=t==="dark"?"Light":"Dark";})();

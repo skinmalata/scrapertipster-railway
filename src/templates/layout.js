@@ -551,19 +551,17 @@ function applyLayoutToHtml(html, activePath) {
   const needsSupabase = !/supabase-client\.js/.test(html);
   const needsAuth = !/auth\.js/.test(html);
   const needsHamburger = !/getElementById\(['"]hamburger['"]\)/.test(html);
-  const needsVipTab = !/vip-tab\.js/.test(html) && /id="categoryLinks"|id="categoryTabs"/.test(html);
   const needsPlayerShotsTab = false;
   const needsBuilderTabs = !/builder-tabs\.js/.test(html) && /id="categoryLinks"|id="categoryTabs"/.test(html);
   const needsAds = !/ads\.js/.test(html);
   // The consent gate is what decides whether Google Analytics may run, so
   // every page needs it. The generated pages used to ship without it.
   const needsConsent = !/consent\.js/.test(html);
-  if (needsTheme || needsAuth || needsConfig || needsSupabase || needsHamburger || needsVipTab || needsPlayerShotsTab || needsBuilderTabs || needsAds || needsConsent) {
+  if (needsTheme || needsAuth || needsConfig || needsSupabase || needsHamburger || needsPlayerShotsTab || needsBuilderTabs || needsAds || needsConsent) {
     let block = '\n';
     if (needsConfig) block += '<script src="/config.js"></script>\n';
     if (needsSupabase) block += '<script src="/supabase-client.js"></script>\n';
     if (needsAuth) block += '<script src="/auth.js?v=20261104"></script>\n';
-    if (needsVipTab) block += '<script src="/vip-tab.js?v=20261027" defer></script>\n';
 
     if (needsBuilderTabs) block += '<script src="/builder-tabs.js?v=20261115b" defer></script>\n';
     if (needsAds) block += '<script src="/ads.js?v=20261122-cwv" defer></script>\n';

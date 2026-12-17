@@ -303,7 +303,6 @@ test('live pages keep favicon and core SEO head tags', () => {
     'public/offline.html',
     'public/reset-password.html',
     'public/signup.html',
-    'public/vip.html',
     'public/policy.html',
     'public/privacy.html',
     'public/terms.html',

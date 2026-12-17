@@ -82,8 +82,7 @@ for (const file of files) {
 
   // The full canonical list is always present. Streak tabs are only kept on the
   // pages that already had them, so those pages keep their inbound links.
-  // Anything unrecognised (e.g. the hand-written VIP tab on vip.html, which
-  // carries an inline gradient) is preserved verbatim at the end.
+  // Any remaining unrecognised tab is preserved verbatim at the end.
   const removedHrefs = new Set(['/predictions/under-2-5']);
   const wanted = CANONICAL.concat(EXTRAS.filter(([href]) => present.has(href)));
   const unknown = items.filter((i) => !knownHrefs.has(i.href) && !removedHrefs.has(i.href));
@@ -98,7 +97,6 @@ for (const file of files) {
     const cls = href === activeHref ? 'tab-btn active' : 'tab-btn';
     return `${indent}<a href="${href}" id="${id}" class="${cls}">${label}</a>`;
   });
-  // VIP last: vip-tab.js appends it at runtime everywhere else.
   const body = rendered
     .concat(unknown.map((u) => indent + u.raw))
     .join(eol);

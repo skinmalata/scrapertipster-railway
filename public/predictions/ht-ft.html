@@ -69,7 +69,7 @@
       "name": "Which HT/FT combos are most likely?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Diagonal combos where the half-time and full-time results match (1/1, X/X, 2/2) are usually the most probable because half-time leaders tend to go on and win. Our Poisson scoreline matrix prices all nine combos, so the most likely pattern naturally rises to the top."
+        "text": "Diagonal combos where the half-time and full-time results match (1/1, X/X, 2/2) are the most probable because half-time leaders usually go on to win. We always boost these over swing combos where a half-time lead shifts before the final whistle."
       }
     },
     {
@@ -101,7 +101,7 @@
       "name": "How are HT/FT predictions generated?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We build a Poisson scoring model from football-data.co.uk results, estimate each team's first-half and second-half goal rates, enumerate every half-time/full-time scoreline, then rank the nine HT/FT combos by their combined probability before publishing."
+        "text": "We combine Statarea's half-time probability matrix with the full-time 1X2 probabilities, then rank combos by their combined likelihood, always favouring diagonal outcomes and confidence thresholds before publishing."
       }
     }
   ]
@@ -239,7 +239,7 @@
         <th style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.1);">Tip</th>
         <th style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.1);">Confidence</th>
       </tr></thead>
-      <tbody><tr><td>UEFA Conference League</td><td>Ajax Amsterdam - Getafe</td><td>21:00</td><td>1/1</td><td>56%</td></tr><tr><td>UEFA Conference League</td><td>KAA Gent - SK Brann</td><td>21:00</td><td>1/1</td><td>36%</td></tr><tr><td>UEFA Conference League</td><td>Panathinaikos - Brighton &amp; Hove Albion</td><td>21:00</td><td>1/1</td><td>35%</td></tr></tbody>
+      <tbody><tr><td>Dutch Eredivisie</td><td>Ajax - Getafe</td><td>20:00</td><td>1/1</td><td>44%</td></tr><tr><td>Dutch Eredivisie</td><td>Twente - Kairat Almaty</td><td>20:00</td><td>1/1</td><td>49%</td></tr><tr><td></td><td>FC Nordsjaelland - KuPS</td><td>20:00</td><td>1/1</td><td>55%</td></tr></tbody>
     </table>
     <p style="margin-top:16px;font-size:13px;">Views are updated when JavaScript is enabled. Football predictions can lose &mdash; bet responsibly.</p>
   </div>
@@ -353,11 +353,11 @@
 <p style="color:var(--text-secondary);line-height:1.7;margin-bottom:20px;">The full daily Half Time / Full Time list is a Pro feature. Free members get a preview of the top 3 picks each day; subscribe to <a href="/pricing.html">WinFulltime Pro</a> to see every match and tip in this market. The market facts below apply whichever plan you are on.</p>
 <div class="faq-list">
 <details class="faq-item"><summary>What does HT/FT mean in football betting?</summary><p>HT/FT (Half Time/Full Time) is a two-part market. The first part predicts the scoreline state at half time (1 = home leading, X = level, 2 = away leading), and the second part predicts the match result at full time. A tip like &quot;1/1&quot; means the home team is ahead at half time and still wins at full time.</p></details>
-<details class="faq-item"><summary>Which HT/FT combos are most likely?</summary><p>Diagonal combos where the half-time and full-time results match (1/1, X/X, 2/2) are usually the most probable because half-time leaders tend to go on and win. Our Poisson scoreline matrix prices all nine combos, so the most likely pattern naturally rises to the top.</p></details>
+<details class="faq-item"><summary>Which HT/FT combos are most likely?</summary><p>Diagonal combos where the half-time and full-time results match (1/1, X/X, 2/2) are the most probable because half-time leaders usually go on to win. We always boost these over swing combos where a half-time lead shifts before the final whistle.</p></details>
 <details class="faq-item"><summary>How likely is a home team that leads at half time to win?</summary><p>Historically, roughly 70-80% of teams that hold a lead at half time go on to win the match. This makes diagonal home-win combos like 1/1 among the more reliable HT/FT selections.</p></details>
 <details class="faq-item"><summary>Are HT/FT odds higher than normal match result odds?</summary><p>Yes. Because you must predict two outcomes instead of one, HT/FT odds are substantially higher than a simple 1X2 bet. Diagonal combos pay moderate multiples while swing combos like 2/1 carry much larger odds.</p></details>
 <details class="faq-item"><summary>Which leagues are best for HT/FT betting?</summary><p>Matches in leagues with clear favourite/underdog mismatches (e.g. Eredivisie, Bundesliga, and South American top splits) tend to produce the cleanest diagonal HT/FT patterns. We scan all 50+ covered leagues daily.</p></details>
-<details class="faq-item"><summary>How are HT/FT predictions generated?</summary><p>We build a Poisson scoring model from football-data.co.uk results, estimate each team&#39;s first-half and second-half goal rates, enumerate every half-time/full-time scoreline, then rank the nine HT/FT combos by their combined probability before publishing.</p></details>
+<details class="faq-item"><summary>How are HT/FT predictions generated?</summary><p>We combine Statarea&#39;s half-time probability matrix with the full-time 1X2 probabilities, then rank combos by their combined likelihood, always favouring diagonal outcomes and confidence thresholds before publishing.</p></details>
 </div>
 </section>
 
@@ -381,7 +381,7 @@
 <div style="text-align:center;padding:0 0 8px;"><div google-add-preferred-source-btn data-theme="dark"></div></div>
 </footer>
 <script src="/chat-widget.js?v=active-20261214"></script>
-<script src="/sponsor-banner.js?v=4"></script>
+<script src="/sponsor-banner.js?v=8"></script>
 
 <script>
 (function(){const s=localStorage.getItem("wf-theme");const t=s||"dark";document.documentElement.setAttribute("data-theme",t==="dark"?"":"light");const b=document.getElementById("themeToggle");if(b)b.textContent=t==="dark"?"Light":"Dark";})();

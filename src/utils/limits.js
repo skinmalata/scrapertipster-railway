@@ -28,6 +28,7 @@ const GATED_KEYS = [
   'drawstreakMatches',
   'teamToScoreMatches',
   'teamToScore2PlusMatches',
+  'hshMatches',
   'htftMatches',
   'gg2PlusMatches',
   'cornersMatches',

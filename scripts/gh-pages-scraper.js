@@ -3,7 +3,6 @@ const { scrapeUnbeatenStreaks } = require('./scrape-h2h-unbeaten');
 const { scrapeBttsNo } = require('./scrape-btts-no');
 const { generateAllPages } = require('./generate-category-pages');
 const buildAnalysis = require('./build-analysis');
-const halfMarkets = require('../src/services/halfMarketsPipeline');
 const corners1x2Pipeline = require('../src/services/corners1x2Pipeline');
 const { applyLimits, FREE_VISIBLE } = require('../src/utils/limits');
 const { lagosDate } = require('../src/utils/dates');
@@ -330,7 +329,8 @@ function buildStreakMatches(dataDir) {
     built[type.key].sort(function (a, b) {
       return b.probability - a.probability || b.streak - a.streak || (a.date < b.date ? 1 : -1);
     });
-    finalRows[type.key] = built[type.key].length ? built[type.key] : (predictions[type.key] || []);
+    const existing = Array.isArray(predictions[type.key]) ? predictions[type.key] : [];
+    finalRows[type.key] = existing.length ? existing : built[type.key];
   });
 
   const applyRows = function (target) {
@@ -648,25 +648,6 @@ async function main() {
     fs.mkdirSync(dataDir, { recursive: true });
   }
 
-  const halfDates = [lagosDate(-1), lagosDate(0), lagosDate(1)];
-  let halfResult = null;
-  try {
-    halfResult = await halfMarkets.runHalfMarketsPipeline({ targetDates: halfDates, write: false });
-    const hshFile = path.join(process.cwd(), 'highest-scoring-half-cache.json');
-    let existingHsh = null;
-    try { existingHsh = JSON.parse(fs.readFileSync(hshFile, 'utf8')); } catch (e) {}
-    let forebetHsh = null;
-    try { forebetHsh = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'forebet-vip-cache.json'), 'utf8')); } catch (e) {}
-    const mergedHsh = halfMarkets.mergeHshCache(existingHsh, halfResult.hshCache, halfDates, 3, 'Africa/Lagos', forebetHsh);
-    fs.writeFileSync(hshFile, JSON.stringify(mergedHsh, null, 2));
-    const pipelineDir = path.join(process.cwd(), 'data');
-    fs.mkdirSync(pipelineDir, { recursive: true });
-    fs.writeFileSync(path.join(pipelineDir, 'half-markets-pipeline.json'), JSON.stringify(halfResult, null, 2));
-    console.log(`[half-markets] generated ${Object.values(halfResult.hshCache.dates).reduce((n, a) => n + a.length, 0)} HSH, ${halfResult.htftMatches.length} HT/FT, ${halfResult.gg2PlusMatches.length} GG2+ picks`);
-  } catch (err) {
-    console.error('[half-markets] generation failed:', err.message);
-  }
-
   const cacheFile = path.join(process.cwd(), 'predictions-cache.json');
   let committedCache = null;
   try {
@@ -682,13 +663,42 @@ async function main() {
     const data = await scraper.fetchAndCachePredictions();
     console.log(`Got ${data.totalMatches} matches`);
 
-    if (halfResult) {
-      data.htftMatches = halfResult.htftMatches;
-      data.gg2PlusMatches = halfResult.gg2PlusMatches;
-      data.totalHtft = halfResult.htftMatches.length;
-      data.totalGg2 = halfResult.gg2PlusMatches.length;
-      fs.writeFileSync(cacheFile, JSON.stringify(data));
-      console.log(`[half-markets] replaced HT/FT (${data.totalHtft}) and GG2+ (${data.totalGg2}) with football-data model`);
+    if (Array.isArray(data.hshMatches)) {
+      const hshFile = path.join(process.cwd(), 'highest-scoring-half-cache.json');
+      const hshDates = {};
+      const targetDates = Array.isArray(data.dates) && data.dates.length
+        ? data.dates
+        : [lagosDate(-1), lagosDate(0), lagosDate(1)];
+      targetDates.forEach(function (date) { hshDates[date] = []; });
+      data.hshMatches.forEach(function (match) {
+        const teams = String(match.match || '').split(' - ');
+        const row = {
+          matchId: `statarea-${match.date}-${match.id}`,
+          id: match.id,
+          home: teams[0] || '',
+          away: teams[1] || '',
+          league: match.league || '',
+          leagueName: match.league || '',
+          country: match.country || '',
+          time: match.time || '',
+          probs: match.probabilities || {},
+          avgGoals: match.avgGoals,
+          hsh: match.hsh,
+          source: 'statarea.com'
+        };
+        if (!hshDates[match.date]) hshDates[match.date] = [];
+        hshDates[match.date].push(row);
+      });
+      fs.writeFileSync(hshFile, JSON.stringify({
+        generatedAt: new Date().toISOString(),
+        meta: {
+          source: 'statarea.com',
+          sources: ['statarea.com'],
+          secondHalfOnly: true
+        },
+        dates: hshDates
+      }, null, 2));
+      console.log(`[hsh] mirrored ${data.hshMatches.length} statarea picks`);
     }
 
     // Persist the recovered snapshot here, where the caller owns the file.
@@ -1088,7 +1098,7 @@ function rebuildStatic() {
     console.log('Saved h2h-unbeaten.json');
   }
 
-  // Highest-scoring-half is a gated market: the committed VIP scrape cache is
+  // Highest-scoring-half is a gated market: the statarea-backed cache is
   // mirrored as a limited preview; the static page reads this file so the market
   // works on GitHub Pages without any live API (Pro fetches the full list from
   // /api/highest-scoring-half).

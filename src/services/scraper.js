@@ -390,6 +390,69 @@ function estimateGg2Plus(over15, over25, over35, prob1, prob2) {
   return Math.round(pBoth2 * 100);
 }
 
+function halfDrawProbability(lambda, share) {
+  const perTeam = lambda * share / 2;
+  let probability = 0;
+  for (let goals = 0; goals <= 15; goals++) {
+    const pmf = poissonPmf(goals, perTeam);
+    probability += pmf * pmf;
+  }
+  return probability;
+}
+
+function halfRaceProbabilities(lambda, share) {
+  const firstLambda = lambda * share;
+  const secondLambda = lambda * (1 - share);
+  let first = 0;
+  let second = 0;
+  let tie = 0;
+  for (let firstGoals = 0; firstGoals <= 15; firstGoals++) {
+    const firstPmf = poissonPmf(firstGoals, firstLambda);
+    for (let secondGoals = 0; secondGoals <= 15; secondGoals++) {
+      const combined = firstPmf * poissonPmf(secondGoals, secondLambda);
+      if (firstGoals > secondGoals) first += combined;
+      else if (secondGoals > firstGoals) second += combined;
+      else tie += combined;
+    }
+  }
+  return { first: first, second: second, tie: tie };
+}
+
+function estimateHighestScoringHalf(over15, over25, over35, htDraw) {
+  if (over25 <= 0 || htDraw <= 0) return null;
+  const targets = [{ k: 2, p: over15 / 100 }, { k: 3, p: over25 / 100 }];
+  if (over35 > 0) targets.push({ k: 4, p: over35 / 100 });
+  const lambda = fitTotalLambda(targets);
+  const targetDraw = htDraw / 100;
+  let bestShare = 0.4;
+  let bestError = Infinity;
+  for (let share = 0.15; share <= 0.55001; share += 0.01) {
+    const error = Math.abs(halfDrawProbability(lambda, share) - targetDraw);
+    if (error < bestError) {
+      bestError = error;
+      bestShare = Number(share.toFixed(2));
+    }
+  }
+  const race = halfRaceProbabilities(lambda, bestShare);
+  if (race.second < 0.55 || race.second - race.first < 0.05) return null;
+  return {
+    pick: '2H',
+    label: '2nd Half',
+    prob: Number(race.second.toFixed(3)),
+    margin: Number((race.second - race.first).toFixed(3)),
+    firstHalfShare: bestShare,
+    firstHalfExp: Number((lambda * bestShare).toFixed(2)),
+    secondHalfExp: Number((lambda * (1 - bestShare)).toFixed(2)),
+    p1: Number(race.first.toFixed(3)),
+    p2: Number(race.second.toFixed(3)),
+    tie: Number(race.tie.toFixed(3)),
+    fitErr: Number(bestError.toFixed(5)),
+    totalExp: Number(lambda.toFixed(2)),
+    referenceFirstHalfProb: targetDraw,
+    reason: `Expected ${lambda.toFixed(1)} goals, split ${(lambda * bestShare).toFixed(1)} in the 1st half vs ${(lambda * (1 - bestShare)).toFixed(1)} in the 2nd. The 2nd half wins the half race ${(race.second * 100).toFixed(0)}% of the time.`
+  };
+}
+
 // HT/FT (half-time/full-time): combine the HT 1X2 and FT 1X2 into the single
 // most likely diagonal or swing combo. Diagonal combos (HT = FT) are far more
 // likely, so they get a probability boost over swings like 1/X.
@@ -474,11 +537,12 @@ async function scrapeDate(dateStr, retryCount = 0) {
   let bttsNoMatches = [];
   let htftMatches = [];
   let gg2PlusMatches = [];
+  let hshMatches = [];
   
   const matchElements = $('.match');
   console.log(`Found ${matchElements.length} match elements for ${dateStr}`);
 
-  let matchId = 0, over25Id = 0, over15Id = 0, under25Id = 0, bttsId = 0, bttsNoId = 0, htftId = 0, gg2Id = 0;
+  let matchId = 0, over25Id = 0, over15Id = 0, under25Id = 0, bttsId = 0, bttsNoId = 0, htftId = 0, gg2Id = 0, hshId = 0;
   
   matchElements.each((i, el) => {
     const $match = $(el);
@@ -708,7 +772,8 @@ async function scrapeDate(dateStr, retryCount = 0) {
             tip: combo.tip,
             probability: combo.probability,
             date: dateStr,
-            score: score
+            score: score,
+            source: 'statarea.com'
           });
         }
       }
@@ -726,7 +791,29 @@ async function scrapeDate(dateStr, retryCount = 0) {
             tip: 'GG2+',
             probability: gg2Prob,
             date: dateStr,
-            score: score
+            score: score,
+            source: 'statarea.com'
+          });
+        }
+      }
+
+      if (homeTeam && awayTeam && htX > 0 && over15 >= 60 && over25 >= 40) {
+        const hsh = estimateHighestScoringHalf(over15, over25, over35, htX);
+        if (hsh) {
+          hshMatches.push({
+            id: hshId++,
+            league: leagueInfo.league,
+            country: leagueInfo.country,
+            time: time,
+            match: `${homeTeam} - ${awayTeam}`,
+            probabilities: { over15: over15, over25: over25, over35: over35, htDraw: htX },
+            tip: '2nd Half',
+            probability: Math.round(hsh.prob * 100),
+            avgGoals: hsh.totalExp,
+            date: dateStr,
+            score: score,
+            hsh: hsh,
+            source: 'statarea.com'
           });
         }
       }
@@ -757,8 +844,9 @@ async function scrapeDate(dateStr, retryCount = 0) {
   bttsNoMatches = makeDeduper()(bttsNoMatches);
   htftMatches = makeDeduper()(htftMatches);
   gg2PlusMatches = makeDeduper()(gg2PlusMatches);
+  hshMatches = makeDeduper()(hshMatches);
   
-  return { matches, over25Matches, over15Matches, under25Matches, bttsMatches, bttsNoMatches, htftMatches, gg2PlusMatches };
+  return { matches, over25Matches, over15Matches, under25Matches, bttsMatches, bttsNoMatches, htftMatches, gg2PlusMatches, hshMatches };
 }
 
 const PROSOCCER_BASE_URL = 'https://www.prosoccer.gr/en/football/predictions';
@@ -1235,6 +1323,7 @@ async function fetchAndCachePredictions() {
     const allBttsNo = [];
     const allHtft = [];
     const allGg2 = [];
+    const allHsh = [];
     
     for (const dateStr of dateRange) {
       const data = await scrapeDate(dateStr);
@@ -1246,6 +1335,7 @@ async function fetchAndCachePredictions() {
       allBttsNo.push(...data.bttsNoMatches);
       allHtft.push(...(data.htftMatches || []));
       allGg2.push(...(data.gg2PlusMatches || []));
+      allHsh.push(...(data.hshMatches || []));
       await sleep(3000);
     }
     
@@ -1294,6 +1384,7 @@ async function fetchAndCachePredictions() {
       bttsNoMatches: allBttsNo,
       htftMatches: allHtft,
       gg2PlusMatches: allGg2,
+      hshMatches: allHsh,
       winstreakMatches,
       losestreakMatches,
       drawstreakMatches,
@@ -1313,6 +1404,7 @@ async function fetchAndCachePredictions() {
       totalBttsNo: allBttsNo.length,
       totalHtft: allHtft.length,
       totalGg2: allGg2.length,
+      totalHsh: allHsh.length,
       totalWinstreak: winstreakMatches.length,
       totalLosestreak: losestreakMatches.length,
       totalDrawstreak: drawstreakMatches.length,
@@ -1324,6 +1416,7 @@ async function fetchAndCachePredictions() {
       bttsNoMatches: allBttsNo,
       htftMatches: allHtft,
       gg2PlusMatches: allGg2,
+      hshMatches: allHsh,
       winstreakMatches,
       losestreakMatches,
       drawstreakMatches,

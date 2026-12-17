@@ -101,7 +101,7 @@
       "name": "How are GG2+ probabilities calculated?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Using football-data.co.uk full-time and half-time results, we estimate each team's scoring and conceding rates, adjust for home advantage and first-half share, then multiply P(home scores 2+) by P(away scores 2+) from a Poisson model. Only picks above a confidence threshold are published."
+        "text": "Using Statarea over-lines (Over 1.5/2.5/3.5) we fit a Poisson goal model, split expected goals between home and away from the 1X2 spread, then multiply P(home scores 2+) by P(away scores 2+). Only picks above a confidence threshold are published."
       }
     }
   ]
@@ -239,7 +239,7 @@
         <th style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.1);">Tip</th>
         <th style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.1);">Confidence</th>
       </tr></thead>
-      <tbody><tr><td>League Two</td><td>Crewe Alexandra - Salford City</td><td>21:00</td><td>GG2+</td><td>25%</td></tr></tbody>
+      <tbody><tr><td></td><td>FC Midtjylland - HNK Hajduk Split</td><td>20:00</td><td>GG2+</td><td>23%</td></tr><tr><td></td><td>Pafos FC - Hearts</td><td>20:00</td><td>GG2+</td><td>23%</td></tr><tr><td>Argentine Liga Profesional</td><td>Gent - Brann</td><td>20:00</td><td>GG2+</td><td>21%</td></tr></tbody>
     </table>
     <p style="margin-top:16px;font-size:13px;">Views are updated when JavaScript is enabled. Football predictions can lose &mdash; bet responsibly.</p>
   </div>
@@ -357,7 +357,7 @@
 <details class="faq-item"><summary>Does GG2+ require over 4.5 total goals?</summary><p>Yes. Since each team must score 2+, the match always produces 4 or more goals in total. That makes Over 3.5 goals a strict prerequisite and Over 4.5 an implied requirement of every GG2+ ticket.</p></details>
 <details class="faq-item"><summary>Are GG2+ tips good for accumulators?</summary><p>GG2+ pays very high odds, so a single selection is often strong enough for a multi. We recommend pairing GG2+ picks with Over 3.5 goals or lower-stakes legs rather than stacking several GG2+ selections together.</p></details>
 <details class="faq-item"><summary>Which matches suit GG2+?</summary><p>High-scoring fixtures between two attacking teams with vulnerable defences — typically the Eredivisie, Bundesliga, or open South American matchups — suit GG2+ best. Our model looks for strong Over 3.5 and BTTS signals.</p></details>
-<details class="faq-item"><summary>How are GG2+ probabilities calculated?</summary><p>Using football-data.co.uk full-time and half-time results, we estimate each team&#39;s scoring and conceding rates, adjust for home advantage and first-half share, then multiply P(home scores 2+) by P(away scores 2+) from a Poisson model. Only picks above a confidence threshold are published.</p></details>
+<details class="faq-item"><summary>How are GG2+ probabilities calculated?</summary><p>Using Statarea over-lines (Over 1.5/2.5/3.5) we fit a Poisson goal model, split expected goals between home and away from the 1X2 spread, then multiply P(home scores 2+) by P(away scores 2+). Only picks above a confidence threshold are published.</p></details>
 </div>
 </section>
 
@@ -381,7 +381,7 @@
 <div style="text-align:center;padding:0 0 8px;"><div google-add-preferred-source-btn data-theme="dark"></div></div>
 </footer>
 <script src="/chat-widget.js?v=active-20261214"></script>
-<script src="/sponsor-banner.js?v=4"></script>
+<script src="/sponsor-banner.js?v=8"></script>
 
 <script>
 (function(){const s=localStorage.getItem("wf-theme");const t=s||"dark";document.documentElement.setAttribute("data-theme",t==="dark"?"":"light");const b=document.getElementById("themeToggle");if(b)b.textContent=t==="dark"?"Light":"Dark";})();
