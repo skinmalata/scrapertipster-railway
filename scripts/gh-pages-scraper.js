@@ -263,6 +263,15 @@ function buildStreakMatches(dataDir) {
 
   const vip = JSON.parse(fs.readFileSync(vipFile, 'utf8'));
   const predictions = JSON.parse(fs.readFileSync(predFile, 'utf8'));
+  const fullFile = path.join(process.cwd(), 'data', 'full-predictions.json');
+  let fullSnapshot = null;
+  try { fullSnapshot = JSON.parse(fs.readFileSync(fullFile, 'utf8')); } catch (e) {}
+  const wantedDates = new Set(predictions.dates || []);
+  if (predictions.date) wantedDates.add(predictions.date);
+  const inWantedDates = function (m) {
+    if (!m) return false;
+    return (!m.date && !m.nextMatchDate) || wantedDates.has(m.date) || wantedDates.has(m.nextMatchDate);
+  };
   const built = {};
   const seen = new Set();
   types.forEach(function (type) { built[type.key] = []; });
@@ -330,7 +339,8 @@ function buildStreakMatches(dataDir) {
       return b.probability - a.probability || b.streak - a.streak || (a.date < b.date ? 1 : -1);
     });
     const existing = Array.isArray(predictions[type.key]) ? predictions[type.key] : [];
-    finalRows[type.key] = existing.length ? existing : built[type.key];
+    const snapshot = (fullSnapshot && Array.isArray(fullSnapshot[type.key]) ? fullSnapshot[type.key] : []).filter(inWantedDates);
+    finalRows[type.key] = [built[type.key], existing, snapshot].sort(function (a, b) { return b.length - a.length; })[0];
   });
 
   const applyRows = function (target) {
@@ -497,7 +507,33 @@ function limitStaticForFree(dataDir) {
   if (!fs.existsSync(snapshotDir)) {
     fs.mkdirSync(snapshotDir, { recursive: true });
   }
-  fs.writeFileSync(path.join(snapshotDir, 'full-predictions.json'), JSON.stringify(full));
+  const fullFile = path.join(snapshotDir, 'full-predictions.json');
+  if (fs.existsSync(fullFile)) {
+    try {
+      const previous = JSON.parse(fs.readFileSync(fullFile, 'utf8'));
+      const currentDates = new Set(full.dates || []);
+      if (full.date) currentDates.add(full.date);
+      const streakTotals = {
+        winstreakMatches: 'totalWinstreak',
+        losestreakMatches: 'totalLosestreak',
+        drawstreakMatches: 'totalDrawstreak'
+      };
+      Object.keys(streakTotals).forEach(function (key) {
+        const currentRows = Array.isArray(full[key]) ? full[key] : [];
+        const previousRows = (Array.isArray(previous[key]) ? previous[key] : []).filter(function (m) {
+          if (!m) return false;
+          return (!m.date && !m.nextMatchDate) || currentDates.has(m.date) || currentDates.has(m.nextMatchDate);
+        });
+        if (previousRows.length <= currentRows.length) return;
+        full[key] = previousRows;
+        const totalKey = streakTotals[key];
+        if ((Number(previous[totalKey]) || 0) > (Number(full[totalKey]) || 0)) {
+          full[totalKey] = previous[totalKey];
+        }
+      });
+    } catch (e) {}
+  }
+  fs.writeFileSync(fullFile, JSON.stringify(full));
   console.log('Saved data/full-predictions.json (VIP/API snapshot)');
 
   fs.writeFileSync(predFile, JSON.stringify(applyLimits(full, false)));
