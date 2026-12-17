@@ -1044,12 +1044,14 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
   background: linear-gradient(90deg, #e41e31, #ff6b81);
   transition: width 0.35s ease;
 }
-.builder-chat-hint { margin: 9px 0 0; font-size: 11px; color: #64748b; line-height: 1.4; }
-@media (max-width: 520px) {
-  .builder-chat-head { flex-direction: column; gap: 8px; }
-  .builder-chat-form { flex-direction: column; }
-  .builder-chat-form button { padding: 11px 18px; }
-}
+    .builder-chat-hint { margin: 9px 0 0; font-size: 11px; color: #64748b; line-height: 1.4; }
+    .builder-error { display: none; margin-top: 16px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(239,68,68,0.45); background: rgba(239,68,68,0.12); color: #fecaca; font-size: 14px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+    .builder-error.show { display: block; }
+    @media (max-width: 520px) {
+      .builder-chat-head { flex-direction: column; gap: 8px; }
+      .builder-chat-form { flex-direction: column; }
+      .builder-chat-form button { padding: 11px 18px; }
+    }
 
 /* High-contrast copy for the dark SportyBuilder surface. */
 .sporty-hero p,
@@ -1504,14 +1506,15 @@ body > header .hamburger { display: block; }
 
     <div class="action-buttons">
       <button type="button" id="btnGenerate" class="btn-generate">
-        <span class="btn-icon">🎯</span>
+        <span class="btn-icon">dYZ_</span>
         <span class="btn-text">Generate SportyBet Code</span>
       </button>
       <button type="button" id="btnShuffle" class="btn-shuffle" title="Generate a different combination for these odds">
-        <span>🔀</span>
+        <span>dY"?</span>
         <span>Shuffle</span>
       </button>
     </div>
+    <div id="builderError" class="builder-error" role="status" aria-live="polite"></div>
 
     <section class="builder-chat" aria-labelledby="builderChatTitle">
       <div class="builder-chat-head">
@@ -1759,6 +1762,7 @@ body > header .hamburger { display: block; }
   var statMatches = document.getElementById('statMatches');
   var statScore = document.getElementById('statScore');
   var matchesList = document.getElementById('matchesList');
+  var builderError = document.getElementById('builderError');
   var toast = document.getElementById('toast');
   var proBanner = document.getElementById('proUpgradeBanner');
   var btnDismissProBanner = document.getElementById('btnDismissProBanner');
@@ -1824,6 +1828,18 @@ body > header .hamburger { display: block; }
 
   function hideProBanner() {
     if (proBanner) proBanner.style.display = 'none';
+  }
+
+  function showBuilderError(message) {
+    if (!builderError) return;
+    builderError.textContent = String(message || 'Something went wrong.');
+    builderError.classList.add('show');
+    try { builderError.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+  }
+  function clearBuilderError() {
+    if (!builderError) return;
+    builderError.textContent = '';
+    builderError.classList.remove('show');
   }
 
   function addChatMessage(role, message, isError) {
@@ -2065,6 +2081,7 @@ body > header .hamburger { display: block; }
     if (fromChat) setChatProgress(25, 'Finding matches…');
     var origGenHtml = btnGen.innerHTML;
     btnGen.innerHTML = '<span class="spinner"></span><span>Building SportyBet Code...</span>';
+    clearBuilderError();
 
     var requestBody = {
       source: opts.source,
@@ -2111,7 +2128,7 @@ body > header .hamburger { display: block; }
         try {
           data = await requestTicket();
           if (data && Number(data.__status) >= 500) {
-            throw new Error('Builder service is temporarily unavailable');
+            throw new Error((data && data.error) || 'Builder service is temporarily unavailable');
           }
           break;
         } catch (requestErr) {
@@ -2125,7 +2142,9 @@ body > header .hamburger { display: block; }
       }
 
       if (data && data.code === 'PRO_REQUIRED') {
+        var proMsg = (data && data.error) ? data.error : 'This option is available on Pro. Upgrade at /pricing.html.';
         showProBanner();
+        showBuilderError(proMsg);
         if (fromChat) {
           addChatMessage('bot', 'Above 5x is a Pro feature. Upgrade at /pricing.html or lower the target odds.', true);
           finishChatProgress(false);
@@ -2164,7 +2183,7 @@ body > header .hamburger { display: block; }
         addChatMessage('bot', 'Could not book that: ' + message, true);
         finishChatProgress(false);
       } else if (!message.toLowerCase().includes('pro')) {
-        alert('Failed to generate ticket: ' + message + '. Please try again.');
+        showBuilderError(message);
       }
       return null;
     } finally {

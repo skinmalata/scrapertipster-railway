@@ -2254,6 +2254,11 @@ async function generateSportyTicket(options = {}) {
 
   const requestedLegs = filters.numLegs;
   const scopeLabel = filters.markets.length ? filters.markets.join(', ') : sport;
+  const explicitCornersOnly = (filters.markets || []).includes('corners');
+  const explicitCardsOnly = (filters.markets || []).includes('cards');
+  const defaultWindow = (filters.windowHours === null && (explicitCornersOnly || explicitCardsOnly))
+    ? 72
+    : DEFAULT_WINDOW_HOURS;
   const windowLabel = (filters.windowHours === null ? defaultWindow : filters.windowHours) + '-hour window';
   const poolError = requestedLegs
     ? `Not enough upcoming ${scopeLabel} matches to build ${requestedLegs} legs. Try fewer matches or wider filters.`
