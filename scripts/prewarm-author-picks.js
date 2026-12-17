@@ -16,8 +16,8 @@ async function main() {
   const started = Date.now();
   const pool = await buildGiantPool();
 
-  if (!pool || !Array.isArray(pool.matches) || !pool.matches.length) {
-    throw new Error('buildGiantPool returned no matches');
+  if (!pool || !Array.isArray(pool.matches)) {
+    throw new Error('buildGiantPool returned an invalid pool');
   }
 
   // Published as the API would return it (matches/generatedAt/stale/poolDate)

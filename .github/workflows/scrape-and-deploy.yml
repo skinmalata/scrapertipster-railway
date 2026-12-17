@@ -106,7 +106,6 @@ jobs:
         run: node scripts/gh-pages-scraper.js
 
       - name: Prewarm author-picks snapshot for offline fallback
-        continue-on-error: true
         run: node scripts/prewarm-author-picks.js
 
       # Best-effort bookkeeping: two runs triggered close together both check
@@ -121,6 +120,9 @@ jobs:
           git add data/analysis-archive.json data/analysis-expired.json data/team-registry.json data/h2h-registry.json data/full-predictions.json team-stats-cache.json corners-cache.json data/corners-pipeline.json corners-1x2-cache.json data/corners-1x2-pipeline.json cards-cache.json data/cards-pipeline.json highest-scoring-half-cache.json data/half-markets-pipeline.json
           if [ -f data/author-picks-public.json ]; then
             git add data/author-picks-public.json
+          fi
+          if [ -f public/data/author-picks.json ]; then
+            git add public/data/author-picks.json
           fi
           if git diff --cached --quiet; then
             echo "No archive changes to commit"

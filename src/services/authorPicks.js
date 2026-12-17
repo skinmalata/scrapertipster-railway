@@ -9,6 +9,7 @@ var DATA_DIR = process.env.AUTHOR_PICKS_DATA_DIR || path.join(
   process.env.RAILWAY_VOLUME_MOUNT_PATH || process.env.RENDER_DISK_PATH || __dirname,
   '../../data/author-picks'
 );
+var PREDICTIONS_FILE = path.join(__dirname, '../../data/full-predictions.json');
 
 try { fs.mkdirSync(DATA_DIR, { recursive: true }); } catch (e) {}
 
@@ -31,6 +32,119 @@ function lagosDateStr(utcTime) {
   var v = {};
   parts.forEach(function (p) { v[p.type] = p.value; });
   return v.year + '-' + v.month + '-' + v.day;
+}
+
+function compactToIso(date) {
+  var value = String(date || '');
+  if (/^\d{8}$/.test(value)) return value.slice(0, 4) + '-' + value.slice(4, 6) + '-' + value.slice(6, 8);
+  return value;
+}
+
+function localKickoff(date, time) {
+  var isoDate = compactToIso(date);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return null;
+  var match = /^(\d{1,2}):(\d{2})/.exec(String(time || ''));
+  var hour = match ? String(Number(match[1])).padStart(2, '0') : '12';
+  var minute = match ? match[2] : '00';
+  return isoDate + 'T' + hour + ':' + minute + ':00+01:00';
+}
+
+function fixtureKey(text) {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/\s+(?:-|vs\.?|—)\s+/gi, '|')
+    .replace(/[^a-z0-9|]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function splitTeams(text) {
+  var parts = String(text || '').split(/\s+(?:-|vs\.?)\s+/i);
+  return { home: parts[0] || '', away: parts[1] || '' };
+}
+
+function selectionForTip(tip, market) {
+  var value = String(tip || '');
+  if (market === 'Match Winner') {
+    var mapped = { '1': 'Home Win', 'X': 'Draw', '2': 'Away Win', '1X': 'Home or Draw', 'X2': 'Draw or Away' };
+    return mapped[value] || value;
+  }
+  if (market === 'Both Teams Score') return /no/i.test(value) ? 'BTTS No' : 'BTTS Yes';
+  return value;
+}
+
+function localTip(row, market, weight) {
+  var confidence = Math.max(55, Math.min(95, Number(row.probability) || 55));
+  return {
+    rank: confidence + (weight || 0),
+    tip: {
+      tip: String(row.tip || ''),
+      market: market,
+      selection: selectionForTip(row.tip, market),
+      confidence: confidence,
+      reason: row.description || (row.hsh && row.hsh.reason) || 'Selected from today\'s published prediction pool'
+    }
+  };
+}
+
+function buildFromPredictions(date) {
+  var isoDate = compactToIso(date);
+  var data = null;
+  try { data = JSON.parse(fs.readFileSync(PREDICTIONS_FILE, 'utf8')); } catch (e) {}
+  if (!data) return { matches: [], totalFixtures: 0, analyzedFixtures: 0, generatedAt: new Date().toISOString(), source: 'local-predictions' };
+
+  var candidates = {};
+  function consider(row, market, weight) {
+    if (!row || !row.match || (row.date && row.date !== isoDate)) return;
+    var key = fixtureKey(row.match);
+    if (!key) return;
+    var pick = localTip(row, market, weight);
+    if (!candidates[key] || pick.rank > candidates[key].rank) {
+      candidates[key] = { row: row, rank: pick.rank, tip: pick.tip };
+    }
+  }
+
+  (data.matches || []).forEach(function (row) { consider(row, 'Match Winner', 4); });
+  (data.over15Matches || []).forEach(function (row) { consider(row, 'Goals Over/Under', 0); });
+  (data.over25Matches || []).forEach(function (row) { consider(row, 'Goals Over/Under', 2); });
+  (data.under25Matches || []).forEach(function (row) { consider(row, 'Goals Over/Under', 2); });
+  (data.bttsMatches || []).forEach(function (row) { consider(row, 'Both Teams Score', 1); });
+  (data.bttsNoMatches || []).forEach(function (row) { consider(row, 'Both Teams Score', 1); });
+  (data.htftMatches || []).forEach(function (row) { consider(row, 'HT/FT', 5); });
+  (data.gg2PlusMatches || []).forEach(function (row) { consider(row, 'GG2+', 0); });
+  (data.hshMatches || []).forEach(function (row) { consider(row, 'Highest Scoring Half', 7); });
+  (data.cornersMatches || []).forEach(function (row) { consider(row, 'Corners', 3); });
+  (data.cardsMatches || []).forEach(function (row) { consider(row, 'Cards', 1); });
+
+  var enriched = Object.keys(candidates).map(function (key) {
+    var candidate = candidates[key];
+    var teams = splitTeams(candidate.row.match);
+    if (!teams.home || !teams.away) return null;
+    return {
+      matchId: 'local-' + date + '-' + key.replace(/\|/g, '-').replace(/\s+/g, '-'),
+      home: teams.home,
+      away: teams.away,
+      league: candidate.row.league || '',
+      isLive: false,
+      kickoff: localKickoff(date, candidate.row.time),
+      score: null,
+      minute: null,
+      tip: candidate.tip
+    };
+  }).filter(Boolean);
+
+  enriched.sort(function (a, b) { return b.tip.confidence - a.tip.confidence; });
+  var result = {
+    matches: enriched,
+    totalFixtures: Object.keys(candidates).length,
+    analyzedFixtures: enriched.length,
+    generatedAt: new Date().toISOString(),
+    source: 'local-predictions'
+  };
+  if (enriched.length) {
+    try { fs.writeFileSync(path.join(DATA_DIR, date + '.json'), JSON.stringify({ matches: enriched, generatedAt: result.generatedAt, source: result.source }), 'utf8'); } catch (e) {}
+  }
+  return result;
 }
 
 function parseScore(status) {
@@ -442,7 +556,7 @@ async function buildGiantPool() {
       });
       if (allToday) {
         console.log('[author-picks] Serving from saved file for', date);
-        return { matches: saved.matches, totalFixtures: saved.totalFixtures || saved.matches.length, analyzedFixtures: saved.matches.length, generatedAt: saved.generatedAt };
+        return { matches: saved.matches, totalFixtures: saved.totalFixtures || saved.matches.length, analyzedFixtures: saved.matches.length, generatedAt: saved.generatedAt, source: saved.source || 'saved' };
       }
       console.warn('[author-picks] Saved file for', date, 'contains non-today matches; rebuilding');
     }
@@ -451,6 +565,11 @@ async function buildGiantPool() {
   // Still inside the backoff window from a failed build. Serve the newest pool
   // we have rather than replaying the whole crawl on this request.
   if (lastFailedAttempt.date === date && (Date.now() - lastFailedAttempt.at) < BUILD_BACKOFF_MS) {
+    var fallback = buildFromPredictions(date);
+    if (fallback.matches.length) {
+      console.warn('[author-picks] Build backoff active for', date, '— using today\'s local prediction pool');
+      return fallback;
+    }
     var stale = loadLastGoodPool();
     console.warn('[author-picks] Build backoff active for', date, '— serving last good pool (' + (stale ? stale.date : 'none') + ')');
     // Both branches report stale + poolDate. Without them the response is
@@ -487,8 +606,23 @@ async function buildGiantPool() {
 
 async function doBuild(date) {
   var filePath = path.join(DATA_DIR, date + '.json');
+
+  function finish(result) {
+    if (result && result.matches && result.matches.length) {
+      try { fs.writeFileSync(filePath, JSON.stringify({ matches: result.matches, generatedAt: result.generatedAt, source: result.source }), 'utf8'); } catch (e) {}
+      console.log('[author-picks] Built and saved', result.matches.length, 'picks for', date, result.source ? '(' + result.source + ')' : '');
+    } else {
+      console.warn('[author-picks] Build returned no picks for', date, '— not caching, next visit will retry');
+    }
+    return result;
+  }
+
   var res = await httpGet('https://www.fotmob.com/api/data/matches?date=' + date);
-  if (!res || res.status !== 200 || !res.data) return { matches: [], generatedAt: new Date().toISOString(), totalFixtures: 0 };
+  if (!res || res.status !== 200 || !res.data) {
+    var status = res && res.status ? res.status : 0;
+    console.warn('[author-picks] FotMob unavailable (' + status + '); using local prediction pool');
+    return finish(buildFromPredictions(date));
+  }
 
   var allFixtures = extractAllFixtures(res.data, date);
   console.log('[author-picks] Total fixtures for', date, ':', allFixtures.length);
@@ -508,14 +642,23 @@ async function doBuild(date) {
     return b.tip.confidence - a.tip.confidence;
   });
 
-  var result = { matches: enriched, totalFixtures: allFixtures.length, analyzedFixtures: enriched.length, generatedAt: new Date().toISOString() };
-  if (enriched.length > 0) {
-    try { fs.writeFileSync(filePath, JSON.stringify({ matches: enriched, generatedAt: result.generatedAt }), 'utf8'); } catch (e) {}
-    console.log('[author-picks] Built and saved', enriched.length, 'of', limited.length, 'fixtures for', date);
-  } else {
-    console.warn('[author-picks] Build returned no picks for', date, '— not caching, next visit will retry');
+  if (!enriched.length) {
+    var local = buildFromPredictions(date);
+    if (local.matches.length) {
+      console.warn('[author-picks] FotMob returned no enriched picks; using local prediction pool');
+      return finish(local);
+    }
+    return finish({ matches: [], totalFixtures: allFixtures.length, analyzedFixtures: 0, generatedAt: new Date().toISOString() });
   }
-  return result;
+
+  var result = {
+    matches: enriched,
+    totalFixtures: allFixtures.length,
+    analyzedFixtures: enriched.length,
+    generatedAt: new Date().toISOString(),
+    source: 'fotmob'
+  };
+  return finish(result);
 }
 
 function evaluateTip(tip, score, matchDetails) {
