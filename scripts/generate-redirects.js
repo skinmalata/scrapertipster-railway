@@ -121,8 +121,8 @@ const TOP_LEVEL_REDIRECTS = {
   'blog': '/blog/',
   'news': '/blog/',
   'watch-live': '/predictions/in-play',
-  '1xbet-builder': '/1xbet-builder.html',
-  'betpawa-builder': '/betpawa-builder.html'
+  '1xbet-builder': '/',
+  'betpawa-builder': '/'
 };
 
 // Nested dead URLs (dir stubs or flat files under public/).

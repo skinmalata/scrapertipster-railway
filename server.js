@@ -394,9 +394,9 @@ app.get('/blog/in-play-betting-strategy.html', (req, res) => {
   res.redirect(301, '/blog/inplay-betting-strategies.html');
 });
 
-// Consolidate the retired Betway builder with the betPawa builder.
+// Retired builder URLs no longer point to an active code builder.
 app.get('/betway-builder.html', (req, res) => {
-  res.redirect(301, '/betpawa-builder.html');
+  res.redirect(301, '/');
 });
 
 // Static files with no cache

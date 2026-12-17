@@ -110,8 +110,6 @@ const FOOTER_HTML = `
     <li><a href="/2-odds-of-the-day.html">2 Odds</a></li>
     <li><a href="/author-picks.html">H2H Picks</a></li>
     <li><a href="/ticket-builder.html">Sporty Code Generator</a></li>
-    <li><a href="/betpawa-builder.html">Auto betPawa Code Builder</a></li>
-    <li><a href="/1xbet-builder.html">Auto 1xBet Code Builder</a></li>
     <li><a href="/converter.html">AI Code Converter</a></li>
     <li><a href="/code-splitter.html">AI Code Splitter</a></li>
     <li><a href="/code-merger.html">AI Code Merger</a></li>
@@ -402,10 +400,18 @@ function stripDisabledAds(html) {
     .replace(/<div\b[^>]*\bid=["']classname-container-placement(?:-article)?["'][^>]*>\s*<\/div>\s*/gi, '');
 }
 
+const DISABLED_BUILDER_LINK_RE = /<a\b[^>]*href=["'][^"']*\/(?:betpawa|1xbet)-builder(?:\.html)?(?:[?#][^"']*)?["'][^>]*>[\s\S]*?<\/a>/i;
+
+function stripDisabledBuilders(html) {
+  html = html.replace(/[ \t]*<li\b[^>]*>[\s\S]*?<\/li>\r?\n?/gi, (item) => DISABLED_BUILDER_LINK_RE.test(item) ? '' : item);
+  return html.replace(new RegExp(DISABLED_BUILDER_LINK_RE.source, 'gi'), '');
+}
+
 function applyLayoutToHtml(html, activePath) {
   html = stripFeaturedBooks(html);
   html = stripInlineAnalytics(html);
   html = stripDisabledAds(html);
+  html = stripDisabledBuilders(html);
 
   // Bump the gate's cache-busting version on every bake so a changed
   // /consent.js is picked up immediately instead of sitting behind the

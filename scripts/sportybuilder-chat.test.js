@@ -274,9 +274,9 @@ test('builder pages use current branding', () => {
   }
   for (const file of ['public/betpawa-builder.html', 'public/1xbet-builder.html']) {
     const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
-    assert.doesNotMatch(html, /AI (betPawa|1xBet) Code Builder/);
-    assert.doesNotMatch(html, /AI-powered/);
-    assert.match(html, /Auto (betPawa|1xBet) Code Builder/);
+    assert.match(html, /<meta name="robots" content="noindex,nofollow">/);
+    assert.match(html, /<meta http-equiv="refresh" content="0; url=\/">/);
+    assert.doesNotMatch(html, /Auto (betPawa|1xBet) Code Builder/i);
   }
 });
 
@@ -397,7 +397,7 @@ test('sporty builder pages wait for slow generation and retry network failures',
 });
 
 test('builders expose a Become VIP CTA for non-Pro users', () => {
-  for (const file of ['public/ticket-builder.html', 'public/betpawa-builder.html', 'public/1xbet-builder.html']) {
+  for (const file of ['public/ticket-builder.html']) {
     const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
     assert.match(html, /class="builder-vip-cta wft-auth-upgrade"/);
     assert.match(html, /href="\/pricing.html"[^>]*>Become VIP/);
@@ -408,6 +408,23 @@ test('shared layout exposes Become VIP in the main nav', () => {
   const { applyLayoutToHtml } = require('../src/templates/layout');
   const html = applyLayoutToHtml('<html><head></head><body><header><nav id="nav"></nav></header></body></html>', '/ticket-builder');
   assert.match(html, /<a href="\/pricing.html"[^>]*>Become VIP<\/a>/);
+});
+
+test('retired code builders are removed from layout and builder tabs', () => {
+  const { applyLayoutToHtml } = require('../src/templates/layout');
+  const source = '<html><head></head><body><header><nav id="nav"><a href="/betpawa-builder.html">Auto betPawa Code Builder</a></nav></header><footer><ul><li><a href="/1xbet-builder.html">Auto 1xBet Code Builder</a></li></ul></footer></body></html>';
+  const html = applyLayoutToHtml(source, '/');
+  assert.doesNotMatch(html, /(?:betpawa|1xbet)-builder/i);
+  assert.doesNotMatch(html, /Auto (betPawa|1xBet) Code Builder/i);
+
+  const tabs = fs.readFileSync(path.join(__dirname, '..', 'public', 'builder-tabs.js'), 'utf8');
+  assert.doesNotMatch(tabs, /(?:betpawa|1xbet)-builder/i);
+
+  const sitemap = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'update-sitemap.js'), 'utf8');
+  assert.doesNotMatch(sitemap, /(?:betpawa|1xbet)-builder\.html/i);
+
+  const redirects = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'generate-redirects.js'), 'utf8');
+  assert.doesNotMatch(redirects, /'(?:1xbet|betpawa)-builder': '\/(?:1xbet|betpawa)-builder\.html'/i);
 });
 
 test('accuracy scoring prefers shorter prices over perfect long-shot records', () => {
