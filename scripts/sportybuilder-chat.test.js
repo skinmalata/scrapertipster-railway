@@ -282,7 +282,7 @@ test('builder pages use current branding', () => {
 
 test('sporty code generator page targets its primary SEO keywords', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'ticket-builder.html'), 'utf8');
-  assert.match(html, /<title>Sporty Code Generator â€” Free SportyBet Booking Code Generator \| WinFulltime<\/title>/);
+  assert.match(html, /<title>Sporty Code Generator [-\u2014] Free SportyBet Booking Code Generator \| WinFulltime<\/title>/);
   assert.match(html, /<h1>Sporty <span>Code Generator<\/span><\/h1>/);
   assert.match(html, /Generate a free SportyBet code for today/i);
   assert.match(html, /SportyBet code builder/i);

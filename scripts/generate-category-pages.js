@@ -294,9 +294,9 @@ const CATEGORIES = {
   },
   'corners': {
     dataKey: 'cornersMatches',
-    gated: true,
+    gated: false,
     title: 'Corner Kick Predictions Today',
-    description: 'Corner kick predictions for today. Over 10.5 corners tips with expected totals and source confidence. Pro members see the full daily list.',
+    description: 'Corner kick predictions for today. Over 10.5 corners tips with expected totals and source confidence.',
     keywords: 'corner predictions, corner kick betting, over 10.5 corners tips, high corners predictions, football corner tips',
     heading: 'Corner Predictions',
     label: 'Corners',
