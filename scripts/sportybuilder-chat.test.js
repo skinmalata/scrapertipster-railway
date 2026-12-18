@@ -1,4 +1,4 @@
-const test = require('node:test');
+﻿const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -282,7 +282,7 @@ test('builder pages use current branding', () => {
 
 test('sporty code generator page targets its primary SEO keywords', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'ticket-builder.html'), 'utf8');
-  assert.match(html, /<title>Sporty Code Generator — Free SportyBet Booking Code Generator \| WinFulltime<\/title>/);
+  assert.match(html, /<title>Sporty Code Generator â€” Free SportyBet Booking Code Generator \| WinFulltime<\/title>/);
   assert.match(html, /<h1>Sporty <span>Code Generator<\/span><\/h1>/);
   assert.match(html, /Generate a free SportyBet code for today/i);
   assert.match(html, /SportyBet code builder/i);
@@ -308,7 +308,6 @@ test('live pages keep favicon and core SEO head tags', () => {
     'public/terms.html',
     'public/advertise.html',
     'public/contact.html',
-    'public/author-picks.html',
     'public/ticket-builder.html',
     'public/predictions/corners.html',
     'public/predictions/corners-1x2.html'

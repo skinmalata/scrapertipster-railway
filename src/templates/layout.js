@@ -108,7 +108,7 @@ const FOOTER_HTML = `
    <ul>
     <li><a href="/best-picks.html">Best Picks</a></li>
     <li><a href="/2-odds-of-the-day.html">2 Odds</a></li>
-    <li><a href="/author-picks.html">H2H Picks</a></li>
+
     <li><a href="/ticket-builder.html">Sporty Code Generator</a></li>
     <li><a href="/converter.html">AI Code Converter</a></li>
     <li><a href="/code-splitter.html">AI Code Splitter</a></li>

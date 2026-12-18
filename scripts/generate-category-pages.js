@@ -304,9 +304,9 @@ const CATEGORIES = {
   },
   'corners-1x2': {
     dataKey: 'corners1x2Matches',
-    gated: true,
+    gated: false,
     title: 'Corners 1X2 Predictions Today',
-    description: 'Corners 1X2 predictions for today. Projected home, draw, and away corner-count winners based on football-data.co.uk corner history. Pro members see the full daily list.',
+    description: 'Corners 1X2 predictions for today. Projected home, draw, and away corner-count winners based on football-data.co.uk corner history.',
     keywords: 'corners 1x2 predictions, corner match result, home corner wins, away corner wins, corner betting tips',
     heading: 'Corners 1X2',
     label: 'Corners 1X2',
@@ -314,9 +314,9 @@ const CATEGORIES = {
   },
   'cards': {
     dataKey: 'cardsMatches',
-    gated: true,
+    gated: false,
     title: 'Cards & Bookings Predictions Today',
-    description: 'Yellow cards and bookings predictions for today. Tips for matches likely to produce high card counts based on team discipline trends. Pro members see the full daily list.',
+    description: 'Yellow cards and bookings predictions for today. Tips for matches likely to produce high card counts based on team discipline trends.',
     keywords: 'cards predictions, yellow cards tips, bookings predictions, football card betting, over cards tips',
     heading: 'Cards Predictions',
     label: 'Cards',
@@ -368,9 +368,7 @@ function perfectRecordLabel(row) {
   return String((row && row.tip) || '').replace(/^Perfect Record:\s*/i, '');
 }
 
-const EXTRA_TABS = [
-  { id: 'author-picks', href: '/author-picks.html', label: 'H2H Picks' }
-];
+const EXTRA_TABS = [];
 
 // In-Play is a standalone page (public/predictions/in-play.html), not a
 // generated category, so it cannot live in CATEGORIES. It joins the market tabs
