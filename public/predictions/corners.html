@@ -239,7 +239,7 @@
         <th style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.1);">Tip</th>
         <th style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.1);">Confidence</th>
       </tr></thead>
-      <tbody><tr><td>Primeira Liga</td><td>Benfica vs Tondela</td><td>20:00</td><td>Over 10.5 Corners</td><td>86%</td></tr><tr><td>Domestic Cup</td><td>Fleetwood vs Everton</td><td>20:00</td><td>Over 10.5 Corners</td><td>61%</td></tr><tr><td>UEFA Competition</td><td>Inter Club d&#39;Escaldes vs AGF Aarhus</td><td>20:00</td><td>Over 10.5 Corners</td><td>60%</td></tr></tbody>
+      <tbody><tr><td>2. Bundesliga</td><td>Energie Cottbus vs Holstein Kiel</td><td>18:30</td><td>Over 10.5 Corners</td><td>80%</td></tr><tr><td>Serie A</td><td>Frosinone vs Lazio</td><td>18:30</td><td>Over 10.5 Corners</td><td>80%</td></tr><tr><td>2. Bundesliga</td><td>1. FC Nürnberg vs VfL Osnabruck</td><td>18:30</td><td>Over 10.5 Corners</td><td>75%</td></tr><tr><td>Bundesliga</td><td>Bayern Munich vs Werder Bremen</td><td>20:30</td><td>Over 10.5 Corners</td><td>75%</td></tr></tbody>
     </table>
     <p style="margin-top:16px;font-size:13px;">Views are updated when JavaScript is enabled. Football predictions can lose &mdash; bet responsibly.</p>
   </div>
@@ -559,7 +559,7 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
     var filtered;
 
     if (IS_STREAK) {
-      filtered = matches.filter(function(m) { return m.date === selectedDateStr || m.nextMatchDate === selectedDateStr; });
+      filtered = matches.slice();
     } else {
       filtered = matches.filter(function(m) { return m.date === selectedDateStr; });
     }

@@ -1,130 +1,252 @@
 {
   "success": true,
-  "source": "statcaddie+corneredge+tipsters.net",
-  "generatedAt": "2026-12-17T12:00:00.000Z",
+  "source": "football-data+espn",
+  "generatedAt": "2026-12-18T05:21:38.508Z",
   "season": "2627",
-  "date": "2026-12-17",
-  "totalMatches": 5,
+  "date": "2026-12-18",
+  "totalMatches": 4,
   "matches": [
     {
       "id": 0,
-      "match": "Benfica vs Tondela",
+      "match": "Energie Cottbus vs Holstein Kiel",
       "tip": "Over 10.5 Corners",
-      "league": "Primeira Liga",
-      "date": "2026-12-17",
-      "time": "20:00",
+      "league": "2. Bundesliga",
+      "date": "2026-12-18",
+      "time": "18:30",
       "odds": null,
-      "probability": 86,
-      "expectedCorners": 12.7,
-      "over105": {
-        "sourceConfidence": 86,
-        "projectedCorners": 12.7,
-        "selectionTier": "strongest-over-10-5"
+      "probability": 80,
+      "expectedCorners": 11.4,
+      "over85": {
+        "season": {
+          "home": 87,
+          "away": 80
+        },
+        "last10": {
+          "home": 90,
+          "away": 80
+        }
       },
-      "modelScore": 0.86,
-      "description": "Strongest Over 10.5 selection: 86% source confidence and 12.7 projected corners.",
+      "modelScore": 0.8,
       "insights": [
-        "86% source confidence",
-        "Projected 12.7 corners",
-        "Non-UEFA selection",
-        "Selected candidate, not a guaranteed outcome"
-      ]
+        "Expected 11.4 corners",
+        "Energie Cottbus: 87% over 8.5 season, 90% last 10",
+        "Holstein Kiel: 80% over 8.5 season, 80% last 10",
+        "2. Bundesliga"
+      ],
+      "result": null,
+      "source": "football-data+espn"
     },
     {
       "id": 1,
-      "match": "Fleetwood vs Everton",
+      "match": "Frosinone vs Lazio",
       "tip": "Over 10.5 Corners",
-      "league": "Domestic Cup",
-      "date": "2026-12-17",
-      "time": "20:00",
+      "league": "Serie A",
+      "date": "2026-12-18",
+      "time": "18:30",
       "odds": null,
-      "probability": 61,
+      "probability": 80,
       "expectedCorners": 11.3,
-      "over105": {
-        "sourceConfidence": 61,
-        "projectedCorners": 11.3,
-        "selectionTier": "strongest-over-10-5"
+      "over85": {
+        "season": {
+          "home": 93,
+          "away": 73
+        },
+        "last10": {
+          "home": 100,
+          "away": 80
+        }
       },
-      "modelScore": 0.61,
-      "description": "Selected Over 10.5 candidate: 61% source confidence and 11.3 projected corners.",
+      "modelScore": 0.8,
       "insights": [
-        "61% source confidence",
-        "Projected 11.3 corners",
-        "Non-UEFA selection",
-        "Selected candidate, not a guaranteed outcome"
-      ]
+        "Expected 11.3 corners",
+        "Frosinone: 93% over 8.5 season, 100% last 10",
+        "Lazio: 73% over 8.5 season, 80% last 10",
+        "Serie A"
+      ],
+      "result": null,
+      "source": "football-data+espn"
     },
     {
       "id": 2,
-      "match": "Inter Club d'Escaldes vs AGF Aarhus",
+      "match": "1. FC Nürnberg vs VfL Osnabruck",
       "tip": "Over 10.5 Corners",
-      "league": "UEFA Competition",
-      "date": "2026-12-17",
-      "time": "20:00",
+      "league": "2. Bundesliga",
+      "date": "2026-12-18",
+      "time": "18:30",
       "odds": null,
-      "probability": 60,
-      "expectedCorners": 10.9,
-      "over105": {
-        "sourceConfidence": 60,
-        "projectedCorners": 10.9,
-        "selectionTier": "strongest-over-10-5"
+      "probability": 75,
+      "expectedCorners": 10.8,
+      "over85": {
+        "season": {
+          "home": 73,
+          "away": 80
+        },
+        "last10": {
+          "home": 70,
+          "away": 80
+        }
       },
-      "modelScore": 0.6,
-      "description": "UEFA Over 10.5 selection: 60% source confidence and 10.9 projected corners.",
+      "modelScore": 0.75,
       "insights": [
-        "60% source confidence",
-        "Projected 10.9 corners",
-        "UEFA selection",
-        "Selected candidate, not a guaranteed outcome"
-      ]
+        "Expected 10.8 corners",
+        "1. FC Nürnberg: 73% over 8.5 season, 70% last 10",
+        "VfL Osnabruck: 80% over 8.5 season, 80% last 10",
+        "2. Bundesliga"
+      ],
+      "result": null,
+      "source": "football-data+espn"
     },
     {
       "id": 3,
-      "match": "Twente vs Kairat Almaty",
+      "match": "Bayern Munich vs Werder Bremen",
       "tip": "Over 10.5 Corners",
-      "league": "UEFA Competition",
-      "date": "2026-12-17",
-      "time": "20:00",
+      "league": "Bundesliga",
+      "date": "2026-12-18",
+      "time": "20:30",
       "odds": null,
-      "probability": 57,
-      "expectedCorners": 10.1,
-      "over105": {
-        "sourceConfidence": 57,
-        "projectedCorners": 10.1,
-        "selectionTier": "strongest-over-10-5"
+      "probability": 75,
+      "expectedCorners": 10.8,
+      "over85": {
+        "season": {
+          "home": 69,
+          "away": 77
+        },
+        "last10": {
+          "home": 60,
+          "away": 70
+        }
       },
-      "modelScore": 0.57,
-      "description": "UEFA Over 10.5 selection: 57% source confidence and 10.1 projected corners.",
+      "modelScore": 0.75,
       "insights": [
-        "57% source confidence",
-        "Projected 10.1 corners",
-        "UEFA selection",
-        "Selected candidate, not a guaranteed outcome"
-      ]
+        "Expected 10.8 corners",
+        "Bayern Munich: 69% over 8.5 season, 60% last 10",
+        "Werder Bremen: 77% over 8.5 season, 70% last 10",
+        "Bundesliga"
+      ],
+      "result": null,
+      "source": "football-data+espn"
+    }
+  ],
+  "cornersMatches": [
+    {
+      "id": 0,
+      "match": "Energie Cottbus vs Holstein Kiel",
+      "tip": "Over 10.5 Corners",
+      "league": "2. Bundesliga",
+      "date": "2026-12-18",
+      "time": "18:30",
+      "odds": null,
+      "probability": 80,
+      "expectedCorners": 11.4,
+      "over85": {
+        "season": {
+          "home": 87,
+          "away": 80
+        },
+        "last10": {
+          "home": 90,
+          "away": 80
+        }
+      },
+      "modelScore": 0.8,
+      "insights": [
+        "Expected 11.4 corners",
+        "Energie Cottbus: 87% over 8.5 season, 90% last 10",
+        "Holstein Kiel: 80% over 8.5 season, 80% last 10",
+        "2. Bundesliga"
+      ],
+      "result": null,
+      "source": "football-data+espn"
     },
     {
-      "id": 4,
-      "match": "CSKA Sofia vs FC Thun",
+      "id": 1,
+      "match": "Frosinone vs Lazio",
       "tip": "Over 10.5 Corners",
-      "league": "UEFA Competition",
-      "date": "2026-12-17",
-      "time": "20:00",
+      "league": "Serie A",
+      "date": "2026-12-18",
+      "time": "18:30",
       "odds": null,
-      "probability": 56,
-      "expectedCorners": 10.9,
-      "over105": {
-        "sourceConfidence": 56,
-        "projectedCorners": 10.9,
-        "selectionTier": "strongest-over-10-5"
+      "probability": 80,
+      "expectedCorners": 11.3,
+      "over85": {
+        "season": {
+          "home": 93,
+          "away": 73
+        },
+        "last10": {
+          "home": 100,
+          "away": 80
+        }
       },
-      "modelScore": 0.56,
-      "description": "UEFA Over 10.5 selection: 56% source confidence and 10.9 projected corners.",
+      "modelScore": 0.8,
       "insights": [
-        "56% source confidence",
-        "Projected 10.9 corners",
-        "UEFA selection",
-        "Selected candidate, not a guaranteed outcome"
-      ]
+        "Expected 11.3 corners",
+        "Frosinone: 93% over 8.5 season, 100% last 10",
+        "Lazio: 73% over 8.5 season, 80% last 10",
+        "Serie A"
+      ],
+      "result": null,
+      "source": "football-data+espn"
+    },
+    {
+      "id": 2,
+      "match": "1. FC Nürnberg vs VfL Osnabruck",
+      "tip": "Over 10.5 Corners",
+      "league": "2. Bundesliga",
+      "date": "2026-12-18",
+      "time": "18:30",
+      "odds": null,
+      "probability": 75,
+      "expectedCorners": 10.8,
+      "over85": {
+        "season": {
+          "home": 73,
+          "away": 80
+        },
+        "last10": {
+          "home": 70,
+          "away": 80
+        }
+      },
+      "modelScore": 0.75,
+      "insights": [
+        "Expected 10.8 corners",
+        "1. FC Nürnberg: 73% over 8.5 season, 70% last 10",
+        "VfL Osnabruck: 80% over 8.5 season, 80% last 10",
+        "2. Bundesliga"
+      ],
+      "result": null,
+      "source": "football-data+espn"
+    },
+    {
+      "id": 3,
+      "match": "Bayern Munich vs Werder Bremen",
+      "tip": "Over 10.5 Corners",
+      "league": "Bundesliga",
+      "date": "2026-12-18",
+      "time": "20:30",
+      "odds": null,
+      "probability": 75,
+      "expectedCorners": 10.8,
+      "over85": {
+        "season": {
+          "home": 69,
+          "away": 77
+        },
+        "last10": {
+          "home": 60,
+          "away": 70
+        }
+      },
+      "modelScore": 0.75,
+      "insights": [
+        "Expected 10.8 corners",
+        "Bayern Munich: 69% over 8.5 season, 60% last 10",
+        "Werder Bremen: 77% over 8.5 season, 70% last 10",
+        "Bundesliga"
+      ],
+      "result": null,
+      "source": "football-data+espn"
     }
   ]
 }
