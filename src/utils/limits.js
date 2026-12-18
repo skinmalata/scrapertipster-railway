@@ -23,9 +23,6 @@ const FREE_MARKETS = [
 
 // Gated markets: free users only ever receive the first FREE_VISIBLE rows.
 const GATED_KEYS = [
-  'winstreakMatches',
-  'losestreakMatches',
-  'drawstreakMatches',
   'teamToScoreMatches',
   'teamToScore2PlusMatches',
   'hshMatches',

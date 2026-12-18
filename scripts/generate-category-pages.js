@@ -324,9 +324,9 @@ const CATEGORIES = {
   },
   'winning-streak': {
     dataKey: 'winstreakMatches',
-    gated: true,
+    gated: false,
     title: 'Winning Streak Predictions Today',
-    description: 'Teams on long winning runs and their next fixture. Winning streak football predictions updated daily across 50+ leagues. Pro members see the full list.',
+    description: 'Teams on long winning runs and their next fixture. Winning streak football predictions updated daily across 50+ leagues.',
     keywords: 'winning streak predictions, teams on winning streak, football winning runs, back to back wins tips',
     heading: 'Winning Streaks',
     label: 'Win Streak',
@@ -334,9 +334,9 @@ const CATEGORIES = {
   },
   'losing-streak': {
     dataKey: 'losestreakMatches',
-    gated: true,
+    gated: false,
     title: 'Losing Streak Predictions Today',
-    description: 'Teams on long losing runs and their next fixture. Losing streak football predictions to identify vulnerable sides, updated daily. Pro members see the full list.',
+    description: 'Teams on long losing runs and their next fixture. Losing streak football predictions to identify vulnerable sides, updated daily.',
     keywords: 'losing streak predictions, teams on losing streak, football losing runs, back to back losses tips',
     heading: 'Losing Streaks',
     label: 'Loss Streak',
@@ -344,9 +344,9 @@ const CATEGORIES = {
   },
   'draws-streak': {
     dataKey: 'drawstreakMatches',
-    gated: true,
+    gated: false,
     title: 'Draws Streak Predictions Today',
-    description: 'Teams stuck in long draw runs and their next fixture. Draws streak football predictions for the draw market, updated daily. Pro members see the full list.',
+    description: 'Teams stuck in long draw runs and their next fixture. Draws streak football predictions for the draw market, updated daily.',
     keywords: 'draws streak predictions, football draw runs, back to back draws tips, draw market predictions',
     heading: 'Draw Streaks',
     label: 'Draw Streak',
@@ -537,14 +537,14 @@ ${CHIPS_CSS}
 <main class="container">
 <div class="hero">
 <h1 id="pageHeading">${escapeHtml(catConfig.heading)}<br>${isStreak ? 'Teams &amp; Their Next Fixtures' : 'Predictions For Today'}</h1>
-<p class="hero-date" id="currentDate"></p>
+<p class="hero-date" id="currentDate">${isStreak ? 'Updated Daily' : ''}</p>
 </div>
 
-<div class="date-tabs" id="dateTabs">
+${isStreak ? '' : `<div class="date-tabs" id="dateTabs">
   <button class="date-tab" data-date="yesterday" onclick="switchDate('yesterday')">Yesterday</button>
   <button class="date-tab active" data-date="today" onclick="switchDate('today')">Today</button>
   <button class="date-tab" data-date="tomorrow" onclick="switchDate('tomorrow')">Tomorrow</button>
-</div>
+</div>`}
 
 <div class="tabs-container" id="categoryLinks">
   ${categoryTabs}
@@ -798,7 +798,7 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
     var filtered;
 
     if (IS_STREAK) {
-      filtered = matches.filter(function(m) { return m.date === selectedDateStr || m.nextMatchDate === selectedDateStr; });
+      filtered = matches.slice();
     } else {
       filtered = matches.filter(function(m) { return m.date === selectedDateStr; });
     }

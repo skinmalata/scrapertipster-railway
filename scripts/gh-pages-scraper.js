@@ -338,9 +338,10 @@ function buildStreakMatches(dataDir) {
     built[type.key].sort(function (a, b) {
       return b.probability - a.probability || b.streak - a.streak || (a.date < b.date ? 1 : -1);
     });
-    const existing = Array.isArray(predictions[type.key]) ? predictions[type.key] : [];
+    const existing = (Array.isArray(predictions[type.key]) ? predictions[type.key] : []).filter(inWantedDates);
     const snapshot = (fullSnapshot && Array.isArray(fullSnapshot[type.key]) ? fullSnapshot[type.key] : []).filter(inWantedDates);
-    finalRows[type.key] = [built[type.key], existing, snapshot].sort(function (a, b) { return b.length - a.length; })[0];
+    // Prefer BetExplorer-scraped streak rows (populated by scraper service) for daily updates.
+    finalRows[type.key] = [existing, built[type.key], snapshot].sort(function (a, b) { return b.length - a.length; })[0];
   });
 
   const applyRows = function (target) {
