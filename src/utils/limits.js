@@ -9,8 +9,9 @@
 //    every pick. Only the teaser rows are ever sent to a free client.
 const FREE_VISIBLE = 3;
 
-// Always-visible free markets: 1X2, Over 1.5, Over 2.5, Under 2.5, BTTS Yes
-// and BTTS No. Nothing here is ever capped or sliced for free users.
+// Always-visible free markets: 1X2, Over 1.5, Over 2.5, Under 2.5, BTTS Yes,
+// BTTS No, perfect record, corners, corners 1X2, and cards. Nothing here is ever
+// capped or sliced for free users.
 const FREE_MARKETS = [
   'matches',
   'over15Matches',
@@ -18,7 +19,10 @@ const FREE_MARKETS = [
   'under25Matches',
   'bttsMatches',
   'bttsNoMatches',
-  'perfectRecordMatches'
+  'perfectRecordMatches',
+  'cornersMatches',
+  'corners1x2Matches',
+  'cardsMatches'
 ];
 
 // Gated markets: free users only ever receive the first FREE_VISIBLE rows.
@@ -27,10 +31,7 @@ const GATED_KEYS = [
   'teamToScore2PlusMatches',
   'hshMatches',
   'htftMatches',
-  'gg2PlusMatches',
-  'cornersMatches',
-  'corners1x2Matches',
-  'cardsMatches'
+  'gg2PlusMatches'
 ];
 
 // Streak markets surface a fixture when either m.date (streak start) or
