@@ -266,26 +266,6 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
 <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 <link rel="stylesheet" href="/consent.css">
 <link rel="stylesheet" href="/footer.css?v=1">
-<script data-wft-alt-noindex>
-(function () {
-  var p = location.pathname;
-  var q = location.search;
-  var alt = (q && (/^\/(?:analysis|converter)\.html$/.test(p) || p === '/')) ||
-    p === '/index.html' || p === '/predictions/in-play.html' ||
-    /^\/(?:ticket-builder|privacy|contact|terms)$/.test(p) ||
-    /^\/blog\/[^/.]+$/.test(p);
-  if (!alt) return;
-  var robots = document.querySelector('meta[name="robots"]');
-  if (!robots) {
-    robots = document.createElement('meta');
-    robots.name = 'robots';
-    document.head.appendChild(robots);
-  }
-  robots.setAttribute('content', 'noindex,follow');
-  var canonical = document.querySelector('link[rel="canonical"]');
-  if (canonical) canonical.remove();
-})();
-</script>
 </head>
 <body>
 <header>
@@ -303,8 +283,6 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
    <a href="/code-splitter.html">AI Code Splitter</a>
    <a href="/predictions/in-play">In-Play</a>
    <a href="/ticket-builder.html">Sporty Code Generator</a>
-   <a href="/betpawa-builder.html">AI betPawa Code Builder</a>
-   <a href="/1xbet-builder.html">AI 1xBet Code Builder</a>
    <a href="/code-analyzer.html">AI Code Analyzer</a>
   </div>
  </details>
@@ -405,7 +383,7 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
 
 <p>Before van der Sar broke the record, Petr Cech held it with 1,025 minutes without conceding during Chelsea's title-winning 2004-05 season. Cech's streak of 12 consecutive clean sheets was part of Chelsea's record-breaking defensive season where they conceded only 15 goals in 38 matches.</p>
 
-<p>Cech's streak was particularly remarkable because it happened in his debut Premier League season after joining from Rennes. The 22-year-old goalkeeper adapted instantly to English football, and his combination of height, positioning, and bravery made him virtually unbeatable during the streak.</p>
+<p>Cech's streak was particularly remarkable because it happened in his debut Premier League season after joining from Rennes. The 22-year-old goalkeeper adapted instantly to English football, and his combination of height, positioning, and bravery made him very hard to beat during the streak.</p>
 
 <div class="highlight">
 <strong>Behind the Record:</strong> Cech's 2004-05 clean sheet streak was underpinned by a defensive system where Chelsea allowed opponents an average of only 6.2 shots per match, the lowest in the Premier League that season. The combination of Claude Makelele protecting the back four, John Terry organising the defence, and Cech's shot-stopping created a defensive unit where the goalkeeper faced fewer high-quality chances than any of his counterparts.
@@ -638,10 +616,8 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
    <ul>
     <li><a href="/best-picks.html">Best Picks</a></li>
     <li><a href="/2-odds-of-the-day.html">2 Odds</a></li>
-    <li><a href="/author-picks.html">H2H Picks</a></li>
+
     <li><a href="/ticket-builder.html">Sporty Code Generator</a></li>
-    <li><a href="/betpawa-builder.html">AI betPawa Code Builder</a></li>
-    <li><a href="/1xbet-builder.html">AI 1xBet Code Builder</a></li>
     <li><a href="/converter.html">AI Code Converter</a></li>
     <li><a href="/code-splitter.html">AI Code Splitter</a></li>
     <li><a href="/code-merger.html">AI Code Merger</a></li>

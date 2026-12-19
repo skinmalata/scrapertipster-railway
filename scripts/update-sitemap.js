@@ -120,6 +120,20 @@ function indexablePage(page, loc) {
   return !canonical || normalizeUrl(absoluteUrl(canonical)) === normalizeUrl(loc);
 }
 
+function canonicalTargetIndexable(canonical) {
+  let pathname;
+  try {
+    pathname = new URL(canonical, BASE_URL + '/').pathname;
+  } catch (err) {
+    return false;
+  }
+  let target = path.join(ROOT, pathname);
+  if (pathname.endsWith('/')) target = path.join(target, 'index.html');
+  else if (!path.extname(pathname)) target = path.join(target, 'index.html');
+  if (!fs.existsSync(target)) return false;
+  return !/<meta name="robots"[^>]*noindex/i.test(fs.readFileSync(target, 'utf8'));
+}
+
 function urlEntry(loc, lastmod, changefreq, priority) {
   return { loc, lastmod, changefreq, priority };
 }
@@ -278,6 +292,7 @@ function buildSitemaps() {
     const html = fs.readFileSync(page, 'utf8');
     if (/<meta name="robots"[^>]*noindex/i.test(html)) return null;
     const canonical = absoluteUrl(canonicalOf(html) || `https://winfulltime.com/h2h/${slug}/`);
+    if (!canonicalTargetIndexable(canonical)) return null;
     return urlEntry(canonical, evergreenLastmod(canonical, page, today), 'weekly', '0.7');
   }).filter(Boolean);
 
@@ -289,6 +304,7 @@ function buildSitemaps() {
     const html = fs.readFileSync(page, 'utf8');
     if (/<meta name="robots"[^>]*noindex/i.test(html)) return null;
     const canonical = absoluteUrl(canonicalOf(html) || `https://winfulltime.com/teams/${slug}/`);
+    if (!canonicalTargetIndexable(canonical)) return null;
     return urlEntry(canonical, evergreenLastmod(canonical, page, today), 'weekly', '0.7');
   }).filter(Boolean);
 

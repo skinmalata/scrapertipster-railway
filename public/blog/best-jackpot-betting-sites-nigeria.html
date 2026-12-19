@@ -687,26 +687,6 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
 </style>
 <link rel="stylesheet" href="/consent.css">
 <link rel="stylesheet" href="/footer.css?v=1">
-<script data-wft-alt-noindex>
-(function () {
-  var p = location.pathname;
-  var q = location.search;
-  var alt = (q && (/^\/(?:analysis|converter)\.html$/.test(p) || p === '/')) ||
-    p === '/index.html' || p === '/predictions/in-play.html' ||
-    /^\/(?:ticket-builder|privacy|contact|terms)$/.test(p) ||
-    /^\/blog\/[^/.]+$/.test(p);
-  if (!alt) return;
-  var robots = document.querySelector('meta[name="robots"]');
-  if (!robots) {
-    robots = document.createElement('meta');
-    robots.name = 'robots';
-    document.head.appendChild(robots);
-  }
-  robots.setAttribute('content', 'noindex,follow');
-  var canonical = document.querySelector('link[rel="canonical"]');
-  if (canonical) canonical.remove();
-})();
-</script>
 </head>
 <body>
 <header>
@@ -725,8 +705,6 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
    <a href="/code-splitter.html">AI Code Splitter</a>
    <a href="/predictions/in-play">In-Play</a>
    <a href="/ticket-builder.html">Sporty Code Generator</a>
-   <a href="/betpawa-builder.html">AI betPawa Code Builder</a>
-   <a href="/1xbet-builder.html">AI 1xBet Code Builder</a>
    <a href="/code-analyzer.html">AI Code Analyzer</a>
   </div>
  </details>
@@ -785,7 +763,7 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
 
   <h2 id="bet9ja">1. Bet9ja <span class="site-badge">Biggest Headline Prizes</span></h2>
   <div class="site-card">
-  <p>Bet9ja is the default jackpot home for Nigerian bettors, and it runs two flagship formats. <strong>Super9ja</strong> is their legendary weekly coupon &#8212; pick 12 fixtures and a perfect card delivers a guaranteed prize pool around <strong>₦10 million</strong>. Crucially, Super9ja is <strong>free to enter</strong>: you can play the same coupon at no cost, with a paid ₦100 line available if you want the larger paid-jackpot prize structure.</p>
+  <p>Bet9ja is the default jackpot home for Nigerian bettors, and it runs two flagship formats. <strong>Super9ja</strong> is their legendary weekly coupon &#8212; pick 12 fixtures and a perfect card can deliver a headline prize pool around <strong>₦10 million</strong>. Crucially, Super9ja is <strong>free to enter</strong>: you can play the same coupon at no cost, with a paid ₦100 line available if you want the larger paid-jackpot prize structure.</p>
   <p>The second format is <strong>betBOOM</strong> &#8212; Bet9ja's random-multiplier jackpot where your line is multiplied by a randomly drawn figure that can climb into the <strong>hundreds of millions and even toward ₦1 billion</strong>. It is a very different risk profile from a football coupon, but it is one of the most talked-about jackpot products in Nigeria. Bet9ja is KC Gaming Networks Ltd, licensed by the Lagos State Lotteries and Gaming Authority, with a nationwide retail shop network, a ₦50 minimum bet and one of the highest max-payout ceilings in the market at ₦50,000,000.</p>
 
   <div class="badge-group">
@@ -943,7 +921,7 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
 
   <div class="tip-box">
   <h4>Tip 1: Play the free coupons first</h4>
-  <p>Super9ja and similar free-to-enter coupons give you a real chance at a real pool with zero risk. Claim them every week without fail &#8212; the free version is genuinely free and you lose nothing by entering.</p>
+  <p>Super9ja and similar free-to-enter coupons give you a real chance at a real pool with no entry stake required. Claim them every week if the terms suit you &#8212; the free version costs nothing to enter, but gambling always involves risk.</p>
   </div>
 
   <div class="tip-box">
@@ -1061,10 +1039,8 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
    <ul>
     <li><a href="/best-picks.html">Best Picks</a></li>
     <li><a href="/2-odds-of-the-day.html">2 Odds</a></li>
-    <li><a href="/author-picks.html">H2H Picks</a></li>
+
     <li><a href="/ticket-builder.html">Sporty Code Generator</a></li>
-    <li><a href="/betpawa-builder.html">AI betPawa Code Builder</a></li>
-    <li><a href="/1xbet-builder.html">AI 1xBet Code Builder</a></li>
     <li><a href="/converter.html">AI Code Converter</a></li>
     <li><a href="/code-splitter.html">AI Code Splitter</a></li>
     <li><a href="/code-merger.html">AI Code Merger</a></li>

@@ -14,6 +14,7 @@ const ANALYSIS_LINKS_FILE = path.join(__dirname, '..', 'public', 'data', 'analys
 const ANALYSIS_ARCHIVE_FILE = path.join(__dirname, '..', 'data', 'analysis-archive.json');
 const H2H_REGISTRY_FILE = path.join(__dirname, '..', 'data', 'h2h-registry.json');
 const { canonicalName, canonicalPair, aliasVariantSlugs, deprecatePage } = require('./lib/team-aliases');
+const { applyLayoutToHtml } = require('../src/templates/layout');
 
 // Accumulates every H2H matchup ever seen so H2H pages survive a full GitHub
 // Pages redeploy (which replaces the entire site each run). Without this a
@@ -82,6 +83,17 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+function bakedPlainLength(html, activePath) {
+  return applyLayoutToHtml(html, activePath)
+    .replace(/<script[\s\S]*?<\/script>/g, ' ')
+    .replace(/<style[\s\S]*?<\/style>/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&[a-z]+;|&#\d+;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .length;
 }
 
 function slugifyTeam(name) {
@@ -332,8 +344,7 @@ function generateH2hPage(home, away, slug, streaks, league, country, links, arch
   const relatedHtml = relatedItems.length
     ? `<h2>Related Pages</h2>\n<div class="related-links">\n  ${relatedItems.join('\n  ')}\n</div>`
     : '';
-
-  return `<!DOCTYPE html>
+  const pageHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HMGZMW9EDP"></script>
@@ -346,7 +357,7 @@ function generateH2hPage(home, away, slug, streaks, league, country, links, arch
 <meta property="og:title" content="${escapeHtml(metaTitle)}">
 <meta property="og:url" content="${canonicalUrl}">
 <meta property="og:description" content="${escapeHtml(metaDesc)}">
-${hasMatchupData ? '' : '<meta name="robots" content="noindex,follow">'}
+<meta name="robots" content="noindex,follow">
 <meta property="og:image" content="https://winfulltime.com/winfulltimelogo.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -453,6 +464,10 @@ ${relatedHtml}
 </div>
 </body>
 </html>`;
+
+  return hasMatchupData && bakedPlainLength(pageHtml, `/h2h/${slug}/`) >= 1800
+    ? pageHtml.replace(/<meta name="robots" content="noindex,follow">\r?\n?/i, '')
+    : pageHtml;
 }
 
 function loadAnalysisLinksMap() {

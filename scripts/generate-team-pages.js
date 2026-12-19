@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { escapeHtml, slugifyTeam, matchupSlug, wrapPage } = require('./lib/layout');
 const { canonicalName, aliasVariantSlugs, deprecatePage } = require('./lib/team-aliases');
+const { applyLayoutToHtml } = require('../src/templates/layout');
 
 const PUBLIC_PREDICTIONS_FILE = path.join(__dirname, '..', 'public', 'data', 'predictions.json');
 const PREDICTIONS_FILE = path.join(__dirname, '..', 'predictions-cache.json');
@@ -17,6 +18,17 @@ const TEAM_STATS_FILE = path.join(__dirname, '..', 'team-stats-cache.json');
 const TEAM_REGISTRY_FILE = path.join(__dirname, '..', 'data', 'team-registry.json');
 const MAX_TEAM_STATS_AGE_DAYS = 90;
 const RECENT_STREAK_DAYS = 7;
+
+function bakedPlainLength(html, activePath) {
+  return applyLayoutToHtml(html, activePath)
+    .replace(/<script[\s\S]*?<\/script>/g, ' ')
+    .replace(/<style[\s\S]*?<\/style>/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&[a-z]+;|&#\d+;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .length;
+}
 
 function isRecentMatchDate(dateKey, now = new Date()) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateKey || ''))) return false;
@@ -464,7 +476,7 @@ ${h2hRecordsHtml ? `<h2 style="font-size:20px;font-weight:700;margin:24px 0 16px
     body
   });
   const hasSubstantiveData = upcomingCount > 0 || hasStats || streakCount > 0 || ((teamData.h2hRecords || []).length > 0 && Boolean(teamData.league));
-  return hasSubstantiveData ? html : html.replace('</head>', '<meta name="robots" content="noindex,follow">\n</head>');
+  return hasSubstantiveData && bakedPlainLength(html, `/teams/${teamSlug}/`) >= 1200 ? html : html.replace('</head>', '<meta name="robots" content="noindex,follow">\n</head>');
 }
 
 function main() {

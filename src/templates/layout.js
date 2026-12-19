@@ -424,7 +424,7 @@ function applyLayoutToHtml(html, activePath) {
   // The in-feed grid helper only needs the DOM, so defer it. Keep the version
   // bump and add defer when the tag lacks it.
   html = html.replace(/(<script\b[^>]*\bsrc=["'][^"']*\/sponsor-banner\.js)(?:\?v=[^"']*)?(["'][^>]*>)/gi, function (m, pre, post) {
-    const tag = pre + '?v=7' + post;
+    const tag = pre + '?v=8' + post;
     return /\b(?:defer|async)\b/i.test(tag) ? tag : tag.replace(/>$/, ' defer>');
   });
   // Bitmedia and header-bidding artifacts are stripped by stripDisabledAds().
@@ -496,26 +496,7 @@ function applyLayoutToHtml(html, activePath) {
     html = html.replace(/<\/head>/i, '<script async src="https://news.google.com/swg/js/v1/publisher.js"></script>\n</head>');
   }
 
-  // 2c-alt. Query-string variants and /index.html are alternate URLs for an
-  // existing canonical page. Mark them noindex so they don't compete in the index.
-  // Do not remove canonicals or noindex real content pages.
   html = html.replace(/[ \t]*<script data-wft-alt-noindex>[\s\S]*?<\/script>\r?\n?/i, '');
-  html = html.replace(/<\/head>/i, `<script data-wft-alt-noindex>
-(function () {
-  var p = location.pathname;
-  var q = location.search;
-  var alt = p === '/index.html' ||
-    (q && (/^\\/(?:analysis|converter)\\.html$/.test(p) || p === '/'));
-  if (!alt) return;
-  var robots = document.querySelector('meta[name="robots"]');
-  if (!robots) {
-    robots = document.createElement('meta');
-    robots.name = 'robots';
-    document.head.appendChild(robots);
-  }
-  robots.setAttribute('content', 'noindex,follow');
-})();
-</script>\n</head>`);
 
   // 2d. The consent banner is styled by its own stylesheet. The generated
   //     pages load the gate but never linked the sheet, so the banner

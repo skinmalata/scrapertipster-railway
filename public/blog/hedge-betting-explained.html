@@ -302,26 +302,6 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
 <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 <link rel="stylesheet" href="/consent.css">
 <link rel="stylesheet" href="/footer.css?v=1">
-<script data-wft-alt-noindex>
-(function () {
-  var p = location.pathname;
-  var q = location.search;
-  var alt = (q && (/^\/(?:analysis|converter)\.html$/.test(p) || p === '/')) ||
-    p === '/index.html' || p === '/predictions/in-play.html' ||
-    /^\/(?:ticket-builder|privacy|contact|terms)$/.test(p) ||
-    /^\/blog\/[^/.]+$/.test(p);
-  if (!alt) return;
-  var robots = document.querySelector('meta[name="robots"]');
-  if (!robots) {
-    robots = document.createElement('meta');
-    robots.name = 'robots';
-    document.head.appendChild(robots);
-  }
-  robots.setAttribute('content', 'noindex,follow');
-  var canonical = document.querySelector('link[rel="canonical"]');
-  if (canonical) canonical.remove();
-})();
-</script>
 </head>
 
 <body>
@@ -339,8 +319,6 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
    <a href="/code-splitter.html">AI Code Splitter</a>
    <a href="/predictions/in-play">In-Play</a>
    <a href="/ticket-builder.html">Sporty Code Generator</a>
-   <a href="/betpawa-builder.html">AI betPawa Code Builder</a>
-   <a href="/1xbet-builder.html">AI 1xBet Code Builder</a>
    <a href="/code-analyzer.html">AI Code Analyzer</a>
   </div>
  </details>
@@ -372,7 +350,7 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
 
 
 
- <p class="intro">Hedge betting is a risk management strategy that lets you <strong>lock in guaranteed profit</strong> regardless of the match outcome. Originally used by traders, it's now accessible to any bettor with accounts at multiple bookmakers.</p>
+ <p class="intro">Hedge betting is a risk management strategy that lets you <strong>lock in a planned return</strong> if the hedge executes as intended. Originally used by traders, it's now accessible to any bettor with accounts at multiple bookmakers.</p>
 
 
 
@@ -410,7 +388,7 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
 
  <li><strong>Before match ends</strong> - Especially in-play</li>
 
- <li><strong>To guarantee profit</strong> - Don't want to risk losing</li>
+  <li><strong>To reduce downside</strong> - Don't want to risk losing</li>
 
  <li><strong>Before news</strong> - If you can't watch the match</li>
 
@@ -420,7 +398,7 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
 
  <div class="profit-box">
 
- <h3>💰 Guaranteed Profit Example</h3>
+ <h3>💰 Planned Return Example</h3>
 
  <p>Back: £100 on Man Utd @ 3.00 → Returns £300</p>
 
@@ -440,13 +418,13 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
 
  <tr style="background:#f1f5f9;"><th>Factor</th><th>Hedge Betting</th><th>Arbitrage</th></tr>
 
- <tr><td>Purpose</td><td>Lock in existing profit</td><td>Find guaranteed profit</td></tr>
+ <tr><td>Purpose</td><td>Lock in existing profit</td><td>Find lower-variance outcomes</td></tr>
 
  <tr><td>Timing</td><td>After first bet wins</td><td>Before any bets</td></tr>
 
- <tr><td>Risk</td><td>Low (you've already won)</td><td>Zero</td></tr>
+  <tr><td>Risk</td><td>Low (you've already won)</td><td>Low but not zero</td></tr>
 
- <tr><td>Profit</td><td>Reduced but guaranteed</td><td>Full value</td></tr>
+ <tr><td>Profit</td><td>Reduced but more predictable</td><td>Full value</td></tr>
 
 </table>
 
@@ -464,7 +442,7 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
 
  <h3>2. The Accumulator Hedge</h3>
 
- <p>Build acca, hedge each leg as it wins to guarantee profit.</p>
+  <p>Build acca, hedge each leg as it wins to reduce downside.</p>
 
 
 
@@ -476,7 +454,7 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
 
  <h3>4. The Free Bet Hedge</h3>
 
- <p>Use matched betting principles with free bets to guarantee profit.</p>
+  <p>Use matched betting principles with free bets to reduce variance.</p>
 
 
 
@@ -575,7 +553,7 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
 
 </ul>
 
- <p>Hedging is smart risk management, not a way to increase profits - it trades potential upside for guaranteed returns.</p>
+ <p>Hedging is smart risk management, not a way to increase profits - it trades potential upside for more predictable returns.</p>
 
 
 
@@ -650,10 +628,8 @@ body > header nav .wft-auth-account:hover { color: #fff; opacity: 0.92; }
    <ul>
     <li><a href="/best-picks.html">Best Picks</a></li>
     <li><a href="/2-odds-of-the-day.html">2 Odds</a></li>
-    <li><a href="/author-picks.html">H2H Picks</a></li>
+
     <li><a href="/ticket-builder.html">Sporty Code Generator</a></li>
-    <li><a href="/betpawa-builder.html">AI betPawa Code Builder</a></li>
-    <li><a href="/1xbet-builder.html">AI 1xBet Code Builder</a></li>
     <li><a href="/converter.html">AI Code Converter</a></li>
     <li><a href="/code-splitter.html">AI Code Splitter</a></li>
     <li><a href="/code-merger.html">AI Code Merger</a></li>
