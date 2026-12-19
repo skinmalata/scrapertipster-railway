@@ -280,6 +280,15 @@ test('builder pages use current branding', () => {
   }
 });
 
+test('homepage does not render the inline sporty builder widget', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
+  assert.doesNotMatch(html, /sportyHomeWidget/);
+  assert.doesNotMatch(html, /SPORTYBUILDER_ENABLED/);
+  assert.doesNotMatch(html, /\/api\/sportybuilder\/generate/);
+  assert.doesNotMatch(html, /Generate SportyBet Code/);
+  assert.match(html, /<a[^>]+href="\/ticket-builder\.html"/);
+});
+
 test('sporty code generator page targets its primary SEO keywords', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'ticket-builder.html'), 'utf8');
   assert.match(html, /<title>Sporty Code Generator [-\u2014] Free SportyBet Booking Code Generator \| WinFulltime<\/title>/);
@@ -384,7 +393,7 @@ test('core free prediction pages add the mobile Sporty Code Generator banner', (
 });
 
 test('sporty builder pages wait for slow generation and retry network failures', () => {
-  for (const file of ['public/index.html', 'public/ticket-builder.html']) {
+  for (const file of ['public/ticket-builder.html']) {
     const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
     assert.match(html, /SPORTY_REQUEST_TIMEOUT_MS\s*=\s*120000/);
