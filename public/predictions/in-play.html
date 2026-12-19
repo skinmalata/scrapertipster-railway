@@ -4,26 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>In-Play Betting Tips Today | Live Football Betting Tips - WinFulltime</title>
-  <meta name="description" content="Live in-play betting tips today with live football stats, team dominance analysis and market insights. A free preview of today's tips - the full signal list is a Pro feature.">
+  <meta name="description" content="Live in-play betting tips today with live football stats, team dominance analysis and market insights. See the full list of today's signals for free.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://winfulltime.com/predictions/in-play">
   <meta property="og:type" content="website">
   <meta property="og:title" content="In-Play Betting Tips Today | Live Football Betting Tips - WinFulltime">
-  <meta property="og:description" content="Live in-play betting tips today with live football stats, team dominance analysis and market insights. A free preview of today's tips - the full signal list is a Pro feature.">
+  <meta property="og:description" content="Live in-play betting tips today with live football stats, team dominance analysis and market insights. See the full list of today's signals for free.">
   <meta property="og:url" content="https://winfulltime.com/predictions/in-play">
   <meta property="og:site_name" content="WinFulltime">
   <meta property="og:image" content="https://winfulltime.com/winfulltimelogo.png">
   <meta property="og:image:alt" content="WinFulltime live in-play betting tips">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="In-Play Betting Tips Today | Live Football Betting Tips - WinFulltime">
-  <meta name="twitter:description" content="Live in-play betting tips today with live football stats, team dominance analysis and market insights. A free preview of today's tips - the full signal list is a Pro feature.">
+  <meta name="twitter:description" content="Live in-play betting tips today with live football stats, team dominance analysis and market insights. See the full list of today's signals for free.">
   <meta name="twitter:image" content="https://winfulltime.com/winfulltimelogo.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "In-Play Betting Tips Today",
-    "description": "Live in-play betting tips today with live football stats, team dominance analysis and market insights. A free preview of today's tips - the full signal list is a Pro feature.",
+    "description": "Live in-play betting tips today with live football stats, team dominance analysis and market insights. See the full list of today's signals for free.",
     "url": "https://winfulltime.com/predictions/in-play",
     "isPartOf": {
       "@type": "WebSite",
@@ -102,7 +102,7 @@
         "name": "Are the live betting tips free?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Free members get 3 live in-play tips at a time. When more than 3 tips are live at once, the first 3 are shown and the rest are locked. To get every live tip notification for free, join our Telegram channel (https://t.me/winfulltime) where in-play betting alerts are posted as they appear. Pro members can also unlock the full list on this page."
+          "text": "The full list of live in-play tips on this page is free for everyone. To get every live tip notification for free, join our Telegram channel (https://t.me/winfulltime) where in-play betting alerts are posted as they appear."
         }
       }
     ]
@@ -309,7 +309,7 @@
         <details class="faq-item"><summary>Why are there no live betting tips right now?</summary><p>Live betting tips only appear when a strategy rule qualifies during an in-progress match. During off-peak hours, early match stages, or when matches don't generate enough attacking pressure, the page will correctly show no opportunities. No tip is not a missing prediction — it means no edge was found.</p></details>
 
         <details class="faq-item"><summary>What is the difference between in-play tips and pre-match predictions?</summary><p>Pre-match predictions are generated before kick-off using historical data, team form and pre-match odds. In-play betting tips use live match statistics from the ongoing game, such as real-time shots, corners and possession, to identify betting opportunities that only exist during the match.</p></details>
-        <details class="faq-item"><summary>Are the live betting tips free?</summary><p>Yes &mdash; free members get <strong>3 live in-play tips at a time</strong>. When more than 3 tips are live at once, the first 3 are shown and the rest are locked. To get <strong>every live tip notification for free</strong>, <a href="https://t.me/winfulltime" target="_blank" rel="noopener">join our Telegram channel</a> &mdash; alerts are posted the moment they appear. <a href="/pricing.html">WinFulltime Pro</a> members can also unlock the full list on this page.</p></details>
+        <details class="faq-item"><summary>Are the live betting tips free?</summary><p>Yes &mdash; the full list of live in-play tips on this page is free for everyone. To get <strong>every live tip notification for free</strong>, <a href="https://t.me/winfulltime" target="_blank" rel="noopener">join our Telegram channel</a> &mdash; alerts are posted the moment they appear.</p></details>
       </div>
     </section>
 
@@ -439,14 +439,6 @@
           container.innerHTML = empty('No in-play betting tips currently', 'Tips appear when live match data meets our strategy rules. Bet Responsibly.');
           return;
         }
-        // Trust the client's Pro/Admin status too, so a request that raced
-        // before the auth token was attached never shows locks to a Pro user.
-        var clientUser = (window.WFT && typeof window.WFT.getUser === 'function') ? window.WFT.getUser() : null;
-        var isPro = !!(data.isPro || (clientUser && clientUser.isPro));
-        var lockedHtml = '';
-        if (!isPro && Number(data.lockedCount || 0) > 0) {
-          lockedHtml = lockedTipCard(Number(data.lockedCount), Number(data.freeVisible || 3));
-        }
         container.innerHTML = data.opportunities.map(function(o) {
           var minute = o.minute ? o.minute + '\'' : 'Live';
           var score = o.signalScore ? Math.round(o.signalScore) : null;
@@ -463,7 +455,7 @@
             scoreHtml +
             body +
             '</div></article>';
-        }).join('') + lockedHtml;
+        }).join('');
       }
                         var liveTimer = null;
       var POLL_INTERVAL = 120 * 1000;

@@ -21,11 +21,11 @@
 <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 <script src="/analytics-events.js" defer></script>
 <title>Half Time Full Time Predictions Today | WinFulltime</title>
-<meta name="description" content="Half Time Full Time (HT/FT) predictions for today. Combined half-time and full-time result tips across 50+ leagues worldwide. Pro members see the full daily list.">
+<meta name="description" content="Half Time Full Time (HT/FT) predictions for today. Combined half-time and full-time result tips across 50+ leagues worldwide. Free members see the full daily list.">
 <meta name="keywords" content="HT FT predictions, half time full time tips, HT/FT betting tips, half time full time predictions, football HT FT">
 <meta property="og:title" content="Half Time Full Time Predictions Today | WinFulltime">
 <meta property="og:url" content="https://winfulltime.com/predictions/ht-ft">
-<meta property="og:description" content="Half Time Full Time (HT/FT) predictions for today. Combined half-time and full-time result tips across 50+ leagues worldwide. Pro members see the full daily list.">
+<meta property="og:description" content="Half Time Full Time (HT/FT) predictions for today. Combined half-time and full-time result tips across 50+ leagues worldwide. Free members see the full daily list.">
 <meta property="og:image" content="https://winfulltime.com/winfulltimelogo.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WinFulltime">
@@ -33,7 +33,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <meta name="twitter:title" content="Half Time Full Time Predictions Today | WinFulltime">
-<meta name="twitter:description" content="Half Time Full Time (HT/FT) predictions for today. Combined half-time and full-time result tips across 50+ leagues worldwide. Pro members see the full daily list.">
+<meta name="twitter:description" content="Half Time Full Time (HT/FT) predictions for today. Combined half-time and full-time result tips across 50+ leagues worldwide. Free members see the full daily list.">
 <meta name="twitter:image" content="https://winfulltime.com/winfulltimelogo.png">
 <link rel="canonical" href="https://winfulltime.com/predictions/ht-ft">
 
@@ -42,7 +42,7 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Half Time Full Time Predictions Today",
-  "description": "Half Time Full Time (HT/FT) predictions for today. Combined half-time and full-time result tips across 50+ leagues worldwide. Pro members see the full daily list.",
+  "description": "Half Time Full Time (HT/FT) predictions for today. Combined half-time and full-time result tips across 50+ leagues worldwide. Free members see the full daily list.",
   "url": "https://winfulltime.com/predictions/ht-ft",
   "publisher": {
     "@type": "Organization",
@@ -229,7 +229,7 @@
 <noscript>
   <div class="noscript-content" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:24px;margin:20px 0;line-height:1.7;color:rgba(232,237,245,.9);">
     <h2 style="margin-top:0;font-size:20px;color:#fff;">Half Time / Full Time Predictions Today</h2>
-    <p>Today's full Half Time / Full Time list is available to <a href="/pricing.html">Pro members</a>. Here is a preview of today's picks — upgrade to see every Half Time / Full Time prediction.</p>
+    <p>Free Half Time / Full Time picks for today's football matches.</p>
     <table style="width:100%;border-collapse:collapse;font-size:14px;">
       <thead><tr style="text-align:left;color:rgba(232,237,245,.55);">
         <th style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.1);">League</th>
@@ -352,7 +352,6 @@
 
 <section class="seo-content">
 <h2>About These Predictions</h2>
-<p style="color:var(--text-secondary);line-height:1.7;margin-bottom:20px;">The full daily Half Time / Full Time list is a Pro feature. Free members get a preview of the top 3 picks each day; subscribe to <a href="/pricing.html">WinFulltime Pro</a> to see every match and tip in this market. The market facts below apply whichever plan you are on.</p>
 <div class="faq-list">
 <details class="faq-item"><summary>What does HT/FT mean in football betting?</summary><p>HT/FT (Half Time/Full Time) is a two-part market. The first part predicts the scoreline state at half time (1 = home leading, X = level, 2 = away leading), and the second part predicts the match result at full time. A tip like &quot;1/1&quot; means the home team is ahead at half time and still wins at full time.</p></details>
 <details class="faq-item"><summary>Which HT/FT combos are most likely?</summary><p>Diagonal combos where the half-time and full-time results match (1/1, X/X, 2/2) are the most probable because half-time leaders usually go on to win. We always boost these over swing combos where a half-time lead shifts before the final whistle.</p></details>
@@ -401,7 +400,7 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
   var DATA_KEY = 'htftMatches';
   var IS_STREAK = false;
   var IS_UNBEATEN = false;
-  var IS_GATED = true;
+  var IS_GATED = false;
   var LINK_ANALYSIS = true;
   var CATEGORY_HEADING = 'Half Time / Full Time';
   var allData = null;
@@ -730,7 +729,7 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
       // first paint and the Pro unlock must never block on it.
       var user = (window.WFT && typeof window.WFT.getUser === 'function') ? window.WFT.getUser() : null;
       var fetchStatic = async function () {
-        var sres = await fetch('/data/predictions.json');
+        var sres = await fetch('/data/predictions.json?v=' + Date.now(), { cache: 'no-store' });
         if (!sres.ok) throw new Error('HTTP ' + sres.status);
         allData = await sres.json();
       };

@@ -1,252 +1,590 @@
 {
   "success": true,
   "source": "football-data+espn",
-  "generatedAt": "2026-12-18T05:21:38.508Z",
+  "generatedAt": "2026-12-19T06:19:29.600Z",
   "season": "2627",
-  "date": "2026-12-18",
-  "totalMatches": 4,
+  "date": "2026-12-19",
+  "totalMatches": 20,
   "matches": [
     {
       "id": 0,
-      "match": "Energie Cottbus vs Holstein Kiel",
-      "tip": "Over 10.5 Corners",
-      "league": "2. Bundesliga",
-      "date": "2026-12-18",
-      "time": "18:30",
+      "match": "Dundee United vs Kilmarnock",
+      "tip": "Over 8.5 Corners",
+      "league": "Scottish Premiership",
+      "date": "2026-12-19",
+      "time": "16:00",
       "odds": null,
-      "probability": 80,
-      "expectedCorners": 11.4,
+      "probability": 85,
+      "expectedCorners": 13.7,
       "over85": {
         "season": {
-          "home": 87,
-          "away": 80
+          "home": 88,
+          "away": 67
         },
         "last10": {
           "home": 90,
-          "away": 80
+          "away": 60
         }
       },
-      "modelScore": 0.8,
+      "poissonOver115": 71.4,
+      "modelScore": 0.783,
       "insights": [
-        "Expected 11.4 corners",
-        "Energie Cottbus: 87% over 8.5 season, 90% last 10",
-        "Holstein Kiel: 80% over 8.5 season, 80% last 10",
-        "2. Bundesliga"
-      ],
-      "result": null,
-      "source": "football-data+espn"
+        "Expected 13.7 corners",
+        "88% over 8.5 season (home form), 67% over 8.5 season (away form)",
+        "90% over 8.5 last 10 (home form), 60% over 8.5 last 10 (away form)",
+        "Scottish Premiership"
+      ]
     },
     {
       "id": 1,
-      "match": "Frosinone vs Lazio",
-      "tip": "Over 10.5 Corners",
-      "league": "Serie A",
-      "date": "2026-12-18",
-      "time": "18:30",
+      "match": "Bayer Leverkusen vs Eintracht Frankfurt",
+      "tip": "Over 8.5 Corners",
+      "league": "Bundesliga",
+      "date": "2026-12-19",
+      "time": "15:30",
       "odds": null,
-      "probability": 80,
-      "expectedCorners": 11.3,
+      "probability": 74,
+      "expectedCorners": 11.7,
       "over85": {
         "season": {
-          "home": 93,
-          "away": 73
+          "home": 54,
+          "away": 77
         },
         "last10": {
-          "home": 100,
+          "home": 50,
           "away": 80
         }
       },
-      "modelScore": 0.8,
+      "poissonOver115": 50.4,
+      "modelScore": 0.671,
       "insights": [
-        "Expected 11.3 corners",
-        "Frosinone: 93% over 8.5 season, 100% last 10",
-        "Lazio: 73% over 8.5 season, 80% last 10",
-        "Serie A"
-      ],
-      "result": null,
-      "source": "football-data+espn"
+        "Expected 11.7 corners",
+        "54% over 8.5 season (home form), 77% over 8.5 season (away form)",
+        "50% over 8.5 last 10 (home form), 80% over 8.5 last 10 (away form)",
+        "Bundesliga"
+      ]
     },
     {
       "id": 2,
-      "match": "1. FC Nürnberg vs VfL Osnabruck",
-      "tip": "Over 10.5 Corners",
-      "league": "2. Bundesliga",
-      "date": "2026-12-18",
-      "time": "18:30",
+      "match": "AS Roma vs Juventus",
+      "tip": "Over 8.5 Corners",
+      "league": "Serie A",
+      "date": "2026-12-19",
+      "time": "20:45",
       "odds": null,
-      "probability": 75,
-      "expectedCorners": 10.8,
+      "probability": 74,
+      "expectedCorners": 11.5,
       "over85": {
         "season": {
-          "home": 73,
+          "home": 60,
+          "away": 73
+        },
+        "last10": {
+          "home": 70,
+          "away": 70
+        }
+      },
+      "poissonOver115": 48,
+      "modelScore": 0.708,
+      "insights": [
+        "Expected 11.5 corners",
+        "60% over 8.5 season (home form), 73% over 8.5 season (away form)",
+        "70% over 8.5 last 10 (home form), 70% over 8.5 last 10 (away form)",
+        "Serie A"
+      ]
+    },
+    {
+      "id": 3,
+      "match": "VfL Wolfsburg vs Arminia Bielefeld",
+      "tip": "Over 8.5 Corners",
+      "league": "2. Bundesliga",
+      "date": "2026-12-19",
+      "time": "13:00",
+      "odds": null,
+      "probability": 77,
+      "expectedCorners": 11.9,
+      "over85": {
+        "season": {
+          "home": 87,
+          "away": 60
+        },
+        "last10": {
+          "home": 80,
+          "away": 50
+        }
+      },
+      "poissonOver115": 52.7,
+      "modelScore": 0.707,
+      "insights": [
+        "Expected 11.9 corners",
+        "87% over 8.5 season (home form), 60% over 8.5 season (away form)",
+        "80% over 8.5 last 10 (home form), 50% over 8.5 last 10 (away form)",
+        "2. Bundesliga"
+      ]
+    },
+    {
+      "id": 4,
+      "match": "Hibernian vs St Johnstone",
+      "tip": "Over 8.5 Corners",
+      "league": "Scottish Premiership",
+      "date": "2026-12-19",
+      "time": "16:00",
+      "odds": null,
+      "probability": 83,
+      "expectedCorners": 12.3,
+      "over85": {
+        "season": {
+          "home": 71,
+          "away": 88
+        },
+        "last10": {
+          "home": 60,
+          "away": 100
+        }
+      },
+      "poissonOver115": 57.2,
+      "modelScore": 0.781,
+      "insights": [
+        "Expected 12.3 corners",
+        "71% over 8.5 season (home form), 88% over 8.5 season (away form)",
+        "60% over 8.5 last 10 (home form), 100% over 8.5 last 10 (away form)",
+        "Scottish Premiership"
+      ]
+    },
+    {
+      "id": 5,
+      "match": "Waasland-Beveren vs KV Mechelen",
+      "tip": "Over 8.5 Corners",
+      "league": "Belgian Pro League",
+      "date": "2026-12-19",
+      "time": "16:00",
+      "odds": null,
+      "probability": 72,
+      "expectedCorners": 11.5,
+      "over85": {
+        "season": {
+          "home": 57,
+          "away": 57
+        },
+        "last10": {
+          "home": 60,
           "away": 80
+        }
+      },
+      "poissonOver115": 48,
+      "modelScore": 0.668,
+      "insights": [
+        "Expected 11.5 corners",
+        "57% over 8.5 season (home form), 57% over 8.5 season (away form)",
+        "60% over 8.5 last 10 (home form), 80% over 8.5 last 10 (away form)",
+        "Belgian Pro League"
+      ]
+    },
+    {
+      "id": 6,
+      "match": "Fortuna Sittard vs Sparta Rotterdam",
+      "tip": "Over 8.5 Corners",
+      "league": "Eredivisie",
+      "date": "2026-12-19",
+      "time": "18:45",
+      "odds": null,
+      "probability": 75,
+      "expectedCorners": 12,
+      "over85": {
+        "season": {
+          "home": 69,
+          "away": 73
+        },
+        "last10": {
+          "home": 60,
+          "away": 60
+        }
+      },
+      "poissonOver115": 53.8,
+      "modelScore": 0.722,
+      "insights": [
+        "Expected 12.0 corners",
+        "69% over 8.5 season (home form), 73% over 8.5 season (away form)",
+        "60% over 8.5 last 10 (home form), 60% over 8.5 last 10 (away form)",
+        "Eredivisie"
+      ]
+    },
+    {
+      "id": 7,
+      "match": "Benevento vs Pisa",
+      "tip": "Over 8.5 Corners",
+      "league": "Serie B",
+      "date": "2026-12-19",
+      "time": "15:00",
+      "odds": null,
+      "probability": 80,
+      "expectedCorners": 11.6,
+      "over85": {
+        "season": {
+          "home": 76,
+          "away": 82
         },
         "last10": {
           "home": 70,
           "away": 80
         }
       },
-      "modelScore": 0.75,
+      "poissonOver115": 49.2,
+      "modelScore": 0.78,
       "insights": [
-        "Expected 10.8 corners",
-        "1. FC Nürnberg: 73% over 8.5 season, 70% last 10",
-        "VfL Osnabruck: 80% over 8.5 season, 80% last 10",
-        "2. Bundesliga"
-      ],
-      "result": null,
-      "source": "football-data+espn"
+        "Expected 11.6 corners",
+        "76% over 8.5 season (home form), 82% over 8.5 season (away form)",
+        "70% over 8.5 last 10 (home form), 80% over 8.5 last 10 (away form)",
+        "Serie B"
+      ]
     },
     {
-      "id": 3,
-      "match": "Bayern Munich vs Werder Bremen",
-      "tip": "Over 10.5 Corners",
-      "league": "Bundesliga",
-      "date": "2026-12-18",
-      "time": "20:30",
+      "id": 8,
+      "match": "Barcelona vs Real Sociedad",
+      "tip": "Over 8.5 Corners",
+      "league": "La Liga",
+      "date": "2026-12-19",
+      "time": "21:00",
       "odds": null,
-      "probability": 75,
-      "expectedCorners": 10.8,
+      "probability": 69,
+      "expectedCorners": 10.9,
       "over85": {
         "season": {
-          "home": 69,
-          "away": 77
+          "home": 47,
+          "away": 71
         },
         "last10": {
-          "home": 60,
-          "away": 70
+          "home": 50,
+          "away": 80
         }
       },
-      "modelScore": 0.75,
+      "poissonOver115": 40.9,
+      "modelScore": 0.623,
       "insights": [
-        "Expected 10.8 corners",
-        "Bayern Munich: 69% over 8.5 season, 60% last 10",
-        "Werder Bremen: 77% over 8.5 season, 70% last 10",
-        "Bundesliga"
-      ],
-      "result": null,
-      "source": "football-data+espn"
-    }
-  ],
-  "cornersMatches": [
+        "Expected 10.9 corners",
+        "47% over 8.5 season (home form), 71% over 8.5 season (away form)",
+        "50% over 8.5 last 10 (home form), 80% over 8.5 last 10 (away form)",
+        "La Liga"
+      ]
+    },
     {
-      "id": 0,
-      "match": "Energie Cottbus vs Holstein Kiel",
-      "tip": "Over 10.5 Corners",
+      "id": 9,
+      "match": "St. Pauli vs Hertha Berlin",
+      "tip": "Over 8.5 Corners",
       "league": "2. Bundesliga",
-      "date": "2026-12-18",
-      "time": "18:30",
+      "date": "2026-12-19",
+      "time": "13:00",
       "odds": null,
-      "probability": 80,
-      "expectedCorners": 11.4,
-      "over85": {
-        "season": {
-          "home": 87,
-          "away": 80
-        },
-        "last10": {
-          "home": 90,
-          "away": 80
-        }
-      },
-      "modelScore": 0.8,
-      "insights": [
-        "Expected 11.4 corners",
-        "Energie Cottbus: 87% over 8.5 season, 90% last 10",
-        "Holstein Kiel: 80% over 8.5 season, 80% last 10",
-        "2. Bundesliga"
-      ],
-      "result": null,
-      "source": "football-data+espn"
-    },
-    {
-      "id": 1,
-      "match": "Frosinone vs Lazio",
-      "tip": "Over 10.5 Corners",
-      "league": "Serie A",
-      "date": "2026-12-18",
-      "time": "18:30",
-      "odds": null,
-      "probability": 80,
-      "expectedCorners": 11.3,
-      "over85": {
-        "season": {
-          "home": 93,
-          "away": 73
-        },
-        "last10": {
-          "home": 100,
-          "away": 80
-        }
-      },
-      "modelScore": 0.8,
-      "insights": [
-        "Expected 11.3 corners",
-        "Frosinone: 93% over 8.5 season, 100% last 10",
-        "Lazio: 73% over 8.5 season, 80% last 10",
-        "Serie A"
-      ],
-      "result": null,
-      "source": "football-data+espn"
-    },
-    {
-      "id": 2,
-      "match": "1. FC Nürnberg vs VfL Osnabruck",
-      "tip": "Over 10.5 Corners",
-      "league": "2. Bundesliga",
-      "date": "2026-12-18",
-      "time": "18:30",
-      "odds": null,
-      "probability": 75,
-      "expectedCorners": 10.8,
+      "probability": 70,
+      "expectedCorners": 11.1,
       "over85": {
         "season": {
           "home": 73,
-          "away": 80
+          "away": 53
         },
         "last10": {
           "home": 70,
-          "away": 80
+          "away": 50
         }
       },
-      "modelScore": 0.75,
+      "poissonOver115": 43.3,
+      "modelScore": 0.644,
       "insights": [
-        "Expected 10.8 corners",
-        "1. FC Nürnberg: 73% over 8.5 season, 70% last 10",
-        "VfL Osnabruck: 80% over 8.5 season, 80% last 10",
+        "Expected 11.1 corners",
+        "73% over 8.5 season (home form), 53% over 8.5 season (away form)",
+        "70% over 8.5 last 10 (home form), 50% over 8.5 last 10 (away form)",
         "2. Bundesliga"
-      ],
-      "result": null,
-      "source": "football-data+espn"
+      ]
     },
     {
-      "id": 3,
-      "match": "Bayern Munich vs Werder Bremen",
-      "tip": "Over 10.5 Corners",
-      "league": "Bundesliga",
-      "date": "2026-12-18",
+      "id": 10,
+      "match": "VfL Bochum vs 1. FC Magdeburg",
+      "tip": "Over 8.5 Corners",
+      "league": "2. Bundesliga",
+      "date": "2026-12-19",
       "time": "20:30",
       "odds": null,
-      "probability": 75,
-      "expectedCorners": 10.8,
+      "probability": 68,
+      "expectedCorners": 10.2,
       "over85": {
         "season": {
-          "home": 69,
-          "away": 77
+          "home": 80,
+          "away": 53
+        },
+        "last10": {
+          "home": 90,
+          "away": 50
+        }
+      },
+      "poissonOver115": 32.6,
+      "modelScore": 0.637,
+      "insights": [
+        "Expected 10.2 corners",
+        "80% over 8.5 season (home form), 53% over 8.5 season (away form)",
+        "90% over 8.5 last 10 (home form), 50% over 8.5 last 10 (away form)",
+        "2. Bundesliga"
+      ]
+    },
+    {
+      "id": 11,
+      "match": "St Mirren vs Falkirk",
+      "tip": "Over 8.5 Corners",
+      "league": "Scottish Premiership",
+      "date": "2026-12-19",
+      "time": "16:00",
+      "odds": null,
+      "probability": 75,
+      "expectedCorners": 10.4,
+      "over85": {
+        "season": {
+          "home": 67,
+          "away": 89
         },
         "last10": {
           "home": 60,
+          "away": 100
+        }
+      },
+      "poissonOver115": 35,
+      "modelScore": 0.721,
+      "insights": [
+        "Expected 10.4 corners",
+        "67% over 8.5 season (home form), 89% over 8.5 season (away form)",
+        "60% over 8.5 last 10 (home form), 100% over 8.5 last 10 (away form)",
+        "Scottish Premiership"
+      ]
+    },
+    {
+      "id": 12,
+      "match": "SV Elversberg vs Hamburg SV",
+      "tip": "Over 8.5 Corners",
+      "league": "Bundesliga",
+      "date": "2026-12-19",
+      "time": "15:30",
+      "odds": null,
+      "probability": 69,
+      "expectedCorners": 10.6,
+      "over85": {
+        "season": {
+          "home": 77,
+          "away": 54
+        },
+        "last10": {
+          "home": 80,
+          "away": 50
+        }
+      },
+      "poissonOver115": 37.3,
+      "modelScore": 0.643,
+      "insights": [
+        "Expected 10.6 corners",
+        "77% over 8.5 season (home form), 54% over 8.5 season (away form)",
+        "80% over 8.5 last 10 (home form), 50% over 8.5 last 10 (away form)",
+        "Bundesliga"
+      ]
+    },
+    {
+      "id": 13,
+      "match": "FC Utrecht vs Heerenveen",
+      "tip": "Over 8.5 Corners",
+      "league": "Eredivisie",
+      "date": "2026-12-19",
+      "time": "21:00",
+      "odds": null,
+      "probability": 68,
+      "expectedCorners": 10.3,
+      "over85": {
+        "season": {
+          "home": 69,
+          "away": 63
+        },
+        "last10": {
+          "home": 70,
+          "away": 60
+        }
+      },
+      "poissonOver115": 33.8,
+      "modelScore": 0.66,
+      "insights": [
+        "Expected 10.3 corners",
+        "69% over 8.5 season (home form), 63% over 8.5 season (away form)",
+        "70% over 8.5 last 10 (home form), 60% over 8.5 last 10 (away form)",
+        "Eredivisie"
+      ]
+    },
+    {
+      "id": 14,
+      "match": "FC Augsburg vs SC Paderborn 07",
+      "tip": "Over 8.5 Corners",
+      "league": "Bundesliga",
+      "date": "2026-12-19",
+      "time": "15:30",
+      "odds": null,
+      "probability": 67,
+      "expectedCorners": 10.2,
+      "over85": {
+        "season": {
+          "home": 62,
+          "away": 77
+        },
+        "last10": {
+          "home": 50,
           "away": 70
         }
       },
-      "modelScore": 0.75,
+      "poissonOver115": 32.6,
+      "modelScore": 0.645,
       "insights": [
-        "Expected 10.8 corners",
-        "Bayern Munich: 69% over 8.5 season, 60% last 10",
-        "Werder Bremen: 77% over 8.5 season, 70% last 10",
+        "Expected 10.2 corners",
+        "62% over 8.5 season (home form), 77% over 8.5 season (away form)",
+        "50% over 8.5 last 10 (home form), 70% over 8.5 last 10 (away form)",
         "Bundesliga"
-      ],
-      "result": null,
-      "source": "football-data+espn"
+      ]
+    },
+    {
+      "id": 15,
+      "match": "Ascoli vs Modena",
+      "tip": "Over 8.5 Corners",
+      "league": "Serie B",
+      "date": "2026-12-19",
+      "time": "19:30",
+      "odds": null,
+      "probability": 67,
+      "expectedCorners": 10.3,
+      "over85": {
+        "season": {
+          "home": 76,
+          "away": 59
+        },
+        "last10": {
+          "home": 70,
+          "away": 50
+        }
+      },
+      "poissonOver115": 33.8,
+      "modelScore": 0.64,
+      "insights": [
+        "Expected 10.3 corners",
+        "76% over 8.5 season (home form), 59% over 8.5 season (away form)",
+        "70% over 8.5 last 10 (home form), 50% over 8.5 last 10 (away form)",
+        "Serie B"
+      ]
+    },
+    {
+      "id": 16,
+      "match": "Excelsior vs AZ Alkmaar",
+      "tip": "Over 8.5 Corners",
+      "league": "Eredivisie",
+      "date": "2026-12-19",
+      "time": "16:30",
+      "odds": null,
+      "probability": 67,
+      "expectedCorners": 10.1,
+      "over85": {
+        "season": {
+          "home": 53,
+          "away": 81
+        },
+        "last10": {
+          "home": 50,
+          "away": 80
+        }
+      },
+      "poissonOver115": 31.5,
+      "modelScore": 0.631,
+      "insights": [
+        "Expected 10.1 corners",
+        "53% over 8.5 season (home form), 81% over 8.5 season (away form)",
+        "50% over 8.5 last 10 (home form), 80% over 8.5 last 10 (away form)",
+        "Eredivisie"
+      ]
+    },
+    {
+      "id": 17,
+      "match": "Lommel SK vs RAAL La Louvière",
+      "tip": "Over 8.5 Corners",
+      "league": "Belgian Pro League",
+      "date": "2026-12-19",
+      "time": "20:45",
+      "odds": null,
+      "probability": 66,
+      "expectedCorners": 10.1,
+      "over85": {
+        "season": {
+          "home": 79,
+          "away": 50
+        },
+        "last10": {
+          "home": 80,
+          "away": 50
+        }
+      },
+      "poissonOver115": 31.5,
+      "modelScore": 0.617,
+      "insights": [
+        "Expected 10.1 corners",
+        "79% over 8.5 season (home form), 50% over 8.5 season (away form)",
+        "80% over 8.5 last 10 (home form), 50% over 8.5 last 10 (away form)",
+        "Belgian Pro League"
+      ]
+    },
+    {
+      "id": 18,
+      "match": "Vicenza vs Sudtirol",
+      "tip": "Over 8.5 Corners",
+      "league": "Serie B",
+      "date": "2026-12-19",
+      "time": "15:00",
+      "odds": null,
+      "probability": 59,
+      "expectedCorners": 10.3,
+      "over85": {
+        "season": {
+          "home": 53,
+          "away": 47
+        },
+        "last10": {
+          "home": 50,
+          "away": 40
+        }
+      },
+      "poissonOver115": 33.8,
+      "modelScore": 0.54,
+      "insights": [
+        "Expected 10.3 corners",
+        "53% over 8.5 season (home form), 47% over 8.5 season (away form)",
+        "50% over 8.5 last 10 (home form), 40% over 8.5 last 10 (away form)",
+        "Serie B"
+      ]
+    },
+    {
+      "id": 19,
+      "match": "Real Sociedad II vs Córdoba",
+      "tip": "Over 8.5 Corners",
+      "league": "La Liga 2",
+      "date": "2026-12-19",
+      "time": "18:30",
+      "odds": null,
+      "probability": 72,
+      "expectedCorners": 10.3,
+      "over85": {
+        "season": {
+          "home": 71,
+          "away": 67
+        },
+        "last10": {
+          "home": 80,
+          "away": 90
+        }
+      },
+      "poissonOver115": 33.8,
+      "modelScore": 0.72,
+      "insights": [
+        "Expected 10.3 corners",
+        "71% over 8.5 season (home form), 67% over 8.5 season (away form)",
+        "80% over 8.5 last 10 (home form), 90% over 8.5 last 10 (away form)",
+        "La Liga 2"
+      ]
     }
   ]
 }

@@ -11,9 +11,10 @@
  let swRegistration = null;
  if ('serviceWorker' in navigator) {
    window.addEventListener('load', () => {
-     navigator.serviceWorker.register('/sw.js').then(reg => {
-       swRegistration = reg;
-     }).catch(() => {});
+      navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(reg => {
+        swRegistration = reg;
+        reg.update().catch(() => {});
+      }).catch(() => {});
    });
  }
 

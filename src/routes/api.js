@@ -24,7 +24,7 @@ const { buildGiantPool, getGiantPoolHistory } = require('../services/authorPicks
 const { fetchTodayStreaks } = require('../services/h2hWinningStreaks');
 const { findMatchingResult } = require('../utils/helpers');
 const { lagosDate } = require('../utils/dates');
-const { FREE_VISIBLE, applyLimits } = require('../utils/limits');
+
 const { HEAVY_SCRAPES_ENABLED } = require('../services/runtimeMode');
 const { getOddsComparison } = require('../services/oddsComparison');
 const { optionalAuth, requireAuth, requirePro: requireProMiddleware, requireAdmin, logAdminAction } = require('../middleware/auth');
@@ -647,9 +647,7 @@ router.get('/predictions', optionalAuth, async (req, res) => {
     if (!data.teamToScoreMatches) data.teamToScoreMatches = [];
     if (!data.teamToScore2PlusMatches) data.teamToScore2PlusMatches = [];
     
-    const limitedData = applyLimits(data, isVip);
-    
-    res.json(limitedData);
+    res.json(data);
   } catch (err) {
     console.error('Predictions error:', err.message);
     const fallbackData = {
@@ -909,10 +907,7 @@ router.get('/h2h-unbeaten', (req, res) => {
 // GET /api/vip - Forebet Team To Score / match-winner record cert tips.
 // Picks live in a committed forebet-vip-cache.json (scraped daily from a
 // residential IP by scripts/scrape-forebet-vip.ps1; Forebet blocks datacenter
-// IPs). Pro members get the full list; free users get a 3-pick preview with a
-// lockedTotal so the page renders placeholder cards. Only the preview picks
-// ever leave the server for free visitors - the rest are never placed in the
-// static public/ tree, so non-members cannot fetch them.
+// IPs).
 const pathVipCache = path.join(__dirname, '../../forebet-vip-cache.json');
 
 function vipLagosDateStr(dayOffset) {
@@ -952,55 +947,26 @@ router.get('/vip', optionalAuth, async function (req, res) {
     const cache = JSON.parse(fs.readFileSync(pathVipCache, 'utf8'));
     const isPro = await resolveIsPro(req);
     const requestedDate = req.query.date;
-
-    if (isPro) {
-      const dates = {};
-      for (const d of Object.keys(cache.dates || {})) {
-        dates[d] = (cache.dates[d] || []).map(sanitizeVipPick);
-      }
-      if (requestedDate && dates[requestedDate]) {
-        return res.json({
-          isPro: true,
-          lastFetch: cache.lastFetch || null,
-          meta: cache.meta || null,
-          date: requestedDate,
-          picks: dates[requestedDate],
-          allDates: Object.keys(dates)
-        });
-      }
+    const dates = {};
+    for (const d of Object.keys(cache.dates || {})) {
+      dates[d] = (cache.dates[d] || []).map(sanitizeVipPick);
+    }
+    if (requestedDate && dates[requestedDate]) {
       return res.json({
-        isPro: true,
+        isPro,
         lastFetch: cache.lastFetch || null,
         meta: cache.meta || null,
-        dates,
+        date: requestedDate,
+        picks: dates[requestedDate],
         allDates: Object.keys(dates)
       });
     }
-
-    // Free preview: the today's-date pool only, trimmed to the middle 3 so the
-    // highest-confidence calls stay behind the paywall, with the full-day count
-    // surfaced as lockedTotal for the placeholder cards.
-    var today = vipLagosDateStr(0);
-    var full = (cache.dates[today] || []).map(sanitizeVipPick);
-    var total = full.length;
-    var freeVisible = Math.min(total, 3);
-    var lockedTotal = Math.max(0, total - 3);
-    var preview = full;
-    if (total > 3) {
-      var start = Math.floor((total - 3) / 2);
-      preview = full.slice(start, start + 3);
-    }
-    var datesOut = {};
-    if (preview.length) datesOut[today] = preview;
-    res.json({
-      isPro: false,
+    return res.json({
+      isPro,
       lastFetch: cache.lastFetch || null,
       meta: cache.meta || null,
-      dates: datesOut,
-      allDates: Object.keys(datesOut),
-      freeVisible: freeVisible,
-      lockedTotal: lockedTotal,
-      date: today
+      dates,
+      allDates: Object.keys(dates)
     });
   } catch (e) {
     console.error('[api/vip] Error:', e.message);
@@ -1008,16 +974,16 @@ router.get('/vip', optionalAuth, async function (req, res) {
   }
 });
 
-// GET /api/highest-scoring-half — gated market. Free users get a teaser of
-// FREE_VISIBLE picks per date (plus the per-date totals used to render locked
-// placeholder cards); Pro/VIP get the full cache. Picks live in the committed
-// highest-scoring-half-cache.json produced from statarea.com predictions.
+// GET /api/highest-scoring-half - predictions from statarea.com.
+// Picks live in the committed highest-scoring-half-cache.json.
+
+
 const pathHshCache = path.join(__dirname, '../../highest-scoring-half-cache.json');
 
 router.get('/highest-scoring-half', optionalAuth, async function (req, res) {
   try {
     if (!fs.existsSync(pathHshCache)) {
-      return res.json({ isPro: false, freeVisible: FREE_VISIBLE, dates: {}, allDates: [], counts: {}, lastFetch: null });
+      return res.json({ isPro: true, dates: {}, allDates: [], counts: {}, lastFetch: null });
     }
     const cache = JSON.parse(fs.readFileSync(pathHshCache, 'utf8'));
     const isPro = await resolveIsPro(req);
@@ -1029,26 +995,19 @@ router.get('/highest-scoring-half', optionalAuth, async function (req, res) {
       const arr = Array.isArray(dates[requestedDate]) ? dates[requestedDate] : [];
       return res.json({
         isPro,
-        freeVisible: isPro ? null : FREE_VISIBLE,
         lastFetch: cache.lastFetch || null,
         meta: cache.meta || null,
         date: requestedDate,
-        picks: isPro ? arr : arr.slice(0, FREE_VISIBLE),
+        picks: arr,
         totalPicks: arr.length,
         allDates: Object.keys(dates)
       });
     }
-    const limitedDates = {};
-    Object.keys(dates).forEach(function (d) {
-      const arr = Array.isArray(dates[d]) ? dates[d] : [];
-      limitedDates[d] = isPro ? arr : arr.slice(0, FREE_VISIBLE);
-    });
     res.json({
       isPro,
-      freeVisible: isPro ? null : FREE_VISIBLE,
       lastFetch: cache.lastFetch || null,
       meta: cache.meta || null,
-      dates: limitedDates,
+      dates,
       counts,
       allDates: Object.keys(dates)
     });
@@ -1321,30 +1280,15 @@ router.get('/golden-tips', optionalAuth, async function (req, res) {
     goldenTipsCache = { createdAt: Date.now(), payload: { ...payload } };
   }
 
-  // In-play golden tips are a Pro feature. Free users get a small teaser; the
-  // rest of the picks never leave the server (placeholder cards are rendered
-  // client-side from lockedTotal). Users who want every alert in realtime can
-  // join the Telegram channel (https://t.me/winfulltime).
   const allOpportunities = Array.isArray(payload.opportunities) ? payload.opportunities : [];
   const isPro = await resolveIsPro(req);
-  if (isPro) {
-    payload.opportunities = allOpportunities.map(function (o) {
-      if (o.locked) return Object.assign({}, o, { locked: false });
-      return o;
-    });
-    payload.isPro = true;
-    payload.lockedTotal = 0;
-    payload.lockedCount = 0;
-  } else {
-    payload.opportunities = allOpportunities.slice(0, FREE_VISIBLE).map(function (o) {
-      if (o.locked) return Object.assign({}, o, { locked: false });
-      return o;
-    });
-    payload.isPro = false;
-    payload.freeVisible = FREE_VISIBLE;
-    payload.lockedTotal = allOpportunities.length;
-    payload.lockedCount = Math.max(0, allOpportunities.length - FREE_VISIBLE);
-  }
+  payload.opportunities = allOpportunities.map(function (o) {
+    if (o.locked) return Object.assign({}, o, { locked: false });
+    return o;
+  });
+  payload.isPro = isPro;
+  payload.lockedTotal = 0;
+  payload.lockedCount = 0;
   res.json(payload);
 });
 
@@ -2426,31 +2370,15 @@ router.post('/xbetbuilder/generate', optionalAuth, async function (req, res) {
   }
 });
 
-// GET /api/best-picks — top pick per category, cached once per day
+// GET /api/best-picks - top pick per category, cached once per day
 var DATA_ROOT = process.env.RAILWAY_VOLUME_MOUNT_PATH || process.env.RENDER_DISK_PATH || path.join(__dirname, '../../data');
 
 router.get('/best-picks', optionalAuth, async function (req, res) {
   try {
-    var BEST_GATED_TYPES = { corners: 1, cards: 1, winStreak: 1, unbeaten: 1, gg2: 1, htft: 1, h2h: 1, teamToScore: 1, teamToScore2Plus: 1, highestScoringHalf: 1 };
-
     function applyTier(payload) {
-      var isPro = payload.isPro === true;
-      var fullToday = Array.isArray(payload.today) ? payload.today : [];
-      var freeRows = fullToday.filter(function (p) { return !BEST_GATED_TYPES[p.type]; });
-      var gatedRows = fullToday.filter(function (p) { return BEST_GATED_TYPES[p.type]; });
-      if (isPro) {
-        payload.isPro = true;
-        payload.lockedTotal = 0;
-        payload.today = fullToday;
-        return payload;
-      }
-      // Free tier: full access to the free markets, plus a small teaser of the
-      // gated markets. Real gated picks never leave the server for free users.
-      payload.isPro = false;
-      payload.freeVisible = FREE_VISIBLE;
-      payload.lockedTotal = gatedRows.length;
-      var teasers = gatedRows.slice(0, FREE_VISIBLE);
-      payload.today = freeRows.concat(teasers);
+      payload.isPro = !!payload.isPro;
+      payload.lockedTotal = 0;
+      payload.today = Array.isArray(payload.today) ? payload.today : [];
       return payload;
     }
 
@@ -2944,11 +2872,11 @@ async function resolveIsPro(req) {
   }
 }
 
-// GET /api/author-picks — all today's fixtures with best tip per match.
-// Pro/VIP get the full pool; free users get a small mid-list sample so the
-// highest-confidence picks stay behind the paywall. lockedTotal tells free
-// clients how many placeholder cards to render (the pool itself never leaves
-// the server, matching the other gated markets).
+// GET /api/author-picks - all today's fixtures with best tip per match.
+
+
+
+
 router.get('/author-picks', optionalAuth, async function (req, res) {
   try {
     var data;
@@ -2976,25 +2904,14 @@ router.get('/author-picks', optionalAuth, async function (req, res) {
     }
     var matches = data.matches || [];
     var isPro = await resolveIsPro(req);
-    var freeVisible = matches.length;
-    var lockedTotal = 0;
-    if (!isPro) {
-      var total = matches.length;
-      freeVisible = total > 3 ? 3 : total;
-      lockedTotal = total > 3 ? total - 3 : 0;
-      if (total > 3) {
-        var start = Math.floor((total - 3) / 2);
-        matches = matches.slice(start, start + 3);
-      }
-    }
     res.json({
       matches: matches,
       totalFixtures: data.totalFixtures,
       analyzedFixtures: data.analyzedFixtures,
       generatedAt: data.generatedAt,
       isPro: isPro,
-      freeVisible: freeVisible,
-      lockedTotal: lockedTotal,
+      freeVisible: matches.length,
+      lockedTotal: 0,
       stale: !!data.stale,
       poolDate: data.poolDate === undefined ? null : data.poolDate
     });

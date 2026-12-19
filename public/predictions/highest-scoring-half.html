@@ -19,17 +19,17 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="WinFulltime">
 <title>Highest Scoring Half Predictions Today | WinFulltime</title>
-<meta name="description" content="Highest scoring half football predictions for today. See a free preview of the day's 1st half vs 2nd half tips - the full daily list is a Pro feature.">
+<meta name="description" content="Highest scoring half football predictions for today. See the full daily list of 1st half vs 2nd half tips for free.">
 <meta name="keywords" content="highest scoring half predictions, first half tips, second half tips, which half will score more, half goals prediction">
 <meta property="og:title" content="Highest Scoring Half Predictions Today | WinFulltime">
 <meta property="og:url" content="https://winfulltime.com/predictions/highest-scoring-half">
-<meta property="og:description" content="Highest scoring half football predictions for today. See a free preview of the day's 1st half vs 2nd half tips - the full daily list is a Pro feature.">
+<meta property="og:description" content="Highest scoring half football predictions for today. See the full daily list of 1st half vs 2nd half tips for free.">
 <meta property="og:image" content="https://winfulltime.com/winfulltimelogo.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 
 <meta name="twitter:title" content="Highest Scoring Half Predictions Today | WinFulltime">
-<meta name="twitter:description" content="Highest scoring half football predictions for today. See a free preview of the day's 1st half vs 2nd half tips - the full daily list is a Pro feature.">
+<meta name="twitter:description" content="Highest scoring half football predictions for today. See the full daily list of 1st half vs 2nd half tips for free.">
 <meta name="twitter:image" content="https://winfulltime.com/winfulltimelogo.png">
 <link rel="canonical" href="https://winfulltime.com/predictions/highest-scoring-half">
 
@@ -38,7 +38,7 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Highest Scoring Half Predictions Today",
-  "description": "Highest scoring half football predictions for today. See a free preview of the day's 1st half vs 2nd half tips - the full daily list is a Pro feature.",
+  "description": "Highest scoring half football predictions for today. See the full daily list of 1st half vs 2nd half tips for free.",
   "url": "https://winfulltime.com/predictions/highest-scoring-half",
   "publisher": {
     "@type": "Organization",
@@ -576,16 +576,7 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
         '<div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin-top:2px;">' + label + ' &middot; ' + marginPct + '% clear</div>' +
         '</div></div></div>';
     }).join('');
-    var pro = !!(window.WFT && typeof window.WFT.getUser === 'function' && window.WFT.getUser() && window.WFT.getUser().isPro);
-    var i;
-    if (!pro) {
-      for (i = picks.length; (total || 0) > picks.length && i < total; i++) {
-        html += lockedCardHtml(i);
-      }
-    }
-    var note = (!pro && (total || 0) > picks.length)
-      ? '<div class="locked-note">See all ' + total + ' highest scoring half picks for this date with <a href="/pricing.html">Pro</a> &mdash; here\u2019s a preview of the top ' + picks.length + '.</div>'
-      : '';
+    var note = '';
     var grid = note + '<div class="matches-grid">' +
       (window.wftSponsor && window.wftSponsor.insertSponsor ? window.wftSponsor.insertSponsor(html) : html) +
       '</div>';

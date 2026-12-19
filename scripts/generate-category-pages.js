@@ -85,9 +85,9 @@ const FAQ_SCHEMA = {
     { q: 'Can free users see all perfect record picks?', a: 'Yes. Perfect record picks are currently free to view, so every qualifying match for the selected date is shown.' }
   ],
   'corners': [
-    { q: 'What do corner predictions cover?', a: 'Our corner predictions identify matches likely to have a high number of corners. We track the Over 10.5 corners market, combining team corner trends with current match data to find the strongest daily candidates.' },
-    { q: 'How are corner predictions calculated?', a: 'Each prediction uses historical corner statistics, expected corner totals and current source probabilities. We prioritise matches projected for 10.5 corners or more and show the supporting expected total, confidence and league for each pick.' },
-    { q: 'What does "hit rate" mean for corners?', a: 'Hit rate is the percentage of recent matches in which the selected corners line landed. For Over 10.5, a high hit rate means recent comparable fixtures have regularly finished with 11 corners or more. We show the source confidence and expected total with every pick.' },
+    { q: 'What do corner predictions cover?', a: 'Our corner predictions identify matches likely to have a high number of corners. We track the Over 8.5 corners market, combining team corner trends with current match data to find the strongest daily candidates.' },
+    { q: 'How are corner predictions calculated?', a: 'Each prediction uses historical corner statistics, expected corner totals and current source probabilities. We prioritise matches projected for 8.5 corners or more and show the supporting expected total, confidence and league for each pick.' },
+    { q: 'What does "hit rate" mean for corners?', a: 'Hit rate is the percentage of recent matches in which the selected corners line landed. For Over 8.5, a high hit rate means recent comparable fixtures have regularly finished with 9 corners or more. We show the source confidence and expected total with every pick.' },
     { q: 'Which leagues have the most corners?', a: 'Leagues like the Eredivisie, Allsvenskan, Eliteserien, and Serie B tend to produce higher corner counts due to their attacking styles. Our predictions span 50+ leagues and highlight the highest corner-producing fixtures daily.' },
     { q: 'Can I use corner picks in accumulators?', a: 'Yes. Corner picks with high hit rates make solid accumulator legs. Combine corners with 1X2, Over 2.5, or BTTS picks using our Sporty Code Generator for diversified accumulator tickets.' },
     { q: 'When are corner predictions updated?', a: 'Corner predictions update daily alongside all other markets. The primary refresh runs at 1:00 AM WAT with a secondary update at 6:00 AM WAT to capture fixtures that appear closer to matchday.' }
@@ -132,9 +132,7 @@ function generateFaqHtml(slug) {
   const cat = CATEGORIES[slug];
   const faqs = (cat && FAQ_SCHEMA[slug]) ? FAQ_SCHEMA[slug] : null;
   if (!faqs || faqs.length === 0) return '';
-  const intro = (cat && cat.gated)
-    ? `The full daily ${escapeHtml(cat.heading)} list is a Pro feature. Free members get a preview of the top 3 picks each day; subscribe to <a href="/pricing.html">WinFulltime Pro</a> to see every match and tip in this market. The market facts below apply whichever plan you are on.`
-    : null;
+  const intro = null;
   return `<section class="seo-content">
 ${faqBlock({ heading: 'About These Predictions', intro, faqs })}
 </section>`;
@@ -182,7 +180,7 @@ function generateNoscriptFallback(slug, catConfig) {
   return `<noscript>
   <div class="noscript-content" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:24px;margin:20px 0;line-height:1.7;color:rgba(232,237,245,.9);">
     <h2 style="margin-top:0;font-size:20px;color:#fff;">${escapeHtml(catConfig.heading)} Predictions Today</h2>
-    <p>${catConfig.gated ? `Today's full ${escapeHtml(catConfig.heading)} list is available to <a href="/pricing.html">Pro members</a>. Here is a preview of today's picks — upgrade to see every ${escapeHtml(catConfig.heading)} prediction.` : `Free ${escapeHtml(catConfig.heading)} picks for today's football matches.`}</p>
+    <p>Free ${escapeHtml(catConfig.heading)} picks for today's football matches.</p>
     <table style="width:100%;border-collapse:collapse;font-size:14px;">
       <thead><tr style="text-align:left;color:rgba(232,237,245,.55);">
         <th style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.1);">League</th>
@@ -237,9 +235,9 @@ const CATEGORIES = {
   },
   'ht-ft': {
     dataKey: 'htftMatches',
-    gated: true,
+    gated: false,
     title: 'Half Time Full Time Predictions Today',
-    description: 'Half Time Full Time (HT/FT) predictions for today. Combined half-time and full-time result tips across 50+ leagues worldwide. Pro members see the full daily list.',
+    description: 'Half Time Full Time (HT/FT) predictions for today. Combined half-time and full-time result tips across 50+ leagues worldwide. Free members see the full daily list.',
     keywords: 'HT FT predictions, half time full time tips, HT/FT betting tips, half time full time predictions, football HT FT',
     heading: 'Half Time / Full Time',
     label: 'HT/FT',
@@ -247,9 +245,9 @@ const CATEGORIES = {
   },
   'gg2': {
     dataKey: 'gg2PlusMatches',
-    gated: true,
+    gated: false,
     title: 'GG2+ Predictions Today (Both Teams 2+ Goals)',
-    description: 'GG2+ football predictions for today. Tips for matches where both teams are expected to score 2 or more goals each. Pro members see the full daily list.',
+    description: 'GG2+ football predictions for today. Tips for matches where both teams are expected to score 2 or more goals each. Free members see the full daily list.',
     keywords: 'GG2+ predictions, both teams score 2+ goals, GG2+ tips, both teams to score 2, high scoring football tips',
     heading: 'GG2+ (Both Teams 2+ Goals)',
     label: 'GG2+',
@@ -275,9 +273,9 @@ const CATEGORIES = {
   },
   'unbeaten': {
     dataKey: null,
-    gated: true,
+    gated: false,
     title: 'Unbeaten Streak Predictions Today',
-    description: 'Unbeaten streak football predictions for today. Teams on long unbeaten runs and their upcoming fixtures. Pro members see the full daily list.',
+    description: 'Unbeaten streak football predictions for today. Teams on long unbeaten runs and their upcoming fixtures. Free members see the full daily list.',
     keywords: 'unbeaten streak predictions, football unbeaten runs, teams on winning streak, unbeaten football tips',
     heading: 'Unbeaten Streaks',
     label: 'Unbeaten'
@@ -296,8 +294,8 @@ const CATEGORIES = {
     dataKey: 'cornersMatches',
     gated: false,
     title: 'Corner Kick Predictions Today',
-    description: 'Corner kick predictions for today. Over 10.5 corners tips with expected totals and source confidence.',
-    keywords: 'corner predictions, corner kick betting, over 10.5 corners tips, high corners predictions, football corner tips',
+    description: 'Corner kick predictions for today. Over 8.5 corners tips with expected totals and source confidence.',
+    keywords: 'corner predictions, corner kick betting, over 8.5 corners tips, high corners predictions, football corner tips',
     heading: 'Corner Predictions',
     label: 'Corners',
     linkAnalysis: true
@@ -636,7 +634,7 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
   var DATA_KEY = ${catConfig.dataKey ? "'" + catConfig.dataKey + "'" : 'null'};
   var IS_STREAK = ${isStreak ? 'true' : 'false'};
   var IS_UNBEATEN = ${isUnbeaten ? 'true' : 'false'};
-  var IS_GATED = ${catConfig.gated ? 'true' : 'false'};
+  var IS_GATED = false;
   var LINK_ANALYSIS = ${catConfig.linkAnalysis ? 'true' : 'false'};
   var CATEGORY_HEADING = '${escapeHtml(catConfig.heading)}';
   var allData = null;
@@ -965,7 +963,7 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
       // first paint and the Pro unlock must never block on it.
       var user = (window.WFT && typeof window.WFT.getUser === 'function') ? window.WFT.getUser() : null;
       var fetchStatic = async function () {
-        var sres = await fetch('/data/predictions.json'${slug === 'under-2-5' ? ", { cache: 'no-store' }" : ''});
+        var sres = await fetch('/data/predictions.json?v=' + Date.now(), { cache: 'no-store' });
         if (!sres.ok) throw new Error('HTTP ' + sres.status);
         allData = await sres.json();
       };

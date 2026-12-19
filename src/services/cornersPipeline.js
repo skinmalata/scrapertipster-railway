@@ -103,10 +103,10 @@ const ESPN_LEAGUES = [
 const DEFAULTS = {
   timeZone: 'Africa/Lagos',
   fixturesSource: 'espn',
-  limit: 10,
+  limit: 20,
   minExpectedCorners: 8.5,
   minModelProb: 0.5,
-  minMatchScore: 0.55,
+  minMatchScore: 0.5,
   minPicksToWrite: 3,
   fdMaxAgeMs: 12 * 60 * 60 * 1000,
   requestTimeoutMs: 30000,

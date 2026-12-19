@@ -21,11 +21,11 @@
 <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 <script src="/analytics-events.js" defer></script>
 <title>Unbeaten Streak Predictions Today | WinFulltime</title>
-<meta name="description" content="Unbeaten streak football predictions for today. Teams on long unbeaten runs and their upcoming fixtures. Pro members see the full daily list.">
+<meta name="description" content="Unbeaten streak football predictions for today. Teams on long unbeaten runs and their upcoming fixtures. Free members see the full daily list.">
 <meta name="keywords" content="unbeaten streak predictions, football unbeaten runs, teams on winning streak, unbeaten football tips">
 <meta property="og:title" content="Unbeaten Streak Predictions Today | WinFulltime">
 <meta property="og:url" content="https://winfulltime.com/predictions/unbeaten">
-<meta property="og:description" content="Unbeaten streak football predictions for today. Teams on long unbeaten runs and their upcoming fixtures. Pro members see the full daily list.">
+<meta property="og:description" content="Unbeaten streak football predictions for today. Teams on long unbeaten runs and their upcoming fixtures. Free members see the full daily list.">
 <meta property="og:image" content="https://winfulltime.com/winfulltimelogo.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WinFulltime">
@@ -33,7 +33,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <meta name="twitter:title" content="Unbeaten Streak Predictions Today | WinFulltime">
-<meta name="twitter:description" content="Unbeaten streak football predictions for today. Teams on long unbeaten runs and their upcoming fixtures. Pro members see the full daily list.">
+<meta name="twitter:description" content="Unbeaten streak football predictions for today. Teams on long unbeaten runs and their upcoming fixtures. Free members see the full daily list.">
 <meta name="twitter:image" content="https://winfulltime.com/winfulltimelogo.png">
 <link rel="canonical" href="https://winfulltime.com/predictions/unbeaten">
 
@@ -42,7 +42,7 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Unbeaten Streak Predictions Today",
-  "description": "Unbeaten streak football predictions for today. Teams on long unbeaten runs and their upcoming fixtures. Pro members see the full daily list.",
+  "description": "Unbeaten streak football predictions for today. Teams on long unbeaten runs and their upcoming fixtures. Free members see the full daily list.",
   "url": "https://winfulltime.com/predictions/unbeaten",
   "publisher": {
     "@type": "Organization",
@@ -342,7 +342,6 @@
 
 <section class="seo-content">
 <h2>About These Predictions</h2>
-<p style="color:var(--text-secondary);line-height:1.7;margin-bottom:20px;">The full daily Unbeaten Streaks list is a Pro feature. Free members get a preview of the top 3 picks each day; subscribe to <a href="/pricing.html">WinFulltime Pro</a> to see every match and tip in this market. The market facts below apply whichever plan you are on.</p>
 <div class="faq-list">
 <details class="faq-item"><summary>What counts as an unbeaten streak?</summary><p>An unbeaten streak is a sequence of consecutive matches in which a team has not lost. This includes wins and draws. A streak ends when the team suffers a defeat. We track streaks of 5 or more games across all competitions.</p></details>
 <details class="faq-item"><summary>How is an unbeaten streak different from a win streak?</summary><p>A win streak only counts consecutive victories, while an unbeaten streak includes draws. A team can be unbeaten in 10 games but have drawn 4 of them. Unbeaten streaks are a broader measure of consistency.</p></details>
@@ -391,7 +390,7 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
   var DATA_KEY = null;
   var IS_STREAK = false;
   var IS_UNBEATEN = true;
-  var IS_GATED = true;
+  var IS_GATED = false;
   var LINK_ANALYSIS = false;
   var CATEGORY_HEADING = 'Unbeaten Streaks';
   var allData = null;
@@ -720,7 +719,7 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
       // first paint and the Pro unlock must never block on it.
       var user = (window.WFT && typeof window.WFT.getUser === 'function') ? window.WFT.getUser() : null;
       var fetchStatic = async function () {
-        var sres = await fetch('/data/predictions.json');
+        var sres = await fetch('/data/predictions.json?v=' + Date.now(), { cache: 'no-store' });
         if (!sres.ok) throw new Error('HTTP ' + sres.status);
         allData = await sres.json();
       };

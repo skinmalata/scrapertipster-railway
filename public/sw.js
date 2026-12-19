@@ -1,7 +1,7 @@
-const CACHE_NAME = 'winfulltime-v12';
-const STATIC_CACHE = 'winfulltime-static-v12';
-const DYNAMIC_CACHE = 'winfulltime-dynamic-v12';
-const IMAGE_CACHE = 'winfulltime-images-v12';
+const CACHE_NAME = 'winfulltime-v13';
+const STATIC_CACHE = 'winfulltime-static-v13';
+const DYNAMIC_CACHE = 'winfulltime-dynamic-v13';
+const IMAGE_CACHE = 'winfulltime-images-v13';
 
 const API_BASE = 'https://winfulltime-api.onrender.com';
 
@@ -102,6 +102,11 @@ self.addEventListener('fetch', event => {
 
   if (url.pathname.startsWith('/predictions/')) {
     event.respondWith(networkFirst(request, DYNAMIC_CACHE));
+    return;
+  }
+
+  if (url.pathname === '/data/predictions.json') {
+    event.respondWith(fetch(request, { cache: 'no-store' }));
     return;
   }
 

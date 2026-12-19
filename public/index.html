@@ -1437,7 +1437,7 @@
 
  function renderMatches() {
   const GATED_KEYS_HOME = { htft: 'htftMatches', gg2: 'gg2PlusMatches', corners: 'cornersMatches', cards: 'cardsMatches', winstreak: 'winstreakMatches', losestreak: 'losestreakMatches', drawstreak: 'drawstreakMatches', teamtoscore2plus: 'teamToScore2PlusMatches' };
-  function isGatedCategory(cat) { return cat === 'unbeaten' || !!GATED_KEYS_HOME[cat]; }
+  function isGatedCategory(cat) { return false; }
   function gatedTotalCount(cat, dateStr) {
    if (!GATED_KEYS_HOME[cat]) return null;
    const counts = (currentData && currentData.marketCounts && currentData.marketCounts[GATED_KEYS_HOME[cat]]) || {};
@@ -1895,7 +1895,7 @@
      }).catch(() => ({}))
    : fetch('/data/analysis-links.json').then(r => r.ok ? r.json() : {}).catch(() => ({})));
 
-  const r = await fetch('/data/predictions.json');
+  const r = await fetch('/data/predictions.json?v=' + Date.now(), { cache: 'no-store' });
   if (!r.ok) throw new Error(`HTTP error: ${r.status}`);
   currentData = await r.json();
 

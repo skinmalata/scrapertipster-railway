@@ -729,7 +729,7 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
       // first paint and the Pro unlock must never block on it.
       var user = (window.WFT && typeof window.WFT.getUser === 'function') ? window.WFT.getUser() : null;
       var fetchStatic = async function () {
-        var sres = await fetch('/data/predictions.json');
+        var sres = await fetch('/data/predictions.json?v=' + Date.now(), { cache: 'no-store' });
         if (!sres.ok) throw new Error('HTTP ' + sres.status);
         allData = await sres.json();
       };

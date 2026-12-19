@@ -21,11 +21,11 @@
 <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 <script src="/analytics-events.js" defer></script>
 <title>GG2+ Predictions Today (Both Teams 2+ Goals) | WinFulltime</title>
-<meta name="description" content="GG2+ football predictions for today. Tips for matches where both teams are expected to score 2 or more goals each. Pro members see the full daily list.">
+<meta name="description" content="GG2+ football predictions for today. Tips for matches where both teams are expected to score 2 or more goals each. Free members see the full daily list.">
 <meta name="keywords" content="GG2+ predictions, both teams score 2+ goals, GG2+ tips, both teams to score 2, high scoring football tips">
 <meta property="og:title" content="GG2+ Predictions Today (Both Teams 2+ Goals) | WinFulltime">
 <meta property="og:url" content="https://winfulltime.com/predictions/gg2">
-<meta property="og:description" content="GG2+ football predictions for today. Tips for matches where both teams are expected to score 2 or more goals each. Pro members see the full daily list.">
+<meta property="og:description" content="GG2+ football predictions for today. Tips for matches where both teams are expected to score 2 or more goals each. Free members see the full daily list.">
 <meta property="og:image" content="https://winfulltime.com/winfulltimelogo.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WinFulltime">
@@ -33,7 +33,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <meta name="twitter:title" content="GG2+ Predictions Today (Both Teams 2+ Goals) | WinFulltime">
-<meta name="twitter:description" content="GG2+ football predictions for today. Tips for matches where both teams are expected to score 2 or more goals each. Pro members see the full daily list.">
+<meta name="twitter:description" content="GG2+ football predictions for today. Tips for matches where both teams are expected to score 2 or more goals each. Free members see the full daily list.">
 <meta name="twitter:image" content="https://winfulltime.com/winfulltimelogo.png">
 <link rel="canonical" href="https://winfulltime.com/predictions/gg2">
 
@@ -42,7 +42,7 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "GG2+ Predictions Today (Both Teams 2+ Goals)",
-  "description": "GG2+ football predictions for today. Tips for matches where both teams are expected to score 2 or more goals each. Pro members see the full daily list.",
+  "description": "GG2+ football predictions for today. Tips for matches where both teams are expected to score 2 or more goals each. Free members see the full daily list.",
   "url": "https://winfulltime.com/predictions/gg2",
   "publisher": {
     "@type": "Organization",
@@ -229,7 +229,7 @@
 <noscript>
   <div class="noscript-content" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:24px;margin:20px 0;line-height:1.7;color:rgba(232,237,245,.9);">
     <h2 style="margin-top:0;font-size:20px;color:#fff;">GG2+ (Both Teams 2+ Goals) Predictions Today</h2>
-    <p>Today's full GG2+ (Both Teams 2+ Goals) list is available to <a href="/pricing.html">Pro members</a>. Here is a preview of today's picks — upgrade to see every GG2+ (Both Teams 2+ Goals) prediction.</p>
+    <p>Free GG2+ (Both Teams 2+ Goals) picks for today's football matches.</p>
     <table style="width:100%;border-collapse:collapse;font-size:14px;">
       <thead><tr style="text-align:left;color:rgba(232,237,245,.55);">
         <th style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.1);">League</th>
@@ -352,7 +352,6 @@
 
 <section class="seo-content">
 <h2>About These Predictions</h2>
-<p style="color:var(--text-secondary);line-height:1.7;margin-bottom:20px;">The full daily GG2+ (Both Teams 2+ Goals) list is a Pro feature. Free members get a preview of the top 3 picks each day; subscribe to <a href="/pricing.html">WinFulltime Pro</a> to see every match and tip in this market. The market facts below apply whichever plan you are on.</p>
 <div class="faq-list">
 <details class="faq-item"><summary>What does GG2+ mean in football betting?</summary><p>GG2+ (Gol Gol 2+) means you expect both teams to score 2 or more goals each in the match. Winning scorelines include 2-2, 3-2, 2-3, 3-3 and anything else where each side nets at least twice.</p></details>
 <details class="faq-item"><summary>How is GG2+ different from BTTS?</summary><p>BTTS Yes only needs both teams to score at least once (a 1-1 wins). GG2+ needs each team to score at least twice (a 1-1 loses, a 2-2 wins), making it a far bigger price and a rarer outcome.</p></details>
@@ -401,7 +400,7 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
   var DATA_KEY = 'gg2PlusMatches';
   var IS_STREAK = false;
   var IS_UNBEATEN = false;
-  var IS_GATED = true;
+  var IS_GATED = false;
   var LINK_ANALYSIS = true;
   var CATEGORY_HEADING = 'GG2+ (Both Teams 2+ Goals)';
   var allData = null;
@@ -730,7 +729,7 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
       // first paint and the Pro unlock must never block on it.
       var user = (window.WFT && typeof window.WFT.getUser === 'function') ? window.WFT.getUser() : null;
       var fetchStatic = async function () {
-        var sres = await fetch('/data/predictions.json');
+        var sres = await fetch('/data/predictions.json?v=' + Date.now(), { cache: 'no-store' });
         if (!sres.ok) throw new Error('HTTP ' + sres.status);
         allData = await sres.json();
       };

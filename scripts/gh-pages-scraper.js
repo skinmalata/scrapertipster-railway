@@ -4,7 +4,7 @@ const { scrapeBttsNo } = require('./scrape-btts-no');
 const { generateAllPages } = require('./generate-category-pages');
 const buildAnalysis = require('./build-analysis');
 const corners1x2Pipeline = require('../src/services/corners1x2Pipeline');
-const { applyLimits, FREE_VISIBLE } = require('../src/utils/limits');
+const { applyLimits } = require('../src/utils/limits');
 const { lagosDate } = require('../src/utils/dates');
 const fs = require('fs');
 const path = require('path');
@@ -543,31 +543,26 @@ function limitStaticForFree(dataDir) {
   return true;
 }
 
-// Highest Scoring Half is a gated market under the current monetization model:
-// free users get a FREE_VISIBLE-pick teaser per date (plus the per-date totals
-// used to render locked placeholder cards), Pro/VIP get the full cache via
-// /api/highest-scoring-half. Only second-half calls are exposed; the cache is
-// filtered here as a safety net for older scrapes.
 function limitHshForFree(hshFile, dataDir) {
   if (!fs.existsSync(hshFile)) return false;
   const cache = JSON.parse(fs.readFileSync(hshFile, 'utf8'));
   const dates = cache.dates || {};
   const counts = {};
-  const limitedDates = {};
+  const publicDates = {};
   Object.keys(dates).forEach(function (d) {
     const arr = (Array.isArray(dates[d]) ? dates[d] : [])
       .filter(function (p) { return p && p.hsh && p.hsh.pick === '2H'; });
     counts[d] = arr.length;
-    limitedDates[d] = arr.slice(0, FREE_VISIBLE);
+    publicDates[d] = arr;
   });
   fs.writeFileSync(path.join(dataDir, 'highest-scoring-half.json'), JSON.stringify({
     ...cache,
-    dates: limitedDates,
+    dates: publicDates,
     counts,
-    freeVisible: FREE_VISIBLE,
-    isFreeLimited: true
+    freeVisible: null,
+    isFreeLimited: false
   }));
-  console.log('Saved limited highest-scoring-half.json (' + Object.keys(limitedDates).length + ' dates, teaser=' + FREE_VISIBLE + '/date)');
+  console.log('Saved highest-scoring-half.json (' + Object.keys(publicDates).length + ' dates, full public lists)');
   return true;
 }
 

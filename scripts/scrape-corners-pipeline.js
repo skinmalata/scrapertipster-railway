@@ -12,7 +12,7 @@
 //
 // Options:
 //   --date YYYY-MM-DD     Target day in the pipeline timezone (default: today)
-//   --limit N             Max picks to write (default: 10)
+//   --limit N             Max picks to write (default: 20)
 //   --source NAME         Fixtures source: espn (default) or odds
 //   --fixtures FILE       Use a local fixtures JSON instead of ESPN/Odds
 //   --timezone TZ         IANA timezone (default: Africa/Lagos)
