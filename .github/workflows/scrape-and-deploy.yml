@@ -175,6 +175,7 @@ jobs:
 
       - name: Submit changed URLs to IndexNow
         if: github.event_name == 'push'
+        continue-on-error: true
         run: |
           if [[ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]]; then
             git fetch --quiet --depth 1 origin "${{ github.event.before }}" || true

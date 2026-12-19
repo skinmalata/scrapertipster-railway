@@ -1,8 +1,35 @@
+const fs = require('fs');
+const path = require('path');
 const { execFileSync } = require('child_process');
 
 const SITE_HOST = 'winfulltime.com';
 const API_KEY = 'ae5787de-64f9-429c-9e87-239b044d0aef';
 const INDEXNOW_URL = 'https://api.indexnow.org/indexnow';
+const MAX_URLS_PER_REQUEST = 5000;
+
+function normalizeUrl(value) {
+  try {
+    return new URL(value, `https://${SITE_HOST}/`).href.replace(/\/+$/, '');
+  } catch (err) {
+    return String(value).replace(/\/+$/, '');
+  }
+}
+
+function fileUrl(file) {
+  const urlPath = file.slice('public'.length);
+  return urlPath === '/index.html'
+    ? `https://${SITE_HOST}/`
+    : `https://${SITE_HOST}${urlPath.replace(/\/index\.html$/, '/')}`;
+}
+
+function shouldSubmit(file) {
+  const localPath = path.join(process.cwd(), file);
+  if (!fs.existsSync(localPath)) return false;
+  const html = fs.readFileSync(localPath, 'utf8');
+  if (/<meta name="robots"[^>]*noindex/i.test(html)) return false;
+  const canonical = (html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i) || [])[1];
+  return !canonical || normalizeUrl(canonical) === normalizeUrl(fileUrl(file));
+}
 
 function getChangedUrls() {
   const before = process.env.INDEXNOW_BEFORE_SHA;
@@ -24,24 +51,19 @@ function getChangedUrls() {
 
   const urls = changedFiles
     .filter((file) => file.endsWith('.html'))
-    .map((file) => file.slice('public'.length))
-    .map((urlPath) => {
-      if (urlPath === '/index.html') return `https://${SITE_HOST}/`;
-      return `https://${SITE_HOST}${urlPath.replace(/\/index\.html$/, '/')}`;
-    });
+    .filter(shouldSubmit)
+    .map(fileUrl);
 
   return [...new Set(urls)];
 }
 
-async function submit() {
-  const urls = getChangedUrls();
-  if (urls.length === 0) {
-    console.log('IndexNow: no changed HTML pages to submit.');
-    return;
-  }
+function chunk(items, size) {
+  const batches = [];
+  for (let i = 0; i < items.length; i += size) batches.push(items.slice(i, i + size));
+  return batches;
+}
 
-  console.log(`Submitting ${urls.length} changed URL(s) to IndexNow...`);
-
+async function submitBatch(urls, index, total) {
   const payload = {
     host: SITE_HOST,
     key: API_KEY,
@@ -49,24 +71,38 @@ async function submit() {
     urlList: urls,
   };
 
-  try {
-    const response = await fetch(INDEXNOW_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      body: JSON.stringify(payload),
-    });
+  console.log(`IndexNow: submitting batch ${index}/${total} with ${urls.length} URL(s)...`);
+  const response = await fetch(INDEXNOW_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    body: JSON.stringify(payload),
+  });
 
-    if (response.ok) {
-      console.log(`IndexNow: Success (${response.status})`);
-    } else {
-      const body = await response.text();
-      console.error(`IndexNow: Failed (${response.status}) - ${body}`);
-      process.exit(1);
-    }
-  } catch (err) {
-    console.error(`IndexNow: Error - ${err.message}`);
-    process.exit(1);
+  if (!response.ok) {
+    const body = await response.text();
+    throw new Error(`HTTP ${response.status} - ${body}`);
   }
+  console.log(`IndexNow: batch ${index}/${total} success (${response.status})`);
+}
+
+async function submit() {
+  const urls = getChangedUrls();
+  if (urls.length === 0) {
+    console.log('IndexNow: no changed indexable HTML pages to submit.');
+    return;
+  }
+
+  const batches = chunk(urls, MAX_URLS_PER_REQUEST);
+  let failed = 0;
+  for (let i = 0; i < batches.length; i++) {
+    try {
+      await submitBatch(batches[i], i + 1, batches.length);
+    } catch (err) {
+      failed++;
+      console.error(`IndexNow: batch ${i + 1}/${batches.length} failed - ${err.message}`);
+    }
+  }
+  if (failed) process.exitCode = 1;
 }
 
 submit();
