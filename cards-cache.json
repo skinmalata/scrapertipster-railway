@@ -1,90 +1,58 @@
 {
   "success": true,
   "source": "football-data+espn",
-  "generatedAt": "2026-12-19T06:19:37.164Z",
+  "generatedAt": "2026-12-20T00:50:56.948Z",
   "season": "2627",
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "totalMatches": 10,
   "matches": [
     {
       "id": 0,
-      "match": "Kifisia vs Atromitos",
-      "tip": "Over 4.5 Cards",
-      "league": "Super League Greece",
-      "date": "2026-12-19",
-      "time": "19:00",
-      "odds": null,
-      "probability": 74,
-      "expectedCards": 6.5,
-      "threshold": "4.5",
-      "over35": {
-        "season": {
-          "home": 71,
-          "away": 71
-        },
-        "last10": {
-          "home": 70,
-          "away": 70
-        }
-      },
-      "referee": null,
-      "modelScore": 0.731,
-      "insights": [
-        "Expected 6.5 cards",
-        "Kifisia: 71% over 4.5 season, 70% last 10",
-        "Atromitos: 71% over 4.5 season, 70% last 10",
-        "Super League Greece"
-      ],
-      "description": "Expected 6.5 cards; Kifisia and Atromitos clear 4.5 in 71% of matches on average.",
-      "teamPattern": "Kifisia"
-    },
-    {
-      "id": 1,
-      "match": "Burgos vs Girona",
+      "match": "Sporting Gijón vs Leganés",
       "tip": "Over 4.5 Cards",
       "league": "La Liga 2",
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "time": "18:30",
       "odds": null,
-      "probability": 71,
+      "probability": 73,
       "expectedCards": 5.6,
       "threshold": "4.5",
       "over35": {
         "season": {
-          "home": 72,
-          "away": 78
+          "home": 67,
+          "away": 83
         },
         "last10": {
           "home": 80,
-          "away": 80
+          "away": 100
         }
       },
       "referee": null,
-      "modelScore": 0.727,
+      "modelScore": 0.732,
       "insights": [
         "Expected 5.6 cards",
-        "Burgos: 72% over 4.5 season, 80% last 10",
-        "Girona: 78% over 4.5 season, 80% last 10",
+        "Sp Gijon: 67% over 4.5 season, 80% last 10",
+        "Leganes: 83% over 4.5 season, 100% last 10",
         "La Liga 2"
       ],
-      "description": "Expected 5.6 cards; Burgos and Girona clear 4.5 in 75% of matches on average.",
-      "teamPattern": "Burgos"
+      "description": "Expected 5.6 cards; Sp Gijon and Leganes clear 4.5 in 75% of matches on average.",
+      "teamPattern": "Sp Gijon"
     },
     {
-      "id": 2,
-      "match": "Ceuta vs Eibar",
+      "id": 1,
+      "match": "Santa Clara vs Vitória de Guimaraes",
       "tip": "Over 4.5 Cards",
-      "league": "La Liga 2",
-      "date": "2026-12-19",
-      "time": "16:15",
+      "league": "Primeira Liga",
+      "date": "2026-12-20",
+      "time": "21:30",
       "odds": null,
-      "probability": 66,
-      "expectedCards": 5.3,
+      "probability": 68,
+      "expectedCards": 5.7,
       "threshold": "4.5",
       "over35": {
         "season": {
-          "home": 72,
-          "away": 67
+          "home": 57,
+          "away": 71
         },
         "last10": {
           "home": 80,
@@ -92,122 +60,58 @@
         }
       },
       "referee": null,
-      "modelScore": 0.67,
+      "modelScore": 0.66,
       "insights": [
-        "Expected 5.3 cards",
-        "Ceuta: 72% over 4.5 season, 80% last 10",
-        "Eibar: 67% over 4.5 season, 70% last 10",
-        "La Liga 2"
+        "Expected 5.7 cards",
+        "Santa Clara: 57% over 4.5 season, 80% last 10",
+        "Guimaraes: 71% over 4.5 season, 70% last 10",
+        "Primeira Liga"
       ],
-      "description": "Expected 5.3 cards; Ceuta and Eibar clear 4.5 in 69% of matches on average.",
-      "teamPattern": "Ceuta"
+      "description": "Expected 5.7 cards; Santa Clara and Guimaraes clear 4.5 in 64% of matches on average.",
+      "teamPattern": "Santa Clara"
     },
     {
-      "id": 3,
-      "match": "Real Sociedad II vs Córdoba",
+      "id": 2,
+      "match": "Castellón vs Granada",
       "tip": "Over 4.5 Cards",
       "league": "La Liga 2",
-      "date": "2026-12-19",
-      "time": "18:30",
+      "date": "2026-12-20",
+      "time": "21:00",
       "odds": null,
-      "probability": 64,
-      "expectedCards": 5.1,
+      "probability": 62,
+      "expectedCards": 4.8,
       "threshold": "4.5",
       "over35": {
         "season": {
-          "home": 59,
-          "away": 83
+          "home": 67,
+          "away": 67
         },
         "last10": {
-          "home": 50,
-          "away": 90
-        }
-      },
-      "referee": null,
-      "modelScore": 0.621,
-      "insights": [
-        "Expected 5.1 cards",
-        "Real Madrid: 59% over 4.5 season, 50% last 10",
-        "Cordoba: 83% over 4.5 season, 90% last 10",
-        "La Liga 2"
-      ],
-      "description": "Expected 5.1 cards; Real Madrid and Cordoba clear 4.5 in 71% of matches on average.",
-      "teamPattern": "Real Madrid"
-    },
-    {
-      "id": 4,
-      "match": "CD Sabadell vs Las Palmas",
-      "tip": "Over 4.5 Cards",
-      "league": "La Liga 2",
-      "date": "2026-12-19",
-      "time": "14:00",
-      "odds": null,
-      "probability": 61,
-      "expectedCards": 5.3,
-      "threshold": "4.5",
-      "over35": {
-        "season": {
-          "home": 61,
-          "away": 61
-        },
-        "last10": {
-          "home": 60,
-          "away": 60
-        }
-      },
-      "referee": null,
-      "modelScore": 0.607,
-      "insights": [
-        "Expected 5.3 cards",
-        "Sabadell: 61% over 4.5 season, 60% last 10",
-        "Las Palmas: 61% over 4.5 season, 60% last 10",
-        "La Liga 2"
-      ],
-      "description": "Expected 5.3 cards; Sabadell and Las Palmas clear 4.5 in 61% of matches on average.",
-      "teamPattern": "Sabadell"
-    },
-    {
-      "id": 5,
-      "match": "Asteras Tripoli vs PAOK",
-      "tip": "Over 4.5 Cards",
-      "league": "Super League Greece",
-      "date": "2026-12-19",
-      "time": "18:30",
-      "odds": null,
-      "probability": 61,
-      "expectedCards": 5.1,
-      "threshold": "4.5",
-      "over35": {
-        "season": {
-          "home": 57,
-          "away": 64
-        },
-        "last10": {
-          "home": 60,
+          "home": 80,
           "away": 80
         }
       },
       "referee": null,
-      "modelScore": 0.601,
+      "modelScore": 0.653,
       "insights": [
-        "Expected 5.1 cards",
-        "Asteras Tripolis: 57% over 4.5 season, 60% last 10",
-        "PAOK: 64% over 4.5 season, 80% last 10",
-        "Super League Greece"
+        "Expected 4.8 cards",
+        "Castellon: 67% over 4.5 season, 80% last 10",
+        "Granada: 67% over 4.5 season, 80% last 10",
+        "La Liga 2"
       ],
-      "description": "Expected 5.1 cards; Asteras Tripolis and PAOK clear 4.5 in 61% of matches on average.",
-      "teamPattern": "Asteras Tripolis"
+      "description": "Expected 4.8 cards; Castellon and Granada clear 4.5 in 67% of matches on average.",
+      "teamPattern": "Castellon"
     },
     {
-      "id": 6,
-      "match": "Almería vs Real Valladolid",
+      "id": 3,
+      "match": "Tenerife vs Real Oviedo",
       "tip": "Over 4.5 Cards",
       "league": "La Liga 2",
-      "date": "2026-12-19",
-      "time": "21:00",
+      "date": "2026-12-20",
+      "time": "16:15",
       "odds": null,
-      "probability": 60,
-      "expectedCards": 5.1,
+      "probability": 66,
+      "expectedCards": 5.7,
       "threshold": "4.5",
       "over35": {
         "season": {
@@ -220,95 +124,63 @@
         }
       },
       "referee": null,
-      "modelScore": 0.592,
+      "modelScore": 0.626,
       "insights": [
-        "Expected 5.1 cards",
-        "Almeria: 67% over 4.5 season, 80% last 10",
+        "Expected 5.7 cards",
+        "Tenerife: 67% over 4.5 season, 80% last 10",
         "Real Madrid: 59% over 4.5 season, 50% last 10",
         "La Liga 2"
       ],
-      "description": "Expected 5.1 cards; Almeria and Real Madrid clear 4.5 in 63% of matches on average.",
-      "teamPattern": "Almeria"
+      "description": "Expected 5.7 cards; Tenerife and Real Madrid clear 4.5 in 63% of matches on average.",
+      "teamPattern": "Tenerife"
     },
     {
-      "id": 7,
-      "match": "Arouca vs Casa Pia",
+      "id": 4,
+      "match": "Albacete vs Mallorca",
       "tip": "Over 4.5 Cards",
-      "league": "Primeira Liga",
-      "date": "2026-12-19",
-      "time": "21:30",
+      "league": "La Liga 2",
+      "date": "2026-12-20",
+      "time": "14:00",
       "odds": null,
-      "probability": 58,
-      "expectedCards": 4.9,
+      "probability": 62,
+      "expectedCards": 5.2,
       "threshold": "4.5",
       "over35": {
         "season": {
-          "home": 71,
-          "away": 43
+          "home": 56,
+          "away": 61
         },
         "last10": {
           "home": 80,
-          "away": 60
+          "away": 70
         }
       },
       "referee": null,
-      "modelScore": 0.555,
+      "modelScore": 0.616,
       "insights": [
-        "Expected 4.9 cards",
-        "Arouca: 71% over 4.5 season, 80% last 10",
-        "Casa Pia: 43% over 4.5 season, 60% last 10",
-        "Primeira Liga"
+        "Expected 5.2 cards",
+        "Albacete: 56% over 4.5 season, 80% last 10",
+        "Mallorca: 61% over 4.5 season, 70% last 10",
+        "La Liga 2"
       ],
-      "description": "Expected 4.9 cards; Arouca and Casa Pia clear 4.5 in 57% of matches on average.",
-      "teamPattern": "Arouca"
+      "description": "Expected 5.2 cards; Albacete and Mallorca clear 4.5 in 58% of matches on average.",
+      "teamPattern": "Albacete"
     },
     {
-      "id": 8,
-      "match": "Sevilla vs Racing Santander",
+      "id": 5,
+      "match": "FC Andorra vs Cádiz",
       "tip": "Over 4.5 Cards",
-      "league": "La Liga",
-      "date": "2026-12-19",
-      "time": "14:00",
+      "league": "La Liga 2",
+      "date": "2026-12-20",
+      "time": "18:30",
       "odds": null,
       "probability": 55,
-      "expectedCards": 4.8,
+      "expectedCards": 4.6,
       "threshold": "4.5",
       "over35": {
         "season": {
-          "home": 63,
-          "away": 56
-        },
-        "last10": {
-          "home": 60,
-          "away": 50
-        }
-      },
-      "referee": null,
-      "modelScore": 0.551,
-      "insights": [
-        "Expected 4.8 cards",
-        "Sevilla: 63% over 4.5 season, 60% last 10",
-        "Santander: 56% over 4.5 season, 50% last 10",
-        "La Liga"
-      ],
-      "description": "Expected 4.8 cards; Sevilla and Santander clear 4.5 in 59% of matches on average.",
-      "teamPattern": "Sevilla"
-    },
-    {
-      "id": 9,
-      "match": "Barcelona vs Real Sociedad",
-      "tip": "Over 4.5 Cards",
-      "league": "La Liga",
-      "date": "2026-12-19",
-      "time": "21:00",
-      "odds": null,
-      "probability": 58,
-      "expectedCards": 5.3,
-      "threshold": "4.5",
-      "over35": {
-        "season": {
-          "home": 47,
-          "away": 59
+          "home": 67,
+          "away": 61
         },
         "last10": {
           "home": 70,
@@ -316,15 +188,143 @@
         }
       },
       "referee": null,
-      "modelScore": 0.551,
+      "modelScore": 0.566,
       "insights": [
-        "Expected 5.3 cards",
-        "Barcelona: 47% over 4.5 season, 70% last 10",
-        "Real Madrid: 59% over 4.5 season, 50% last 10",
+        "Expected 4.6 cards",
+        "Andorra: 67% over 4.5 season, 70% last 10",
+        "Cadiz: 61% over 4.5 season, 50% last 10",
+        "La Liga 2"
+      ],
+      "description": "Expected 4.6 cards; Andorra and Cadiz clear 4.5 in 64% of matches on average.",
+      "teamPattern": "Andorra"
+    },
+    {
+      "id": 6,
+      "match": "OFI Crete vs Kalamata",
+      "tip": "Over 4.5 Cards",
+      "league": "Super League Greece",
+      "date": "2026-12-20",
+      "time": "17:30",
+      "odds": null,
+      "probability": 58,
+      "expectedCards": 5.2,
+      "threshold": "4.5",
+      "over35": {
+        "season": {
+          "home": 57,
+          "away": 57
+        },
+        "last10": {
+          "home": 70,
+          "away": 40
+        }
+      },
+      "referee": null,
+      "modelScore": 0.559,
+      "insights": [
+        "Expected 5.2 cards",
+        "OFI Crete: 57% over 4.5 season, 70% last 10",
+        "Kalamata: 57% over 4.5 season, 40% last 10",
+        "Super League Greece"
+      ],
+      "description": "Expected 5.2 cards; OFI Crete and Kalamata clear 4.5 in 57% of matches on average.",
+      "teamPattern": "OFI Crete"
+    },
+    {
+      "id": 7,
+      "match": "Alavés vs Elche",
+      "tip": "Over 4.5 Cards",
+      "league": "La Liga",
+      "date": "2026-12-20",
+      "time": "18:30",
+      "odds": null,
+      "probability": 55,
+      "expectedCards": 4.8,
+      "threshold": "4.5",
+      "over35": {
+        "season": {
+          "home": 56,
+          "away": 56
+        },
+        "last10": {
+          "home": 60,
+          "away": 60
+        }
+      },
+      "referee": null,
+      "modelScore": 0.556,
+      "insights": [
+        "Expected 4.8 cards",
+        "Alaves: 56% over 4.5 season, 60% last 10",
+        "Elche: 56% over 4.5 season, 60% last 10",
         "La Liga"
       ],
-      "description": "Expected 5.3 cards; Barcelona and Real Madrid clear 4.5 in 53% of matches on average.",
-      "teamPattern": "Barcelona"
+      "description": "Expected 4.8 cards; Alaves and Elche clear 4.5 in 56% of matches on average.",
+      "teamPattern": "Alaves"
+    },
+    {
+      "id": 8,
+      "match": "C.D. Nacional vs Moreirense",
+      "tip": "Over 4.5 Cards",
+      "league": "Primeira Liga",
+      "date": "2026-12-20",
+      "time": "16:30",
+      "odds": null,
+      "probability": 47,
+      "expectedCards": 4.4,
+      "threshold": "4.5",
+      "over35": {
+        "season": {
+          "home": 43,
+          "away": 50
+        },
+        "last10": {
+          "home": 50,
+          "away": 50
+        }
+      },
+      "referee": null,
+      "modelScore": 0.463,
+      "insights": [
+        "Expected 4.4 cards",
+        "Nacional: 43% over 4.5 season, 50% last 10",
+        "Moreirense: 50% over 4.5 season, 50% last 10",
+        "Primeira Liga"
+      ],
+      "description": "Expected 4.4 cards; Nacional and Moreirense clear 4.5 in 46% of matches on average.",
+      "teamPattern": "Nacional"
+    },
+    {
+      "id": 9,
+      "match": "Catanzaro vs Arezzo",
+      "tip": "Over 4.5 Cards",
+      "league": "Serie B",
+      "date": "2026-12-20",
+      "time": "15:00",
+      "odds": null,
+      "probability": 49,
+      "expectedCards": 4.5,
+      "threshold": "4.5",
+      "over35": {
+        "season": {
+          "home": 59,
+          "away": 29
+        },
+        "last10": {
+          "home": 70,
+          "away": 50
+        }
+      },
+      "referee": null,
+      "modelScore": 0.452,
+      "insights": [
+        "Expected 4.5 cards",
+        "Catanzaro: 59% over 4.5 season, 70% last 10",
+        "Arezzo: 29% over 4.5 season, 50% last 10",
+        "Serie B"
+      ],
+      "description": "Expected 4.5 cards; Catanzaro and Arezzo clear 4.5 in 44% of matches on average.",
+      "teamPattern": "Catanzaro"
     }
   ]
 }

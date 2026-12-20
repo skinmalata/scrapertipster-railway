@@ -1,34 +1,34 @@
 {
   "success": true,
   "source": "football-data+espn",
-  "generatedAt": "2026-12-19T06:19:35.118Z",
+  "generatedAt": "2026-12-20T00:50:55.829Z",
   "season": "2627",
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "totalMatches": 10,
   "matches": [
     {
       "id": 0,
-      "match": "Ceuta vs Eibar",
+      "match": "Go Ahead Eagles vs Ajax Amsterdam",
       "tip": "Home",
       "selection": "1",
-      "pickTeam": "Ceuta",
-      "league": "La Liga 2",
-      "date": "2026-12-19",
-      "time": "16:15",
+      "pickTeam": "Go Ahead Eagles",
+      "league": "Eredivisie",
+      "date": "2026-12-20",
+      "time": "16:45",
       "odds": null,
-      "probability": 91,
-      "description": "Projected 7.2-2.4 corners. Home 91%, draw 2%, away 7%.",
-      "expectedCorners": 9.7,
+      "probability": 86,
+      "description": "Projected 6.6-3.9 corners. Home 86%, draw 5%, away 9%.",
+      "expectedCorners": 10.4,
       "corners1x2": {
         "probabilities": {
-          "home": 91,
-          "draw": 2,
-          "away": 7
+          "home": 86,
+          "draw": 5,
+          "away": 9
         },
         "expected": {
-          "home": 7.2,
-          "away": 2.4,
-          "total": 9.7
+          "home": 6.6,
+          "away": 3.9,
+          "total": 10.4
         },
         "rates": {
           "home": {
@@ -43,37 +43,37 @@
           }
         }
       },
-      "modelScore": 0.912,
+      "modelScore": 0.865,
       "insights": [
-        "Projected 7.2 - 2.4 corners",
-        "Ceuta: 0% home corner wins",
-        "Eibar: 0% away corner wins",
-        "La Liga 2"
+        "Projected 6.6 - 3.9 corners",
+        "Go Ahead Eagles: 0% home corner wins",
+        "Ajax: 0% away corner wins",
+        "Eredivisie"
       ]
     },
     {
       "id": 1,
-      "match": "Middlesbrough vs Portsmouth",
+      "match": "Panathinaikos vs Iraklis",
       "tip": "Home",
       "selection": "1",
-      "pickTeam": "Middlesbrough",
-      "league": "Championship",
-      "date": "2026-12-19",
-      "time": "16:00",
+      "pickTeam": "Panathinaikos",
+      "league": "Super League Greece",
+      "date": "2026-12-20",
+      "time": "16:30",
       "odds": null,
       "probability": 75,
-      "description": "Projected 5.7-3.9 corners. Home 75%, draw 6%, away 18%.",
-      "expectedCorners": 9.6,
+      "description": "Projected 6.1-3.0 corners. Home 75%, draw 10%, away 15%.",
+      "expectedCorners": 9.1,
       "corners1x2": {
         "probabilities": {
           "home": 75,
-          "draw": 6,
-          "away": 18
+          "draw": 10,
+          "away": 15
         },
         "expected": {
-          "home": 5.7,
-          "away": 3.9,
-          "total": 9.6
+          "home": 6.1,
+          "away": 3,
+          "total": 9.1
         },
         "rates": {
           "home": {
@@ -88,36 +88,261 @@
           }
         }
       },
-      "modelScore": 0.754,
+      "modelScore": 0.75,
       "insights": [
-        "Projected 5.7 - 3.9 corners",
-        "Middlesbrough: 0% home corner wins",
-        "Portsmouth: 0% away corner wins",
-        "Championship"
+        "Projected 6.1 - 3.0 corners",
+        "Panathinaikos: 0% home corner wins",
+        "Iraklis: 0% away corner wins",
+        "Super League Greece"
       ]
     },
     {
       "id": 2,
-      "match": "Sassuolo vs Parma",
+      "match": "Castellón vs Granada",
       "tip": "Home",
       "selection": "1",
-      "pickTeam": "Sassuolo",
-      "league": "Serie A",
-      "date": "2026-12-19",
-      "time": "15:00",
+      "pickTeam": "Castellon",
+      "league": "La Liga 2",
+      "date": "2026-12-20",
+      "time": "21:00",
       "odds": null,
       "probability": 74,
-      "description": "Projected 6.0-3.9 corners. Home 74%, draw 6%, away 20%.",
-      "expectedCorners": 9.9,
+      "description": "Projected 4.6-3.3 corners. Home 74%, draw 7%, away 19%.",
+      "expectedCorners": 7.9,
       "corners1x2": {
         "probabilities": {
           "home": 74,
+          "draw": 7,
+          "away": 19
+        },
+        "expected": {
+          "home": 4.6,
+          "away": 3.3,
+          "total": 7.9
+        },
+        "rates": {
+          "home": {
+            "homeWin": 0,
+            "homeDraw": 0,
+            "awayLoss": 0
+          },
+          "away": {
+            "awayWin": 0,
+            "awayDraw": 0,
+            "homeLoss": 0
+          }
+        }
+      },
+      "modelScore": 0.736,
+      "insights": [
+        "Projected 4.6 - 3.3 corners",
+        "Castellon: 0% home corner wins",
+        "Granada: 0% away corner wins",
+        "La Liga 2"
+      ]
+    },
+    {
+      "id": 3,
+      "match": "Sunderland vs Crystal Palace",
+      "tip": "Home",
+      "selection": "1",
+      "pickTeam": "Sunderland",
+      "league": "Premier League",
+      "date": "2026-12-20",
+      "time": "15:00",
+      "odds": null,
+      "probability": 73,
+      "description": "Projected 6.1-2.8 corners. Home 73%, draw 9%, away 19%.",
+      "expectedCorners": 8.9,
+      "corners1x2": {
+        "probabilities": {
+          "home": 73,
+          "draw": 9,
+          "away": 19
+        },
+        "expected": {
+          "home": 6.1,
+          "away": 2.8,
+          "total": 8.9
+        },
+        "rates": {
+          "home": {
+            "homeWin": 0,
+            "homeDraw": 0,
+            "awayLoss": 0
+          },
+          "away": {
+            "awayWin": 0,
+            "awayDraw": 0,
+            "homeLoss": 0
+          }
+        }
+      },
+      "modelScore": 0.726,
+      "insights": [
+        "Projected 6.1 - 2.8 corners",
+        "Sunderland: 0% home corner wins",
+        "Crystal Palace: 0% away corner wins",
+        "Premier League"
+      ]
+    },
+    {
+      "id": 4,
+      "match": "Aberdeen vs Celtic",
+      "tip": "Away",
+      "selection": "2",
+      "pickTeam": "Celtic",
+      "league": "Scottish Premiership",
+      "date": "2026-12-20",
+      "time": "13:00",
+      "odds": null,
+      "probability": 72,
+      "description": "Projected 4.5-7.2 corners. Home 19%, draw 9%, away 72%.",
+      "expectedCorners": 11.7,
+      "corners1x2": {
+        "probabilities": {
+          "home": 19,
+          "draw": 9,
+          "away": 72
+        },
+        "expected": {
+          "home": 4.5,
+          "away": 7.2,
+          "total": 11.7
+        },
+        "rates": {
+          "home": {
+            "homeWin": 0,
+            "homeDraw": 0,
+            "awayLoss": 0
+          },
+          "away": {
+            "awayWin": 0,
+            "awayDraw": 0,
+            "homeLoss": 0
+          }
+        }
+      },
+      "modelScore": 0.72,
+      "insights": [
+        "Projected 4.5 - 7.2 corners",
+        "Aberdeen: 0% home corner wins",
+        "Celtic: 0% away corner wins",
+        "Scottish Premiership"
+      ]
+    },
+    {
+      "id": 5,
+      "match": "FC Andorra vs Cádiz",
+      "tip": "Home",
+      "selection": "1",
+      "pickTeam": "Andorra",
+      "league": "La Liga 2",
+      "date": "2026-12-20",
+      "time": "18:30",
+      "odds": null,
+      "probability": 72,
+      "description": "Projected 5.6-3.3 corners. Home 72%, draw 6%, away 23%.",
+      "expectedCorners": 8.9,
+      "corners1x2": {
+        "probabilities": {
+          "home": 72,
           "draw": 6,
-          "away": 20
+          "away": 23
+        },
+        "expected": {
+          "home": 5.6,
+          "away": 3.3,
+          "total": 8.9
+        },
+        "rates": {
+          "home": {
+            "homeWin": 0,
+            "homeDraw": 0,
+            "awayLoss": 0
+          },
+          "away": {
+            "awayWin": 0,
+            "awayDraw": 0,
+            "homeLoss": 0
+          }
+        }
+      },
+      "modelScore": 0.718,
+      "insights": [
+        "Projected 5.6 - 3.3 corners",
+        "Andorra: 0% home corner wins",
+        "Cadiz: 0% away corner wins",
+        "La Liga 2"
+      ]
+    },
+    {
+      "id": 6,
+      "match": "Albacete vs Mallorca",
+      "tip": "Home",
+      "selection": "1",
+      "pickTeam": "Albacete",
+      "league": "La Liga 2",
+      "date": "2026-12-20",
+      "time": "14:00",
+      "odds": null,
+      "probability": 61,
+      "description": "Projected 6.0-5.0 corners. Home 61%, draw 6%, away 33%.",
+      "expectedCorners": 11,
+      "corners1x2": {
+        "probabilities": {
+          "home": 61,
+          "draw": 6,
+          "away": 33
         },
         "expected": {
           "home": 6,
-          "away": 3.9,
+          "away": 5,
+          "total": 11
+        },
+        "rates": {
+          "home": {
+            "homeWin": 0,
+            "homeDraw": 0,
+            "awayLoss": 0
+          },
+          "away": {
+            "awayWin": 0,
+            "awayDraw": 0,
+            "homeLoss": 0
+          }
+        }
+      },
+      "modelScore": 0.61,
+      "insights": [
+        "Projected 6.0 - 5.0 corners",
+        "Albacete: 0% home corner wins",
+        "Mallorca: 0% away corner wins",
+        "La Liga 2"
+      ]
+    },
+    {
+      "id": 7,
+      "match": "Genclerbirligi vs Çorum FK",
+      "tip": "Home",
+      "selection": "1",
+      "pickTeam": "Genclerbirligi",
+      "league": "Super Lig",
+      "date": "2026-12-20",
+      "time": "11:30",
+      "odds": null,
+      "probability": 60,
+      "description": "Projected 5.6-4.3 corners. Home 60%, draw 11%, away 29%.",
+      "expectedCorners": 9.9,
+      "corners1x2": {
+        "probabilities": {
+          "home": 60,
+          "draw": 11,
+          "away": 29
+        },
+        "expected": {
+          "home": 5.6,
+          "away": 4.3,
           "total": 9.9
         },
         "rates": {
@@ -133,126 +358,36 @@
           }
         }
       },
-      "modelScore": 0.745,
+      "modelScore": 0.605,
       "insights": [
-        "Projected 6.0 - 3.9 corners",
-        "Sassuolo: 0% home corner wins",
-        "Parma: 0% away corner wins",
-        "Serie A"
-      ]
-    },
-    {
-      "id": 3,
-      "match": "Galatasaray vs Alanyaspor",
-      "tip": "Home",
-      "selection": "1",
-      "pickTeam": "Galatasaray",
-      "league": "Super Lig",
-      "date": "2026-12-19",
-      "time": "17:00",
-      "odds": null,
-      "probability": 73,
-      "description": "Projected 5.9-3.3 corners. Home 73%, draw 10%, away 17%.",
-      "expectedCorners": 9.3,
-      "corners1x2": {
-        "probabilities": {
-          "home": 73,
-          "draw": 10,
-          "away": 17
-        },
-        "expected": {
-          "home": 5.9,
-          "away": 3.3,
-          "total": 9.3
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.732,
-      "insights": [
-        "Projected 5.9 - 3.3 corners",
-        "Galatasaray: 0% home corner wins",
-        "Alanyaspor: 0% away corner wins",
+        "Projected 5.6 - 4.3 corners",
+        "Genclerbirligi: 0% home corner wins",
+        "Corum: 0% away corner wins",
         "Super Lig"
       ]
     },
     {
-      "id": 4,
-      "match": "Dundee United vs Kilmarnock",
+      "id": 8,
+      "match": "OFI Crete vs Kalamata",
       "tip": "Home",
       "selection": "1",
-      "pickTeam": "Dundee United",
-      "league": "Scottish Premiership",
-      "date": "2026-12-19",
-      "time": "16:00",
+      "pickTeam": "OFI Crete",
+      "league": "Super League Greece",
+      "date": "2026-12-20",
+      "time": "17:30",
       "odds": null,
-      "probability": 73,
-      "description": "Projected 7.9-5.8 corners. Home 73%, draw 5%, away 22%.",
-      "expectedCorners": 13.7,
-      "corners1x2": {
-        "probabilities": {
-          "home": 73,
-          "draw": 5,
-          "away": 22
-        },
-        "expected": {
-          "home": 7.9,
-          "away": 5.8,
-          "total": 13.7
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.73,
-      "insights": [
-        "Projected 7.9 - 5.8 corners",
-        "Dundee United: 0% home corner wins",
-        "Kilmarnock: 0% away corner wins",
-        "Scottish Premiership"
-      ]
-    },
-    {
-      "id": 5,
-      "match": "Arouca vs Casa Pia",
-      "tip": "Home",
-      "selection": "1",
-      "pickTeam": "Arouca",
-      "league": "Primeira Liga",
-      "date": "2026-12-19",
-      "time": "21:30",
-      "odds": null,
-      "probability": 72,
-      "description": "Projected 5.7-3.7 corners. Home 72%, draw 6%, away 22%.",
+      "probability": 59,
+      "description": "Projected 5.4-4.1 corners. Home 59%, draw 7%, away 34%.",
       "expectedCorners": 9.5,
       "corners1x2": {
         "probabilities": {
-          "home": 72,
-          "draw": 6,
-          "away": 22
+          "home": 59,
+          "draw": 7,
+          "away": 34
         },
         "expected": {
-          "home": 5.7,
-          "away": 3.7,
+          "home": 5.4,
+          "away": 4.1,
           "total": 9.5
         },
         "rates": {
@@ -268,172 +403,37 @@
           }
         }
       },
-      "modelScore": 0.725,
+      "modelScore": 0.59,
       "insights": [
-        "Projected 5.7 - 3.7 corners",
-        "Arouca: 0% home corner wins",
-        "Casa Pia: 0% away corner wins",
-        "Primeira Liga"
-      ]
-    },
-    {
-      "id": 6,
-      "match": "Kifisia vs Atromitos",
-      "tip": "Home",
-      "selection": "1",
-      "pickTeam": "Kifisia",
-      "league": "Super League Greece",
-      "date": "2026-12-19",
-      "time": "19:00",
-      "odds": null,
-      "probability": 72,
-      "description": "Projected 5.8-3.4 corners. Home 72%, draw 10%, away 18%.",
-      "expectedCorners": 9.2,
-      "corners1x2": {
-        "probabilities": {
-          "home": 72,
-          "draw": 10,
-          "away": 18
-        },
-        "expected": {
-          "home": 5.8,
-          "away": 3.4,
-          "total": 9.2
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.716,
-      "insights": [
-        "Projected 5.8 - 3.4 corners",
-        "Kifisia: 0% home corner wins",
-        "Atromitos: 0% away corner wins",
+        "Projected 5.4 - 4.1 corners",
+        "OFI Crete: 0% home corner wins",
+        "Kalamata: 0% away corner wins",
         "Super League Greece"
       ]
     },
     {
-      "id": 7,
-      "match": "Stockport County vs Milton Keynes Dons",
-      "tip": "Home",
-      "selection": "1",
-      "pickTeam": "Stockport",
-      "league": "League One",
-      "date": "2026-12-19",
-      "time": "16:00",
-      "odds": null,
-      "probability": 71,
-      "description": "Projected 7.4-4.9 corners. Home 71%, draw 9%, away 20%.",
-      "expectedCorners": 12.3,
-      "corners1x2": {
-        "probabilities": {
-          "home": 71,
-          "draw": 9,
-          "away": 20
-        },
-        "expected": {
-          "home": 7.4,
-          "away": 4.9,
-          "total": 12.3
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.709,
-      "insights": [
-        "Projected 7.4 - 4.9 corners",
-        "Stockport: 0% home corner wins",
-        "Milton Keynes Dons: 0% away corner wins",
-        "League One"
-      ]
-    },
-    {
-      "id": 8,
-      "match": "Walsall vs Shrewsbury Town",
-      "tip": "Home",
-      "selection": "1",
-      "pickTeam": "Walsall",
-      "league": "League Two",
-      "date": "2026-12-19",
-      "time": "16:00",
-      "odds": null,
-      "probability": 70,
-      "description": "Projected 6.8-4.8 corners. Home 70%, draw 11%, away 19%.",
-      "expectedCorners": 11.6,
-      "corners1x2": {
-        "probabilities": {
-          "home": 70,
-          "draw": 11,
-          "away": 19
-        },
-        "expected": {
-          "home": 6.8,
-          "away": 4.8,
-          "total": 11.6
-        },
-        "rates": {
-          "home": {
-            "homeWin": 0,
-            "homeDraw": 0,
-            "awayLoss": 0
-          },
-          "away": {
-            "awayWin": 0,
-            "awayDraw": 0,
-            "homeLoss": 0
-          }
-        }
-      },
-      "modelScore": 0.703,
-      "insights": [
-        "Projected 6.8 - 4.8 corners",
-        "Walsall: 0% home corner wins",
-        "Shrewsbury: 0% away corner wins",
-        "League Two"
-      ]
-    },
-    {
       "id": 9,
-      "match": "York City vs Crawley Town",
+      "match": "Feyenoord Rotterdam vs FC Twente",
       "tip": "Home",
       "selection": "1",
-      "pickTeam": "York",
-      "league": "League Two",
-      "date": "2026-12-19",
-      "time": "16:00",
+      "pickTeam": "Feyenoord",
+      "league": "Eredivisie",
+      "date": "2026-12-20",
+      "time": "14:30",
       "odds": null,
-      "probability": 70,
-      "description": "Projected 6.3-4.4 corners. Home 70%, draw 6%, away 24%.",
-      "expectedCorners": 10.7,
+      "probability": 58,
+      "description": "Projected 5.8-4.8 corners. Home 58%, draw 11%, away 31%.",
+      "expectedCorners": 10.6,
       "corners1x2": {
         "probabilities": {
-          "home": 70,
-          "draw": 6,
-          "away": 24
+          "home": 58,
+          "draw": 11,
+          "away": 31
         },
         "expected": {
-          "home": 6.3,
-          "away": 4.4,
-          "total": 10.7
+          "home": 5.8,
+          "away": 4.8,
+          "total": 10.6
         },
         "rates": {
           "home": {
@@ -448,12 +448,12 @@
           }
         }
       },
-      "modelScore": 0.702,
+      "modelScore": 0.577,
       "insights": [
-        "Projected 6.3 - 4.4 corners",
-        "York: 0% home corner wins",
-        "Crawley Town: 0% away corner wins",
-        "League Two"
+        "Projected 5.8 - 4.8 corners",
+        "Feyenoord: 0% home corner wins",
+        "Twente: 0% away corner wins",
+        "Eredivisie"
       ]
     }
   ]
