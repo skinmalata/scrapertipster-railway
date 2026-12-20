@@ -220,6 +220,33 @@ function buildPerfectRecordMatches(dataDir) {
     });
   });
 
+  [lagosDate(0), lagosDate(1)].forEach(function (date) {
+    const hasDate = Array.from(rowsByKey.values()).some(function (r) { return r && r.date === date; });
+    if (hasDate) return;
+    (predictions.winstreakMatches || []).forEach(function (m) {
+      if (!m || m.date !== date || Number(m.streak) < 5) return;
+      const parts = String(m.match || '').split(' - ');
+      const team = parts[m.isHome ? 0 : 1] || m.match || '';
+      const row = {
+        id: 'perfect-' + String(m.id || (date + '|' + team)).replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
+        date: date,
+        time: m.time || '',
+        league: m.league || '',
+        country: m.country || '',
+        match: m.match || '',
+        tip: 'Perfect Record: ' + team,
+        probability: 100,
+        description: team + ' has ' + m.streak + ' consecutive wins (last 5+ all wins).',
+        perfectTeam: team,
+        perfectForm: 'WWWWW',
+        perfectTeams: [{ side: m.isHome ? 'home' : 'away', team: team, form: 'WWWWW' }],
+        sources: ['Streaks'],
+        market: 'perfect-record'
+      };
+      rowsByKey.set(perfectRowKey(row), row);
+    });
+  });
+
   const rows = Array.from(rowsByKey.values());
 
   rows.sort(function (a, b) {
