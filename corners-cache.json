@@ -1,289 +1,121 @@
 {
   "success": true,
   "source": "football-data+espn",
-  "generatedAt": "2026-12-20T05:36:12.393Z",
+  "generatedAt": "2026-12-21T02:26:05.525Z",
   "season": "2627",
-  "date": "2026-12-20",
-  "totalMatches": 10,
+  "date": "2026-12-21",
+  "totalMatches": 4,
   "matches": [
     {
-      "id": 2,
-      "match": "1. FC Heidenheim 1846 vs TSV Eintracht Braunschweig",
-      "tip": "Over 8.5 Corners",
-      "league": "2. Bundesliga",
-      "date": "2026-12-20",
-      "time": "13:30",
-      "odds": null,
-      "probability": 85,
-      "expectedCorners": 12.2,
-      "over85": {
-        "season": {
-          "home": 93,
-          "away": 73
-        },
-        "last10": {
-          "home": 100,
-          "away": 70
-        }
-      },
-      "modelScore": 0.812,
-      "insights": [
-        "Expected 12.2 corners",
-        "Heidenheim: 93% over 8.5 season, 100% last 10",
-        "Braunschweig: 73% over 8.5 season, 70% last 10",
-        "2. Bundesliga"
-      ]
-    },
-    {
       "id": 0,
-      "match": "Aberdeen vs Celtic",
+      "match": "Chelsea vs Aston Villa",
       "tip": "Over 8.5 Corners",
-      "league": "Scottish Premiership",
-      "date": "2026-12-20",
-      "time": "13:00",
+      "league": "Premier League",
+      "date": "2026-12-21",
+      "time": "21:00",
       "odds": null,
-      "probability": 83,
-      "expectedCorners": 11.7,
+      "probability": 68,
+      "expectedCorners": 10,
       "over85": {
         "season": {
-          "home": 83,
-          "away": 88
+          "home": 67,
+          "away": 67
         },
         "last10": {
-          "home": 80,
-          "away": 80
+          "home": 60,
+          "away": 90
         }
       },
-      "modelScore": 0.83,
+      "modelScore": 0.672,
       "insights": [
-        "Expected 11.7 corners",
-        "Aberdeen: 83% over 8.5 season, 80% last 10",
-        "Celtic: 88% over 8.5 season, 80% last 10",
-        "Scottish Premiership"
+        "Expected 10.0 corners",
+        "Chelsea: 67% over 8.5 season, 60% last 10",
+        "Aston Villa: 67% over 8.5 season, 90% last 10",
+        "Premier League"
       ]
     },
     {
       "id": 1,
-      "match": "SV Darmstadt 98 vs SpVgg Greuther Fürth",
+      "match": "FC Famalicao vs FC Porto",
       "tip": "Over 8.5 Corners",
-      "league": "2. Bundesliga",
-      "date": "2026-12-20",
-      "time": "13:30",
+      "league": "Primeira Liga",
+      "date": "2026-12-21",
+      "time": "21:45",
       "odds": null,
-      "probability": 84,
-      "expectedCorners": 12.2,
-      "over85": {
-        "season": {
-          "home": 87,
-          "away": 80
-        },
-        "last10": {
-          "home": 80,
-          "away": 80
-        }
-      },
-      "modelScore": 0.827,
-      "insights": [
-        "Expected 12.2 corners",
-        "Darmstadt: 87% over 8.5 season, 80% last 10",
-        "Greuther Furth: 80% over 8.5 season, 80% last 10",
-        "2. Bundesliga"
-      ]
-    },
-    {
-      "id": 4,
-      "match": "PSV Eindhoven vs PEC Zwolle",
-      "tip": "Over 8.5 Corners",
-      "league": "Eredivisie",
-      "date": "2026-12-20",
-      "time": "20:00",
-      "odds": null,
-      "probability": 81,
-      "expectedCorners": 11.8,
-      "over85": {
-        "season": {
-          "home": 69,
-          "away": 88
-        },
-        "last10": {
-          "home": 70,
-          "away": 90
-        }
-      },
-      "modelScore": 0.775,
-      "insights": [
-        "Expected 11.8 corners",
-        "PSV Eindhoven: 69% over 8.5 season, 70% last 10",
-        "Zwolle: 88% over 8.5 season, 90% last 10",
-        "Eredivisie"
-      ]
-    },
-    {
-      "id": 5,
-      "match": "Albacete vs Mallorca",
-      "tip": "Over 8.5 Corners",
-      "league": "La Liga 2",
-      "date": "2026-12-20",
-      "time": "14:00",
-      "odds": null,
-      "probability": 76,
-      "expectedCorners": 11,
-      "over85": {
-        "season": {
-          "home": 72,
-          "away": 67
-        },
-        "last10": {
-          "home": 80,
-          "away": 90
-        }
-      },
-      "modelScore": 0.745,
-      "insights": [
-        "Expected 11.0 corners",
-        "Albacete: 72% over 8.5 season, 80% last 10",
-        "Mallorca: 67% over 8.5 season, 90% last 10",
-        "La Liga 2"
-      ]
-    },
-    {
-      "id": 8,
-      "match": "Standard Liege vs Anderlecht",
-      "tip": "Over 8.5 Corners",
-      "league": "Belgian Pro League",
-      "date": "2026-12-20",
-      "time": "13:30",
-      "odds": null,
-      "probability": 77,
-      "expectedCorners": 11.6,
+      "probability": 62,
+      "expectedCorners": 9.5,
       "over85": {
         "season": {
           "home": 64,
-          "away": 79
+          "away": 64
         },
         "last10": {
-          "home": 70,
-          "away": 80
+          "home": 60,
+          "away": 60
         }
       },
-      "modelScore": 0.737,
+      "modelScore": 0.623,
       "insights": [
-        "Expected 11.6 corners",
-        "Standard: 64% over 8.5 season, 70% last 10",
-        "Anderlecht: 79% over 8.5 season, 80% last 10",
-        "Belgian Pro League"
+        "Expected 9.5 corners",
+        "Famalicao: 64% over 8.5 season, 60% last 10",
+        "Porto: 64% over 8.5 season, 60% last 10",
+        "Primeira Liga"
+      ]
+    },
+    {
+      "id": 2,
+      "match": "Trabzonspor vs Kocaelispor",
+      "tip": "Over 8.5 Corners",
+      "league": "Super Lig",
+      "date": "2026-12-21",
+      "time": "18:00",
+      "odds": null,
+      "probability": 58,
+      "expectedCorners": 9.4,
+      "over85": {
+        "season": {
+          "home": 53,
+          "away": 60
+        },
+        "last10": {
+          "home": 50,
+          "away": 60
+        }
+      },
+      "modelScore": 0.561,
+      "insights": [
+        "Expected 9.4 corners",
+        "Trabzonspor: 53% over 8.5 season, 50% last 10",
+        "Kocaelispor: 60% over 8.5 season, 60% last 10",
+        "Super Lig"
       ]
     },
     {
       "id": 3,
-      "match": "Union St.-Gilloise vs Club Brugge",
+      "match": "RC Celta Fortuna vs Eldense",
       "tip": "Over 8.5 Corners",
-      "league": "Belgian Pro League",
-      "date": "2026-12-20",
-      "time": "18:30",
+      "league": "La Liga 2",
+      "date": "2026-12-21",
+      "time": "20:30",
       "odds": null,
-      "probability": 82,
-      "expectedCorners": 11.9,
+      "probability": 47,
+      "expectedCorners": 8.6,
       "over85": {
         "season": {
-          "home": 71,
-          "away": 79
+          "home": 25,
+          "away": 67
         },
         "last10": {
-          "home": 80,
-          "away": 90
-        }
-      },
-      "modelScore": 0.791,
-      "insights": [
-        "Expected 11.9 corners",
-        "St. Gilloise: 71% over 8.5 season, 80% last 10",
-        "Club Brugge: 79% over 8.5 season, 90% last 10",
-        "Belgian Pro League"
-      ]
-    },
-    {
-      "id": 7,
-      "match": "Atalanta vs Napoli",
-      "tip": "Over 8.5 Corners",
-      "league": "Serie A",
-      "date": "2026-12-20",
-      "time": "20:45",
-      "odds": null,
-      "probability": 75,
-      "expectedCorners": 10.5,
-      "over85": {
-        "season": {
-          "home": 67,
-          "away": 87
-        },
-        "last10": {
-          "home": 80,
-          "away": 80
-        }
-      },
-      "modelScore": 0.742,
-      "insights": [
-        "Expected 10.5 corners",
-        "Atalanta: 67% over 8.5 season, 80% last 10",
-        "Napoli: 87% over 8.5 season, 80% last 10",
-        "Serie A"
-      ]
-    },
-    {
-      "id": 6,
-      "match": "Feyenoord Rotterdam vs FC Twente",
-      "tip": "Over 8.5 Corners",
-      "league": "Eredivisie",
-      "date": "2026-12-20",
-      "time": "14:30",
-      "odds": null,
-      "probability": 75,
-      "expectedCorners": 10.6,
-      "over85": {
-        "season": {
-          "home": 75,
-          "away": 80
-        },
-        "last10": {
-          "home": 80,
+          "home": 20,
           "away": 70
         }
       },
-      "modelScore": 0.744,
+      "modelScore": 0.404,
       "insights": [
-        "Expected 10.6 corners",
-        "Feyenoord: 75% over 8.5 season, 80% last 10",
-        "Twente: 80% over 8.5 season, 70% last 10",
-        "Eredivisie"
-      ]
-    },
-    {
-      "id": 11,
-      "match": "Hannover 96 vs Kaiserslautern",
-      "tip": "Over 8.5 Corners",
-      "league": "2. Bundesliga",
-      "date": "2026-12-20",
-      "time": "13:30",
-      "odds": null,
-      "probability": 69,
-      "expectedCorners": 9.8,
-      "over85": {
-        "season": {
-          "home": 73,
-          "away": 73
-        },
-        "last10": {
-          "home": 80,
-          "away": 70
-        }
-      },
-      "modelScore": 0.706,
-      "insights": [
-        "Expected 9.8 corners",
-        "Hannover: 73% over 8.5 season, 80% last 10",
-        "Kaiserslautern: 73% over 8.5 season, 70% last 10",
-        "2. Bundesliga"
+        "Expected 8.6 corners",
+        "Celta: 25% over 8.5 season, 20% last 10",
+        "Eldense: 67% over 8.5 season, 70% last 10",
+        "La Liga 2"
       ]
     }
   ]

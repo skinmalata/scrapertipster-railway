@@ -1,1418 +1,189 @@
 {
-  "targetDate": "2026-12-20",
+  "targetDate": "2026-12-21",
   "season": "2627",
-  "generatedAt": "2026-12-20T00:50:41.603Z",
+  "generatedAt": "2026-12-21T02:26:05.525Z",
   "source": "football-data+espn",
-  "fixturesCount": 49,
-  "matchedCount": 42,
+  "fixturesCount": 6,
+  "matchedCount": 5,
   "picks": [
     {
       "id": 0,
-      "match": "Aberdeen vs Celtic",
+      "match": "Chelsea vs Aston Villa",
       "tip": "Over 8.5 Corners",
-      "league": "Scottish Premiership",
-      "date": "2026-12-20",
-      "time": "13:00",
+      "league": "Premier League",
+      "date": "2026-12-21",
+      "time": "21:00",
       "odds": null,
-      "probability": 83,
-      "expectedCorners": 11.7,
+      "probability": 68,
+      "expectedCorners": 10,
       "over85": {
         "season": {
-          "home": 83,
-          "away": 88
+          "home": 67,
+          "away": 67
         },
         "last10": {
-          "home": 80,
-          "away": 80
+          "home": 60,
+          "away": 90
         }
       },
-      "modelScore": 0.83,
+      "modelScore": 0.672,
       "insights": [
-        "Expected 11.7 corners",
-        "Aberdeen: 83% over 8.5 season, 80% last 10",
-        "Celtic: 88% over 8.5 season, 80% last 10",
-        "Scottish Premiership"
+        "Expected 10.0 corners",
+        "Chelsea: 67% over 8.5 season, 60% last 10",
+        "Aston Villa: 67% over 8.5 season, 90% last 10",
+        "Premier League"
       ]
     },
     {
       "id": 1,
-      "match": "SV Darmstadt 98 vs SpVgg Greuther Fürth",
+      "match": "FC Famalicao vs FC Porto",
       "tip": "Over 8.5 Corners",
-      "league": "2. Bundesliga",
-      "date": "2026-12-20",
-      "time": "13:30",
+      "league": "Primeira Liga",
+      "date": "2026-12-21",
+      "time": "21:45",
       "odds": null,
-      "probability": 84,
-      "expectedCorners": 12.2,
-      "over85": {
-        "season": {
-          "home": 87,
-          "away": 80
-        },
-        "last10": {
-          "home": 80,
-          "away": 80
-        }
-      },
-      "modelScore": 0.827,
-      "insights": [
-        "Expected 12.2 corners",
-        "Darmstadt: 87% over 8.5 season, 80% last 10",
-        "Greuther Furth: 80% over 8.5 season, 80% last 10",
-        "2. Bundesliga"
-      ]
-    },
-    {
-      "id": 2,
-      "match": "1. FC Heidenheim 1846 vs TSV Eintracht Braunschweig",
-      "tip": "Over 8.5 Corners",
-      "league": "2. Bundesliga",
-      "date": "2026-12-20",
-      "time": "13:30",
-      "odds": null,
-      "probability": 85,
-      "expectedCorners": 12.2,
-      "over85": {
-        "season": {
-          "home": 93,
-          "away": 73
-        },
-        "last10": {
-          "home": 100,
-          "away": 70
-        }
-      },
-      "modelScore": 0.812,
-      "insights": [
-        "Expected 12.2 corners",
-        "Heidenheim: 93% over 8.5 season, 100% last 10",
-        "Braunschweig: 73% over 8.5 season, 70% last 10",
-        "2. Bundesliga"
-      ]
-    },
-    {
-      "id": 3,
-      "match": "Union St.-Gilloise vs Club Brugge",
-      "tip": "Over 8.5 Corners",
-      "league": "Belgian Pro League",
-      "date": "2026-12-20",
-      "time": "18:30",
-      "odds": null,
-      "probability": 82,
-      "expectedCorners": 11.9,
-      "over85": {
-        "season": {
-          "home": 71,
-          "away": 79
-        },
-        "last10": {
-          "home": 80,
-          "away": 90
-        }
-      },
-      "modelScore": 0.791,
-      "insights": [
-        "Expected 11.9 corners",
-        "St. Gilloise: 71% over 8.5 season, 80% last 10",
-        "Club Brugge: 79% over 8.5 season, 90% last 10",
-        "Belgian Pro League"
-      ]
-    },
-    {
-      "id": 4,
-      "match": "PSV Eindhoven vs PEC Zwolle",
-      "tip": "Over 8.5 Corners",
-      "league": "Eredivisie",
-      "date": "2026-12-20",
-      "time": "20:00",
-      "odds": null,
-      "probability": 81,
-      "expectedCorners": 11.8,
-      "over85": {
-        "season": {
-          "home": 69,
-          "away": 88
-        },
-        "last10": {
-          "home": 70,
-          "away": 90
-        }
-      },
-      "modelScore": 0.775,
-      "insights": [
-        "Expected 11.8 corners",
-        "PSV Eindhoven: 69% over 8.5 season, 70% last 10",
-        "Zwolle: 88% over 8.5 season, 90% last 10",
-        "Eredivisie"
-      ]
-    },
-    {
-      "id": 5,
-      "match": "Albacete vs Mallorca",
-      "tip": "Over 8.5 Corners",
-      "league": "La Liga 2",
-      "date": "2026-12-20",
-      "time": "14:00",
-      "odds": null,
-      "probability": 76,
-      "expectedCorners": 11,
-      "over85": {
-        "season": {
-          "home": 72,
-          "away": 67
-        },
-        "last10": {
-          "home": 80,
-          "away": 90
-        }
-      },
-      "modelScore": 0.745,
-      "insights": [
-        "Expected 11.0 corners",
-        "Albacete: 72% over 8.5 season, 80% last 10",
-        "Mallorca: 67% over 8.5 season, 90% last 10",
-        "La Liga 2"
-      ]
-    },
-    {
-      "id": 6,
-      "match": "Feyenoord Rotterdam vs FC Twente",
-      "tip": "Over 8.5 Corners",
-      "league": "Eredivisie",
-      "date": "2026-12-20",
-      "time": "14:30",
-      "odds": null,
-      "probability": 75,
-      "expectedCorners": 10.6,
-      "over85": {
-        "season": {
-          "home": 75,
-          "away": 80
-        },
-        "last10": {
-          "home": 80,
-          "away": 70
-        }
-      },
-      "modelScore": 0.744,
-      "insights": [
-        "Expected 10.6 corners",
-        "Feyenoord: 75% over 8.5 season, 80% last 10",
-        "Twente: 80% over 8.5 season, 70% last 10",
-        "Eredivisie"
-      ]
-    },
-    {
-      "id": 7,
-      "match": "Atalanta vs Napoli",
-      "tip": "Over 8.5 Corners",
-      "league": "Serie A",
-      "date": "2026-12-20",
-      "time": "20:45",
-      "odds": null,
-      "probability": 75,
-      "expectedCorners": 10.5,
-      "over85": {
-        "season": {
-          "home": 67,
-          "away": 87
-        },
-        "last10": {
-          "home": 80,
-          "away": 80
-        }
-      },
-      "modelScore": 0.742,
-      "insights": [
-        "Expected 10.5 corners",
-        "Atalanta: 67% over 8.5 season, 80% last 10",
-        "Napoli: 87% over 8.5 season, 80% last 10",
-        "Serie A"
-      ]
-    },
-    {
-      "id": 8,
-      "match": "Standard Liege vs Anderlecht",
-      "tip": "Over 8.5 Corners",
-      "league": "Belgian Pro League",
-      "date": "2026-12-20",
-      "time": "13:30",
-      "odds": null,
-      "probability": 77,
-      "expectedCorners": 11.6,
-      "over85": {
-        "season": {
-          "home": 64,
-          "away": 79
-        },
-        "last10": {
-          "home": 70,
-          "away": 80
-        }
-      },
-      "modelScore": 0.737,
-      "insights": [
-        "Expected 11.6 corners",
-        "Standard: 64% over 8.5 season, 70% last 10",
-        "Anderlecht: 79% over 8.5 season, 80% last 10",
-        "Belgian Pro League"
-      ]
-    },
-    {
-      "id": 9,
-      "match": "Rayo Vallecano vs Málaga",
-      "tip": "Over 8.5 Corners",
-      "league": "La Liga",
-      "date": "2026-12-20",
-      "time": "14:00",
-      "odds": null,
-      "probability": 73,
-      "expectedCorners": 10.6,
-      "over85": {
-        "season": {
-          "home": 69,
-          "away": 75
-        },
-        "last10": {
-          "home": 70,
-          "away": 80
-        }
-      },
-      "modelScore": 0.718,
-      "insights": [
-        "Expected 10.6 corners",
-        "Vallecano: 69% over 8.5 season, 70% last 10",
-        "Malaga: 75% over 8.5 season, 80% last 10",
-        "La Liga"
-      ]
-    },
-    {
-      "id": 10,
-      "match": "Go Ahead Eagles vs Ajax Amsterdam",
-      "tip": "Over 8.5 Corners",
-      "league": "Eredivisie",
-      "date": "2026-12-20",
-      "time": "16:45",
-      "odds": null,
-      "probability": 71,
-      "expectedCorners": 10.4,
-      "over85": {
-        "season": {
-          "home": 69,
-          "away": 75
-        },
-        "last10": {
-          "home": 70,
-          "away": 70
-        }
-      },
-      "modelScore": 0.707,
-      "insights": [
-        "Expected 10.4 corners",
-        "Go Ahead Eagles: 69% over 8.5 season, 70% last 10",
-        "Ajax: 75% over 8.5 season, 70% last 10",
-        "Eredivisie"
-      ]
-    },
-    {
-      "id": 11,
-      "match": "Hannover 96 vs Kaiserslautern",
-      "tip": "Over 8.5 Corners",
-      "league": "2. Bundesliga",
-      "date": "2026-12-20",
-      "time": "13:30",
-      "odds": null,
-      "probability": 69,
-      "expectedCorners": 9.8,
-      "over85": {
-        "season": {
-          "home": 73,
-          "away": 73
-        },
-        "last10": {
-          "home": 80,
-          "away": 70
-        }
-      },
-      "modelScore": 0.706,
-      "insights": [
-        "Expected 9.8 corners",
-        "Hannover: 73% over 8.5 season, 80% last 10",
-        "Kaiserslautern: 73% over 8.5 season, 70% last 10",
-        "2. Bundesliga"
-      ]
-    },
-    {
-      "id": 12,
-      "match": "Colchester United vs Fleetwood Town",
-      "tip": "Over 8.5 Corners",
-      "league": "League Two",
-      "date": "2026-12-20",
-      "time": "14:00",
-      "odds": null,
-      "probability": 69,
-      "expectedCorners": 10,
-      "over85": {
-        "season": {
-          "home": 68,
-          "away": 74
-        },
-        "last10": {
-          "home": 70,
-          "away": 70
-        }
-      },
-      "modelScore": 0.689,
-      "insights": [
-        "Expected 10.0 corners",
-        "Colchester: 68% over 8.5 season, 70% last 10",
-        "Fleetwood Town: 74% over 8.5 season, 70% last 10",
-        "League Two"
-      ]
-    },
-    {
-      "id": 13,
-      "match": "1. FC Union Berlin vs TSG Hoffenheim",
-      "tip": "Over 8.5 Corners",
-      "league": "Bundesliga",
-      "date": "2026-12-20",
-      "time": "17:30",
-      "odds": null,
-      "probability": 68,
-      "expectedCorners": 10.1,
-      "over85": {
-        "season": {
-          "home": 62,
-          "away": 77
-        },
-        "last10": {
-          "home": 60,
-          "away": 70
-        }
-      },
-      "modelScore": 0.658,
-      "insights": [
-        "Expected 10.1 corners",
-        "Union Berlin: 62% over 8.5 season, 60% last 10",
-        "Hoffenheim: 77% over 8.5 season, 70% last 10",
-        "Bundesliga"
-      ]
-    },
-    {
-      "id": 14,
-      "match": "Tenerife vs Real Oviedo",
-      "tip": "Over 8.5 Corners",
-      "league": "La Liga 2",
-      "date": "2026-12-20",
-      "time": "16:15",
-      "odds": null,
-      "probability": 63,
-      "expectedCorners": 9.2,
-      "over85": {
-        "season": {
-          "home": 56,
-          "away": 71
-        },
-        "last10": {
-          "home": 70,
-          "away": 80
-        }
-      },
-      "modelScore": 0.622,
-      "insights": [
-        "Expected 9.2 corners",
-        "Tenerife: 56% over 8.5 season, 70% last 10",
-        "Real Madrid: 71% over 8.5 season, 80% last 10",
-        "La Liga 2"
-      ]
-    },
-    {
-      "id": 15,
-      "match": "OFI Crete vs Kalamata",
-      "tip": "Over 8.5 Corners",
-      "league": "Super League Greece",
-      "date": "2026-12-20",
-      "time": "17:30",
-      "odds": null,
-      "probability": 63,
+      "probability": 62,
       "expectedCorners": 9.5,
       "over85": {
         "season": {
-          "home": 57,
-          "away": 71
+          "home": 64,
+          "away": 64
         },
         "last10": {
           "home": 60,
-          "away": 70
+          "away": 60
         }
       },
-      "modelScore": 0.617,
+      "modelScore": 0.623,
       "insights": [
         "Expected 9.5 corners",
-        "OFI Crete: 57% over 8.5 season, 60% last 10",
-        "Kalamata: 71% over 8.5 season, 70% last 10",
-        "Super League Greece"
-      ]
-    },
-    {
-      "id": 16,
-      "match": "Sporting Gijón vs Leganés",
-      "tip": "Over 8.5 Corners",
-      "league": "La Liga 2",
-      "date": "2026-12-20",
-      "time": "18:30",
-      "odds": null,
-      "probability": 62,
-      "expectedCorners": 9.1,
-      "over85": {
-        "season": {
-          "home": 56,
-          "away": 72
-        },
-        "last10": {
-          "home": 60,
-          "away": 90
-        }
-      },
-      "modelScore": 0.61,
-      "insights": [
-        "Expected 9.1 corners",
-        "Sp Gijon: 56% over 8.5 season, 60% last 10",
-        "Leganes: 72% over 8.5 season, 90% last 10",
-        "La Liga 2"
-      ]
-    },
-    {
-      "id": 17,
-      "match": "Santa Clara vs Vitória de Guimaraes",
-      "tip": "Over 8.5 Corners",
-      "league": "Primeira Liga",
-      "date": "2026-12-20",
-      "time": "21:30",
-      "odds": null,
-      "probability": 63,
-      "expectedCorners": 9.7,
-      "over85": {
-        "season": {
-          "home": 64,
-          "away": 50
-        },
-        "last10": {
-          "home": 70,
-          "away": 70
-        }
-      },
-      "modelScore": 0.608,
-      "insights": [
-        "Expected 9.7 corners",
-        "Santa Clara: 64% over 8.5 season, 70% last 10",
-        "Guimaraes: 50% over 8.5 season, 70% last 10",
+        "Famalicao: 64% over 8.5 season, 60% last 10",
+        "Porto: 64% over 8.5 season, 60% last 10",
         "Primeira Liga"
       ]
     },
     {
-      "id": 18,
-      "match": "NEC Nijmegen vs ADO Den Haag",
+      "id": 2,
+      "match": "Trabzonspor vs Kocaelispor",
       "tip": "Over 8.5 Corners",
-      "league": "Eredivisie",
-      "date": "2026-12-20",
-      "time": "12:15",
+      "league": "Super Lig",
+      "date": "2026-12-21",
+      "time": "18:00",
       "odds": null,
-      "probability": 63,
-      "expectedCorners": 10.3,
+      "probability": 58,
+      "expectedCorners": 9.4,
       "over85": {
         "season": {
-          "home": 56,
-          "away": 53
+          "home": 53,
+          "away": 60
         },
         "last10": {
-          "home": 60,
+          "home": 50,
           "away": 60
         }
       },
-      "modelScore": 0.605,
+      "modelScore": 0.561,
       "insights": [
-        "Expected 10.3 corners",
-        "Nijmegen: 56% over 8.5 season, 60% last 10",
-        "Den Haag: 53% over 8.5 season, 60% last 10",
-        "Eredivisie"
+        "Expected 9.4 corners",
+        "Trabzonspor: 53% over 8.5 season, 50% last 10",
+        "Kocaelispor: 60% over 8.5 season, 60% last 10",
+        "Super Lig"
       ]
     },
     {
-      "id": 19,
-      "match": "SC Cambuur vs FC Groningen",
+      "id": 3,
+      "match": "RC Celta Fortuna vs Eldense",
       "tip": "Over 8.5 Corners",
-      "league": "Eredivisie",
-      "date": "2026-12-20",
-      "time": "14:30",
+      "league": "La Liga 2",
+      "date": "2026-12-21",
+      "time": "20:30",
       "odds": null,
-      "probability": 56,
-      "expectedCorners": 8.8,
+      "probability": 47,
+      "expectedCorners": 8.6,
       "over85": {
         "season": {
-          "home": 63,
-          "away": 63
+          "home": 25,
+          "away": 67
         },
         "last10": {
-          "home": 60,
-          "away": 60
+          "home": 20,
+          "away": 70
         }
       },
-      "modelScore": 0.584,
+      "modelScore": 0.404,
       "insights": [
-        "Expected 8.8 corners",
-        "Cambuur: 63% over 8.5 season, 60% last 10",
-        "Groningen: 63% over 8.5 season, 60% last 10",
-        "Eredivisie"
+        "Expected 8.6 corners",
+        "Celta: 25% over 8.5 season, 20% last 10",
+        "Eldense: 67% over 8.5 season, 70% last 10",
+        "La Liga 2"
       ]
     }
   ],
   "scored": [
     {
-      "match": "Genclerbirligi vs Çorum FK",
+      "match": "Trabzonspor vs Kocaelispor",
       "league": "Super Lig",
-      "time": "11:30",
+      "time": "18:00",
       "matched": true,
-      "homeTeam": "Genclerbirligi",
-      "awayTeam": "Corum",
-      "expectedCorners": 9.88,
-      "modelProb": 65,
-      "over85Season": {
-        "home": 60,
-        "away": 53
-      },
-      "over85Last10": {
-        "home": 50,
-        "away": 40
-      },
-      "score": 0.555
-    },
-    {
-      "match": "NEC Nijmegen vs ADO Den Haag",
-      "league": "Eredivisie",
-      "time": "12:15",
-      "matched": true,
-      "homeTeam": "Nijmegen",
-      "awayTeam": "Den Haag",
-      "expectedCorners": 10.25,
-      "modelProb": 69,
-      "over85Season": {
-        "home": 56,
-        "away": 53
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 60
-      },
-      "score": 0.605
-    },
-    {
-      "match": "Fiorentina vs Bologna",
-      "league": "Serie A",
-      "time": "12:30",
-      "matched": true,
-      "homeTeam": "Fiorentina",
-      "awayTeam": "Bologna",
-      "expectedCorners": 10.56,
-      "modelProb": 73,
-      "over85Season": {
-        "home": 47,
-        "away": 60
-      },
-      "over85Last10": {
-        "home": 50,
-        "away": 60
-      },
-      "score": 0.582
-    },
-    {
-      "match": "Aberdeen vs Celtic",
-      "league": "Scottish Premiership",
-      "time": "13:00",
-      "matched": true,
-      "homeTeam": "Aberdeen",
-      "awayTeam": "Celtic",
-      "expectedCorners": 11.74,
-      "modelProb": 83,
-      "over85Season": {
-        "home": 83,
-        "away": 88
-      },
-      "over85Last10": {
-        "home": 80,
-        "away": 80
-      },
-      "score": 0.83
-    },
-    {
-      "match": "1. FC Heidenheim 1846 vs TSV Eintracht Braunschweig",
-      "league": "2. Bundesliga",
-      "time": "13:30",
-      "matched": true,
-      "homeTeam": "Heidenheim",
-      "awayTeam": "Braunschweig",
-      "expectedCorners": 12.21,
-      "modelProb": 86,
-      "over85Season": {
-        "home": 93,
-        "away": 73
-      },
-      "over85Last10": {
-        "home": 100,
-        "away": 70
-      },
-      "score": 0.812
-    },
-    {
-      "match": "Hannover 96 vs Kaiserslautern",
-      "league": "2. Bundesliga",
-      "time": "13:30",
-      "matched": true,
-      "homeTeam": "Hannover",
-      "awayTeam": "Kaiserslautern",
-      "expectedCorners": 9.85,
-      "modelProb": 65,
-      "over85Season": {
-        "home": 73,
-        "away": 73
-      },
-      "over85Last10": {
-        "home": 80,
-        "away": 70
-      },
-      "score": 0.706
-    },
-    {
-      "match": "SV Darmstadt 98 vs SpVgg Greuther Fürth",
-      "league": "2. Bundesliga",
-      "time": "13:30",
-      "matched": true,
-      "homeTeam": "Darmstadt",
-      "awayTeam": "Greuther Furth",
-      "expectedCorners": 12.19,
-      "modelProb": 86,
-      "over85Season": {
-        "home": 87,
-        "away": 80
-      },
-      "over85Last10": {
-        "home": 80,
-        "away": 80
-      },
-      "score": 0.827
-    },
-    {
-      "match": "Standard Liege vs Anderlecht",
-      "league": "Belgian Pro League",
-      "time": "13:30",
-      "matched": true,
-      "homeTeam": "Standard",
-      "awayTeam": "Anderlecht",
-      "expectedCorners": 11.57,
-      "modelProb": 81,
-      "over85Season": {
-        "home": 64,
-        "away": 79
-      },
-      "over85Last10": {
-        "home": 70,
-        "away": 80
-      },
-      "score": 0.737
-    },
-    {
-      "match": "Rayo Vallecano vs Málaga",
-      "league": "La Liga",
-      "time": "14:00",
-      "matched": true,
-      "homeTeam": "Vallecano",
-      "awayTeam": "Malaga",
-      "expectedCorners": 10.56,
-      "modelProb": 73,
-      "over85Season": {
-        "home": 69,
-        "away": 75
-      },
-      "over85Last10": {
-        "home": 70,
-        "away": 80
-      },
-      "score": 0.718
-    },
-    {
-      "match": "Albacete vs Mallorca",
-      "league": "La Liga 2",
-      "time": "14:00",
-      "matched": true,
-      "homeTeam": "Albacete",
-      "awayTeam": "Mallorca",
-      "expectedCorners": 10.97,
-      "modelProb": 77,
-      "over85Season": {
-        "home": 72,
-        "away": 67
-      },
-      "over85Last10": {
-        "home": 80,
-        "away": 90
-      },
-      "score": 0.745
-    },
-    {
-      "match": "Colchester United vs Fleetwood Town",
-      "league": "League Two",
-      "time": "14:00",
-      "matched": true,
-      "homeTeam": "Colchester",
-      "awayTeam": "Fleetwood Town",
-      "expectedCorners": 10,
-      "modelProb": 67,
-      "over85Season": {
-        "home": 68,
-        "away": 74
-      },
-      "over85Last10": {
-        "home": 70,
-        "away": 70
-      },
-      "score": 0.689
-    },
-    {
-      "match": "Samsunspor vs Gaziantep FK",
-      "league": "Super Lig",
-      "time": "14:00",
-      "matched": true,
-      "homeTeam": "Samsunspor",
-      "awayTeam": "Gaziantep",
-      "expectedCorners": 8.14,
-      "modelProb": 43,
-      "over85Season": {
-        "home": 67,
-        "away": 47
-      },
-      "over85Last10": {
-        "home": 70,
-        "away": 50
-      },
-      "score": 0.502
-    },
-    {
-      "match": "Feyenoord Rotterdam vs FC Twente",
-      "league": "Eredivisie",
-      "time": "14:30",
-      "matched": true,
-      "homeTeam": "Feyenoord",
-      "awayTeam": "Twente",
-      "expectedCorners": 10.56,
-      "modelProb": 73,
-      "over85Season": {
-        "home": 75,
-        "away": 80
-      },
-      "over85Last10": {
-        "home": 80,
-        "away": 70
-      },
-      "score": 0.744
-    },
-    {
-      "match": "SC Cambuur vs FC Groningen",
-      "league": "Eredivisie",
-      "time": "14:30",
-      "matched": true,
-      "homeTeam": "Cambuur",
-      "awayTeam": "Groningen",
-      "expectedCorners": 8.78,
-      "modelProb": 51,
-      "over85Season": {
-        "home": 63,
-        "away": 63
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 60
-      },
-      "score": 0.584
-    },
-    {
-      "match": "Brighton & Hove Albion vs Ipswich Town",
-      "league": "Premier League",
-      "time": "15:00",
-      "matched": true,
-      "homeTeam": "Brighton",
-      "awayTeam": "Ipswich",
-      "expectedCorners": 9.49,
-      "modelProb": 61,
+      "homeTeam": "Trabzonspor",
+      "awayTeam": "Kocaelispor",
+      "expectedCorners": 9.39,
+      "modelProb": 59,
       "over85Season": {
         "home": 53,
-        "away": 53
+        "away": 60
       },
       "over85Last10": {
         "home": 50,
         "away": 60
       },
-      "score": 0.556
+      "score": 0.561
     },
     {
-      "match": "Nottingham Forest vs Everton",
-      "league": "Premier League",
-      "time": "15:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "everton",
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "Sunderland vs Crystal Palace",
-      "league": "Premier League",
-      "time": "15:00",
+      "match": "Rio Ave vs Benfica",
+      "league": "Primeira Liga",
+      "time": "19:45",
       "matched": true,
-      "homeTeam": "Sunderland",
-      "awayTeam": "Crystal Palace",
-      "expectedCorners": 8.88,
-      "modelProb": 53,
+      "homeTeam": "Rio Ave",
+      "awayTeam": "Benfica",
+      "expectedCorners": 7.86,
+      "modelProb": 39,
       "over85Season": {
-        "home": 40,
-        "away": 73
+        "home": 64,
+        "away": 64
       },
       "over85Last10": {
-        "home": 50,
-        "away": 100
-      },
-      "score": 0.543
-    },
-    {
-      "match": "Catanzaro vs Arezzo",
-      "league": "Serie B",
-      "time": "15:00",
-      "matched": true,
-      "homeTeam": "Catanzaro",
-      "awayTeam": "Arezzo",
-      "expectedCorners": 8.96,
-      "modelProb": 54,
-      "over85Season": {
-        "home": 59,
-        "away": 59
-      },
-      "over85Last10": {
-        "home": 50,
+        "home": 70,
         "away": 70
       },
-      "score": 0.565
+      "score": 0.575
     },
     {
-      "match": "Torino vs Cagliari",
-      "league": "Serie A",
-      "time": "15:00",
-      "matched": true,
-      "homeTeam": "Torino",
-      "awayTeam": "Cagliari",
-      "expectedCorners": 8.79,
-      "modelProb": 52,
-      "over85Season": {
-        "home": 47,
-        "away": 67
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 70
-      },
-      "score": 0.547
-    },
-    {
-      "match": "Venezia vs Monza",
-      "league": "Serie A",
-      "time": "15:00",
-      "matched": true,
-      "homeTeam": "Venezia",
-      "awayTeam": "Monza",
-      "expectedCorners": 8.63,
-      "modelProb": 49,
-      "over85Season": {
-        "home": 67,
-        "away": 47
-      },
-      "over85Last10": {
-        "home": 90,
-        "away": 40
-      },
-      "score": 0.52
-    },
-    {
-      "match": "Rangers vs Heart of Midlothian",
-      "league": "Scottish Premiership",
-      "time": "15:30",
-      "matched": false,
-      "homeTeam": "rangers",
-      "awayTeam": null,
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "SC Freiburg vs VfB Stuttgart",
-      "league": "Bundesliga",
-      "time": "15:30",
-      "matched": true,
-      "homeTeam": "Freiburg",
-      "awayTeam": "Stuttgart",
-      "expectedCorners": 10.57,
-      "modelProb": 73,
-      "over85Season": {
-        "home": 38,
-        "away": 85
-      },
-      "over85Last10": {
-        "home": 30,
-        "away": 80
-      },
-      "score": 0.569
-    },
-    {
-      "match": "Olympiacos vs Panetolikos",
-      "league": "Super League Greece",
-      "time": "16:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "panetolikos",
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "Sint-Truidense vs KV Kortrijk",
-      "league": "Belgian Pro League",
-      "time": "16:00",
-      "matched": false,
-      "homeTeam": null,
-      "awayTeam": "kortrijk",
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "Celta Vigo vs Atlético Madrid",
-      "league": "La Liga",
-      "time": "16:15",
+      "match": "RC Celta Fortuna vs Eldense",
+      "league": "La Liga 2",
+      "time": "20:30",
       "matched": true,
       "homeTeam": "Celta",
-      "awayTeam": "Ath Madrid",
-      "expectedCorners": 8.38,
-      "modelProb": 46,
+      "awayTeam": "Eldense",
+      "expectedCorners": 8.6,
+      "modelProb": 49,
       "over85Season": {
         "home": 25,
-        "away": 41
+        "away": 67
       },
       "over85Last10": {
         "home": 20,
-        "away": 50
-      },
-      "score": 0.347
-    },
-    {
-      "match": "Tenerife vs Real Oviedo",
-      "league": "La Liga 2",
-      "time": "16:15",
-      "matched": true,
-      "homeTeam": "Tenerife",
-      "awayTeam": "Real Madrid",
-      "expectedCorners": 9.22,
-      "modelProb": 57,
-      "over85Season": {
-        "home": 56,
-        "away": 71
-      },
-      "over85Last10": {
-        "home": 70,
-        "away": 80
-      },
-      "score": 0.622
-    },
-    {
-      "match": "C.D. Nacional vs Moreirense",
-      "league": "Primeira Liga",
-      "time": "16:30",
-      "matched": true,
-      "homeTeam": "Nacional",
-      "awayTeam": "Moreirense",
-      "expectedCorners": 7.79,
-      "modelProb": 38,
-      "over85Season": {
-        "home": 64,
-        "away": 43
-      },
-      "over85Last10": {
-        "home": 80,
-        "away": 50
-      },
-      "score": 0.478
-    },
-    {
-      "match": "Panathinaikos vs Iraklis",
-      "league": "Super League Greece",
-      "time": "16:30",
-      "matched": true,
-      "homeTeam": "Panathinaikos",
-      "awayTeam": "Iraklis",
-      "expectedCorners": 9.13,
-      "modelProb": 56,
-      "over85Season": {
-        "home": 71,
-        "away": 36
-      },
-      "over85Last10": {
-        "home": 70,
-        "away": 40
-      },
-      "score": 0.5
-    },
-    {
-      "match": "Go Ahead Eagles vs Ajax Amsterdam",
-      "league": "Eredivisie",
-      "time": "16:45",
-      "matched": true,
-      "homeTeam": "Go Ahead Eagles",
-      "awayTeam": "Ajax",
-      "expectedCorners": 10.43,
-      "modelProb": 71,
-      "over85Season": {
-        "home": 69,
-        "away": 75
-      },
-      "over85Last10": {
-        "home": 70,
         "away": 70
       },
-      "score": 0.707
+      "score": 0.404
     },
     {
-      "match": "Besiktas vs Caykur Rizespor",
-      "league": "Super Lig",
-      "time": "17:00",
-      "matched": true,
-      "homeTeam": "Besiktas",
-      "awayTeam": "Rizespor",
-      "expectedCorners": 9.5,
-      "modelProb": 61,
-      "over85Season": {
-        "home": 60,
-        "away": 60
-      },
-      "over85Last10": {
-        "home": 40,
-        "away": 60
-      },
-      "score": 0.569
-    },
-    {
-      "match": "Palermo vs Virtus Entella",
-      "league": "Serie B",
-      "time": "17:15",
-      "matched": true,
-      "homeTeam": "Palermo",
-      "awayTeam": "Virtus Entella",
-      "expectedCorners": 9,
-      "modelProb": 54,
-      "over85Season": {
-        "home": 35,
-        "away": 35
-      },
-      "over85Last10": {
-        "home": 30,
-        "away": 40
-      },
-      "score": 0.408
-    },
-    {
-      "match": "Arsenal vs Manchester United",
-      "league": "Premier League",
-      "time": "17:30",
-      "matched": false,
-      "homeTeam": "arsenal",
-      "awayTeam": null,
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "1. FC Union Berlin vs TSG Hoffenheim",
-      "league": "Bundesliga",
-      "time": "17:30",
-      "matched": true,
-      "homeTeam": "Union Berlin",
-      "awayTeam": "Hoffenheim",
-      "expectedCorners": 10.08,
-      "modelProb": 68,
-      "over85Season": {
-        "home": 62,
-        "away": 77
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 70
-      },
-      "score": 0.658
-    },
-    {
-      "match": "OFI Crete vs Kalamata",
-      "league": "Super League Greece",
-      "time": "17:30",
-      "matched": true,
-      "homeTeam": "OFI Crete",
-      "awayTeam": "Kalamata",
-      "expectedCorners": 9.55,
-      "modelProb": 61,
-      "over85Season": {
-        "home": 57,
-        "away": 71
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 70
-      },
-      "score": 0.617
-    },
-    {
-      "match": "Genoa vs Udinese",
-      "league": "Serie A",
-      "time": "18:00",
-      "matched": true,
-      "homeTeam": "Genoa",
-      "awayTeam": "Udinese",
-      "expectedCorners": 9.64,
-      "modelProb": 63,
-      "over85Season": {
-        "home": 47,
-        "away": 73
-      },
-      "over85Last10": {
-        "home": 40,
-        "away": 70
-      },
-      "score": 0.557
-    },
-    {
-      "match": "Alavés vs Elche",
-      "league": "La Liga",
-      "time": "18:30",
-      "matched": true,
-      "homeTeam": "Alaves",
-      "awayTeam": "Elche",
-      "expectedCorners": 9.69,
-      "modelProb": 63,
-      "over85Season": {
-        "home": 56,
-        "away": 31
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 30
-      },
-      "score": 0.465
-    },
-    {
-      "match": "Getafe vs Levante",
-      "league": "La Liga",
-      "time": "18:30",
-      "matched": true,
-      "homeTeam": "Getafe",
-      "awayTeam": "Levante",
-      "expectedCorners": 9.38,
-      "modelProb": 59,
-      "over85Season": {
-        "home": 50,
-        "away": 38
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 30
-      },
-      "score": 0.464
-    },
-    {
-      "match": "FC Andorra vs Cádiz",
-      "league": "La Liga 2",
-      "time": "18:30",
-      "matched": true,
-      "homeTeam": "Andorra",
-      "awayTeam": "Cadiz",
-      "expectedCorners": 8.9,
-      "modelProb": 53,
-      "over85Season": {
-        "home": 50,
-        "away": 67
-      },
-      "over85Last10": {
-        "home": 50,
-        "away": 80
-      },
-      "score": 0.552
-    },
-    {
-      "match": "Sporting Gijón vs Leganés",
-      "league": "La Liga 2",
-      "time": "18:30",
-      "matched": true,
-      "homeTeam": "Sp Gijon",
-      "awayTeam": "Leganes",
-      "expectedCorners": 9.11,
-      "modelProb": 56,
-      "over85Season": {
-        "home": 56,
-        "away": 72
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 90
-      },
-      "score": 0.61
-    },
-    {
-      "match": "Aris vs AEK Athens",
-      "league": "Super League Greece",
-      "time": "18:30",
-      "matched": true,
-      "homeTeam": "Aris",
-      "awayTeam": "AEK",
-      "expectedCorners": 7.92,
-      "modelProb": 40,
-      "over85Season": {
-        "home": 57,
-        "away": 54
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 70
-      },
-      "score": 0.519
-    },
-    {
-      "match": "Union St.-Gilloise vs Club Brugge",
-      "league": "Belgian Pro League",
-      "time": "18:30",
-      "matched": true,
-      "homeTeam": "St. Gilloise",
-      "awayTeam": "Club Brugge",
-      "expectedCorners": 11.93,
-      "modelProb": 84,
-      "over85Season": {
-        "home": 71,
-        "away": 79
-      },
-      "over85Last10": {
-        "home": 80,
-        "away": 90
-      },
-      "score": 0.791
-    },
-    {
-      "match": "Estrela vs Maritimo",
-      "league": "Primeira Liga",
-      "time": "19:00",
-      "matched": true,
-      "homeTeam": "Estrela",
-      "awayTeam": "Maritimo",
-      "expectedCorners": 9.07,
-      "modelProb": 55,
-      "over85Season": {
-        "home": 64,
-        "away": 38
-      },
-      "over85Last10": {
-        "home": 70,
-        "away": 40
-      },
-      "score": 0.497
-    },
-    {
-      "match": "KVC Westerlo vs KAA Gent",
-      "league": "Belgian Pro League",
-      "time": "19:15",
-      "matched": true,
-      "homeTeam": "Westerlo",
-      "awayTeam": "Gent",
-      "expectedCorners": 9.86,
-      "modelProb": 65,
-      "over85Season": {
-        "home": 71,
-        "away": 50
-      },
-      "over85Last10": {
-        "home": 60,
-        "away": 50
-      },
-      "score": 0.583
-    },
-    {
-      "match": "Schalke 04 vs Borussia Mönchengladbach",
-      "league": "Bundesliga",
-      "time": "19:30",
-      "matched": false,
-      "homeTeam": "schalke 04",
-      "awayTeam": null,
-      "expectedCorners": null,
-      "modelProb": null,
-      "over85Season": null,
-      "over85Last10": null,
-      "score": null
-    },
-    {
-      "match": "PSV Eindhoven vs PEC Zwolle",
-      "league": "Eredivisie",
-      "time": "20:00",
-      "matched": true,
-      "homeTeam": "PSV Eindhoven",
-      "awayTeam": "Zwolle",
-      "expectedCorners": 11.81,
-      "modelProb": 83,
-      "over85Season": {
-        "home": 69,
-        "away": 88
-      },
-      "over85Last10": {
-        "home": 70,
-        "away": 90
-      },
-      "score": 0.775
-    },
-    {
-      "match": "Atalanta vs Napoli",
-      "league": "Serie A",
-      "time": "20:45",
-      "matched": true,
-      "homeTeam": "Atalanta",
-      "awayTeam": "Napoli",
-      "expectedCorners": 10.51,
-      "modelProb": 72,
-      "over85Season": {
-        "home": 67,
-        "away": 87
-      },
-      "over85Last10": {
-        "home": 80,
-        "away": 80
-      },
-      "score": 0.742
-    },
-    {
-      "match": "Deportivo vs Real Madrid",
+      "match": "Athletic Club vs Real Betis",
       "league": "La Liga",
       "time": "21:00",
       "matched": false,
       "homeTeam": null,
-      "awayTeam": "real madrid",
+      "awayTeam": "betis",
       "expectedCorners": null,
       "modelProb": null,
       "over85Season": null,
@@ -1420,160 +191,154 @@
       "score": null
     },
     {
-      "match": "Castellón vs Granada",
-      "league": "La Liga 2",
+      "match": "Chelsea vs Aston Villa",
+      "league": "Premier League",
       "time": "21:00",
       "matched": true,
-      "homeTeam": "Castellon",
-      "awayTeam": "Granada",
-      "expectedCorners": 7.88,
-      "modelProb": 39,
+      "homeTeam": "Chelsea",
+      "awayTeam": "Aston Villa",
+      "expectedCorners": 10.02,
+      "modelProb": 67,
       "over85Season": {
-        "home": 56,
-        "away": 56
+        "home": 67,
+        "away": 67
+      },
+      "over85Last10": {
+        "home": 60,
+        "away": 90
+      },
+      "score": 0.672
+    },
+    {
+      "match": "FC Famalicao vs FC Porto",
+      "league": "Primeira Liga",
+      "time": "21:45",
+      "matched": true,
+      "homeTeam": "Famalicao",
+      "awayTeam": "Porto",
+      "expectedCorners": 9.54,
+      "modelProb": 61,
+      "over85Season": {
+        "home": 64,
+        "away": 64
       },
       "over85Last10": {
         "home": 60,
         "away": 60
       },
-      "score": 0.514
-    },
-    {
-      "match": "Santa Clara vs Vitória de Guimaraes",
-      "league": "Primeira Liga",
-      "time": "21:30",
-      "matched": true,
-      "homeTeam": "Santa Clara",
-      "awayTeam": "Guimaraes",
-      "expectedCorners": 9.67,
-      "modelProb": 63,
-      "over85Season": {
-        "home": 64,
-        "away": 50
-      },
-      "over85Last10": {
-        "home": 70,
-        "away": 70
-      },
-      "score": 0.608
+      "score": 0.623
     }
   ],
   "unmatched": [
-    "Nottingham Forest vs Everton",
-    "Rangers vs Heart of Midlothian",
-    "Olympiacos vs Panetolikos",
-    "Sint-Truidense vs KV Kortrijk",
-    "Arsenal vs Manchester United",
-    "Schalke 04 vs Borussia Mönchengladbach",
-    "Deportivo vs Real Madrid"
+    "Athletic Club vs Real Betis"
   ],
   "sportErrors": [],
   "csv": [
     {
       "code": "E0",
       "cached": true,
-      "stale": true,
-      "error": "fetch failed"
+      "stale": false,
+      "error": null
     },
     {
       "code": "E1",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "E2",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "E3",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "D1",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "D2",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "I1",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "I2",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "SP1",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "SP2",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "F1",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "F2",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "N1",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "B1",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "P1",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "T1",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "G1",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     },
     {
       "code": "SC0",
-      "cached": false,
+      "cached": true,
       "stale": false,
       "error": null
     }
