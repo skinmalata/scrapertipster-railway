@@ -633,12 +633,12 @@ async function runCornersPipeline(options = {}) {
     matches: picks
   };
 
-  if (opts.write !== false) {
-    const existing = (() => {
-      try { return JSON.parse(fs.readFileSync(opts.outputFile, 'utf8')); } catch (e) { return null; }
-    })();
+  const existing = (() => {
+    try { return JSON.parse(fs.readFileSync(opts.outputFile, 'utf8')); } catch (e) { return null; }
+  })();
+  const preserveExisting = shouldPreserveExistingCornersCache(existing, opts.targetDate);
 
-    const preserveExisting = shouldPreserveExistingCornersCache(existing, opts.targetDate);
+  if (opts.write !== false) {
     if (preserveExisting) {
       console.warn(`[corners-pipeline] preserving ${existing.matches.length} verified picks already cached for ${opts.targetDate}`);
       result.skippedWrite = true;
@@ -657,7 +657,7 @@ async function runCornersPipeline(options = {}) {
     console.log(`[corners-pipeline] diagnostics -> ${path.relative(process.cwd(), opts.diagnosticsFile)}`);
   }
 
-  const finalCache = result.skipReason === 'preserved-richer-verified-cache' && existing ? existing : cache;
+  const finalCache = preserveExisting && existing ? existing : cache;
   return { cache: finalCache, diagnostics: result };
 }
 

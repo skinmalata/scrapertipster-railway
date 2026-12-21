@@ -898,19 +898,40 @@ async function main() {
     }
   };
 
-  try {
-    console.log('Scraping corners...');
-    const cornersData = await scraper.scrapeCorners();
-    if (cornersData && cornersData.matches && cornersData.matches.length > 0) {
-      const predFile = path.join(dataDir, 'predictions.json');
-      const predictions = JSON.parse(fs.readFileSync(predFile, 'utf8'));
-      predictions.cornersMatches = cornersData.matches;
-      fs.writeFileSync(predFile, JSON.stringify(predictions));
-      console.log(`Merged cornersMatches: ${cornersData.matches.length} matches`);
+  const cornersCacheFile = path.join(process.cwd(), 'corners-cache.json');
+  const verifiedCorners = (() => {
+    try {
+      const cached = JSON.parse(fs.readFileSync(cornersCacheFile, 'utf8'));
+      if (!cached || cached.date !== getDateStr(0)) return null;
+      if (!Array.isArray(cached.matches) || cached.matches.length < 3) return null;
+      if (!/verified/i.test(String(cached.source || ''))) return null;
+      return cached;
+    } catch (e) {
+      return null;
     }
-  } catch (err) {
-    console.error('Corners scrape failed:', err.message);
-    mergeCacheFile(path.join(process.cwd(), 'corners-cache.json'), 'cornersMatches');
+  })();
+
+  if (verifiedCorners) {
+    const predFile = path.join(dataDir, 'predictions.json');
+    const predictions = JSON.parse(fs.readFileSync(predFile, 'utf8'));
+    predictions.cornersMatches = verifiedCorners.matches;
+    fs.writeFileSync(predFile, JSON.stringify(predictions));
+    console.log(`Using verified corners cache: ${verifiedCorners.matches.length} matches for ${verifiedCorners.date}`);
+  } else {
+    try {
+      console.log('Scraping corners...');
+      const cornersData = await scraper.scrapeCorners();
+      if (cornersData && cornersData.matches && cornersData.matches.length > 0) {
+        const predFile = path.join(dataDir, 'predictions.json');
+        const predictions = JSON.parse(fs.readFileSync(predFile, 'utf8'));
+        predictions.cornersMatches = cornersData.matches;
+        fs.writeFileSync(predFile, JSON.stringify(predictions));
+        console.log(`Merged cornersMatches: ${cornersData.matches.length} matches`);
+      }
+    } catch (err) {
+      console.error('Corners scrape failed:', err.message);
+      mergeCacheFile(cornersCacheFile, 'cornersMatches');
+    }
   }
 
   try {

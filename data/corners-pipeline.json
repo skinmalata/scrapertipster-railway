@@ -1,7 +1,7 @@
 {
   "targetDate": "2026-12-21",
   "season": "2627",
-  "generatedAt": "2026-12-21T02:26:05.525Z",
+  "generatedAt": "2026-12-21T10:43:18.884Z",
   "source": "football-data+espn",
   "fixturesCount": 6,
   "matchedCount": 5,
@@ -88,34 +88,6 @@
         "Trabzonspor: 53% over 8.5 season, 50% last 10",
         "Kocaelispor: 60% over 8.5 season, 60% last 10",
         "Super Lig"
-      ]
-    },
-    {
-      "id": 3,
-      "match": "RC Celta Fortuna vs Eldense",
-      "tip": "Over 8.5 Corners",
-      "league": "La Liga 2",
-      "date": "2026-12-21",
-      "time": "20:30",
-      "odds": null,
-      "probability": 47,
-      "expectedCorners": 8.6,
-      "over85": {
-        "season": {
-          "home": 25,
-          "away": 67
-        },
-        "last10": {
-          "home": 20,
-          "away": 70
-        }
-      },
-      "modelScore": 0.404,
-      "insights": [
-        "Expected 8.6 corners",
-        "Celta: 25% over 8.5 season, 20% last 10",
-        "Eldense: 67% over 8.5 season, 70% last 10",
-        "La Liga 2"
       ]
     }
   ],
@@ -342,5 +314,7 @@
       "stale": false,
       "error": null
     }
-  ]
+  ],
+  "skippedWrite": true,
+  "skipReason": "preserved-richer-verified-cache"
 }
