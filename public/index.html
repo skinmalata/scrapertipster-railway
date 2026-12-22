@@ -431,8 +431,6 @@
 
 
 
- <script src="/analysis-maps.js"></script>
-
  <script>
 
  console.log('Script starting...');
@@ -444,8 +442,6 @@
  let currentCategory = '1x2';
 
  let currentDayOffset = 0;
-
- let analysisLinks = {};
 
 
 
@@ -1247,30 +1243,7 @@
 
  `;
 
-  let linkHome = home;
-
-  let linkAway = away;
-
-  if (isStreakTab && !linkAway && match.nextMatch) {
-
-  const nm = String(match.nextMatch).split(/\s+-\s+|\s+vs\s+/i);
-
-  if (nm.length === 2) { linkHome = (nm[0] || '').trim(); linkAway = (nm[1] || '').trim(); }
-
-  }
-
-  if (!linkHome && !linkAway) return cardHtml;
-
-  const analysisHref = (typeof window.resolveAnalysisLink === 'function')
-   ? window.resolveAnalysisLink(linkHome, linkAway, match)
-   : (analysisLinks[(linkHome + '|' + linkAway).toLowerCase()] || '');
-
-  if (!analysisHref) return cardHtml;
-
-  const linkedCardHtml = isPerfectRecord
-   ? cardHtml
-   : cardHtml.replace(/<\/div>\s*$/, '<div style="text-align:center;margin-top:8px;padding:0 4px;"><span class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;">View Analysis &rarr;</span></div></div>');
-  return `<a href="${analysisHref}" class="match-card-link" style="display: block; text-decoration: none; color: inherit;">${linkedCardHtml}</a>`;
+  return cardHtml;
 
  }).join('');
 
@@ -1378,14 +1351,6 @@
 
    try {
     console.log('Fetching predictions...');
-    // Render the static snapshot first. Analysis maps and the Pro API are
-    // enhancements and must not keep the homepage in its loading state.
-    const mapsReady = (typeof window.ensureAnalysisMaps === 'function'
-     ? window.ensureAnalysisMaps().then(function () {
-        return typeof window.getAnalysisRaw === 'function' ? window.getAnalysisRaw() : {};
-       }).catch(() => ({}))
-     : fetch('/data/analysis-links.json').then(r => r.ok ? r.json() : {}).catch(() => ({})));
-
     const r = await fetch('/data/predictions.json?v=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) throw new Error(`HTTP error: ${r.status}`);
     const nextData = await r.json();
@@ -1400,13 +1365,6 @@
      dateDisplay.textContent = serverDate.toLocaleDateString('en-US', options);
     }
     renderMatches();
-
-    // Add analysis buttons after the maps arrive. This runs independently of
-    // the initial prediction render, so a slow map download cannot delay cards.
-    mapsReady.then(function (links) {
-     analysisLinks = links || {};
-     if (currentData && currentData.success) renderMatches();
-    });
 
     // Pro users can receive the full snapshot in the background. The static
     // snapshot remains visible while the API responds, including on cold starts.

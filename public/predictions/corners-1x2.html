@@ -405,7 +405,6 @@ document.addEventListener("DOMContentLoaded",function(){const b=document.getElem
 document.getElementById('hamburger')?.addEventListener('click', function() { this.classList.toggle('active'); document.getElementById('nav')?.classList.toggle('open'); });
 </script>
 <script src="/responsible-gambling.js"></script>
-<script src="/analysis-maps.js"></script>
 <script>
 (function() {
   var CATEGORY_SLUG = 'corners-1x2';
@@ -414,11 +413,9 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
   var IS_STREAK = false;
   var IS_UNBEATEN = false;
   var IS_GATED = false;
-  var LINK_ANALYSIS = true;
   var CATEGORY_HEADING = 'Corners 1X2';
   var allData = null;
   var h2hData = null;
-  var analysisLinks = {};
   var currentDate = 'today';
 
   function getServerDate() {
@@ -653,24 +650,13 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
           reasonHtml + '</div></div>';
       }
 
-      var analysisHref = (LINK_ANALYSIS && home && away)
-        ? ((typeof window.findAnalysisLink === 'function')
-            ? window.findAnalysisLink(home, away)
-            : (analysisLinks[(home + '|' + away).toLowerCase()] || ''))
-        : '';
-
       var matchHead = '<div class="match-header"><span>' + (match.league || '') + '</span><span>' + (match.time || '') + '</span></div>';
 
       var cardHtml = '<div class="match-card fade-in" style="animation-delay:' + (i * 50) + 'ms"' +
         (home ? ' data-home="' + escAttr(home) + '"' : '') +
         (away ? ' data-away="' + escAttr(away) + '"' : '') +
         (!IS_STREAK && match.tip ? ' data-tip="' + escAttr(match.tip) + '"' : '') +
-        '>' +
-        (analysisHref
-          ? '<a href="' + analysisHref + '" class="match-card-link" style="display:block;text-decoration:none;color:inherit;">' + matchHead + cardContent + '</a>'
-          : matchHead + cardContent) +
-        (analysisHref && CATEGORY_SLUG !== 'perfect-record' ? '<div style="text-align:center;margin-top:8px;padding:0 4px;"><a href="' + analysisHref + '" class="analysis-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;">View Analysis &rarr;</a></div>' : '') +
-        '</div>';
+        '>' + matchHead + cardContent + '</div>';
 
       return cardHtml;
     }).join('');
@@ -760,17 +746,6 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
       var contentEl = document.getElementById('content');
       var hasRenderedData = !!((allData && DATA_KEY && Array.isArray(allData[DATA_KEY]) && allData[DATA_KEY].length) || (IS_UNBEATEN && h2hData));
       try {
-      // Kick off every independent load up front. These used to be awaited
-      // one after another, so first paint waited on ~1MB of link maps.
-      var mapsReady = null;
-      if (LINK_ANALYSIS) {
-        mapsReady = (typeof window.ensureAnalysisMaps === 'function')
-          ? window.ensureAnalysisMaps().catch(function () {})
-          : fetch('/data/analysis-links.json')
-              .then(function (r) { return r.ok ? r.json() : {}; })
-              .catch(function () { return {}; });
-      }
-
       var h2hReady = null;
       if (IS_UNBEATEN) {
         h2hReady = fetch('/data/h2h-unbeaten.json')
@@ -808,20 +783,6 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
       renderCurrentView();
 
 
-      // Analysis links are enhancement only. Attach them in place once the
-      // maps land instead of re-rendering, so scroll position is untouched.
-      if (mapsReady) {
-        mapsReady.then(function () {
-          analysisLinks = (typeof window.getAnalysisRaw === 'function') ? window.getAnalysisRaw() : {};
-          if (CATEGORY_SLUG === 'perfect-record') {
-            renderCurrentView();
-          } else if (typeof window.wrapMatchCards === 'function') {
-            window.wrapMatchCards(document.getElementById('content'));
-          } else {
-            renderCurrentView();
-          }
-        }).catch(function () {});
-      }
       } catch (e) {
         console.error('Load error:', e);
         if (!hasRenderedData) {
