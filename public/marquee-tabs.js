@@ -4,9 +4,10 @@
   var SELECTORS = ['#dayTabs', '#categoryTabs', '#categoryLinks', '.date-tabs'];
   var MOBILE_QUERY = '(max-width: 640px)';
   var mq = window.matchMedia ? window.matchMedia(MOBILE_QUERY) : null;
-  var speed = 0.45;
+  var speed = 0.6;
   var active = [];
   var syncing = false;
+  var rafStarted = false;
 
   function findContainers() {
     var found = [];
@@ -97,19 +98,37 @@
 
   function tick() {
     active.forEach(function (entry) {
-      if (Date.now() < entry.pausedUntil) return;
+      if (Date.now() < entry.pausedUntil) {
+        entry.needsResync = true;
+        return;
+      }
       var el = entry.el;
       var half = el.scrollWidth / 2;
       if (!half || el.scrollWidth <= el.clientWidth + 4) return;
-      if (el.scrollLeft >= half - 1) el.scrollLeft -= half;
-      else el.scrollLeft += speed;
+      var pos = entry.needsResync ? el.scrollLeft : (typeof entry.pos === 'number' ? entry.pos : el.scrollLeft);
+      entry.needsResync = false;
+      pos += speed;
+      if (pos >= half - 1) pos -= half;
+      entry.pos = pos;
+      var next = Math.floor(pos);
+      if (next !== Math.floor(el.scrollLeft)) el.scrollLeft = next;
     });
     window.requestAnimationFrame(tick);
   }
 
+  function startLoop() {
+    if (rafStarted || !window.requestAnimationFrame) return;
+    rafStarted = true;
+    window.requestAnimationFrame(tick);
+  }
+
   function apply() {
-    if (mq && mq.matches) enable();
-    else disable();
+    if (mq && mq.matches) {
+      enable();
+      startLoop();
+    } else {
+      disable();
+    }
   }
 
   if (document.readyState === 'loading') {

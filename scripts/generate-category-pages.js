@@ -1067,7 +1067,7 @@ ${slug === 'under-2-5' ? '    refreshUnder25FromApi();' : ''}
 })();
 </script>
 <script src="/pwa.js?v=2"></script>
-<script src="/marquee-tabs.js?v=1" defer></script>
+<script src="/marquee-tabs.js?v=2" defer></script>
 </body>
 </html>`;
 }
