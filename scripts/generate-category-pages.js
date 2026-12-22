@@ -935,6 +935,42 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
     }
   }
 
+  var SNAPSHOT_DATE_KEYS = ['matches', 'over15Matches', 'over25Matches', 'under25Matches', 'htftMatches', 'gg2PlusMatches', 'bttsMatches', 'bttsNoMatches', 'cornersMatches', 'corners1x2Matches', 'cardsMatches', 'perfectRecordMatches', 'winstreakMatches', 'losestreakMatches', 'drawstreakMatches'];
+
+  function snapshotFreshness(data, dateStr) {
+    if (!data || typeof data !== 'object') return { maxDate: '', todayCount: 0 };
+    var dates = Array.isArray(data.dates) ? data.dates.slice() : [];
+    if (data.date) dates.push(data.date);
+    var todayCount = 0;
+    SNAPSHOT_DATE_KEYS.forEach(function (key) {
+      var rows = Array.isArray(data[key]) ? data[key] : [];
+      for (var i = 0; i < rows.length; i++) {
+        var m = rows[i];
+        if (!m) continue;
+        var d = m.date ? String(m.date).slice(0, 10) : '';
+        if (d) dates.push(d);
+        if (d === dateStr) todayCount++;
+      }
+    });
+    var maxDate = '';
+    dates.forEach(function (d) {
+      var s = String(d || '').slice(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s) && s > maxDate) maxDate = s;
+    });
+    return { maxDate: maxDate, todayCount: todayCount };
+  }
+
+  function isSnapshotUpgrade(candidate, existing) {
+    if (!candidate || !candidate.success || !Array.isArray(candidate.matches) || !candidate.matches.length) return false;
+    if (!existing || !existing.success) return true;
+    var targetDate = dateToString(getServerDate());
+    var next = snapshotFreshness(candidate, targetDate);
+    var cur = snapshotFreshness(existing, targetDate);
+    if (next.maxDate < cur.maxDate) return false;
+    if (next.maxDate === cur.maxDate && next.todayCount < cur.todayCount) return false;
+    return true;
+  }
+
   var loadPromise = null;
   async function loadData(options) {
     var opts = options || {};
@@ -975,12 +1011,12 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
         if (!sres.ok) throw new Error('HTTP ' + sres.status);
         var nextData = await sres.json();
         if (!nextData || typeof nextData !== 'object') throw new Error('Invalid predictions payload');
-        allData = nextData;
+        if (isSnapshotUpgrade(nextData, allData)) allData = nextData;
       };
       await fetchStatic();
       if (user && user.isPro && window.WFT && typeof window.WFT.apiFetch === 'function') {
         window.WFT.apiFetch('/api/predictions').then(function (apiOut) {
-          if (apiOut && apiOut.matches && apiOut.matches.length) {
+          if (isSnapshotUpgrade(apiOut, allData)) {
             allData = apiOut;
             renderCurrentView();
           }
@@ -1059,7 +1095,7 @@ ${slug === 'under-2-5' ? `  // Static Pages can briefly serve an older snapshot 
       if (now - lastProUpgradeRefreshAt < 3000) return;
       lastProUpgradeRefreshAt = now;
       window.WFT.apiFetch('/api/predictions').then(function (apiOut) {
-        if (apiOut && apiOut.matches && apiOut.matches.length) {
+        if (isSnapshotUpgrade(apiOut, allData)) {
           allData = apiOut;
           renderCurrentView();
         }
@@ -1070,6 +1106,7 @@ ${slug === 'under-2-5' ? '    refreshUnder25FromApi();' : ''}
 })();
 </script>
 <script src="/pwa.js?v=2"></script>
+<script src="/marquee-tabs.js?v=1" defer></script>
 </body>
 </html>`;
 }

@@ -385,26 +385,48 @@ router.get('/predictions', optionalAuth, async (req, res) => {
     })() : false;
     
     let data;
-    // Prefer the daily full snapshot committed by the GitHub Pages build. It is
-    // the freshest complete dataset (every market merged and results-enriched),
-    // and the live scraper cannot fully run on Render (Puppeteer is disabled).
-    // Falls back to the scraper cache, then a live fetch.
+    // Prefer freshest complete snapshot. Full snapshot is richest, but public snapshot
+    // can be newer (manual/gh-pages refresh) and must not be shadowed by stale full data.
     const snapshotFile = path.join(__dirname, '..', '..', 'data', 'full-predictions.json');
-    let snapshot = null;
-    try {
-      if (fs.existsSync(snapshotFile)) {
-        snapshot = JSON.parse(fs.readFileSync(snapshotFile, 'utf8'));
-      }
-    } catch (e) {
-      console.error('[API] Failed to read full-predictions snapshot:', e.message);
+    const publicFile = path.join(__dirname, '..', '..', 'public', 'data', 'predictions.json');
+    function snapshotMeta(d) {
+      if (!d || typeof d !== 'object') return { ok: false, maxDate: '', rows: 0, generatedAt: 0 };
+      const rows = Array.isArray(d.matches) ? d.matches.length : 0;
+      const dates = Array.isArray(d.dates) ? d.dates.slice() : [];
+      if (d.date) dates.push(d.date);
+      ['matches','over15Matches','over25Matches','bttsMatches','cornersMatches'].forEach(function (k) {
+        const arr = Array.isArray(d[k]) ? d[k] : [];
+        for (let i = 0; i < arr.length && i < 200; i++) if (arr[i] && arr[i].date) dates.push(arr[i].date);
+      });
+      let maxDate = '';
+      dates.forEach(function (v) { const sv = String(v || '').slice(0, 10); if (/^\d{4}-\d{2}-\d{2}$/.test(sv) && sv > maxDate) maxDate = sv; });
+      const generatedAt = Date.parse(d.generatedAt || d.fetchTime || '') || 0;
+      return { ok: !!(d.success && rows > 0), maxDate: maxDate, rows: rows, generatedAt: generatedAt };
     }
+    function readSnapshot(file) {
+      try { if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { console.error('[API] Failed to read snapshot:', file, e.message); }
+      return null;
+    }
+    function pickFreshest(x, y) {
+      const mx = snapshotMeta(x), my = snapshotMeta(y);
+      if (mx.ok && !my.ok) return x;
+      if (!mx.ok && my.ok) return y;
+      if (!mx.ok && !my.ok) return null;
+      if (my.maxDate !== mx.maxDate) return my.maxDate > mx.maxDate ? y : x;
+      if (my.rows !== mx.rows) return my.rows > mx.rows ? y : x;
+      if (my.generatedAt !== mx.generatedAt) return my.generatedAt > mx.generatedAt ? y : x;
+      return x;
+    }
+    const fullSnapshot = readSnapshot(snapshotFile);
+    const publicSnapshot = readSnapshot(publicFile);
+    const snapshot = pickFreshest(fullSnapshot, publicSnapshot);
 
     const cached = (snapshot && snapshot.matches && snapshot.matches.length)
       ? null
       : getScraperService().loadCachedPredictions();
 
     if (snapshot && snapshot.matches && snapshot.matches.length) {
-      console.log('[API] Serving from full-predictions snapshot');
+      console.log('[API] Serving predictions snapshot:', snapshot === publicSnapshot ? 'public' : (snapshot === fullSnapshot ? 'full' : 'selected'));
       data = snapshot;
     } else if (cached && cached.isStale) {
       if (HEAVY_SCRAPES_ENABLED) {
@@ -2212,6 +2234,18 @@ router.get('/sportybuilder/persistence', async function (req, res) {
     res.json({ success: true, persistence: await learning.ensurePersistence() });
   } catch (e) {
     res.status(500).json({ success: false, error: 'Could not load Sporty Code Generator persistence status' });
+  }
+});
+
+// POST /api/sportybuilder/settle - admin settlement trigger
+router.post('/sportybuilder/settle', requireAdmin, async function (req, res) {
+  try {
+    var learning = require('../services/sportyBuilderHistory');
+    await learning.ensurePersistence();
+    var result = await learning.settleHistory({ force: true });
+    res.json({ success: true, result: result, performance: learning.getPerformanceSummary(30), persistence: learning.persistenceStatus() });
+  } catch (e) {
+    res.status(500).json({ success: false, error: 'Could not settle Sporty Code Generator tickets' });
   }
 });
 

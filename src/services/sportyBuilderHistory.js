@@ -32,6 +32,9 @@ let weightFetchedAt = 0;
 let fmobResultsCache = new Map();
 let basketballResultsCache = new Map();
 const detailCache = new Map();
+let settleInFlight = null;
+let lastSettleAt = 0;
+const SETTLE_MIN_INTERVAL_MS = 15 * 60 * 1000;
 
 (function initSupabase() {
   const url = process.env.SUPABASE_URL;
@@ -623,15 +626,25 @@ async function fetchMatchDetails(matchId) {
   return details;
 }
 
-async function settleHistory() {
-  prune();
+async function settleHistory(options) {
+  const opts = options || {};
+  const force = opts.force === true;
   const now = Date.now();
-  const eligible = allTickets().filter(function (ticket) {
-    if (ticket.outcome === 'won' || ticket.outcome === 'lost' || ticket.outcome === 'push') return false;
-    const issued = new Date(ticket.generatedAt || ticket.day + 'T00:00:00Z').getTime();
-    return Number.isFinite(issued) && now - issued >= SETTLE_AFTER_MS;
-  });
-  if (!eligible.length) return { checked: 0, settled: 0 };
+  if (!force && settleInFlight) return settleInFlight;
+  if (!force && now - lastSettleAt < SETTLE_MIN_INTERVAL_MS) return { checked: 0, settled: 0, skipped: 'recent' };
+
+  const run = (async function () {
+    prune();
+    const current = Date.now();
+    const eligible = allTickets().filter(function (ticket) {
+      if (ticket.outcome === 'won' || ticket.outcome === 'lost' || ticket.outcome === 'push') return false;
+      const issued = new Date(ticket.generatedAt || ticket.day + 'T00:00:00Z').getTime();
+      return Number.isFinite(issued) && current - issued >= SETTLE_AFTER_MS;
+    });
+    if (!eligible.length) {
+      lastSettleAt = Date.now();
+      return { checked: 0, settled: 0 };
+    }
 
   const days = Array.from(new Set(eligible.map(function (ticket) { return ticket.kickoffDate || ticket.day; })))
     .filter(isValidDay).sort();
@@ -714,8 +727,18 @@ async function settleHistory() {
     changedDays.add(ticket.day);
   }
 
-  if (changedDays.size) saveHistory(Array.from(changedDays));
-  return { checked: eligible.length, settled: settled };
+    if (changedDays.size) {
+      saveHistory(Array.from(changedDays));
+      weightCache = null;
+      weightFetchedAt = 0;
+    }
+    lastSettleAt = Date.now();
+    return { checked: eligible.length, settled: settled };
+  })();
+
+  if (force) return run;
+  settleInFlight = run.finally(function () { settleInFlight = null; });
+  return settleInFlight;
 }
 
 function getPerformanceSummary(days) {

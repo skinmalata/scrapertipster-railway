@@ -1316,6 +1316,42 @@
 
 
 
+ const SNAPSHOT_DATE_KEYS = ['matches', 'over15Matches', 'over25Matches', 'under25Matches', 'htftMatches', 'gg2PlusMatches', 'bttsMatches', 'bttsNoMatches', 'cornersMatches', 'corners1x2Matches', 'cardsMatches', 'perfectRecordMatches', 'winstreakMatches', 'losestreakMatches', 'drawstreakMatches'];
+
+ function snapshotFreshness(data, dateStr) {
+  if (!data || typeof data !== 'object') return { maxDate: '', todayCount: 0 };
+  const dates = Array.isArray(data.dates) ? data.dates.slice() : [];
+  if (data.date) dates.push(data.date);
+  let todayCount = 0;
+  SNAPSHOT_DATE_KEYS.forEach(function (key) {
+   const rows = Array.isArray(data[key]) ? data[key] : [];
+   for (let i = 0; i < rows.length; i++) {
+    const m = rows[i];
+    if (!m) continue;
+    const d = m.date ? String(m.date).slice(0, 10) : '';
+    if (d) dates.push(d);
+    if (d === dateStr) todayCount++;
+   }
+  });
+  let maxDate = '';
+  dates.forEach(function (d) {
+   const s = String(d || '').slice(0, 10);
+   if (/^\d{4}-\d{2}-\d{2}$/.test(s) && s > maxDate) maxDate = s;
+  });
+  return { maxDate: maxDate, todayCount: todayCount };
+ }
+
+ function isSnapshotUpgrade(candidate, existing) {
+  if (!candidate || !candidate.success || !Array.isArray(candidate.matches) || !candidate.matches.length) return false;
+  if (!existing || !existing.success) return true;
+  const targetDate = getDateStr(0);
+  const next = snapshotFreshness(candidate, targetDate);
+  const cur = snapshotFreshness(existing, targetDate);
+  if (next.maxDate < cur.maxDate) return false;
+  if (next.maxDate === cur.maxDate && next.todayCount < cur.todayCount) return false;
+  return true;
+ }
+
  let predictionsLoadPromise = null;
 
  async function loadPredictions(options) {
@@ -1354,7 +1390,7 @@
     if (!r.ok) throw new Error(`HTTP error: ${r.status}`);
     const nextData = await r.json();
     if (!nextData || typeof nextData !== 'object') throw new Error('Invalid predictions payload');
-    currentData = nextData;
+    if (isSnapshotUpgrade(nextData, currentData)) currentData = nextData;
 
     renderDayTabs();
     const dateDisplay = document.getElementById('currentDate');
@@ -1376,12 +1412,12 @@
     // snapshot remains visible while the API responds, including on cold starts.
     const u = (window.WFT && typeof window.WFT.getUser === 'function') ? window.WFT.getUser() : null;
     if (u && u.isPro && window.WFT && typeof window.WFT.apiFetch === 'function') {
-     window.WFT.apiFetch('/api/predictions').then(function (apiOut) {
-      if (apiOut && apiOut.matches && apiOut.matches.length) {
-       currentData = apiOut;
-       renderMatches();
-      }
-     }).catch(function (e) { console.warn('Pro predictions fetch failed:', e); });
+      window.WFT.apiFetch('/api/predictions').then(function (apiOut) {
+       if (isSnapshotUpgrade(apiOut, currentData)) {
+        currentData = apiOut;
+        renderMatches();
+       }
+      }).catch(function (e) { console.warn('Pro predictions fetch failed:', e); });
     }
    } catch (error) {
     console.error('Error loading predictions:', error);
@@ -1577,6 +1613,7 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
 <script src="/builder-tabs.js?v=20261115b" defer></script>
 <script src="/ads.js?v=20261122-cwv" defer></script>
 <script src="/page-sportybet-code.js?v=1" defer></script>
+<script src="/marquee-tabs.js?v=1" defer></script>
 </body>
 
 </html>

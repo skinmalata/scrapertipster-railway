@@ -880,6 +880,23 @@ if (HEALTH_ONLY_MODE) {
   }, 6 * 60 * 60 * 1000);
 }
 
+function scheduleSportyBuilderSettlement() {
+  const run = async function () {
+    try {
+      const sporty = require('./src/services/sportyBuilderHistory');
+      await sporty.ensurePersistence();
+      const result = await sporty.settleHistory();
+      if (result && (result.settled || result.checked)) {
+        console.log('[sportybuilder] settle:', JSON.stringify(result));
+      }
+    } catch (e) {
+      console.error('[sportybuilder] settle failed:', e.message);
+    }
+  };
+  setTimeout(run, 2 * 60 * 1000);
+  setInterval(run, 30 * 60 * 1000);
+}
+
 function getLiveTipsFromCache() {
   var liveData = getLiveScrapeService().getCachedLive();
   if (!liveData || !liveData.matches || !liveData.matches.length) return [];
@@ -918,6 +935,7 @@ if (BACKGROUND_WORKERS_ENABLED) {
     process.env.MASTODON_ACCESS_TOKEN
   );
 
+  scheduleSportyBuilderSettlement();
   scheduleDailyPushNotification();
 }
 
