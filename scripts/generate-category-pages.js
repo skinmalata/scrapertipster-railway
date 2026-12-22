@@ -935,8 +935,16 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
     }
   }
 
-  async function loadData() {
-    try {
+  var loadPromise = null;
+  async function loadData(options) {
+    var opts = options || {};
+    var force = !!opts.force;
+    if (loadPromise && !force) return loadPromise;
+
+    loadPromise = (async function () {
+      var contentEl = document.getElementById('content');
+      var hasRenderedData = !!((allData && DATA_KEY && Array.isArray(allData[DATA_KEY]) && allData[DATA_KEY].length) || (IS_UNBEATEN && h2hData));
+      try {
       // Kick off every independent load up front. These used to be awaited
       // one after another, so first paint waited on ~1MB of link maps.
       var mapsReady = null;
@@ -965,7 +973,9 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
       var fetchStatic = async function () {
         var sres = await fetch('/data/predictions.json?v=' + Date.now(), { cache: 'no-store' });
         if (!sres.ok) throw new Error('HTTP ' + sres.status);
-        allData = await sres.json();
+        var nextData = await sres.json();
+        if (!nextData || typeof nextData !== 'object') throw new Error('Invalid predictions payload');
+        allData = nextData;
       };
       await fetchStatic();
       if (user && user.isPro && window.WFT && typeof window.WFT.apiFetch === 'function') {
@@ -997,10 +1007,17 @@ ${slug === 'under-2-5' ? '      refreshUnder25FromApi();' : ''}
           }
         }).catch(function () {});
       }
-    } catch (e) {
-      console.error('Load error:', e);
-      document.getElementById('content').innerHTML = '<div class="no-matches"><p>Predictions currently unavailable. Check back soon.</p></div>';
-    }
+      } catch (e) {
+        console.error('Load error:', e);
+        if (!hasRenderedData) {
+          contentEl.innerHTML = '<div class="no-matches"><p>Predictions currently unavailable. Check back soon.</p></div>';
+        }
+      } finally {
+        loadPromise = null;
+      }
+    })();
+
+    return loadPromise;
   }
 
 ${slug === 'under-2-5' ? `  // Static Pages can briefly serve an older snapshot while the daily scrape
@@ -1028,6 +1045,7 @@ ${slug === 'under-2-5' ? `  // Static Pages can briefly serve an older snapshot 
   }` : ''}
 
   loadData();
+  var lastProUpgradeRefreshAt = 0;
   document.addEventListener('wft-pro-status', function () {
     var user = (window.WFT && typeof window.WFT.getUser === 'function') ? window.WFT.getUser() : null;
     // Unlock (or relock) immediately with the data we already have. The
@@ -1037,6 +1055,9 @@ ${slug === 'under-2-5' ? `  // Static Pages can briefly serve an older snapshot 
       renderCurrentView();
     }
     if (user && user.isPro && window.WFT && typeof window.WFT.apiFetch === 'function') {
+      var now = Date.now();
+      if (now - lastProUpgradeRefreshAt < 3000) return;
+      lastProUpgradeRefreshAt = now;
       window.WFT.apiFetch('/api/predictions').then(function (apiOut) {
         if (apiOut && apiOut.matches && apiOut.matches.length) {
           allData = apiOut;

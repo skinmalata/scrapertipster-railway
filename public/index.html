@@ -679,44 +679,38 @@
 
 
 
- async function loadUnbeatenData() {
+ let unbeatenLoadPromise = null;
 
- try {
+ async function loadUnbeatenData(options) {
+  const opts = options || {};
+  const force = !!opts.force;
+  if (unbeatenLoadPromise && !force) return unbeatenLoadPromise;
 
- const u = (window.WFT && typeof window.WFT.getUser === 'function') ? window.WFT.getUser() : null;
+  unbeatenLoadPromise = (async function () {
+   try {
+    const u = (window.WFT && typeof window.WFT.getUser === 'function') ? window.WFT.getUser() : null;
+    if (u && u.isPro && window.WFT && typeof window.WFT.apiFetch === 'function') {
+     try {
+      const apiOut = await window.WFT.apiFetch('/api/h2h-unbeaten');
+      if (apiOut && apiOut.dates) unbeatenData = apiOut;
+     } catch (e) { console.warn('Pro unbeaten fetch failed, using static:', e); }
+    }
+    if (!unbeatenData) {
+     const res = await fetch('/data/h2h-unbeaten.json');
+     if (!res.ok) throw new Error('HTTP ' + res.status);
+     const next = await res.json();
+     if (next && typeof next === 'object') unbeatenData = next;
+    }
+   } catch (e) {
+    console.error('Failed to load unbeaten data:', e.message);
+    if (!unbeatenData) unbeatenData = { dates: {} };
+   } finally {
+    unbeatenLoadPromise = null;
+   }
+   if (currentCategory === 'unbeaten') renderUnbeaten();
+  })();
 
- if (u && u.isPro && window.WFT && typeof window.WFT.apiFetch === 'function') {
-
- try {
-
- const apiOut = await window.WFT.apiFetch('/api/h2h-unbeaten');
-
- if (apiOut && apiOut.dates) unbeatenData = apiOut;
-
- } catch (e) { console.warn('Pro unbeaten fetch failed, using static:', e); }
-
- }
-
- if (!unbeatenData) {
-
- const res = await fetch('/data/h2h-unbeaten.json');
-
- if (!res.ok) throw new Error('HTTP ' + res.status);
-
- unbeatenData = await res.json();
-
- }
-
- } catch (e) {
-
- console.error('Failed to load unbeaten data:', e.message);
-
- unbeatenData = { dates: {} };
-
- }
-
- if (currentCategory === 'unbeaten') renderUnbeaten();
-
+  return unbeatenLoadPromise;
  }
 
 
@@ -1322,103 +1316,88 @@
 
 
 
- async function loadPredictions() {
+ let predictionsLoadPromise = null;
 
- console.log('loadPredictions called');
+ async function loadPredictions(options) {
+  const opts = options || {};
+  const showLoading = opts.showLoading !== false;
+  const force = !!opts.force;
+  console.log('loadPredictions called');
+  const content = document.getElementById('content');
+  const hasRenderedData = !!(currentData && currentData.success);
 
- const content = document.getElementById('content');
+  if (predictionsLoadPromise && !force) return predictionsLoadPromise;
 
- content.innerHTML = `
+  predictionsLoadPromise = (async function () {
+   if (showLoading && !hasRenderedData) {
+    content.innerHTML = `
+    <div class="loading">
+     <div class="progress-bar-container">
+      <div class="progress-bar"></div>
+     </div>
+     <span class="loading-text">Loading predictions...</span>
+    </div>
+    `;
+   }
 
- <div class="loading">
+   try {
+    console.log('Fetching predictions...');
+    // Render the static snapshot first. Analysis maps and the Pro API are
+    // enhancements and must not keep the homepage in its loading state.
+    const mapsReady = (typeof window.ensureAnalysisMaps === 'function'
+     ? window.ensureAnalysisMaps().then(function () {
+        return typeof window.getAnalysisRaw === 'function' ? window.getAnalysisRaw() : {};
+       }).catch(() => ({}))
+     : fetch('/data/analysis-links.json').then(r => r.ok ? r.json() : {}).catch(() => ({})));
 
- <div class="progress-bar-container">
+    const r = await fetch('/data/predictions.json?v=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error(`HTTP error: ${r.status}`);
+    const nextData = await r.json();
+    if (!nextData || typeof nextData !== 'object') throw new Error('Invalid predictions payload');
+    currentData = nextData;
 
- <div class="progress-bar"></div>
-
-</div>
-
- <span class="loading-text">Loading predictions...</span>
-
-</div>
-
- `;
-
-
-
- try {
-
-  console.log('Fetching predictions...');
-
-  // Render the static snapshot first. Analysis maps and the Pro API are
-  // enhancements and must not keep the homepage in its loading state.
-  const mapsReady = (typeof window.ensureAnalysisMaps === 'function'
-   ? window.ensureAnalysisMaps().then(function () {
-      return typeof window.getAnalysisRaw === 'function' ? window.getAnalysisRaw() : {};
-     }).catch(() => ({}))
-   : fetch('/data/analysis-links.json').then(r => r.ok ? r.json() : {}).catch(() => ({})));
-
-  const r = await fetch('/data/predictions.json?v=' + Date.now(), { cache: 'no-store' });
-  if (!r.ok) throw new Error(`HTTP error: ${r.status}`);
-  currentData = await r.json();
-
- renderDayTabs();
-
- const dateDisplay = document.getElementById('currentDate');
-
- if (dateDisplay) {
-
- const serverDate = getServerDate();
-
- const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-
- dateDisplay.textContent = serverDate.toLocaleDateString('en-US', options);
-
- }
-
- console.log('Data received:', JSON.stringify(currentData).substring(0, 500));
-
- console.log('Calling renderMatches...');
-
- renderMatches();
-
- console.log('renderMatches completed');
-
-  // Add analysis buttons after the maps arrive. This runs independently of
-  // the initial prediction render, so a slow map download cannot delay cards.
-  mapsReady.then(function (links) {
-   analysisLinks = links || {};
-   renderMatches();
-  });
-
-  // Pro users can receive the full snapshot in the background. The static
-  // snapshot remains visible while the API responds, including on cold starts.
-  const u = (window.WFT && typeof window.WFT.getUser === 'function') ? window.WFT.getUser() : null;
-  if (u && u.isPro && window.WFT && typeof window.WFT.apiFetch === 'function') {
-   window.WFT.apiFetch('/api/predictions').then(function (apiOut) {
-    if (apiOut && apiOut.matches && apiOut.matches.length) {
-     currentData = apiOut;
-     renderMatches();
+    renderDayTabs();
+    const dateDisplay = document.getElementById('currentDate');
+    if (dateDisplay) {
+     const serverDate = getServerDate();
+     const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+     dateDisplay.textContent = serverDate.toLocaleDateString('en-US', options);
     }
-   }).catch(function (e) { console.warn('Pro predictions fetch failed:', e); });
-  }
+    renderMatches();
 
- } catch (error) {
+    // Add analysis buttons after the maps arrive. This runs independently of
+    // the initial prediction render, so a slow map download cannot delay cards.
+    mapsReady.then(function (links) {
+     analysisLinks = links || {};
+     if (currentData && currentData.success) renderMatches();
+    });
 
- console.error('Error loading predictions:', error);
+    // Pro users can receive the full snapshot in the background. The static
+    // snapshot remains visible while the API responds, including on cold starts.
+    const u = (window.WFT && typeof window.WFT.getUser === 'function') ? window.WFT.getUser() : null;
+    if (u && u.isPro && window.WFT && typeof window.WFT.apiFetch === 'function') {
+     window.WFT.apiFetch('/api/predictions').then(function (apiOut) {
+      if (apiOut && apiOut.matches && apiOut.matches.length) {
+       currentData = apiOut;
+       renderMatches();
+      }
+     }).catch(function (e) { console.warn('Pro predictions fetch failed:', e); });
+    }
+   } catch (error) {
+    console.error('Error loading predictions:', error);
+    if (!hasRenderedData) {
+     content.innerHTML = `
+     <div class="no-matches">
+      <p>Predictions currently unavailable. The data may still be generating. Check back soon.</p>
+     </div>
+     `;
+    }
+   } finally {
+    predictionsLoadPromise = null;
+   }
+  })();
 
- content.innerHTML = `
-
- <div class="no-matches">
-
- <p>Predictions currently unavailable. The data may still be generating. Check back soon.</p>
-
-</div>
-
- `;
-
- }
-
+  return predictionsLoadPromise;
  }
 
 
@@ -1429,16 +1408,22 @@
 
  renderDayTabs();
 
- loadPredictions();
+ loadPredictions({ showLoading: true });
+ loadUnbeatenData({ showLoading: true });
 
- loadUnbeatenData();
-
+ let lastProUpgradeRefreshAt = 0;
  document.addEventListener('wft-pro-status', function () {
-
- const u = (window.WFT && typeof window.WFT.getUser === 'function') ? window.WFT.getUser() : null;
-
- if (u && u.isPro) { loadPredictions(); loadUnbeatenData(); }
-
+  const u = (window.WFT && typeof window.WFT.getUser === 'function') ? window.WFT.getUser() : null;
+  if (u && u.isPro) {
+   const now = Date.now();
+   if (now - lastProUpgradeRefreshAt < 3000) return;
+   lastProUpgradeRefreshAt = now;
+   loadPredictions({ showLoading: false, force: true });
+   loadUnbeatenData({ showLoading: false, force: true });
+  } else {
+   if (currentCategory === 'unbeaten') renderUnbeaten();
+   else if (currentData) renderMatches();
+  }
  });
 
  console.log('loadPredictions called, waiting...');
