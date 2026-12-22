@@ -3,6 +3,56 @@ const { fetchTodayStreaks, findStreakForTeam, findMatchStreak, findAllStreaksFor
 const { buildGoldenTips } = require('./goldenOpportunities');
 const { recordTips, settleTips, getPendingTipsForDate, getPendingCornerFixtureIds } = require('./liveTipHistory');
 
+const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
+// Keyless live-score fallback used when FotMob's /api/data/* endpoints are
+// blocked by its edge challenge (HTTP 403 TURNSTILE_SILENT).
+const ESPN_LIVE_LEAGUES = [
+  { slug: 'eng.1', label: 'Premier League' },
+  { slug: 'eng.2', label: 'Championship' },
+  { slug: 'eng.3', label: 'League One' },
+  { slug: 'eng.4', label: 'League Two' },
+  { slug: 'ger.1', label: 'Bundesliga' },
+  { slug: 'ger.2', label: '2. Bundesliga' },
+  { slug: 'ita.1', label: 'Serie A' },
+  { slug: 'ita.2', label: 'Serie B' },
+  { slug: 'esp.1', label: 'La Liga' },
+  { slug: 'esp.2', label: 'La Liga 2' },
+  { slug: 'fra.1', label: 'Ligue 1' },
+  { slug: 'fra.2', label: 'Ligue 2' },
+  { slug: 'ned.1', label: 'Eredivisie' },
+  { slug: 'bel.1', label: 'Belgian Pro League' },
+  { slug: 'por.1', label: 'Primeira Liga' },
+  { slug: 'tur.1', label: 'Super Lig' },
+  { slug: 'gre.1', label: 'Super League Greece' },
+  { slug: 'sco.1', label: 'Scottish Premiership' },
+  { slug: 'aut.1', label: 'Austrian Bundesliga' },
+  { slug: 'den.1', label: 'Danish Superliga' },
+  { slug: 'swe.1', label: 'Allsvenskan' },
+  { slug: 'nor.1', label: 'Eliteserien' },
+  { slug: 'uefa.champions', label: 'UEFA Champions League' },
+  { slug: 'uefa.europa', label: 'UEFA Europa League' },
+  { slug: 'uefa.europa.conf', label: 'UEFA Conference League' },
+  { slug: 'uefa.nations', label: 'UEFA Nations League' },
+  { slug: 'eng.league_cup', label: 'EFL Cup' },
+  { slug: 'esp.copa_del_rey', label: 'Copa del Rey' },
+  { slug: 'ita.coppa_italia', label: 'Coppa Italia' },
+  { slug: 'ger.dfb_pokal', label: 'DFB Pokal' },
+  { slug: 'fra.coupe_de_france', label: 'Coupe de France' },
+  { slug: 'bra.1', label: 'Brazilian Serie A' },
+  { slug: 'arg.1', label: 'Argentine Liga Profesional' },
+  { slug: 'chi.1', label: 'Chilean Primera Division' },
+  { slug: 'col.1', label: 'Colombian Primera A' },
+  { slug: 'usa.1', label: 'MLS' },
+  { slug: 'mex.1', label: 'Liga MX' },
+  { slug: 'jpn.1', label: 'J.League' },
+  { slug: 'aus.1', label: 'A-League Men' },
+  { slug: 'conmebol.libertadores', label: 'Copa Libertadores' },
+  { slug: 'conmebol.sudamericana', label: 'Copa Sudamericana' },
+  { slug: 'afc.cup', label: 'AFC Champions League Two' }
+];
+const ESPN_DETAIL_CONCURRENCY = 4;
+const ESPN_FALLBACK_DETAIL_LIMIT = 30;
+
 const SCRAPE_INTERVAL_MS = 5 * 60 * 1000;
 // Adaptive backoff: nothing is in-play for most of the day, so the idle tiers
 // cut wasted FotMob classification work without ever relaxing below the 5 min
@@ -315,6 +365,157 @@ async function fetchFotMobLive() {
   return matches;
 }
 
+function httpGetJson(url, timeoutMs) {
+  return new Promise(function (resolve) {
+    var req = https.get(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        'Accept': 'application/json, text/plain, */*',
+        'Accept-Language': 'en-US,en;q=0.9'
+      },
+      timeout: timeoutMs || HTTP_TIMEOUT_MS
+    }, function (res) {
+      var body = '';
+      res.on('data', function (chunk) { body += chunk; });
+      res.on('end', function () {
+        try { resolve({ status: res.statusCode, data: JSON.parse(body) }); }
+        catch (e) { resolve({ status: res.statusCode, data: null }); }
+      });
+    });
+    req.on('timeout', function () { req.destroy(); resolve({ status: 0, data: null }); });
+    req.on('error', function () { resolve({ status: 0, data: null }); });
+  });
+}
+
+function parseEspnMinute(status) {
+  var display = String((status && (status.displayClock || (status.type && status.type.shortDetail))) || '');
+  var match = /(\d+)/.exec(display);
+  var period = (status && status.period) || 1;
+  if (match) {
+    var minute = parseInt(match[1], 10);
+    if (period <= 1) return Math.min(45, minute);
+    return minute <= 45 ? 45 + minute : minute;
+  }
+  var clock = parseInt((status && status.clock) || 0, 10);
+  if (!Number.isFinite(clock) || clock <= 0) return 0;
+  var elapsed = Math.floor(clock / 60);
+  return period <= 1 ? Math.min(45, elapsed) : 45 + elapsed;
+}
+
+function parseEspnForm(form) {
+  var raw = String(form || '').toUpperCase();
+  if (!/^[WDL]{4,6}$/.test(raw)) return null;
+  var wins = (raw.match(/W/g) || []).length;
+  var draws = (raw.match(/D/g) || []).length;
+  return { matches: raw.length, points: wins * 3 + draws };
+}
+
+function parseEspnBoxscoreStats(teamBlock) {
+  var list = (teamBlock && teamBlock.statistics) || [];
+  var stats = {};
+  list.forEach(function (s) { stats[s.name] = parseFloat(s.displayValue) || 0; });
+  var shotsOn = stats.shotsOnTarget || 0;
+  var totalShots = stats.totalShots || shotsOn;
+  return {
+    shotsOnGoal: shotsOn,
+    shotsOffGoal: Math.max(0, totalShots - shotsOn),
+    corners: stats.wonCorners || 0,
+    possession: stats.possessionPct || 0,
+    totalShots: totalShots,
+    redCards: stats.redCards || 0
+  };
+}
+
+async function fetchEspnLive() {
+  var matches = [];
+  var seen = new Set();
+  var errors = 0;
+
+  await Promise.all(ESPN_LIVE_LEAGUES.map(async function (entry) {
+    var res = await httpGetJson(ESPN_BASE + '/' + entry.slug + '/scoreboard');
+    if (!res || res.status !== 200 || !res.data || !Array.isArray(res.data.events)) {
+      errors++;
+      return;
+    }
+    res.data.events.forEach(function (ev) {
+      var comp = (ev.competitions && ev.competitions[0]) || {};
+      var status = comp.status || ev.status || {};
+      if (!status.type || status.type.state !== 'in' || status.type.completed) return;
+      var competitors = comp.competitors || [];
+      var home = competitors.find(function (c) { return c.homeAway === 'home'; });
+      var away = competitors.find(function (c) { return c.homeAway === 'away'; });
+      if (!home || !away || !home.team || !away.team) return;
+      var matchId = 'espn-' + String(ev.id || comp.id || '');
+      if (!ev.id && !comp.id) return;
+      if (seen.has(matchId)) return;
+      seen.add(matchId);
+      var homeName = home.team.displayName || home.team.name || '';
+      var awayName = away.team.displayName || away.team.name || '';
+      var homeForm = parseEspnForm(home.form);
+      var awayForm = parseEspnForm(away.form);
+      matches.push({
+        matchId: matchId,
+        home: homeName,
+        away: awayName,
+        homeId: home.team.id || null,
+        awayId: away.team.id || null,
+        homeNormal: normaliseTeam(homeName),
+        awayNormal: normaliseTeam(awayName),
+        league: entry.label,
+        leagueId: entry.slug,
+        minute: parseEspnMinute(status),
+        score: { home: parseInt(home.score, 10) || 0, away: parseInt(away.score, 10) || 0 },
+        htScore: null,
+        source: 'espn',
+        leagueSlug: entry.slug,
+        recentForm: (homeForm && awayForm) ? { home: homeForm, away: awayForm } : null
+      });
+    });
+  }));
+
+  console.log('[espn-live] Fetched', matches.length, 'live matches from', ESPN_LIVE_LEAGUES.length, 'leagues (errors:', errors + ')');
+  return matches;
+}
+
+async function enrichEspnLiveDetails(matches) {
+  var targets = matches.slice().sort(function (a, b) { return detailPriority(b) - detailPriority(a); }).slice(0, ESPN_FALLBACK_DETAIL_LIMIT);
+  for (var start = 0; start < targets.length; start += ESPN_DETAIL_CONCURRENCY) {
+    await Promise.all(targets.slice(start, start + ESPN_DETAIL_CONCURRENCY).map(async function (match) {
+      var eventId = String(match.matchId).replace(/^espn-/, '');
+      var url = ESPN_BASE + '/' + match.leagueSlug + '/summary?event=' + encodeURIComponent(eventId);
+      var res = await httpGetJson(url, 10000);
+      var boxscore = res && res.data && res.data.boxscore && res.data.boxscore.teams;
+      if (!Array.isArray(boxscore) || boxscore.length < 2) return;
+      var homeBlock = boxscore.find(function (t) {
+        return String(t.team && t.team.id) === String(match.homeId) || normaliseTeam(t.team && t.team.displayName) === match.homeNormal;
+      });
+      var awayBlock = boxscore.find(function (t) {
+        return String(t.team && t.team.id) === String(match.awayId) || normaliseTeam(t.team && t.team.displayName) === match.awayNormal;
+      });
+      if (!homeBlock || !awayBlock) return;
+      var homeStats = parseEspnBoxscoreStats(homeBlock);
+      var awayStats = parseEspnBoxscoreStats(awayBlock);
+      match.fotmobStats = {
+        homeTeam: homeStats,
+        awayTeam: awayStats,
+        total: {
+          shotsOnGoal: homeStats.shotsOnGoal + awayStats.shotsOnGoal,
+          shotsOffGoal: homeStats.shotsOffGoal + awayStats.shotsOffGoal,
+          corners: homeStats.corners + awayStats.corners,
+          totalShots: homeStats.totalShots + awayStats.totalShots
+        }
+      };
+      match.corners = match.fotmobStats.total.corners;
+      match.redCards = { home: homeStats.redCards, away: awayStats.redCards };
+    }));
+    if (start + ESPN_DETAIL_CONCURRENCY < targets.length) {
+      await new Promise(function (resolve) { setTimeout(resolve, FOTMOB_STATS_DELAY_MS); });
+    }
+  }
+  var withStats = matches.filter(function (m) { return m.fotmobStats; }).length;
+  console.log('[espn-live] Enriched', withStats, 'of', matches.length, 'live matches with boxscore stats');
+}
+
 function extractFotMobStats(matchDetails) {
   if (!matchDetails) return null;
   var allStats = matchDetails.content && matchDetails.content.stats && matchDetails.content.stats.Periods && matchDetails.content.stats.Periods.All && matchDetails.content.stats.Periods.All.stats;
@@ -582,14 +783,23 @@ async function enrichLiveMatchDetails(matches) {
 async function scrapeLive() {
   if (isScraping) return liveCache;
   if (isMemoryPressure()) return liveCache;
-  if (isFotMobBlocked()) {
-    console.log('[fotmob-live] Skipping scrape — upstream block cooldown active (' + Math.ceil((fotMobBlockedUntil - Date.now()) / 60000) + ' min left)');
-    return liveCache;
-  }
   isScraping = true;
 
   try {
-    var matches = await fetchFotMobLive();
+    var matches = [];
+    var usingEspnFallback = false;
+    if (isFotMobBlocked()) {
+      console.log('[fotmob-live] Skipping FotMob — upstream block cooldown active (' + Math.ceil((fotMobBlockedUntil - Date.now()) / 60000) + ' min left)');
+    } else {
+      matches = await fetchFotMobLive();
+    }
+    if (!matches.length) {
+      var espnMatches = await fetchEspnLive();
+      if (espnMatches.length) {
+        matches = espnMatches;
+        usingEspnFallback = true;
+      }
+    }
     await enrichFinishedCornerResults();
     if (!matches.length) {
       if (liveCache && liveCache.matches && liveCache.matches.length) {
@@ -604,29 +814,35 @@ async function scrapeLive() {
       return liveCache;
     }
 
-    var detailMatches = matches.slice().sort(function(a, b) {
-      return detailPriority(b) - detailPriority(a);
-    });
-    var detailLimit = Math.min(detailMatches.length, MAX_FOTMOB_DETAIL_MATCHES);
-    await enrichLiveMatchDetails(detailMatches.slice(0, detailLimit));
+    if (usingEspnFallback) {
+      await enrichEspnLiveDetails(matches);
+    } else {
+      var detailMatches = matches.slice().sort(function(a, b) {
+        return detailPriority(b) - detailPriority(a);
+      });
+      var detailLimit = Math.min(detailMatches.length, MAX_FOTMOB_DETAIL_MATCHES);
+      await enrichLiveMatchDetails(detailMatches.slice(0, detailLimit));
 
-    // Form is deliberately limited and cached: it is a pre-match tie-breaker,
-    // not a reason to multiply live provider calls or override live pressure.
-    var formMatches = detailMatches.filter(function(match) { return match.fotmobStats; }).slice(0, MAX_FORM_MATCHES_PER_CYCLE);
-    await Promise.all(formMatches.map(async function(match) {
-      var forms = await Promise.all([
-        fetchTeamRecentForm(match.homeId).catch(function() { return null; }),
-        fetchTeamRecentForm(match.awayId).catch(function() { return null; })
-      ]);
-      if (forms[0] || forms[1]) match.recentForm = { home: forms[0], away: forms[1] };
-    }));
+      // Form is deliberately limited and cached: it is a pre-match tie-breaker,
+      // not a reason to multiply live provider calls or override live pressure.
+      var formMatches = detailMatches.filter(function(match) { return match.fotmobStats; }).slice(0, MAX_FORM_MATCHES_PER_CYCLE);
+      await Promise.all(formMatches.map(async function(match) {
+        var forms = await Promise.all([
+          fetchTeamRecentForm(match.homeId).catch(function() { return null; }),
+          fetchTeamRecentForm(match.awayId).catch(function() { return null; })
+        ]);
+        if (forms[0] || forms[1]) match.recentForm = { home: forms[0], away: forms[1] };
+      }));
+    }
 
-    // Corner history is deliberately narrow and cached. It supplements live
-    // pressure only when two recent fixtures per side and direct meetings are
-    // available, avoiding speculative corner recommendations.
-    var cornerMatches = formMatches.filter(function(match) { return match.h2h && match.h2h.fixtures; }).slice(0, MAX_CORNER_CONTEXT_MATCHES);
-    for (var cornerIndex = 0; cornerIndex < cornerMatches.length; cornerIndex++) {
-      await attachCornerContext(cornerMatches[cornerIndex]).catch(function() {});
+    if (!usingEspnFallback) {
+      // Corner history is deliberately narrow and cached. It supplements live
+      // pressure only when two recent fixtures per side and direct meetings are
+      // available, avoiding speculative corner recommendations.
+      var cornerMatches = formMatches.filter(function(match) { return match.h2h && match.h2h.fixtures; }).slice(0, MAX_CORNER_CONTEXT_MATCHES);
+      for (var cornerIndex = 0; cornerIndex < cornerMatches.length; cornerIndex++) {
+        await attachCornerContext(cornerMatches[cornerIndex]).catch(function() {});
+      }
     }
 
     var withStats = matches.filter(function (m) { return m.fotmobStats; }).length;
@@ -797,4 +1013,4 @@ function startLiveScrapeLoop() {
   runScrapeCycle().then(scheduleNextScrape);
 }
 
-module.exports = { scrapeLive, getCachedLive, startLiveScrapeLoop };
+module.exports = { scrapeLive, getCachedLive, startLiveScrapeLoop, parseEspnMinute, parseEspnForm, parseEspnBoxscoreStats };
