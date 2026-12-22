@@ -959,7 +959,8 @@ function buildStaticPage(matchup, slug, analysis, template, dateStr, ctx) {
     ]
   };
   const schemaHtml = '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>';
-  page = page.replace('<script type="application/ld+json" id="seoJsonLd"></script>', schemaHtml);
+  const placeholder = '<script type="application/ld+json" id="seoJsonLd"></script>';
+  page = page.includes(placeholder) ? page.replace(placeholder, schemaHtml) : page.replace('</head>', schemaHtml + '\n</head>');
 
   const start = page.indexOf('<div id="staticContent">');
   if (start < 0) throw new Error('Template missing <div id="staticContent">');

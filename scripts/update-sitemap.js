@@ -208,7 +208,11 @@ function buildSitemaps() {
     { loc: 'https://winfulltime.com/predictions/losing-streak', file: 'predictions/losing-streak.html', changefreq: 'daily', priority: '0.8' },
     { loc: 'https://winfulltime.com/predictions/draws-streak', file: 'predictions/draws-streak.html', changefreq: 'daily', priority: '0.8' },
     { loc: 'https://winfulltime.com/predictions/corners', file: 'predictions/corners.html', changefreq: 'daily', priority: '0.8' },
+    { loc: 'https://winfulltime.com/predictions/corners-1x2', file: 'predictions/corners-1x2.html', changefreq: 'daily', priority: '0.8' },
     { loc: 'https://winfulltime.com/predictions/cards', file: 'predictions/cards.html', changefreq: 'daily', priority: '0.8' },
+    { loc: 'https://winfulltime.com/predictions/ht-ft', file: 'predictions/ht-ft.html', changefreq: 'daily', priority: '0.8' },
+    { loc: 'https://winfulltime.com/predictions/gg2', file: 'predictions/gg2.html', changefreq: 'daily', priority: '0.8' },
+    { loc: 'https://winfulltime.com/predictions/highest-scoring-half', file: 'predictions/highest-scoring-half.html', changefreq: 'daily', priority: '0.8' },
     // evergreen: only moves when the file itself changes
     { loc: 'https://winfulltime.com/options.html', file: 'options.html', changefreq: 'weekly', priority: '0.8' },
     { loc: 'https://winfulltime.com/about.html', file: 'about.html', changefreq: 'monthly', priority: '0.7' },
@@ -222,9 +226,13 @@ function buildSitemaps() {
     { loc: 'https://winfulltime.com/code-splitter.html', file: 'code-splitter.html', changefreq: 'weekly', priority: '0.8' },
     { loc: 'https://winfulltime.com/code-merger.html', file: 'code-merger.html', changefreq: 'weekly', priority: '0.8' },
     { loc: 'https://winfulltime.com/code-analyzer.html', file: 'code-analyzer.html', changefreq: 'weekly', priority: '0.8' },
+    { loc: 'https://winfulltime.com/2-odds-of-the-day.html', file: '2-odds-of-the-day.html', changefreq: 'daily', priority: '0.8' },
+    { loc: 'https://winfulltime.com/author-bio.html', file: 'author-bio.html', changefreq: 'monthly', priority: '0.5' },
+    { loc: 'https://winfulltime.com/best-picks.html', file: 'best-picks.html', changefreq: 'daily', priority: '0.8' },
+    { loc: 'https://winfulltime.com/pricing.html', file: 'pricing.html', changefreq: 'weekly', priority: '0.7' },
     { loc: 'https://winfulltime.com/blog/', file: 'blog/index.html', changefreq: 'weekly', priority: '0.9' }
   ];
-  const DAILY_FILES = new Set(coreUrls.slice(0, 16).map(u => u.file));
+  const DAILY_FILES = new Set(coreUrls.slice(0, 20).map(u => u.file));
   const coreEntries = coreUrls.map(u => urlEntry(
     u.loc,
     DAILY_FILES.has(u.file) ? today : evergreenLastmod(u.loc, path.join(ROOT, u.file), today),
