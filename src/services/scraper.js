@@ -17,7 +17,7 @@ const CACHE_FILE = path.join(process.cwd(), 'predictions-cache.json');
 const ANALYSIS_CACHE_FILE = path.join(process.cwd(), 'analysis-cache.json');
 const RESULTS_CACHE_FILE = process.env.RESULTS_CACHE_FILE || path.join(process.cwd(), 'results-cache.json');
 
-const CACHE_VERSION = '2';
+const CACHE_VERSION = '3';
 
 const SCRAPER_LOCK_FILE = path.join(process.cwd(), '.scraper-lock');
 
@@ -850,11 +850,18 @@ async function scrapeDate(dateStr, retryCount = 0) {
 }
 
 const PROSOCCER_BASE_URL = 'https://www.prosoccer.gr/en/football/predictions';
+const PROSOCCER_WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 function getProSoccerUrl(dateStr) {
-  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const dateObj = new Date(dateStr + 'T12:00:00');
-  return PROSOCCER_BASE_URL + '/' + days[dateObj.getDay()] + '.html';
+  return PROSOCCER_BASE_URL + '/' + PROSOCCER_WEEKDAYS[dateObj.getDay()] + '.html';
+}
+
+function getProSoccerCandidateUrls(dateStr) {
+  const primary = getProSoccerUrl(dateStr);
+  return [primary, ...PROSOCCER_WEEKDAYS
+    .map(day => PROSOCCER_BASE_URL + '/' + day + '.html')
+    .filter(url => url !== primary)];
 }
 
 const MONTH_NAMES = {
@@ -863,42 +870,35 @@ const MONTH_NAMES = {
 };
 
 function parseProSoccerDateFromTitle(title) {
-  const match = title.match(/(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})/i);
-  if (!match) return null;
-  const day = match[1].padStart(2, '0');
-  const month = String(MONTH_NAMES[match[2].toLowerCase()]).padStart(2, '0');
-  return `${match[3]}-${month}-${day}`;
+  const text = String(title || '');
+  const named = text.match(/(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})/i);
+  if (named) {
+    const day = named[1].padStart(2, '0');
+    const month = String(MONTH_NAMES[named[2].toLowerCase()]).padStart(2, '0');
+    return `${named[3]}-${month}-${day}`;
+  }
+  const iso = text.match(/(\d{4}-\d{2}-\d{2})/);
+  return iso ? iso[1] : null;
 }
 
-async function scrapeProSoccerDate(dateStr) {
-  const url = getProSoccerUrl(dateStr);
-  let html;
+function extractProSoccerDate($) {
+  const headings = $('h1, h2, title').map((i, el) => $(el).text()).get().join(' ');
+  const fromHeading = parseProSoccerDateFromTitle(headings);
+  if (fromHeading) return fromHeading;
+  const scriptSources = $('script[src*="more_info_"]').map((i, el) => $(el).attr('src') || '').get().join(' ');
+  return parseProSoccerDateFromTitle(scriptSources);
+}
 
-  console.log(`Scraping ProSoccer predictions for ${dateStr}...`);
-
-  try {
-    const res = await axios.get(url, {
-      timeout: 30000,
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
-      }
-    });
-    html = res.data;
-  } catch (err) {
-    console.error(`ProSoccer fetch failed for ${dateStr}:`, err.message);
-    return [];
-  }
-
+function parseProSoccerPage(html, expectedDate) {
   const $ = getCheerio().load(html);
-
-  // Parse the actual match date from the page title instead of using the URL-derived date.
-  // ProSoccer's "today" may differ from Lagos timezone, causing a 1-day offset in URLs.
-  const pageTitle = $('h1').first().text();
-  const actualDate = parseProSoccerDateFromTitle(pageTitle);
-  const effectiveDate = actualDate || dateStr;
-  if (actualDate && actualDate !== dateStr) {
-    console.log(`ProSoccer page date mismatch: URL derived ${dateStr}, actual page shows ${actualDate}. Using ${effectiveDate}`);
+  const actualDate = extractProSoccerDate($);
+  if (!actualDate) {
+    console.warn('ProSoccer: could not determine page date; skipping');
+    return { actualDate: null, matches: [] };
+  }
+  if (expectedDate && actualDate !== expectedDate) {
+    console.log(`ProSoccer page date mismatch: expected ${expectedDate}, page shows ${actualDate}. Skipping`);
+    return { actualDate, matches: [] };
   }
 
   const matches = [];
@@ -951,13 +951,40 @@ async function scrapeProSoccerDate(dateStr) {
       probabilities: { homeWin: prob1, draw: probX, awayWin: prob2 },
       tip: finalTip,
       probability: finalProb,
-      date: effectiveDate,
+      date: actualDate,
       score: null
     });
   });
 
-  console.log(`ProSoccer: ${matches.length} matches with >60% confidence for ${effectiveDate}`);
-  return matches;
+  console.log(`ProSoccer: ${matches.length} matches with >60% confidence for ${actualDate}`);
+  return { actualDate, matches };
+}
+
+async function scrapeProSoccerDate(dateStr) {
+  console.log(`Scraping ProSoccer predictions for ${dateStr}...`);
+
+  for (const url of getProSoccerCandidateUrls(dateStr)) {
+    let html;
+    try {
+      const res = await axios.get(url, {
+        timeout: 30000,
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+        }
+      });
+      html = res.data;
+    } catch (err) {
+      console.error(`ProSoccer fetch failed for ${url}:`, err.message);
+      continue;
+    }
+
+    const { actualDate, matches } = parseProSoccerPage(html, dateStr);
+    if (actualDate === dateStr) return matches;
+  }
+
+  console.warn(`ProSoccer: no page matched ${dateStr}; skipping`);
+  return [];
 }
 
 function parseBetexplorerStreaks(html, streakType = 'win') {
@@ -1477,8 +1504,11 @@ async function fetchPredictions() {
 function findMissedMatches(cached, fresh) {
   const missed = [];
   const freshKeys = new Set(fresh.matches.map(m => `${m.match}|${m.date}`));
+  const freshDates = new Set(fresh.dates || []);
   
-  for (const match of cached.matches) {
+  for (const match of cached.matches || []) {
+    if (match.source === 'prosoccer') continue;
+    if (freshDates.size > 0 && !freshDates.has(match.date)) continue;
     const key = `${match.match}|${match.date}`;
     if (!freshKeys.has(key)) {
       missed.push(match);
@@ -2434,5 +2464,10 @@ module.exports = {
   scrapeMissingAnalysis,
   getResultsCache,
   scrapeRecentResults,
-  scrapeYesterdayResults
+  scrapeYesterdayResults,
+  getProSoccerUrl,
+  getProSoccerCandidateUrls,
+  extractProSoccerDate,
+  parseProSoccerPage,
+  findMissedMatches
 };
