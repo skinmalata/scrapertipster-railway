@@ -4,6 +4,7 @@
 
 <head>
 <script src="/analytics-events.js" defer></script>
+<script src="/sponsor-banner.js?v=9"></script>
 
 
  <meta charset="UTF-8">
@@ -16,11 +17,11 @@
 
  <meta name="keywords" content="football predictions, betting tips, soccer predictions, 1X2 predictions, over/under tips, BTTS, team to score, daily predictions, statistical predictions">
 
- <meta property="og:title" content="WinFulltime - Free Football Predictions Today">
+ <meta property="og:title" content="WinFulltime - Free Football Predictions Today | 1X2, O/U, BTTS">
 
  <meta property="og:url" content="https://winfulltime.com/">
 
- <meta property="og:description" content="Get free data-driven football predictions daily. Expert tips for 1X2, Over/Under, BTTS, and Corners.">
+ <meta property="og:description" content="Get free data-driven football predictions today. Expert 1X2, over 1.5, over 2.5, BTTS, and team to score tips. Win streak, losing streak stats included.">
 
  <meta property="og:image" content="https://winfulltime.com/winfulltimelogo.png">
 
@@ -30,9 +31,9 @@
 
  <meta name="twitter:card" content="summary_large_image">
 
- <meta name="twitter:title" content="WinFulltime - Free Football Predictions Today">
+ <meta name="twitter:title" content="WinFulltime - Free Football Predictions Today | 1X2, O/U, BTTS">
 
- <meta name="twitter:description" content="Get free data-driven football predictions daily. Expert tips for 1X2, Over/Under, BTTS, and Corners.">
+ <meta name="twitter:description" content="Get free data-driven football predictions today. Expert 1X2, over 1.5, over 2.5, BTTS, and team to score tips. Win streak, losing streak stats included.">
 
  <meta name="twitter:image" content="https://winfulltime.com/winfulltimelogo.png">
 
@@ -214,6 +215,7 @@
 <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 <link rel="stylesheet" href="/consent.css">
 <link rel="stylesheet" href="/footer.css?v=1">
+<meta name="twitter:url" content="https://winfulltime.com/">
 </head>
 
 <body>
@@ -1254,7 +1256,10 @@
   ? '<div class="locked-note">See all ' + fullCount + ' ' + getCategoryLabel(currentCategory).toLowerCase() + ' picks for this date with <a href="/pricing.html">Pro</a> \u2014 here\u2019s a preview of the top ' + displayMatches.length + '.</div>'
   : '';
 
- content.innerHTML = note + `<div class="matches-grid">${html + lockedHtml}</div>`;
+  const gridHtml = window.wftSponsor && window.wftSponsor.insertSportyBanner
+    ? window.wftSponsor.insertSportyBanner(html + lockedHtml)
+    : html + lockedHtml;
+  content.innerHTML = note + `<div class="matches-grid">${gridHtml}</div>`;
 
 
 

@@ -17,6 +17,7 @@ const BLOG_DIR = path.join(__dirname, '..', 'public', 'blog');
 const ADDENDA_FILE = path.join(__dirname, '..', 'blog-data', 'addenda.json');
 const FAQS_FILE = path.join(__dirname, '..', 'blog-data', 'faqs.json');
 const DOMAIN = 'https://winfulltime.com';
+const { fitTitle, fitDescription } = require('./lib/seo-text');
 
 function esc(v) {
   return String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -194,6 +195,8 @@ function relatedHtml(related) {
 }
 
 function articleHtml(a, relatedBox) {
+  const title = fitTitle(a.title, 30, 70);
+  const description = fitDescription(a.description, 70, 170);
   const url = `${DOMAIN}/blog/${a.slug}.html`;
   const image = `${DOMAIN}/blog/thumbnails/${a.slug}.webp`;
   const breadcrumb = a.title.replace(/\s*[\|—]\s*WinFulltime.*$/, '').trim();
@@ -209,8 +212,8 @@ function articleHtml(a, relatedBox) {
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(a.title)}</title>
-<meta name="description" content="${esc(a.description)}">
+<title>${title}</title>
+<meta name="description" content="${description}">
 <meta name="keywords" content="${esc(a.keywords)}">
 <link rel="canonical" href="${url}">
 <meta name="author" content="Tochukwu Mesigo">
@@ -218,8 +221,8 @@ function articleHtml(a, relatedBox) {
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1117">
 <!-- Open Graph -->
-<meta property="og:title" content="${esc(a.title)}">
-<meta property="og:description" content="${esc(a.description)}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${image}">
@@ -233,8 +236,8 @@ function articleHtml(a, relatedBox) {
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="${url}">
-<meta name="twitter:title" content="${esc(a.title)}">
-<meta name="twitter:description" content="${esc(a.description)}">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${description}">
 <meta name="twitter:image" content="${image}">
 <link rel="alternate" type="application/rss+xml" href="https://winfulltime.com/feed.xml" title="WinFulltime — Latest Posts">
 <link rel="alternate" type="application/rss+xml" href="https://winfulltime.com/predictions-feed.xml" title="WinFulltime — Match Predictions">

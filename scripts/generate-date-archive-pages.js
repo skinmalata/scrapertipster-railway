@@ -6,6 +6,7 @@ const { escapeHtml, generateFaqSchema, wrapPage } = require('./lib/layout');
 const { readableLeagueLabel } = require('./league-labels');
 const { CHIPS_CSS, chipsBlock, faqBlock } = require('./lib/seo-blocks');
 const { PREDICTION_TOOLS_CSS, PREDICTION_TOOLS_NAV } = require('./lib/prediction-tools');
+const { fitTitlePlain, fitDescriptionPlain } = require('./lib/seo-text');
 
 const RESULTS_FILE = path.join(__dirname, '..', 'results-cache.json');
 const PREDICTIONS_FILE = path.join(__dirname, '..', 'predictions-cache.json');
@@ -112,8 +113,8 @@ function evaluateTip(tip, homeGoals, awayGoals) {
 function generateDateArchivePage(dateStr, resultsList, ctx, tipsForDate) {
   const dateTitle = formatDateTitle(dateStr);
   const canonicalUrl = `https://winfulltime.com/predictions/date/${dateStr}/`;
-  const metaTitle = `Football Predictions & Results for ${dateTitle} | WinFulltime Track Record`;
-  const metaDesc = `Archived football predictions and verified score outcomes for ${dateTitle}. Transparent betting track record across 1X2, over 2.5 goals, and BTTS.`;
+  const metaTitle = fitTitlePlain(`Football Predictions & Results for ${dateTitle} | WinFulltime Track Record`, 30, 70);
+  const metaDesc = fitDescriptionPlain(`Archived football predictions and verified score outcomes for ${dateTitle}. Transparent betting track record across 1X2, over 2.5 goals, and BTTS.`, 70, 170);
 
   const allMatches = resultsList || [];
 

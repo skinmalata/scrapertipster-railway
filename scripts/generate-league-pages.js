@@ -6,6 +6,7 @@ const { CHIPS_CSS, FAQ_CSS, faqsList, chipsSection, renderHead, collectionPageSc
 const { spliceSponsorBetweenCards } = require('./lib/sponsor-banner');
 const { PREDICTION_TOOLS_CSS, PREDICTION_TOOLS_NAV } = require('./lib/prediction-tools');
 const { sanitizePredictionPages } = require('./generate-category-pages');
+const { fitTitlePlain, fitDescriptionPlain } = require('./lib/seo-text');
 
 const PREDICTIONS_FILE = path.join(__dirname, '..', 'predictions-cache.json');
 const OUTPUT_DIR = path.join(__dirname, '..', 'public', 'predictions', 'league');
@@ -175,8 +176,8 @@ function renderMatchCard(m, analysisUrls) {
 function generateLeaguePage(leagueName, leagueSlug, matches, ctx) {
   const count = matches.length;
   const canonicalUrl = `https://winfulltime.com/predictions/league/${leagueSlug}/`;
-  const metaTitle = `${leagueName} Predictions Today & Betting Tips | WinFulltime`;
-  const metaDesc = `Free ${leagueName} football predictions for today. Data-driven 1X2, Over 2.5 goals, BTTS, and corner betting tips for ${leagueName}.`;
+  const metaTitle = fitTitlePlain(`${leagueName} Predictions Today & Betting Tips | WinFulltime`, 30, 70);
+  const metaDesc = fitDescriptionPlain(`Free ${leagueName} football predictions for today. Data-driven 1X2, Over 2.5 goals, BTTS, and corner betting tips for ${leagueName}.`, 70, 170);
 
   const MAX_CARDS = 200;
   const renderedCards = matches.slice(0, MAX_CARDS).map(m => renderMatchCard(m, ctx && ctx.analysisUrls));

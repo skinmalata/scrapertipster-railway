@@ -196,6 +196,7 @@ ${GTM_SCRIPT}
 ${HEAD_BOILERPLATE}
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(description)}">
+${/noindex/i.test(body) || /noindex/i.test(JSON.stringify(allSchema)) ? '' : '<meta name="robots" content="index, follow">'}
 ${keywords ? `<meta name="keywords" content="${escapeHtml(keywords)}">` : ''}
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:url" content="${canonicalUrl}">

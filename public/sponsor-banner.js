@@ -8,7 +8,7 @@
 //      wider screens. Bitmedia is no longer used.
 (function () {
   var MARKER = '<div class="match-card fade-in"';
-  var SPORTY_BANNER_PAGES = /^\/predictions\/(?:1x2|over-1-5|over-2-5|under-2-5|btts)(?:\.html)?\/?$/;
+  var SPORTY_BANNER_PAGES = /^(?:\/(?:index\.html)?|\/predictions\/(?:1x2|over-1-5|over-2-5|under-2-5|btts)(?:\.html)?\/?)$/;
   var SPORTY_BANNER_STYLE_ID = 'wft-sporty-banner-style';
   var SPORTY_BANNER_HTML = '<a class="wft-sporty-banner" href="/ticket-builder.html" aria-label="Open Sporty Code Generator">' +
     '<picture>' +
@@ -73,5 +73,5 @@
     return gridHtml;
   }
 
-  window.wftSponsor = { insertSponsor: insertSponsor };
+  window.wftSponsor = { insertSponsor: insertSponsor, insertSportyBanner: insertSportyBanner };
 })();

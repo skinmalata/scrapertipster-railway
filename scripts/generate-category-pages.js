@@ -3,6 +3,7 @@ const path = require('path');
 const { buildLeagueLabelBySlug, readableLeagueLabel, formatDateChips } = require('./league-labels');
 const { CHIPS_CSS, chipsSection, faqBlock, renderHead, collectionPageSchema, generateFaqSchema } = require('./lib/seo-blocks');
 const { getLocalDateStr } = require('../src/utils/helpers');
+const { fitTitlePlain, fitDescriptionPlain } = require('./lib/seo-text');
 
 const FAQ_SCHEMA = {
   '1x2': [
@@ -424,7 +425,7 @@ function generateCategoryPage(slug, catConfig, ctx) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
-${renderHead({ title: `${escapeHtml(catConfig.title)} | WinFulltime`, description: catConfig.description, keywords: catConfig.keywords, canonicalUrl: `https://winfulltime.com/predictions/${slug}` })}
+${renderHead({ title: fitTitlePlain(`${catConfig.title} | WinFulltime`, 30, 70), description: fitDescriptionPlain(catConfig.description, 70, 170), keywords: catConfig.keywords, canonicalUrl: `https://winfulltime.com/predictions/${slug}` })}
 <script type="application/ld+json">
 ${collectionPageSchema({ name: catConfig.title, description: catConfig.description, url: `https://winfulltime.com/predictions/${slug}` })}
 </script>
@@ -588,7 +589,7 @@ ${generateFaqHtml(slug)}
 <div style="text-align:center;padding:0 0 8px;"><div google-add-preferred-source-btn data-theme="dark"></div></div>
 </footer>
 <script src="/chat-widget.js?v=active-20261214"></script>
-<script src="/sponsor-banner.js?v=8"></script>
+<script src="/sponsor-banner.js?v=9"></script>
 ${slug === 'under-2-5' ? '<script src="/config.js"></script>' : ''}
 <script>
 (function(){const s=localStorage.getItem("wf-theme");const t=s||"dark";document.documentElement.setAttribute("data-theme",t==="dark"?"":"light");const b=document.getElementById("themeToggle");if(b)b.textContent=t==="dark"?"Light":"Dark";})();

@@ -20,6 +20,7 @@ const APPLE_MOBILE_TAGS = `<meta name="apple-mobile-web-app-capable" content="ye
 function metaTags({ title, description, keywords, canonicalUrl, extraTags, twitterUrl }) {
   return `<title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(description)}">
+<meta name="robots" content="index, follow">
 <meta name="keywords" content="${escapeHtml(keywords || '')}">
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:url" content="${canonicalUrl}">

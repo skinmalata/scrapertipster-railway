@@ -5,6 +5,7 @@ const path = require('path');
 const { escapeHtml, slugifyTeam, generateFaqSchema, wrapPage } = require('./lib/layout');
 const { spliceSponsorBetweenCards } = require('./lib/sponsor-banner');
 const { PREDICTION_TOOLS_CSS, PREDICTION_TOOLS_NAV } = require('./lib/prediction-tools');
+const { fitTitlePlain, fitDescriptionPlain } = require('./lib/seo-text');
 
 const PREDICTIONS_FILE = path.join(__dirname, '..', 'predictions-cache.json');
 const OUTPUT_DIR = path.join(__dirname, '..', 'public', 'predictions');
@@ -130,8 +131,8 @@ function renderMatchCard(m, leagueSlug, analysisUrls, teamSlugs) {
 function generateMatrixPage(leagueName, leagueSlug, marketSlug, marketConfig, matches, existingMarkets, leagueHubExists, analysisUrls, teamSlugs) {
   const count = matches.length;
   const canonicalUrl = `https://winfulltime.com/predictions/${leagueSlug}/${marketSlug}/`;
-  const metaTitle = `${leagueName} ${marketConfig.label} Predictions Today | WinFulltime`;
-  const metaDesc = `Statistical ${leagueName} ${marketConfig.label.toLowerCase()} predictions with probability scores. Free ${marketConfig.desc} tips, form analysis, and match previews updated daily for ${leagueName}.`;
+  const metaTitle = fitTitlePlain(`${leagueName} ${marketConfig.label} Predictions Today | WinFulltime`, 30, 70);
+  const metaDesc = fitDescriptionPlain(`Statistical ${leagueName} ${marketConfig.label.toLowerCase()} predictions with probability scores. Free ${marketConfig.desc} tips, form analysis, and match previews updated daily for ${leagueName}.`, 70, 170);
 
   const renderedCards = matches.map(m => renderMatchCard(m, leagueSlug, analysisUrls, teamSlugs));
   const matchCardsHtml = spliceSponsorBetweenCards(renderedCards, `${leagueSlug}/${marketSlug}`) || renderedCards.join('\n');

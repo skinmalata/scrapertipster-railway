@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const fotmobAuth = require('../src/services/fotmobAuth');
 const { renderBookmakerCTA } = require('./lib/bookmaker-cta');
+const { datedAnalysisTitle, datedAnalysisDescription } = require('./lib/seo-text');
 
 const HTTP_TIMEOUT_MS = 10000;
 const DETAIL_CONCURRENCY = 3;
@@ -906,19 +907,18 @@ function buildStaticPage(matchup, slug, analysis, template, dateStr, ctx) {
   const cleanTitle = (home + ' vs ' + away).trim();
   const url = SITE_URL + '/analysis/' + dateStr + '/' + slug + '/';
   const hasContent = !!analysis;
-  const desc = hasContent
-    ? cleanTitle + ' - detailed football match analysis: recent form, head-to-head results, team statistics and a betting summary.'
-    : 'Match analysis for ' + cleanTitle + ' from WinFulltime.';
+  const title = datedAnalysisTitle(home, away, dateStr);
+  const desc = datedAnalysisDescription(home, away, dateStr);
 
   let page = template;
-  page = page.replace('<title>Match Analysis - WinFulltime</title>', '<title>' + escapeHtml(cleanTitle + ' - Analysis - WinFulltime') + '</title>');
-  page = page.replace('<meta name="description" content="Detailed football match analysis including recent form, head-to-head statistics, team performance metrics, and predictions.">', '<meta name="description" content="' + escapeHtml(desc) + '">');
+  page = page.replace('<title>Match Analysis - WinFulltime</title>', '<title>' + title + '</title>');
+  page = page.replace('<meta name="description" content="Detailed football match analysis including recent form, head-to-head statistics, team performance metrics, and predictions.">', '<meta name="description" content="' + desc + '">');
   page = page.replace('<meta name="keywords" content="match analysis, football analysis, team statistics, head to head, h2h">', '<meta name="keywords" content="' + escapeHtml(home + ' vs ' + away + ', ' + (matchup.league || '') + ', ' + (matchup.country || '') + ', match analysis, football analysis, team statistics, head to head, h2h').replace(/\s+/g, ' ').trim() + '">');
   page = page.replace('<link rel="canonical" href="https://winfulltime.com/analysis.html">', '<link rel="canonical" href="' + url + '">\n <meta property="article:published_time" content="' + escapeHtml(dateStr || today) + '">\n <meta property="article:modified_time" content="' + escapeHtml(today) + '">');
   page = page.replace('<meta property="og:url" content="https://winfulltime.com/analysis.html">', '<meta property="og:url" content="' + url + '">');
   page = page.replace('<meta name="twitter:url" content="https://winfulltime.com/analysis.html">', '<meta name="twitter:url" content="' + url + '">');
-  page = page.replace('<meta property="og:title" content="Match Analysis - WinFulltime">', '<meta property="og:title" content="' + escapeHtml(cleanTitle + ' - Analysis - WinFulltime') + '">');
-  page = page.replace('<meta property="og:description" content="Detailed football match analysis with statistics and predictions.">', '<meta property="og:description" content="' + escapeHtml(desc) + '">');
+  page = page.replace('<meta property="og:title" content="Match Analysis - WinFulltime">', '<meta property="og:title" content="' + title + '">');
+  page = page.replace('<meta property="og:description" content="Detailed football match analysis with statistics and predictions.">', '<meta property="og:description" content="' + desc + '">');
   page = page.replace('<meta name="robots" content="index, follow">', hasContent ? '<meta name="robots" content="index, follow">' : '<meta name="robots" content="noindex, nofollow">');
 
   const schema = {
@@ -936,7 +936,7 @@ function buildStaticPage(matchup, slug, analysis, template, dateStr, ctx) {
         '@type': 'SportsEvent',
         name: cleanTitle,
         url: url,
-        description: desc,
+        description: cleanTitle + ' match analysis for ' + dateStr + ' on WinFulltime.',
         startDate: eventStartDate(dateStr, matchup.time),
         endDate: eventEndDate(dateStr, matchup.time),
         eventStatus: 'https://schema.org/EventScheduled',

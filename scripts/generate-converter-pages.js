@@ -15,6 +15,7 @@ const {
   BOOKMAKERS, PAIRS, HUB, slugFor, validateContent
 } = require('./lib/converter-content');
 const { wrapPage, escapeHtml, generateFaqSchema } = require('./lib/layout');
+const { fitTitlePlain, fitDescriptionPlain } = require('./lib/seo-text');
 
 const ROOT = path.join(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -143,8 +144,8 @@ function buildPairPage(pair) {
   const tgt = BOOKMAKERS[pair.to];
   const slug = slugFor(pair.from, pair.to);
   const canonical = `${SITE_URL}/convert/${slug}/`;
-  const title = `${src.name} to ${tgt.name} AI Code Converter (Free) | WinFulltime`;
-  const description = `Convert ${src.name} codes to ${tgt.name} free. Paste a ${src.name} ${src.codeType} and get a fresh ${tgt.name} ${tgt.codeType} with the same selections and odds — no sign-in, up to 30 legs.${pair.to === 'bet9ja' ? ' Bet9ja conversion currently supports 1X2 selections.' : ''}`;
+  const title = fitTitlePlain(`${src.name} to ${tgt.name} AI Code Converter (Free) | WinFulltime`, 30, 70);
+  const description = fitDescriptionPlain(`Convert ${src.name} codes to ${tgt.name} free. Paste a ${src.name} ${src.codeType} and get a fresh ${tgt.name} ${tgt.codeType} with the same selections and odds — no sign-in, up to 30 legs.${pair.to === 'bet9ja' ? ' Bet9ja conversion currently supports 1X2 selections.' : ''}`, 70, 170);
   const keywords = `${src.name} to ${tgt.name} code converter, convert ${src.name} code to ${tgt.name} free, ${src.name} to ${tgt.name} converter, ${src.name} to ${tgt.name} booking code`;
 
   const webApp = {
@@ -234,8 +235,8 @@ ${faq}
 
 function buildHubPage() {
   const canonical = `${SITE_URL}/convert/`;
-  const title = 'AI Booking Code Converter — SportyBet, MSport, Bet9ja, Betway, BetKing, Bangbet, betPawa | WinFulltime';
-  const description = 'Free booking code converter for SportyBet, MSport, Bet9ja, Betway, BetKing, Bangbet and betPawa. Decode any code, preview selections and odds, and generate a fresh playable code for the bookmaker you use — no sign-in, up to 30 selections.';
+  const title = fitTitlePlain('AI Booking Code Converter for SportyBet, MSport & Bet9ja | WinFulltime', 30, 70);
+  const description = fitDescriptionPlain('Free booking code converter for SportyBet, MSport, Bet9ja, Betway, BetKing, Bangbet and betPawa. Decode any code, preview selections and odds, and generate a fresh playable code with no sign-in.', 70, 170);
   const keywords = 'booking code converter, convert betting code, SportyBet to Bet9ja, Betway to SportyBet, MSport code converter, Bangbet code converter, BetKing code converter';
 
   const webApp = {

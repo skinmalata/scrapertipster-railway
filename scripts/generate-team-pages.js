@@ -5,6 +5,7 @@ const path = require('path');
 const { escapeHtml, slugifyTeam, matchupSlug, wrapPage } = require('./lib/layout');
 const { canonicalName, aliasVariantSlugs, deprecatePage } = require('./lib/team-aliases');
 const { applyLayoutToHtml } = require('../src/templates/layout');
+const { fitTitlePlain, fitDescriptionPlain } = require('./lib/seo-text');
 
 const PUBLIC_PREDICTIONS_FILE = path.join(__dirname, '..', 'public', 'data', 'predictions.json');
 const PREDICTIONS_FILE = path.join(__dirname, '..', 'predictions-cache.json');
@@ -377,15 +378,15 @@ function generateTeamPage(teamName, teamSlug, teamData, ctx) {
   const leagueName = teamData.league || '';
   const countryLabel = teamData.country ? ` \u2022 ${teamData.country}` : '';
 
-  const metaTitle = `${teamName} Betting Tips, Stats & Predictions | WinFulltime`;
+  const metaTitle = fitTitlePlain(`${teamName} Betting Tips, Stats & Predictions | WinFulltime`, 30, 70);
   const upcomingCount = (teamData.upcoming || []).length;
   const streakCount = (teamData.streaks || []).length;
   const hasStats = !!(teamData.stats && (teamData.stats.table || teamData.stats.recent || teamData.stats.form));
-  const metaDesc = upcomingCount > 0
+  const metaDesc = fitDescriptionPlain(upcomingCount > 0
     ? `${teamName} upcoming football fixtures and WinFulltime prediction picks.${teamData.league ? ` Competition: ${teamData.league}.` : ''}${hasStats && teamData.stats.form ? ` Recent form: ${teamData.stats.form}.` : ''} ${upcomingCount} upcoming fixture${upcomingCount !== 1 ? 's' : ''}.${streakCount > 0 ? ` ${streakCount} current streak${streakCount !== 1 ? 's' : ''} tracked.` : ''}`
     : hasStats
       ? `${teamName} recent football form and team statistics${teamData.league ? ` for ${teamData.league}` : ''}.`
-      : `${teamName} team page with current matchup signals when available.`;
+      : `${teamName} team page with current matchup signals when available.`, 70, 170);
 
   const upcomingCardsHtml = (teamData.upcoming || []).map(m => {
     const homeSlug = slugifyTeam(m.home);
@@ -476,7 +477,9 @@ ${h2hRecordsHtml ? `<h2 style="font-size:20px;font-weight:700;margin:24px 0 16px
     body
   });
   const hasSubstantiveData = upcomingCount > 0 || hasStats || streakCount > 0 || ((teamData.h2hRecords || []).length > 0 && Boolean(teamData.league));
-  return hasSubstantiveData && bakedPlainLength(html, `/teams/${teamSlug}/`) >= 1200 ? html : html.replace('</head>', '<meta name="robots" content="noindex,follow">\n</head>');
+  return hasSubstantiveData && bakedPlainLength(html, `/teams/${teamSlug}/`) >= 1200
+    ? html
+    : html.replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex,follow">');
 }
 
 function main() {

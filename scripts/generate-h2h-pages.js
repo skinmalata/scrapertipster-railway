@@ -15,6 +15,7 @@ const ANALYSIS_ARCHIVE_FILE = path.join(__dirname, '..', 'data', 'analysis-archi
 const H2H_REGISTRY_FILE = path.join(__dirname, '..', 'data', 'h2h-registry.json');
 const { canonicalName, canonicalPair, aliasVariantSlugs, deprecatePage } = require('./lib/team-aliases');
 const { applyLayoutToHtml } = require('../src/templates/layout');
+const { fitTitle, fitDescription } = require('./lib/seo-text');
 
 // Accumulates every H2H matchup ever seen so H2H pages survive a full GitHub
 // Pages redeploy (which replaces the entire site each run). Without this a
@@ -316,14 +317,14 @@ function generateH2hPage(home, away, slug, streaks, league, country, links, arch
   const h2hMeetings = archiveCtx.h2h || [];
   const hasFormStats = Boolean(archiveCtx.homeStats || archiveCtx.awayStats);
   const hasMatchupData = activeStreaks.length > 0 || h2hMeetings.length > 0 || hasFormStats || Boolean(links.analysis);
-  const metaTitle = h2hMeetings.length > 0
+  const metaTitle = fitTitle(h2hMeetings.length > 0
     ? `${home} vs ${away} Head to Head Stats & Matchup History | WinFulltime`
-    : `${home} vs ${away} Matchup Stats & Streaks | WinFulltime`;
-  const metaDesc = h2hMeetings.length > 0
+    : `${home} vs ${away} Matchup Stats & Streaks | WinFulltime`, 30, 70);
+  const metaDesc = fitDescription(h2hMeetings.length > 0
     ? `${home} vs ${away} head-to-head results (${h2hMeetings.length} recorded meetings), recent team form, and matchup statistics on WinFulltime.`
     : hasMatchupData
       ? `Matchup statistics, recorded team form, and active streaks for ${home} vs ${away} on WinFulltime.`
-      : `Matchup page for ${home} vs ${away}. Current matchup-specific data is not available.`;
+      : `Matchup page for ${home} vs ${away}. Current matchup-specific data is not available.`, 70, 170);
 
   const streakItemsHtml = activeStreaks.map(s => `
     <div class="streak-badge" style="background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin-bottom:10px;">
@@ -351,19 +352,19 @@ function generateH2hPage(home, away, slug, streaks, league, country, links, arch
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HMGZMW9EDP');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${escapeHtml(metaTitle)}</title>
-<meta name="description" content="${escapeHtml(metaDesc)}">
-<meta name="keywords" content="${escapeHtml(home)} vs ${escapeHtml(away)}, h2h stats, head to head record, ${escapeHtml(home)} stats, ${escapeHtml(away)} stats">
-<meta property="og:title" content="${escapeHtml(metaTitle)}">
-<meta property="og:url" content="${canonicalUrl}">
-<meta property="og:description" content="${escapeHtml(metaDesc)}">
+<title>${metaTitle}</title>
+<meta name="description" content="${metaDesc}">
 <meta name="robots" content="noindex,follow">
+<meta name="keywords" content="${escapeHtml(home)} vs ${escapeHtml(away)}, h2h stats, head to head record, ${escapeHtml(home)} stats, ${escapeHtml(away)} stats">
+<meta property="og:title" content="${metaTitle}">
+<meta property="og:url" content="${canonicalUrl}">
+<meta property="og:description" content="${metaDesc}">
 <meta property="og:image" content="https://winfulltime.com/winfulltimelogo.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="${canonicalUrl}">
-<meta name="twitter:title" content="${escapeHtml(metaTitle)}">
-<meta name="twitter:description" content="${escapeHtml(metaDesc)}">
+<meta name="twitter:title" content="${metaTitle}">
+<meta name="twitter:description" content="${metaDesc}">
 <meta name="twitter:image" content="https://winfulltime.com/winfulltimelogo.png">
 <link rel="canonical" href="${canonicalUrl}">
 <link rel="icon" href="/icons/icon-192.png" type="image/png">
@@ -466,7 +467,7 @@ ${relatedHtml}
 </html>`;
 
   return hasMatchupData && bakedPlainLength(pageHtml, `/h2h/${slug}/`) >= 1800
-    ? pageHtml.replace(/<meta name="robots" content="noindex,follow">\r?\n?/i, '')
+    ? pageHtml.replace(/<meta name="robots" content="noindex,follow">/i, '<meta name="robots" content="index, follow">')
     : pageHtml;
 }
 

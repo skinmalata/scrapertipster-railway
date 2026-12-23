@@ -291,7 +291,7 @@ test('homepage does not render the inline sporty builder widget', () => {
 
 test('sporty code generator page targets its primary SEO keywords', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'ticket-builder.html'), 'utf8');
-  assert.match(html, /<title>Sporty Code Generator [-\u2014] Free SportyBet Booking Code Generator \| WinFulltime<\/title>/);
+  assert.match(html, /<title>Sporty Code Generator [-\u2014] Free SportyBet Booking Code Generator<\/title>/);
   assert.match(html, /<h1>Sporty <span>Code Generator<\/span><\/h1>/);
   assert.match(html, /Generate a free SportyBet code for today/i);
   assert.match(html, /SportyBet code builder/i);
@@ -367,7 +367,7 @@ test('core free prediction pages add the mobile Sporty Code Generator banner', (
   for (const slug of ['1x2', 'over-1-5', 'over-2-5', 'under-2-5', 'btts']) {
     assert.ok(js.includes(slug));
     const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'predictions', `${slug}.html`), 'utf8');
-    assert.match(html, /\/sponsor-banner\.js\?v=8/);
+    assert.match(html, /\/sponsor-banner\.js\?v=9/);
   }
   assert.ok(fs.existsSync(path.join(__dirname, '..', 'public', 'images', 'sporty-code-generator-banner.webp')));
 
@@ -390,6 +390,15 @@ test('core free prediction pages add the mobile Sporty Code Generator banner', (
 
   context.location.pathname = '/predictions/corners';
   assert.ok(!context.window.wftSponsor.insertSponsor(cards).includes('wft-sporty-banner'));
+
+  const home = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
+  assert.match(home, /\/sponsor-banner\.js\?v=9/);
+  assert.match(home, /wftSponsor\.insertSportyBanner\(html \+ lockedHtml\)/);
+  context.location.pathname = '/';
+  const homeOutput = context.window.wftSponsor.insertSportyBanner(cards);
+  assert.ok(homeOutput.indexOf('CARD3') < homeOutput.indexOf('wft-sporty-banner'));
+  assert.ok(homeOutput.indexOf('wft-sporty-banner') < homeOutput.indexOf('CARD4'));
+  assert.ok(!homeOutput.includes('wft-ad-slot'));
 });
 
 test('sporty builder pages wait for slow generation and retry network failures', () => {
