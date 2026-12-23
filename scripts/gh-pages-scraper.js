@@ -662,6 +662,7 @@ function recoverMissedFixtures(freshData, committed) {
 
     const missed = committedRows.filter(function (m) {
       if (!m || !m.match) return false;
+      if (market.key === 'matches' && m.source === 'prosoccer') return false;
       if (window && !window.has(m.date)) return false;
       return !freshRows.some(function (f) { return f && f.match && isSameFixture(m, f); });
     });

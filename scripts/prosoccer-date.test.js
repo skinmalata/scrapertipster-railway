@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { getProSoccerUrl, parseProSoccerPage, findMissedMatches } = require('../src/services/scraper');
+const { recoverMissedFixtures } = require('./gh-pages-scraper');
 
 function rowHtml(time, match, p1, px, p2, tipClass) {
   return `<tr><td>EN1</td><td>${time}</td><td>${match}</td><td>${p1}</td><td>${px}</td><td>${p2}</td><td><span class="sctip ${tipClass}"></span></td></tr>`;
@@ -61,6 +62,24 @@ test('cached ProSoccer rows and out-of-range dates are not resurrected into fres
     { match: 'STATAREA TODAY', date: '2026-12-23' },
     { match: 'STATAREA YESTERDAY', date: '2026-12-22' }
   ]);
+});
+
+test('static build recovery does not resurrect stale cached ProSoccer rows', () => {
+  const committed = {
+    matches: [
+      { match: 'LIVERPOOL - BOURNEMOUTH', date: '2026-12-23', source: 'prosoccer' },
+      { match: 'STATAREA MISSED', date: '2026-12-23' },
+      { match: 'OLD FIXTURE', date: '2026-12-01' }
+    ]
+  };
+  const fresh = {
+    dates: ['2026-12-23', '2026-12-22', '2026-12-24'],
+    matches: [{ match: 'STRANREAR - ANNAN', date: '2026-12-23' }],
+    totalMatches: 1
+  };
+  const recovered = recoverMissedFixtures(fresh, committed);
+  assert.deepEqual(recovered.matches.map(m => m.match), ['STATAREA MISSED', 'STRANREAR - ANNAN']);
+  assert.equal(recovered.totalMatches, 2);
 });
 
 test('ProSoccer URLs follow the calendar weekday of the requested date', () => {
