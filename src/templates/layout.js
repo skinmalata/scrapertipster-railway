@@ -421,12 +421,9 @@ function applyLayoutToHtml(html, activePath) {
   html = html.replace(/(<script[^>]*src=["'][^"']*\/ads\.js)(?:\?v=[^"']*)?(["'][^>]*>)/gi, '$1?v=20261122-cwv$2');
   // Make sure static pages pick up changes to the shared login/tier runtime.
   html = html.replace(/(<script[^>]*src=["'][^"']*\/auth\.js)(?:\?v=[^"']*)?(["'][^>]*>)/gi, '$1?v=20261104$2');
-  // The in-feed grid helper only needs the DOM, so defer it. Keep the version
-  // bump and add defer when the tag lacks it.
-  html = html.replace(/(<script\b[^>]*\bsrc=["'][^"']*\/sponsor-banner\.js)(?:\?v=[^"']*)?(["'][^>]*>)/gi, function (m, pre, post) {
-    const tag = pre + '?v=8' + post;
-    return /\b(?:defer|async)\b/i.test(tag) ? tag : tag.replace(/>$/, ' defer>');
-  });
+  // Keep the shared sponsor-banner helper in sync with the deployed runtime;
+  // preserve each page's loading mode so inline bootstrap sees window.wftSponsor.
+  html = html.replace(/(<script\b[^>]*\bsrc=["'][^"']*\/sponsor-banner\.js)(?:\?v=[^"']*)?(["'][^>]*>)/gi, '$1?v=9$2');
   // Bitmedia and header-bidding artifacts are stripped by stripDisabledAds().
   // Non-critical footer/PWA helpers do not need to block parsing.
   html = html.replace(/(<script\b[^>]*\bsrc=["'][^"']*\/(?:responsible-gambling|pwa)\.js)(\?v=[^"']*)?(["'][^>]*>)/gi, function (m, pre, query, post) {
