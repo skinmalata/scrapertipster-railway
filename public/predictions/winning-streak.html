@@ -170,8 +170,6 @@
 <p class="hero-date" id="currentDate">Updated Daily</p>
 </div>
 
-
-
 <div class="tabs-container" id="categoryLinks">
   <a href="/predictions/1x2" id="tab-1x2" class="tab-btn">1X2</a>
             <a href="/predictions/over-1-5" id="tab-over-1-5" class="tab-btn">Over 1.5</a>
@@ -182,9 +180,6 @@
             <a href="/predictions/btts-no" id="tab-btts-no" class="tab-btn">BTTS No</a>
             <a href="/predictions/unbeaten" id="tab-unbeaten" class="tab-btn">Unbeaten</a>
             <a href="/predictions/perfect-record" id="tab-perfect-record" class="tab-btn">Perfect Record</a>
-            <a href="/predictions/corners" id="tab-corners" class="tab-btn">Corners</a>
-            <a href="/predictions/corners-1x2" id="tab-corners-1x2" class="tab-btn">Corners 1X2</a>
-            <a href="/predictions/cards" id="tab-cards" class="tab-btn">Cards</a>
             <a href="/predictions/highest-scoring-half" id="tab-highest-scoring-half" class="tab-btn">Highest Scoring Half</a>
             <a href="/predictions/in-play" id="tab-in-play" class="tab-btn">In-Play</a>
             <a href="/predictions/winning-streak" id="tab-winning-streak" class="tab-btn active">Win Streak</a>
@@ -760,7 +755,6 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
       initFromUrl();
       renderCurrentView();
 
-
       } catch (e) {
         console.error('Load error:', e);
         if (!hasRenderedData) {
@@ -773,8 +767,6 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
 
     return loadPromise;
   }
-
-
 
   loadData();
   var lastProUpgradeRefreshAt = 0;

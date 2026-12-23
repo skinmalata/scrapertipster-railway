@@ -11,13 +11,13 @@ const knowledge = {
   },
   plans: {
     free: 'There is a Free plan ($0, forever). Free members get the full daily picks in the core markets (1X2, Over 1.5/2.5, Under 2.5, BTTS), a 3-pick preview of the other markets each day, live scores, match analysis and daily match results and form stats. Create it free at /signup.html — no payment needed.',
-    proMonthly: 'Pro Monthly is $40/month. It unlocks the full daily pick list in every other market (Corners, Cards, HT/FT, GG2+, streaks, Team-to-Score, Highest Scoring Half and In-Play tips), complete Daily Best Picks & H2H Picks, golden in-play tips and live opportunities, full win/loss/draw streak analysis, Team To Score record-cert tips, and priority support.',
+    proMonthly: 'Pro Monthly is $40/month. It unlocks the full daily pick list in every other market (HT/FT, GG2+, streaks, Team-to-Score, Highest Scoring Half and In-Play tips), complete Daily Best Picks & H2H Picks, golden in-play tips and live opportunities, full win/loss/draw streak analysis, Team To Score record-cert tips, and priority support.',
     proYearly: 'Pro Yearly is $200/year (save 58%). It includes everything in Pro Monthly.',
     billing: 'Payments are processed securely through Whop, PayPal, or crypto via NOWPayments (see /pricing.html). Whop subscriptions auto-renew unless cancelled; PayPal and crypto are one-time payments for the chosen period and must be renewed manually when they end. Crypto payments are credited automatically after network confirmation. You can upgrade or downgrade at any time (changes apply from the next billing cycle where applicable).'
   },
   features: {
     free: 'WinFulltime has a Free plan ($0 forever) and paid Pro plans. Subscribe at /pricing.html and pay at /signup.html. After payment is confirmed your Pro access is activated automatically.',
-    predictions: 'Daily predictions: the core markets — 1X2 (match result), Over 1.5 Goals, Over 2.5 Goals, Under 2.5, BTTS YES and BTTS NO — are fully free for everyone. The other markets (Winning Streaks, Losing Streaks, Draw Streaks, Team to Score, Corners, Cards, HT/FT, GG2+ and Unbeaten Teams) show a 3-pick free preview each day, with the full list on the Pro plan.',
+    predictions: 'Daily predictions: the core markets — 1X2 (match result), Over 1.5 Goals, Over 2.5 Goals, Under 2.5, BTTS YES and BTTS NO — are fully free for everyone. The other markets (Winning Streaks, Losing Streaks, Draw Streaks, Team to Score, HT/FT, GG2+ and Unbeaten Teams) show a 3-pick free preview each day, with the full list on the Pro plan.',
     bestPicks: 'Daily Best Picks and H2H Picks are curated selections. Free members get a 3-pick preview; the full daily list is a Pro feature — see /author-picks.html and /best-picks.html.',
     inPlay: 'Live scores are available to everyone. Golden in-play tips and live opportunities are a Pro feature — see /predictions/in-play. To get every in-play alert in realtime, join our Telegram channel at https://t.me/winfulltime, where alerts are posted as they appear.',
     leagues: '50+ leagues: Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Champions League, Europa League, Eredivisie, Primeira Liga, Belgian Pro League, Brazilian Serie A, Argentine League, MLS, Liga MX, Saudi Pro League, Turkish Super Lig, Championship, and 35+ more.',
@@ -55,8 +55,6 @@ const knowledge = {
       'over-1-5': 'https://winfulltime.com/predictions/over-1-5.html',
       btts: 'https://winfulltime.com/predictions/btts.html',
       'btts-no': 'https://winfulltime.com/predictions/btts-no.html',
-      corners: 'https://winfulltime.com/predictions/corners.html',
-      cards: 'https://winfulltime.com/predictions/cards.html',
       unbeaten: 'https://winfulltime.com/predictions/unbeaten.html',
       'winning-streak': 'https://winfulltime.com/predictions/winning-streak.html',
       'losing-streak': 'https://winfulltime.com/predictions/losing-streak.html',
@@ -77,7 +75,7 @@ const knowledge = {
 };
 
 const faq = [
-  { keywords: ['free', 'cost', 'price', 'pricing', 'pay', 'payment', 'vip', 'plan', 'plans', 'how much', 'subscribe', 'billing', 'membership', 'pro monthly', 'pro yearly', 'pro'], response: `WinFulltime is freemium:\n\n- Free plan: $0 forever — full daily picks in the core markets (1X2, Over 1.5/2.5, Under 2.5, BTTS), a 3-pick preview of the other markets each day, live scores, match analysis and daily results.\n- Pro Monthly: $40/month — the full daily pick list in every market (Corners, Cards, HT/FT, GG2+, streaks, Team-to-Score, Highest Scoring Half, In-Play), complete Best Picks & H2H Picks, Team To Score record-cert tips, priority support.\n- Pro Yearly: $200/year (save 58%).\n\nPayments are via Whop, PayPal, or crypto (NOWPayments). Whop auto-renews unless cancelled; PayPal/crypto are one-time for the chosen period.\n\n${knowledge.pages.pricing}` },
+  { keywords: ['free', 'cost', 'price', 'pricing', 'pay', 'payment', 'vip', 'plan', 'plans', 'how much', 'subscribe', 'billing', 'membership', 'pro monthly', 'pro yearly', 'pro'], response: `WinFulltime is freemium:\n\n- Free plan: $0 forever — full daily picks in the core markets (1X2, Over 1.5/2.5, Under 2.5, BTTS), a 3-pick preview of the other markets each day, live scores, match analysis and daily results.\n- Pro Monthly: $40/month — the full daily pick list in every market (HT/FT, GG2+, streaks, Team-to-Score, Highest Scoring Half, In-Play), complete Best Picks & H2H Picks, Team To Score record-cert tips, priority support.\n- Pro Yearly: $200/year (save 58%).\n\nPayments are via Whop, PayPal, or crypto (NOWPayments). Whop auto-renews unless cancelled; PayPal/crypto are one-time for the chosen period.\n\n${knowledge.pages.pricing}` },
   { keywords: ['refund', 'money back', 'guarantee', 'cancel', 'unsubscribe', 'cancel subscription', 'switch plans', 'upgrade', 'downgrade', 'subscription', 'renew'], response: knowledge.plans.billing },
   { keywords: ['whop', 'checkout', 'payment method', 'payments', 'payment', 'payments work', 'how do payments', 'card payment', 'paystack', 'flutterwave', 'paypal', 'crypto', 'nowpayments', 'bitcoin', 'usdt'], response: 'Payments are processed securely through Whop, PayPal, or crypto via NOWPayments. Whop subscriptions auto-renew unless cancelled; PayPal and crypto are one-time payments for the chosen period and must be renewed manually when they end. Crypto payments are credited automatically after network confirmation. Upgrade/downgrade anytime (changes apply next billing cycle where applicable). See /pricing.html.' },
   { keywords: ['contact', 'email', 'reach', 'message', 'support', 'help'], response: `Contact: ${knowledge.business.email} or visit ${knowledge.pages.contact}` },
@@ -104,13 +102,13 @@ const faq = [
   { keywords: ['register', 'sign up', 'signup', 'account', 'create', 'sign in', 'login', 'password', 'forgot'], response: 'Creating an account is free at /signup.html — no payment needed. Login at /login.html (or reset your password if you forgot it). Free accounts get the Free plan by default; upgrade to Pro at any time from /pricing.html or your account page.' },
   { keywords: ['accuracy', 'accurate', 'reliable', 'confidence', 'probability', 'percentage'], response: knowledge.features.accuracy },
   { keywords: ['source', 'data', 'where', 'api', 'method', 'statistical', 'analysis', 'algorithm'], response: knowledge.features.sources },
-  { keywords: ['features', 'offer', 'provide', 'services', 'what can'], response: `WinFulltime offers:\n- Core markets free every day (1X2, Over/Under, BTTS) plus a 3-pick preview of the other markets\n- Match, team and head-to-head analysis (free)\n- Full pick list in every market with Pro (Corners, Cards, streaks, HT/FT, GG2+, Team-to-Score, HSH, In-Play)\n- A free Ticket Builder (up to 30 legs / 500 combined odds)\n- A free booking code converter (SportyBet, Bet9ja, MSport, Betway, Bangbet, BetKing)\n- A free SportyBet code analyzer (scores every selection and removes the risky ones)\n- Daily Best Picks & H2H Picks (3-pick preview free, full list Pro)\n- Golden in-play tips and live opportunities (Pro)\n- Team To Score record-cert tips (Pro)\n- 350+ educational blog articles\n- Betting site comparisons and reviews\n- A PWA app installable on mobile and desktop` },
+  { keywords: ['features', 'offer', 'provide', 'services', 'what can'], response: `WinFulltime offers:\n- Core markets free every day (1X2, Over/Under, BTTS) plus a 3-pick preview of the other markets\n- Match, team and head-to-head analysis (free)\n- Full pick list in every market with Pro (streaks, HT/FT, GG2+, Team-to-Score, HSH, In-Play)\n- A free Ticket Builder (up to 30 legs / 500 combined odds)\n- A free booking code converter (SportyBet, Bet9ja, MSport, Betway, Bangbet, BetKing)\n- A free SportyBet code analyzer (scores every selection and removes the risky ones)\n- Daily Best Picks & H2H Picks (3-pick preview free, full list Pro)\n- Golden in-play tips and live opportunities (Pro)\n- Team To Score record-cert tips (Pro)\n- 350+ educational blog articles\n- Betting site comparisons and reviews\n- A PWA app installable on mobile and desktop` },
   { keywords: ['bet9ja', 'sportybet', '1xbet', 'betking', 'betway', 'melbet', '22bet', 'bet365', 'bangbet'], response: `${knowledge.bookmakers.featured}\n\nRead in-depth reviews on the blog, e.g. /blog/1xbet-review.html and /blog/best-betting-sites-nigeria.html.` },
   { keywords: ['bookmaker', 'bookmakers', 'betting sites', 'compare', 'affiliate', 'featured', 'options', 'stake', '1x bet'], response: knowledge.bookmakers.featured },
   { keywords: ['what is', 'meaning', 'explain', 'define', 'definition', 'term', 'glossary'], response: 'I can explain betting terms like Asian Handicap, Expected Goals (xG), Kelly Criterion, Poisson Distribution, Value Betting, double chance, booking codes and more. Ask me about any specific term!', explainer: true },
   { keywords: ['premier league', 'epl', 'english'], response: 'Premier League predictions are available daily. Visit the homepage and filter by league, or read the guide at /blog/premier-league-betting-guide.html.' },
   { keywords: ['champions league', 'ucl', 'european cup'], response: 'Champions League predictions are available on matchdays. Visit the homepage and filter by league, or read the guide at /blog/champions-league-betting-guide.html.' },
-  { keywords: ['page', 'pages', 'site map', 'sections', 'navigation', 'where'], response: `WinFulltime main pages:\n- Home: /\n- Predictions: 1X2, Over 2.5, Over 1.5, BTTS, BTTS NO, Corners, Cards, Unbeaten, Winning/Losing/Draw Streaks (/predictions/*)\n- In-Play: ${knowledge.pages.inPlay}\n- Ticket Builder: ${knowledge.pages.ticketBuilder}\n- Code Converter: ${knowledge.pages.converter}\n- Code Analyzer: ${knowledge.pages.codeAnalyzer}\n- Best Picks: ${knowledge.pages.bestPicks}\n- H2H Picks: ${knowledge.pages.h2hPicks}\n- Analysis: ${knowledge.pages.analysis}\n- Pricing: ${knowledge.pages.pricing}\n- Blog: ${knowledge.pages.blog}\n- Betting Sites: ${knowledge.pages.options}\n- About / Contact / Privacy / Terms` }
+  { keywords: ['page', 'pages', 'site map', 'sections', 'navigation', 'where'], response: `WinFulltime main pages:\n- Home: /\n- Predictions: 1X2, Over 2.5, Over 1.5, BTTS, BTTS NO, Unbeaten, Winning/Losing/Draw Streaks (/predictions/*)\n- In-Play: ${knowledge.pages.inPlay}\n- Ticket Builder: ${knowledge.pages.ticketBuilder}\n- Code Converter: ${knowledge.pages.converter}\n- Code Analyzer: ${knowledge.pages.codeAnalyzer}\n- Best Picks: ${knowledge.pages.bestPicks}\n- H2H Picks: ${knowledge.pages.h2hPicks}\n- Analysis: ${knowledge.pages.analysis}\n- Pricing: ${knowledge.pages.pricing}\n- Blog: ${knowledge.pages.blog}\n- Betting Sites: ${knowledge.pages.options}\n- About / Contact / Privacy / Terms` }
 ];
 
 function escapeRegex(str) {
@@ -202,14 +200,13 @@ SITE OVERVIEW:
 
 PLANS:
 - Free: $0 forever — full daily picks in the core markets (1X2, Over 1.5/2.5, Under 2.5, BTTS), a 3-pick preview of the other markets each day, live scores, match analysis and daily match results and form stats
-- Pro Monthly: $40/month — full daily pick list in every market (Corners, Cards, HT/FT, GG2+, streaks, Team-to-Score, Highest Scoring Half, In-Play tips), complete Daily Best Picks & H2H Picks, Team To Score record-cert tips, priority support
+- Pro Monthly: $40/month — full daily pick list in every market (HT/FT, GG2+, streaks, Team-to-Score, Highest Scoring Half, In-Play tips), complete Daily Best Picks & H2H Picks, Team To Score record-cert tips, priority support
 - Pro Yearly: $200/year (save 58%)
 - Payments via Whop, PayPal, or crypto (NOWPayments). Whop auto-renews unless cancelled; PayPal/crypto are one-time for the chosen period. See /pricing.html
 
 PREDICTION MARKETS:
 - 1X2 (match winner), Over 2.5 Goals, Over 1.5 Goals
 - BTTS YES, BTTS NO (Both Teams To Score / One Team To Score)
-- Corners (Over 9.5), Cards (Over 4.5 / 8.5)
 - Winning / Losing / Draw streak predictions, Unbeaten Teams
 
 FREE TOOLS:
@@ -250,7 +247,7 @@ Answer concisely and helpfully. Give specific links to pages when relevant. Use 
   }
 
   return {
-    response: `I'm not sure about that. Try asking about:\n- Today's predictions (1X2, Over 2.5, BTTS, Corners, Cards)\n- Plans and pricing (Free vs Pro)\n- The free Ticket Builder or booking code converter\n- Leagues and markets you can follow\n- In-play tips, Best Picks or H2H Picks\n- Betting sites we review\n- The blog or betting terms\n\nOr visit ${knowledge.business.website} for more info.`,
+    response: `I'm not sure about that. Try asking about:\n- Today's predictions (1X2, Over 2.5, BTTS)\n- Plans and pricing (Free vs Pro)\n- The free Ticket Builder or booking code converter\n- Leagues and markets you can follow\n- In-play tips, Best Picks or H2H Picks\n- Betting sites we review\n- The blog or betting terms\n\nOr visit ${knowledge.business.website} for more info.`,
     source: 'fallback',
     confident: false,
     reason: 'no confident answer'

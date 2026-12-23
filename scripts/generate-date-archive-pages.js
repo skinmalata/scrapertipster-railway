@@ -18,8 +18,6 @@ const MARKET_LINKS = [
   { slug: 'under-2-5', label: 'Under 2.5' },
   { slug: 'btts', label: 'BTTS Yes' },
   { slug: 'btts-no', label: 'BTTS No' },
-  { slug: 'corners', label: 'Corners' },
-  { slug: 'cards', label: 'Cards' },
   { slug: 'unbeaten', label: 'Unbeaten' },
   { slug: 'in-play', label: 'In Play' }
 ];

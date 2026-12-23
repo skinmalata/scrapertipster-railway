@@ -28,9 +28,6 @@ const CANONICAL = [
   ['/predictions/perfect-record', 'tab-perfect-record', 'Perfect Record'],
   ['/predictions/btts', 'tab-btts', 'BTTS YES'],
   ['/predictions/btts-no', 'tab-bttsno', 'BTTS NO'],
-  ['/predictions/corners', 'tab-corners', 'Corners'],
-  ['/predictions/corners-1x2', 'tab-corners-1x2', 'Corners 1X2'],
-  ['/predictions/cards', 'tab-cards', 'Cards'],
   ['/author-picks.html', 'tab-author-picks', 'H2H Picks']
 ];
 
@@ -83,7 +80,7 @@ for (const file of files) {
   // The full canonical list is always present. Streak tabs are only kept on the
   // pages that already had them, so those pages keep their inbound links.
   // Any remaining unrecognised tab is preserved verbatim at the end.
-  const removedHrefs = new Set(['/predictions/under-2-5']);
+  const removedHrefs = new Set(['/predictions/under-2-5', '/predictions/corners', '/predictions/corners-1x2', '/predictions/cards']);
   const wanted = CANONICAL.concat(EXTRAS.filter(([href]) => present.has(href)));
   const unknown = items.filter((i) => !knownHrefs.has(i.href) && !removedHrefs.has(i.href));
 
@@ -106,7 +103,7 @@ for (const file of files) {
 
   // Safety guard: never lose a tab that was already on the page.
   const afterHrefs = new Set([...next.matchAll(ITEM_RE)].map((x) => x[1]));
-  const intentionallyRemoved = new Set(['/predictions/under-2-5']);
+  const intentionallyRemoved = removedHrefs;
   const lost = [...present].filter((h) => !intentionallyRemoved.has(h) && !afterHrefs.has(h));
   if (lost.length) {
     console.error(`ABORT ${path.relative(ROOT, file)}: would drop ${lost.join(', ')}`);

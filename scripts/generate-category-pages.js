@@ -290,36 +290,7 @@ const CATEGORIES = {
     label: 'Perfect Record',
     linkAnalysis: true
   },
-  'corners': {
-    dataKey: 'cornersMatches',
-    gated: false,
-    title: 'Corner Kick Predictions Today',
-    description: 'Corner kick predictions for today. Over 8.5 corners tips with expected totals and source confidence.',
-    keywords: 'corner predictions, corner kick betting, over 8.5 corners tips, high corners predictions, football corner tips',
-    heading: 'Corner Predictions',
-    label: 'Corners',
-    linkAnalysis: true
-  },
-  'corners-1x2': {
-    dataKey: 'corners1x2Matches',
-    gated: false,
-    title: 'Corners 1X2 Predictions Today',
-    description: 'Corners 1X2 predictions for today. Projected home, draw, and away corner-count winners based on football-data.co.uk corner history.',
-    keywords: 'corners 1x2 predictions, corner match result, home corner wins, away corner wins, corner betting tips',
-    heading: 'Corners 1X2',
-    label: 'Corners 1X2',
-    linkAnalysis: true
-  },
-  'cards': {
-    dataKey: 'cardsMatches',
-    gated: false,
-    title: 'Cards & Bookings Predictions Today',
-    description: 'Yellow cards and bookings predictions for today. Tips for matches likely to produce high card counts based on team discipline trends.',
-    keywords: 'cards predictions, yellow cards tips, bookings predictions, football card betting, over cards tips',
-    heading: 'Cards Predictions',
-    label: 'Cards',
-    linkAnalysis: true
-  },
+
   'winning-streak': {
     dataKey: 'winstreakMatches',
     gated: false,
@@ -416,9 +387,10 @@ function generateCategoryPage(slug, catConfig, ctx) {
     const active = s === slug ? ' active' : '';
     return `<a href="/predictions/${s}" id="tab-${s}" class="tab-btn${active}">${escapeHtml(c.label)}</a>`;
   });
-  baseTabs.splice(allSlugs.indexOf('cards') + 1, 0,
+  const insertAt = allSlugs.indexOf('unbeaten') + 1;
+  baseTabs.splice(insertAt, 0,
     `<a href="${INPLAY_TAB.href}" id="tab-${INPLAY_TAB.id}" class="tab-btn">${escapeHtml(INPLAY_TAB.label)}</a>`);
-  baseTabs.splice(allSlugs.indexOf('cards') + 1, 0,
+  baseTabs.splice(insertAt, 0,
     `<a href="${HIGHEST_SCORING_HALF_TAB.href}" id="tab-${HIGHEST_SCORING_HALF_TAB.id}" class="tab-btn">${escapeHtml(HIGHEST_SCORING_HALF_TAB.label)}</a>`);
   const extraTabsHtml = EXTRA_TABS.map(t =>
     `<a href="${t.href}" id="tab-${t.id}" class="tab-btn">${escapeHtml(t.label)}</a>`

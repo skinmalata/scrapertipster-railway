@@ -50,8 +50,6 @@ const STATIC_ASSETS = [
   '/predictions/under-2-5.html',
   '/predictions/btts.html',
   '/predictions/btts-no.html',
-  '/predictions/corners.html',
-  '/predictions/cards.html',
   '/predictions/unbeaten.html',
   '/predictions/winning-streak.html',
   '/predictions/losing-streak.html',
