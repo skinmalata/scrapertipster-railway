@@ -719,7 +719,7 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
     var maxDate = '';
     dates.forEach(function (d) {
       var s = String(d || '').slice(0, 10);
-      if (/^d{4}-d{2}-d{2}$/.test(s) && s > maxDate) maxDate = s;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s) && s > maxDate) maxDate = s;
     });
     return { maxDate: maxDate, todayCount: todayCount };
   }
@@ -730,9 +730,9 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
     var targetDate = dateToString(getServerDate());
     var next = snapshotFreshness(candidate, targetDate);
     var cur = snapshotFreshness(existing, targetDate);
-    if (next.maxDate < cur.maxDate) return false;
-    if (next.maxDate === cur.maxDate && next.todayCount < cur.todayCount) return false;
-    return true;
+    if (next.todayCount < cur.todayCount) return false;
+    if (next.todayCount > cur.todayCount) return true;
+    return next.maxDate >= cur.maxDate;
   }
 
   var loadPromise = null;

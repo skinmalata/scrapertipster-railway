@@ -1313,9 +1313,9 @@
   const targetDate = getDateStr(0);
   const next = snapshotFreshness(candidate, targetDate);
   const cur = snapshotFreshness(existing, targetDate);
-  if (next.maxDate < cur.maxDate) return false;
-  if (next.maxDate === cur.maxDate && next.todayCount < cur.todayCount) return false;
-  return true;
+  if (next.todayCount < cur.todayCount) return false;
+  if (next.todayCount > cur.todayCount) return true;
+  return next.maxDate >= cur.maxDate;
  }
 
  let predictionsLoadPromise = null;
