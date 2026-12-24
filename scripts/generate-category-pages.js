@@ -914,7 +914,7 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
     var maxDate = '';
     dates.forEach(function (d) {
       var s = String(d || '').slice(0, 10);
-      if (/^\d{4}-\d{2}-\d{2}$/.test(s) && s > maxDate) maxDate = s;
+      if (/^\\d{4}-\\d{2}-\\d{2}$/.test(s) && s > maxDate) maxDate = s;
     });
     return { maxDate: maxDate, todayCount: todayCount };
   }
@@ -923,11 +923,19 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
     if (!candidate || !candidate.success || !Array.isArray(candidate.matches) || !candidate.matches.length) return false;
     if (!existing || !existing.success) return true;
     var targetDate = dateToString(getServerDate());
+    if (DATA_KEY && !IS_UNBEATEN) {
+      var nextRows = Array.isArray(candidate[DATA_KEY]) ? candidate[DATA_KEY] : [];
+      var curRows = Array.isArray(existing[DATA_KEY]) ? existing[DATA_KEY] : [];
+      var nextToday = nextRows.filter(function (m) { return m && String(m.date || '').slice(0, 10) === targetDate; }).length;
+      var curToday = curRows.filter(function (m) { return m && String(m.date || '').slice(0, 10) === targetDate; }).length;
+      if (nextToday < curToday) return false;
+      if (nextToday > curToday) return true;
+    }
     var next = snapshotFreshness(candidate, targetDate);
     var cur = snapshotFreshness(existing, targetDate);
-    if (next.maxDate < cur.maxDate) return false;
-    if (next.maxDate === cur.maxDate && next.todayCount < cur.todayCount) return false;
-    return true;
+    if (next.todayCount < cur.todayCount) return false;
+    if (next.todayCount > cur.todayCount) return true;
+    return next.maxDate >= cur.maxDate;
   }
 
   var loadPromise = null;

@@ -166,7 +166,6 @@
 .chip-link{display:inline-block;padding:9px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:999px;color:var(--text-primary);text-decoration:none;font-size:13px;font-weight:600;transition:all 0.2s}
 .chip-link:hover{border-color:var(--accent);color:var(--accent)}
 </style>
-<meta name="twitter:url" content="https://winfulltime.com/predictions/gg2">
 </head>
 <body>
 <div>
@@ -203,9 +202,9 @@
             <a href="/predictions/btts" id="tab-btts" class="tab-btn">BTTS Yes</a>
             <a href="/predictions/btts-no" id="tab-btts-no" class="tab-btn">BTTS No</a>
             <a href="/predictions/unbeaten" id="tab-unbeaten" class="tab-btn">Unbeaten</a>
-            <a href="/predictions/perfect-record" id="tab-perfect-record" class="tab-btn">Perfect Record</a>
             <a href="/predictions/highest-scoring-half" id="tab-highest-scoring-half" class="tab-btn">Highest Scoring Half</a>
             <a href="/predictions/in-play" id="tab-in-play" class="tab-btn">In-Play</a>
+            <a href="/predictions/perfect-record" id="tab-perfect-record" class="tab-btn">Perfect Record</a>
             <a href="/predictions/winning-streak" id="tab-winning-streak" class="tab-btn">Win Streak</a>
             <a href="/predictions/losing-streak" id="tab-losing-streak" class="tab-btn">Loss Streak</a>
             <a href="/predictions/draws-streak" id="tab-draws-streak" class="tab-btn">Draw Streak</a>
@@ -237,7 +236,7 @@
         <th style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.1);">Tip</th>
         <th style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.1);">Confidence</th>
       </tr></thead>
-      <tbody><tr><td>Primeira Liga</td><td>Sporting CP - Estoril</td><td>21:45</td><td>GG2+</td><td>30%</td></tr><tr><td></td><td>Adana 1954 - Amedspor</td><td>16:00</td><td>GG2+</td><td>29%</td></tr></tbody>
+      <tbody><tr><td></td><td>Petrojet - FUTURE FC</td><td>19:00</td><td>GG2+</td><td>24%</td></tr><tr><td></td><td>Sharjah FC - Al-Ain FC</td><td>16:35</td><td>GG2+</td><td>26%</td></tr><tr><td></td><td>Al-Nasr SC Dubai - Khor Fakkan Club</td><td>13:50</td><td>GG2+</td><td>29%</td></tr><tr><td>Turkish Super Lig</td><td>Besiktas - Eskisehirspor</td><td>18:30</td><td>GG2+</td><td>30%</td></tr><tr><td></td><td>Goztepe - Corumspor</td><td>15:00</td><td>GG2+</td><td>26%</td></tr><tr><td>Ligue 1</td><td>LD Alajuelense - CS Cartagines</td><td>03:00</td><td>GG2+</td><td>19%</td></tr><tr><td>Indonesia Liga 1</td><td>Pusamania Borneo - Arema FC</td><td>09:30</td><td>GG2+</td><td>35%</td></tr><tr><td></td><td>Tru-juice Fc - Montego Bay United FC</td><td>21:00</td><td>GG2+</td><td>32%</td></tr><tr><td>Dutch Eredivisie</td><td>Al-Jazeera Amman - Al-arabi</td><td>13:00</td><td>GG2+</td><td>22%</td></tr><tr><td></td><td>Al-Kuwait - Al-Fahaheel</td><td>17:45</td><td>GG2+</td><td>27%</td></tr><tr><td></td><td>Maccabi Yavne - Maccabi Herzliya</td><td>18:00</td><td>GG2+</td><td>22%</td></tr><tr><td>Urvalsdeild</td><td>Maccabi Ironi Kiryat Malakhi - Ironi Tiberias</td><td>18:00</td><td>GG2+</td><td>18%</td></tr><tr><td></td><td>Baniyas - Al-Ittihad Kalba</td><td>13:50</td><td>GG2+</td><td>50%</td></tr><tr><td>Urvalsdeild</td><td>Hapoel Nir Ramat Hasharon - Hapoel Hadera</td><td>15:00</td><td>GG2+</td><td>30%</td></tr><tr><td></td><td>Kfar Saba 1928 - Dimona</td><td>19:00</td><td>GG2+</td><td>22%</td></tr></tbody>
     </table>
     <p style="margin-top:16px;font-size:13px;">Views are updated when JavaScript is enabled. Football predictions can lose &mdash; bet responsibly.</p>
   </div>
@@ -728,6 +727,14 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
     if (!candidate || !candidate.success || !Array.isArray(candidate.matches) || !candidate.matches.length) return false;
     if (!existing || !existing.success) return true;
     var targetDate = dateToString(getServerDate());
+    if (DATA_KEY && !IS_UNBEATEN) {
+      var nextRows = Array.isArray(candidate[DATA_KEY]) ? candidate[DATA_KEY] : [];
+      var curRows = Array.isArray(existing[DATA_KEY]) ? existing[DATA_KEY] : [];
+      var nextToday = nextRows.filter(function (m) { return m && String(m.date || '').slice(0, 10) === targetDate; }).length;
+      var curToday = curRows.filter(function (m) { return m && String(m.date || '').slice(0, 10) === targetDate; }).length;
+      if (nextToday < curToday) return false;
+      if (nextToday > curToday) return true;
+    }
     var next = snapshotFreshness(candidate, targetDate);
     var cur = snapshotFreshness(existing, targetDate);
     if (next.todayCount < cur.todayCount) return false;
@@ -781,6 +788,7 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
       initFromUrl();
       renderCurrentView();
 
+
       } catch (e) {
         console.error('Load error:', e);
         if (!hasRenderedData) {
@@ -793,6 +801,8 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
 
     return loadPromise;
   }
+
+
 
   loadData();
   var lastProUpgradeRefreshAt = 0;
