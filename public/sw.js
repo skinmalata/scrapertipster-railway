@@ -1,7 +1,7 @@
-const CACHE_NAME = 'winfulltime-v13';
-const STATIC_CACHE = 'winfulltime-static-v13';
-const DYNAMIC_CACHE = 'winfulltime-dynamic-v13';
-const IMAGE_CACHE = 'winfulltime-images-v13';
+const CACHE_NAME = 'winfulltime-v14';
+const STATIC_CACHE = 'winfulltime-static-v14';
+const DYNAMIC_CACHE = 'winfulltime-dynamic-v14';
+const IMAGE_CACHE = 'winfulltime-images-v14';
 
 const API_BASE = 'https://winfulltime-api.onrender.com';
 

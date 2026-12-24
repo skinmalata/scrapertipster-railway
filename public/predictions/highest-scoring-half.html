@@ -562,11 +562,29 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
     var dates = (payload && payload.dates) || {};
     var counts = (payload && payload.counts) || {};
     var pickArr = dates[dstr] || [];
-    // The committed/limited static file only exposes the free teaser; Pro
-    // members fetch the full list from the API instead (rendered via the same
-    // renderFromPayload path below).
     render(pickArr, counts[dstr] != null ? counts[dstr] : pickArr.length);
   }
+
+  function snapshotFreshness(payload, targetDate) {
+    var dates = (payload && payload.dates) || {};
+    var maxDate = '';
+    Object.keys(dates).forEach(function (key) {
+      if (key > maxDate && Array.isArray(dates[key]) && dates[key].length) maxDate = key;
+    });
+    return { maxDate: maxDate, todayCount: (dates[targetDate] || []).length };
+  }
+
+  function isSnapshotUpgrade(candidate, existing) {
+    if (!candidate || !candidate.dates || typeof candidate.dates !== 'object') return false;
+    var targetDate = getSelectedDateStr();
+    var next = snapshotFreshness(candidate, targetDate);
+    var cur = snapshotFreshness(existing, targetDate);
+    if (next.todayCount < cur.todayCount) return false;
+    if (next.todayCount > cur.todayCount) return true;
+    return next.maxDate >= cur.maxDate;
+  }
+
+  var staticPayload = null;
 
   function renderCurrentView() {
     updateDateDisplay();
@@ -578,25 +596,27 @@ document.getElementById('hamburger')?.addEventListener('click', function() { thi
     var controller = (typeof AbortController === 'function') ? new AbortController() : null;
     if (controller) lastRequests[reqKey] = controller;
     var user = (window.WFT && typeof window.WFT.getUser === 'function') ? window.WFT.getUser() : null;
-    // Render the static snapshot immediately (fast, CDN-backed); Pro members
-    // upgrade to the full API list in the background. The API can take ~1 min
-    // to wake on the free tier, so it must never block first paint.
-    fetch('/data/highest-scoring-half.json', controller ? { signal: controller.signal } : {})
+    fetch('/data/highest-scoring-half.json?v=' + Date.now(), controller ? { signal: controller.signal, cache: 'no-store' } : { cache: 'no-store' })
       .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function(payload) {
+        if (dateStr !== getSelectedDateStr()) return;
+        staticPayload = payload;
         renderFromPayload(payload, dateStr);
+        if (user && user.isPro && window.WFT && typeof window.WFT.apiFetch === 'function') {
+          window.WFT.apiFetch('/api/highest-scoring-half')
+            .then(function(apiPayload) {
+              if (dateStr !== getSelectedDateStr()) return;
+              if (isSnapshotUpgrade(apiPayload, staticPayload)) {
+                renderFromPayload(apiPayload, dateStr);
+              }
+            })
+            .catch(function() {});
+        }
       })
       .catch(function(e) {
         if (e && e.name === 'AbortError') return;
         content.innerHTML = '<div class="no-matches"><p>Predictions currently unavailable. Check back soon.</p></div>';
       });
-    if (user && user.isPro && window.WFT && typeof window.WFT.apiFetch === 'function') {
-      window.WFT.apiFetch('/api/highest-scoring-half')
-        .then(function(payload) {
-          renderFromPayload(payload, dateStr);
-        })
-        .catch(function() {});
-    }
   }
 
   window.switchDate = function(date) {
