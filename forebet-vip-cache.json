@@ -1,56 +1,166 @@
 {
   "dates": {
-    "2026-12-23": [
+    "2026-12-25": [],
+    "2026-12-26": [
       {
-        "matchId": "2513379",
-        "home": "Al Jabalain",
-        "away": "Al Adalah",
-        "league": "Sa2",
-        "leagueName": "1st Division",
-        "country": "Saudi Arabia",
+        "matchId": "2476689",
+        "home": "Kilmarnock",
+        "away": "Rangers",
+        "league": "Sc1",
+        "leagueName": "Premiership",
+        "country": "Scotland",
         "time": "",
         "probs": {
-          "home": 46,
-          "draw": 31,
-          "away": 23
+          "home": 9,
+          "draw": 13,
+          "away": 78
         },
-        "predictionText": "1",
+        "predictionText": "2",
         "avgGoals": 3.17,
         "avgOdds": {
-          "home": 1.53,
-          "draw": 3.9,
-          "away": 5
+          "home": 8,
+          "draw": 6,
+          "away": 1.3
         },
-        "matchUrl": "al-jabalain-al-adalah-2513379",
+        "matchUrl": "kilmarnock-rangers-2476689",
         "sportybetAvailable": true,
         "sportybet": {
-          "home": "Al-Jabalain",
-          "away": "Al-Adalah",
-          "league": "Saudi Arabia - Division 1",
-          "country": "Saudi Arabia",
+          "home": "Kilmarnock FC",
+          "away": "Rangers",
+          "league": "Scotland - Premiership",
+          "country": "Scotland",
           "womens": false,
           "homeLevel": "",
           "awayLevel": "",
-          "time": "13:25",
+          "time": "18:45",
           "odds": {
-            "1": 1.48,
-            "2": 5.7,
-            "X": 4
+            "1": 8.19,
+            "2": 1.34,
+            "X": 5.86
           }
         },
         "detail": {
           "books": [],
           "previewText": "",
           "form": {
-            "homeForm": "LWWWWW",
-            "awayForm": "WLDLDD",
-            "homeRecently": 83,
-            "awayRecently": 17
+            "homeForm": "LWWLWL",
+            "awayForm": "WWWWWW",
+            "homeRecently": 50,
+            "awayRecently": 100
           },
           "h2h": {
             "wins": {
               "home": 0,
-              "away": 4
+              "away": 5
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "match-winner",
+        "pick": "away",
+        "team": "Rangers",
+        "teamScoreProb": null,
+        "winProb": 78,
+        "mustScore": 100,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 35,
+          "h2h": 25
+        },
+        "locked": true,
+        "estimatedOdd": null,
+        "confidence": 100,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 0.33,
+          "away": 2.84
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 28.1,
+            "estimatedOdd": 3.56
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 94.2,
+            "estimatedOdd": 1.06
+          }
+        ],
+        "hsh": null,
+        "preview": null,
+        "form": {
+          "home": "LWWLWL",
+          "away": "WWWWWW"
+        },
+        "h2h": {
+          "wins": {
+            "home": 0,
+            "away": 5
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "Scotland - Premiership"
+      },
+      {
+        "matchId": "2476693",
+        "home": "Celtic",
+        "away": "Motherwell",
+        "league": "Sc1",
+        "leagueName": "Premiership",
+        "country": "Scotland",
+        "time": "",
+        "probs": {
+          "home": 60,
+          "draw": 24,
+          "away": 16
+        },
+        "predictionText": "1",
+        "avgGoals": 3.41,
+        "avgOdds": {
+          "home": 1.2,
+          "draw": 7,
+          "away": 11
+        },
+        "matchUrl": "celtic-motherwell-2476693",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Celtic",
+          "away": "Motherwell FC",
+          "league": "Scotland - Premiership",
+          "country": "Scotland",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "16:00",
+          "odds": {
+            "1": 1.22,
+            "2": 11.66,
+            "X": 7.61
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "WWWWLW",
+            "awayForm": "WLLDWL",
+            "homeRecently": 83,
+            "awayRecently": 33
+          },
+          "h2h": {
+            "wins": {
+              "home": 4,
+              "away": 1
             },
             "meets": 5
           },
@@ -58,120 +168,229 @@
         },
         "market": "team-to-score",
         "pick": "home",
-        "team": "Al Jabalain",
-        "teamScoreProb": 87.9,
+        "team": "Celtic",
+        "teamScoreProb": 93.2,
         "winProb": null,
-        "mustScore": 75,
+        "mustScore": 95,
         "mustScoreBreakdown": {
           "model": 40,
           "form": 35,
-          "h2h": 0
+          "h2h": 20
         },
         "locked": false,
-        "estimatedOdd": 1.14,
-        "confidence": 88,
+        "estimatedOdd": 1.07,
+        "confidence": 93,
         "edge": null,
         "bestOdds": null,
         "marketPick": null,
         "margin": null,
         "passesGate": true,
         "expGoals": {
-          "home": 2.11,
-          "away": 1.06
+          "home": 2.69,
+          "away": 0.72
         },
         "teamScoreProps": [
           {
             "market": "team-to-score",
             "side": "home",
             "team": "home",
-            "prob": 87.9,
-            "estimatedOdd": 1.14
+            "prob": 93.2,
+            "estimatedOdd": 1.07
           },
           {
             "market": "team-to-score",
             "side": "away",
             "team": "away",
-            "prob": 65.4,
-            "estimatedOdd": 1.53
+            "prob": 51.3,
+            "estimatedOdd": 1.95
           }
         ],
         "hsh": {
           "pick": "2H",
           "label": "2nd Half",
-          "prob": 0.675,
-          "margin": 0.535,
-          "firstHalfShare": 0.29,
-          "firstHalfExp": 0.92,
-          "secondHalfExp": 2.25,
-          "p1": 0.14,
-          "p2": 0.675,
-          "tie": 0.186,
-          "fitErr": 0.03695,
-          "totalExp": 3.17,
-          "referenceFirstHalfProb": 0.26,
-          "referenceDrawProb": 0.43,
-          "referenceSecondHalfProb": 0.31,
-          "reason": "Expected 3.2 goals, split 0.9 in the 1st half vs 2.3 in the 2nd. The 2nd half wins the half race 67% of the time, 53% clear of the other half."
+          "prob": 0.605,
+          "margin": 0.409,
+          "firstHalfShare": 0.35,
+          "firstHalfExp": 1.19,
+          "secondHalfExp": 2.22,
+          "p1": 0.196,
+          "p2": 0.605,
+          "tie": 0.198,
+          "fitErr": 0.02265,
+          "totalExp": 3.41,
+          "referenceFirstHalfProb": 0.46,
+          "referenceDrawProb": 0.32,
+          "referenceSecondHalfProb": 0.22,
+          "reason": "Expected 3.4 goals, split 1.2 in the 1st half vs 2.2 in the 2nd. The 2nd half wins the half race 61% of the time, 41% clear of the other half."
         },
         "preview": null,
         "form": {
-          "home": "LWWWWW",
-          "away": "WLDLDD"
+          "home": "WWWWLW",
+          "away": "WLLDWL"
         },
         "h2h": {
           "wins": {
-            "home": 0,
-            "away": 4
+            "home": 4,
+            "away": 1
           },
           "meets": 5
         },
-        "sportybetLeague": "Saudi Arabia - Division 1"
+        "sportybetLeague": "Scotland - Premiership"
       },
       {
-        "matchId": "2520301",
-        "home": "Olympiacos FC",
-        "away": "AEK",
-        "league": "Gr1",
-        "leagueName": "Super League",
-        "country": "Greece",
+        "matchId": "2507812",
+        "home": "Leicester City",
+        "away": "AFC Wimbledon",
+        "league": "L1",
+        "leagueName": "League One",
+        "country": "England",
         "time": "",
         "probs": {
-          "home": 32,
-          "draw": 33,
-          "away": 35
+          "home": 65,
+          "draw": 21,
+          "away": 14
         },
-        "predictionText": "2",
-        "avgGoals": 2.53,
+        "predictionText": "1",
+        "avgGoals": 3.25,
         "avgOdds": {
-          "home": 1.9,
-          "draw": 3.6,
-          "away": 3.8
+          "home": 1.28,
+          "draw": 5.5,
+          "away": 9
         },
-        "matchUrl": "olympiacos-fc-aek-2520301",
+        "matchUrl": "leicester-city-afc-wimbledon-2507812",
         "sportybetAvailable": true,
         "sportybet": {
-          "home": "Olympiacos",
-          "away": "AEK Athens",
-          "league": "Greece - Super League",
-          "country": "Greece",
+          "home": "Leicester",
+          "away": "AFC Wimbledon",
+          "league": "England - League One",
+          "country": "England",
           "womens": false,
           "homeLevel": "",
           "awayLevel": "",
-          "time": "19:00",
+          "time": "16:00",
           "odds": {
-            "1": 1.95,
-            "2": 3.9,
-            "X": 3.6
+            "1": 1.29,
+            "2": 9.2,
+            "X": 6.1
           }
         },
         "detail": {
           "books": [],
           "previewText": "",
           "form": {
-            "homeForm": "WWDWWL",
-            "awayForm": "DWWDWW",
+            "homeForm": "WLWWLW",
+            "awayForm": "LLDWLW",
             "homeRecently": 67,
-            "awayRecently": 67
+            "awayRecently": 33
+          },
+          "h2h": {
+            "wins": {
+              "home": 2,
+              "away": 0
+            },
+            "meets": 2
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "home",
+        "team": "Leicester City",
+        "teamScoreProb": 93.1,
+        "winProb": null,
+        "mustScore": 77,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 27,
+          "h2h": 10
+        },
+        "locked": false,
+        "estimatedOdd": 1.07,
+        "confidence": 93,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 2.67,
+          "away": 0.58
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 93.1,
+            "estimatedOdd": 1.07
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 44,
+            "estimatedOdd": 2.27
+          }
+        ],
+        "hsh": null,
+        "preview": null,
+        "form": {
+          "home": "WLWWLW",
+          "away": "LLDWLW"
+        },
+        "h2h": {
+          "wins": {
+            "home": 2,
+            "away": 0
+          },
+          "meets": 2
+        },
+        "sportybetLeague": "England - League One"
+      },
+      {
+        "matchId": "2521471",
+        "home": "Avellino",
+        "away": "Juve Stabia",
+        "league": "It2",
+        "leagueName": "Serie B",
+        "country": "Italy",
+        "time": "",
+        "probs": {
+          "home": 47,
+          "draw": 31,
+          "away": 23
+        },
+        "predictionText": "1",
+        "avgGoals": 3.56,
+        "avgOdds": {
+          "home": 1.8,
+          "draw": 3.6,
+          "away": 4.33
+        },
+        "matchUrl": "avellino-juve-stabia-2521471",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "US Avellino",
+          "away": "Juve Stabia",
+          "league": "Italy - Serie B",
+          "country": "Italy",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "17:15",
+          "odds": {
+            "1": 1.83,
+            "2": 4.1,
+            "X": 3.7
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "DWLDLW",
+            "awayForm": "LWDWLL",
+            "homeRecently": 33,
+            "awayRecently": 33
           },
           "h2h": {
             "wins": {
@@ -184,65 +403,65 @@
         },
         "market": "team-to-score",
         "pick": "home",
-        "team": "Olympiacos FC",
-        "teamScoreProb": 70.2,
+        "team": "Avellino",
+        "teamScoreProb": 90.8,
         "winProb": null,
-        "mustScore": 77,
+        "mustScore": 50,
         "mustScoreBreakdown": {
           "model": 40,
-          "form": 27,
+          "form": 0,
           "h2h": 10
         },
         "locked": false,
-        "estimatedOdd": 1.42,
-        "confidence": 70,
+        "estimatedOdd": 1.1,
+        "confidence": 91,
         "edge": null,
         "bestOdds": null,
         "marketPick": null,
         "margin": null,
         "passesGate": true,
         "expGoals": {
-          "home": 1.21,
-          "away": 1.32
+          "home": 2.39,
+          "away": 1.17
         },
         "teamScoreProps": [
           {
             "market": "team-to-score",
             "side": "home",
             "team": "home",
-            "prob": 70.2,
-            "estimatedOdd": 1.42
+            "prob": 90.8,
+            "estimatedOdd": 1.1
           },
           {
             "market": "team-to-score",
             "side": "away",
             "team": "away",
-            "prob": 73.3,
-            "estimatedOdd": 1.36
+            "prob": 69,
+            "estimatedOdd": 1.45
           }
         ],
         "hsh": {
           "pick": "2H",
           "label": "2nd Half",
-          "prob": 0.64,
-          "margin": 0.5,
-          "firstHalfShare": 0.28,
-          "firstHalfExp": 0.71,
-          "secondHalfExp": 1.82,
-          "p1": 0.139,
-          "p2": 0.64,
-          "tie": 0.221,
-          "fitErr": 0.00642,
-          "totalExp": 2.53,
-          "referenceFirstHalfProb": 0.27,
-          "referenceDrawProb": 0.55,
-          "referenceSecondHalfProb": 0.18,
-          "reason": "Expected 2.5 goals, split 0.7 in the 1st half vs 1.8 in the 2nd. The 2nd half wins the half race 64% of the time, 50% clear of the other half."
+          "prob": 0.751,
+          "margin": 0.65,
+          "firstHalfShare": 0.25,
+          "firstHalfExp": 0.89,
+          "secondHalfExp": 2.67,
+          "p1": 0.101,
+          "p2": 0.751,
+          "tie": 0.148,
+          "fitErr": 0.00699,
+          "totalExp": 3.56,
+          "referenceFirstHalfProb": 0.3,
+          "referenceDrawProb": 0.54,
+          "referenceSecondHalfProb": 0.16,
+          "reason": "Expected 3.6 goals, split 0.9 in the 1st half vs 2.7 in the 2nd. The 2nd half wins the half race 75% of the time, 65% clear of the other half."
         },
         "preview": null,
         "form": {
-          "home": "WWDWWL",
-          "away": "DWWDWW"
+          "home": "DWLDLW",
+          "away": "LWDWLL"
         },
         "h2h": {
           "wins": {
@@ -251,13 +470,3291 @@
           },
           "meets": 5
         },
-        "sportybetLeague": "Greece - Super League"
+        "sportybetLeague": "Italy - Serie B"
+      },
+      {
+        "matchId": "2490269",
+        "home": "Standard Liège",
+        "away": "Union Saint-Gilloise",
+        "league": "Be1",
+        "leagueName": "Jupiler Pro League",
+        "country": "Belgium",
+        "time": "",
+        "probs": {
+          "home": 15,
+          "draw": 27,
+          "away": 58
+        },
+        "predictionText": "2",
+        "avgGoals": 2.88,
+        "avgOdds": {
+          "home": 5.5,
+          "draw": 4.1,
+          "away": 1.53
+        },
+        "matchUrl": "standard-liège-union-saint-gilloise-2490269",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Standard Liege",
+          "away": "Union Gilloise",
+          "league": "Belgium - Pro League",
+          "country": "Belgium",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "20:45",
+          "odds": {
+            "1": 5.92,
+            "2": 1.54,
+            "X": 4.52
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "LLDWWW",
+            "awayForm": "DWDWWD",
+            "homeRecently": 50,
+            "awayRecently": 50
+          },
+          "h2h": {
+            "wins": {
+              "home": 0,
+              "away": 3
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "away",
+        "team": "Union Saint-Gilloise",
+        "teamScoreProb": 89.9,
+        "winProb": null,
+        "mustScore": 65,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 10,
+          "h2h": 15
+        },
+        "locked": false,
+        "estimatedOdd": 1.11,
+        "confidence": 90,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 0.59,
+          "away": 2.29
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 44.6,
+            "estimatedOdd": 2.24
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 89.9,
+            "estimatedOdd": 1.11
+          }
+        ],
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.536,
+          "margin": 0.304,
+          "firstHalfShare": 0.38,
+          "firstHalfExp": 1.09,
+          "secondHalfExp": 1.79,
+          "p1": 0.232,
+          "p2": 0.536,
+          "tie": 0.233,
+          "fitErr": 0.00506,
+          "totalExp": 2.88,
+          "referenceFirstHalfProb": 0.15,
+          "referenceDrawProb": 0.38,
+          "referenceSecondHalfProb": 0.47,
+          "reason": "Expected 2.9 goals, split 1.1 in the 1st half vs 1.8 in the 2nd. The 2nd half wins the half race 54% of the time, 30% clear of the other half."
+        },
+        "preview": null,
+        "form": {
+          "home": "LLDWWW",
+          "away": "DWDWWD"
+        },
+        "h2h": {
+          "wins": {
+            "home": 0,
+            "away": 3
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "Belgium - Pro League"
+      },
+      {
+        "matchId": "2507284",
+        "home": "Portsmouth",
+        "away": "Watford",
+        "league": "CH",
+        "leagueName": "Championship",
+        "country": "England",
+        "time": "",
+        "probs": {
+          "home": 44,
+          "draw": 35,
+          "away": 21
+        },
+        "predictionText": "1",
+        "avgGoals": 3.33,
+        "avgOdds": {
+          "home": 1.9,
+          "draw": 3.4,
+          "away": 4.1
+        },
+        "matchUrl": "portsmouth-watford-2507284",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Portsmouth FC",
+          "away": "Watford",
+          "league": "England - Championship",
+          "country": "England",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "16:00",
+          "odds": {
+            "1": 1.99,
+            "2": 4.07,
+            "X": 3.54
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "LLWLLW",
+            "awayForm": "WLDLDL",
+            "homeRecently": 33,
+            "awayRecently": 17
+          },
+          "h2h": {
+            "wins": {
+              "home": 2,
+              "away": 1
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "home",
+        "team": "Portsmouth",
+        "teamScoreProb": 89.5,
+        "winProb": null,
+        "mustScore": 50,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 0,
+          "h2h": 10
+        },
+        "locked": false,
+        "estimatedOdd": 1.12,
+        "confidence": 90,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 2.25,
+          "away": 1.08
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 89.5,
+            "estimatedOdd": 1.12
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 66,
+            "estimatedOdd": 1.51
+          }
+        ],
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.442,
+          "margin": 0.111,
+          "firstHalfShare": 0.46,
+          "firstHalfExp": 1.53,
+          "secondHalfExp": 1.8,
+          "p1": 0.331,
+          "p2": 0.442,
+          "tie": 0.227,
+          "fitErr": 0.01112,
+          "totalExp": 3.33,
+          "referenceFirstHalfProb": 0.43,
+          "referenceDrawProb": 0.31,
+          "referenceSecondHalfProb": 0.26,
+          "reason": "Expected 3.3 goals, split 1.5 in the 1st half vs 1.8 in the 2nd. The 2nd half wins the half race 44% of the time, 11% clear of the other half."
+        },
+        "preview": null,
+        "form": {
+          "home": "LLWLLW",
+          "away": "WLDLDL"
+        },
+        "h2h": {
+          "wins": {
+            "home": 2,
+            "away": 1
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "England - Championship"
+      },
+      {
+        "matchId": "2495709",
+        "home": "Ipswich Town",
+        "away": "Brentford",
+        "league": "EPL",
+        "leagueName": "Premier League",
+        "country": "England",
+        "time": "",
+        "probs": {
+          "home": 16,
+          "draw": 34,
+          "away": 49
+        },
+        "predictionText": "2",
+        "avgGoals": 2.71,
+        "avgOdds": {
+          "home": 4.5,
+          "draw": 4,
+          "away": 1.7
+        },
+        "matchUrl": "ipswich-town-brentford-2495709",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Ipswich Town",
+          "away": "Brentford",
+          "league": "England - Premier League",
+          "country": "England",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "16:00",
+          "odds": {
+            "1": 4.64,
+            "2": 1.75,
+            "X": 4.26
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "LLLLDL",
+            "awayForm": "LWDDWW",
+            "homeRecently": 0,
+            "awayRecently": 50
+          },
+          "h2h": {
+            "wins": {
+              "home": 0,
+              "away": 4
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "away",
+        "team": "Brentford",
+        "teamScoreProb": 87,
+        "winProb": null,
+        "mustScore": 70,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 10,
+          "h2h": 20
+        },
+        "locked": false,
+        "estimatedOdd": 1.15,
+        "confidence": 87,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 0.67,
+          "away": 2.04
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 48.8,
+            "estimatedOdd": 2.05
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 87,
+            "estimatedOdd": 1.15
+          }
+        ],
+        "hsh": {
+          "pick": "1H",
+          "label": "1st Half",
+          "prob": 0.384,
+          "margin": 0.025,
+          "firstHalfShare": 0.51,
+          "firstHalfExp": 1.38,
+          "secondHalfExp": 1.33,
+          "p1": 0.384,
+          "p2": 0.359,
+          "tie": 0.258,
+          "fitErr": 0.01809,
+          "totalExp": 2.71,
+          "referenceFirstHalfProb": 0.23,
+          "referenceDrawProb": 0.3,
+          "referenceSecondHalfProb": 0.47,
+          "reason": "Expected 2.7 goals, split 1.4 in the 1st half vs 1.3 in the 2nd. The 1st half wins the half race 38% of the time, 2% clear of the other half."
+        },
+        "preview": null,
+        "form": {
+          "home": "LLLLDL",
+          "away": "LWDDWW"
+        },
+        "h2h": {
+          "wins": {
+            "home": 0,
+            "away": 4
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "England - Premier League"
+      },
+      {
+        "matchId": "2507807",
+        "home": "Oxford United",
+        "away": "Plymouth Argyle",
+        "league": "L1",
+        "leagueName": "League One",
+        "country": "England",
+        "time": "",
+        "probs": {
+          "home": 47,
+          "draw": 37,
+          "away": 16
+        },
+        "predictionText": "1",
+        "avgGoals": 2.65,
+        "avgOdds": {
+          "home": 1.75,
+          "draw": 3.6,
+          "away": 4.33
+        },
+        "matchUrl": "oxford-united-plymouth-argyle-2507807",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Oxford United",
+          "away": "Plymouth Argyle",
+          "league": "England - League One",
+          "country": "England",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "16:00",
+          "odds": {
+            "1": 1.8,
+            "2": 4.2,
+            "X": 3.9
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "WLWWDW",
+            "awayForm": "DLDDDD",
+            "homeRecently": 67,
+            "awayRecently": 0
+          },
+          "h2h": {
+            "wins": {
+              "home": 1,
+              "away": 3
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "home",
+        "team": "Oxford United",
+        "teamScoreProb": 86.2,
+        "winProb": null,
+        "mustScore": 72,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 27,
+          "h2h": 5
+        },
+        "locked": false,
+        "estimatedOdd": 1.16,
+        "confidence": 86,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 1.98,
+          "away": 0.67
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 86.2,
+            "estimatedOdd": 1.16
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 48.8,
+            "estimatedOdd": 2.05
+          }
+        ],
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.369,
+          "margin": 0,
+          "firstHalfShare": 0.5,
+          "firstHalfExp": 1.32,
+          "secondHalfExp": 1.32,
+          "p1": 0.369,
+          "p2": 0.369,
+          "tie": 0.261,
+          "fitErr": 0.03695,
+          "totalExp": 2.65,
+          "referenceFirstHalfProb": 0.43,
+          "referenceDrawProb": 0.29,
+          "referenceSecondHalfProb": 0.28,
+          "reason": "Expected 2.6 goals, split 1.3 in the 1st half vs 1.3 in the 2nd. The 2nd half wins the half race 37% of the time, 0% clear of the other half."
+        },
+        "preview": null,
+        "form": {
+          "home": "WLWWDW",
+          "away": "DLDDDD"
+        },
+        "h2h": {
+          "wins": {
+            "home": 1,
+            "away": 3
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "England - League One"
+      },
+      {
+        "matchId": "2495712",
+        "home": "Everton",
+        "away": "Sunderland",
+        "league": "EPL",
+        "leagueName": "Premier League",
+        "country": "England",
+        "time": "",
+        "probs": {
+          "home": 42,
+          "draw": 41,
+          "away": 17
+        },
+        "predictionText": "1",
+        "avgGoals": 2.63,
+        "avgOdds": {
+          "home": 1.95,
+          "draw": 3.3,
+          "away": 4.1
+        },
+        "matchUrl": "everton-sunderland-2495712",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Everton",
+          "away": "Sunderland AFC",
+          "league": "England - Premier League",
+          "country": "England",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "16:00",
+          "odds": {
+            "1": 1.98,
+            "2": 4.23,
+            "X": 3.58
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "LWLDLD",
+            "awayForm": "DLDLWL",
+            "homeRecently": 17,
+            "awayRecently": 17
+          },
+          "h2h": {
+            "wins": {
+              "home": 2,
+              "away": 1
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "home",
+        "team": "Everton",
+        "teamScoreProb": 84.6,
+        "winProb": null,
+        "mustScore": 50,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 0,
+          "h2h": 10
+        },
+        "locked": false,
+        "estimatedOdd": 1.18,
+        "confidence": 85,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 1.87,
+          "away": 0.76
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 84.6,
+            "estimatedOdd": 1.18
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 53.2,
+            "estimatedOdd": 1.88
+          }
+        ],
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.636,
+          "margin": 0.489,
+          "firstHalfShare": 0.29,
+          "firstHalfExp": 0.76,
+          "secondHalfExp": 1.87,
+          "p1": 0.147,
+          "p2": 0.636,
+          "tie": 0.218,
+          "fitErr": 0.0037,
+          "totalExp": 2.63,
+          "referenceFirstHalfProb": 0.32,
+          "referenceDrawProb": 0.51,
+          "referenceSecondHalfProb": 0.17,
+          "reason": "Expected 2.6 goals, split 0.8 in the 1st half vs 1.9 in the 2nd. The 2nd half wins the half race 64% of the time, 49% clear of the other half."
+        },
+        "preview": null,
+        "form": {
+          "home": "LWLDLD",
+          "away": "DLDLWL"
+        },
+        "h2h": {
+          "wins": {
+            "home": 2,
+            "away": 1
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "England - Premier League"
+      },
+      {
+        "matchId": "2507813",
+        "home": "Huddersfield",
+        "away": "Blackpool",
+        "league": "L1",
+        "leagueName": "League One",
+        "country": "England",
+        "time": "",
+        "probs": {
+          "home": 64,
+          "draw": 25,
+          "away": 12
+        },
+        "predictionText": "1",
+        "avgGoals": 2.06,
+        "avgOdds": {
+          "home": 1.3,
+          "draw": 5.25,
+          "away": 8.5
+        },
+        "matchUrl": "huddersfield-blackpool-2507813",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Huddersfield",
+          "away": "Blackpool FC",
+          "league": "England - League One",
+          "country": "England",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "16:00",
+          "odds": {
+            "1": 1.3,
+            "2": 9.3,
+            "X": 5.75
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "WWWWWL",
+            "awayForm": "DLLWLD",
+            "homeRecently": 83,
+            "awayRecently": 17
+          },
+          "h2h": {
+            "wins": {
+              "home": 0,
+              "away": 2
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "home",
+        "team": "Huddersfield",
+        "teamScoreProb": 82.3,
+        "winProb": null,
+        "mustScore": 75,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 35,
+          "h2h": 0
+        },
+        "locked": false,
+        "estimatedOdd": 1.22,
+        "confidence": 82,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 1.73,
+          "away": 0.33
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 82.3,
+            "estimatedOdd": 1.22
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 28.1,
+            "estimatedOdd": 3.56
+          }
+        ],
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.425,
+          "margin": 0.149,
+          "firstHalfShare": 0.43,
+          "firstHalfExp": 0.89,
+          "secondHalfExp": 1.17,
+          "p1": 0.276,
+          "p2": 0.425,
+          "tie": 0.299,
+          "fitErr": 0.01622,
+          "totalExp": 2.06,
+          "referenceFirstHalfProb": 0.42,
+          "referenceDrawProb": 0.41,
+          "referenceSecondHalfProb": 0.17,
+          "reason": "Expected 2.1 goals, split 0.9 in the 1st half vs 1.2 in the 2nd. The 2nd half wins the half race 42% of the time, 15% clear of the other half."
+        },
+        "preview": null,
+        "form": {
+          "home": "WWWWWL",
+          "away": "DLLWLD"
+        },
+        "h2h": {
+          "wins": {
+            "home": 0,
+            "away": 2
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "England - League One"
+      },
+      {
+        "matchId": "2507280",
+        "home": "West Ham",
+        "away": "Norwich City",
+        "league": "CH",
+        "leagueName": "Championship",
+        "country": "England",
+        "time": "",
+        "probs": {
+          "home": 29,
+          "draw": 49,
+          "away": 21
+        },
+        "predictionText": "X",
+        "avgGoals": 2.88,
+        "avgOdds": {
+          "home": 1.72,
+          "draw": 4.1,
+          "away": 4.5
+        },
+        "matchUrl": "west-ham-norwich-city-2507280",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "West Ham",
+          "away": "Norwich",
+          "league": "England - Championship",
+          "country": "England",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "16:00",
+          "odds": {
+            "1": 1.77,
+            "2": 4.48,
+            "X": 4.15
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "WWLDWL",
+            "awayForm": "WDDDDD",
+            "homeRecently": 50,
+            "awayRecently": 17
+          },
+          "h2h": {
+            "wins": {
+              "home": 4,
+              "away": 0
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "home",
+        "team": "West Ham",
+        "teamScoreProb": 81.2,
+        "winProb": null,
+        "mustScore": 70,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 10,
+          "h2h": 20
+        },
+        "locked": false,
+        "estimatedOdd": 1.23,
+        "confidence": 81,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 1.67,
+          "away": 1.21
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 81.2,
+            "estimatedOdd": 1.23
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 70.2,
+            "estimatedOdd": 1.42
+          }
+        ],
+        "hsh": {
+          "pick": "1H",
+          "label": "1st Half",
+          "prob": 0.376,
+          "margin": 0,
+          "firstHalfShare": 0.5,
+          "firstHalfExp": 1.44,
+          "secondHalfExp": 1.44,
+          "p1": 0.376,
+          "p2": 0.376,
+          "tie": 0.249,
+          "fitErr": 0.00036,
+          "totalExp": 2.88,
+          "referenceFirstHalfProb": 0.37,
+          "referenceDrawProb": 0.37,
+          "referenceSecondHalfProb": 0.26,
+          "reason": "Expected 2.9 goals, split 1.4 in the 1st half vs 1.4 in the 2nd. The 1st half wins the half race 38% of the time, 0% clear of the other half."
+        },
+        "preview": null,
+        "form": {
+          "home": "WWLDWL",
+          "away": "WDDDDD"
+        },
+        "h2h": {
+          "wins": {
+            "home": 4,
+            "away": 0
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "England - Championship"
+      },
+      {
+        "matchId": "2507815",
+        "home": "Burton Albion",
+        "away": "Sheffield Wednesday",
+        "league": "L1",
+        "leagueName": "League One",
+        "country": "England",
+        "time": "",
+        "probs": {
+          "home": 35,
+          "draw": 38,
+          "away": 28
+        },
+        "predictionText": "X",
+        "avgGoals": 3.75,
+        "avgOdds": {
+          "home": 3.4,
+          "draw": 3.4,
+          "away": 2.05
+        },
+        "matchUrl": "burton-albion-sheffield-wednesday-2507815",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Burton Albion",
+          "away": "Sheffield Wednesday",
+          "league": "England - League One",
+          "country": "England",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "16:00",
+          "odds": {
+            "1": 3.5,
+            "2": 2.1,
+            "X": 3.6
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "WLLDWL",
+            "awayForm": "DLLLDW",
+            "homeRecently": 33,
+            "awayRecently": 17
+          },
+          "h2h": {
+            "wins": {
+              "home": 2,
+              "away": 3
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "away",
+        "team": "Sheffield Wednesday",
+        "teamScoreProb": 81,
+        "winProb": null,
+        "mustScore": 55,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 0,
+          "h2h": 15
+        },
+        "locked": false,
+        "estimatedOdd": 1.23,
+        "confidence": 81,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 2.09,
+          "away": 1.66
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 87.6,
+            "estimatedOdd": 1.14
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 81,
+            "estimatedOdd": 1.23
+          }
+        ],
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.749,
+          "margin": 0.643,
+          "firstHalfShare": 0.26,
+          "firstHalfExp": 0.98,
+          "secondHalfExp": 2.77,
+          "p1": 0.106,
+          "p2": 0.749,
+          "tie": 0.146,
+          "fitErr": 0.01936,
+          "totalExp": 3.75,
+          "referenceFirstHalfProb": 0.21,
+          "referenceDrawProb": 0.46,
+          "referenceSecondHalfProb": 0.33,
+          "reason": "Expected 3.8 goals, split 1.0 in the 1st half vs 2.8 in the 2nd. The 2nd half wins the half race 75% of the time, 64% clear of the other half."
+        },
+        "preview": null,
+        "form": {
+          "home": "WLLDWL",
+          "away": "DLLLDW"
+        },
+        "h2h": {
+          "wins": {
+            "home": 2,
+            "away": 3
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "England - League One"
+      },
+      {
+        "matchId": "2507277",
+        "home": "Sheffield United",
+        "away": "Middlesbrough",
+        "league": "CH",
+        "leagueName": "Championship",
+        "country": "England",
+        "time": "",
+        "probs": {
+          "home": 25,
+          "draw": 29,
+          "away": 45
+        },
+        "predictionText": "2",
+        "avgGoals": 2.5,
+        "avgOdds": {
+          "home": 3.3,
+          "draw": 3.4,
+          "away": 2.15
+        },
+        "matchUrl": "sheffield-united-middlesbrough-2507277",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Sheffield United",
+          "away": "Middlesbrough FC",
+          "league": "England - Championship",
+          "country": "England",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "13:30",
+          "odds": {
+            "1": 3.37,
+            "2": 2.21,
+            "X": 3.56
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "LWDDDD",
+            "awayForm": "WWWDLW",
+            "homeRecently": 17,
+            "awayRecently": 67
+          },
+          "h2h": {
+            "wins": {
+              "home": 1,
+              "away": 4
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "away",
+        "team": "Middlesbrough",
+        "teamScoreProb": 80,
+        "winProb": null,
+        "mustScore": 87,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 27,
+          "h2h": 20
+        },
+        "locked": false,
+        "estimatedOdd": 1.25,
+        "confidence": 80,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 0.89,
+          "away": 1.61
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 58.9,
+            "estimatedOdd": 1.7
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 80,
+            "estimatedOdd": 1.25
+          }
+        ],
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.475,
+          "margin": 0.213,
+          "firstHalfShare": 0.41,
+          "firstHalfExp": 1.02,
+          "secondHalfExp": 1.48,
+          "p1": 0.263,
+          "p2": 0.475,
+          "tie": 0.262,
+          "fitErr": 0.00175,
+          "totalExp": 2.5,
+          "referenceFirstHalfProb": 0.21,
+          "referenceDrawProb": 0.44,
+          "referenceSecondHalfProb": 0.35,
+          "reason": "Expected 2.5 goals, split 1.0 in the 1st half vs 1.5 in the 2nd. The 2nd half wins the half race 48% of the time, 21% clear of the other half."
+        },
+        "preview": null,
+        "form": {
+          "home": "LWDDDD",
+          "away": "WWWDLW"
+        },
+        "h2h": {
+          "wins": {
+            "home": 1,
+            "away": 4
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "England - Championship"
+      },
+      {
+        "matchId": "2507805",
+        "home": "Stevenage",
+        "away": "Reading",
+        "league": "L1",
+        "leagueName": "League One",
+        "country": "England",
+        "time": "",
+        "probs": {
+          "home": 30,
+          "draw": 28,
+          "away": 42
+        },
+        "predictionText": "2",
+        "avgGoals": 2.67,
+        "avgOdds": {
+          "home": 3.4,
+          "draw": 3.4,
+          "away": 2.05
+        },
+        "matchUrl": "stevenage-reading-2507805",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Stevenage FC",
+          "away": "Reading FC",
+          "league": "England - League One",
+          "country": "England",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "16:00",
+          "odds": {
+            "1": 3.4,
+            "2": 2.15,
+            "X": 3.5
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "LDWLLL",
+            "awayForm": "WWWLWL",
+            "homeRecently": 17,
+            "awayRecently": 67
+          },
+          "h2h": {
+            "wins": {
+              "home": 1,
+              "away": 2
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "away",
+        "team": "Reading",
+        "teamScoreProb": 79,
+        "winProb": null,
+        "mustScore": 77,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 27,
+          "h2h": 10
+        },
+        "locked": false,
+        "estimatedOdd": 1.27,
+        "confidence": 79,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 1.11,
+          "away": 1.56
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 67,
+            "estimatedOdd": 1.49
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 79,
+            "estimatedOdd": 1.27
+          }
+        ],
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.601,
+          "margin": 0.428,
+          "firstHalfShare": 0.32,
+          "firstHalfExp": 0.85,
+          "secondHalfExp": 1.82,
+          "p1": 0.173,
+          "p2": 0.601,
+          "tie": 0.226,
+          "fitErr": 0.00239,
+          "totalExp": 2.67,
+          "referenceFirstHalfProb": 0.16,
+          "referenceDrawProb": 0.51,
+          "referenceSecondHalfProb": 0.33,
+          "reason": "Expected 2.7 goals, split 0.9 in the 1st half vs 1.8 in the 2nd. The 2nd half wins the half race 60% of the time, 43% clear of the other half."
+        },
+        "preview": null,
+        "form": {
+          "home": "LDWLLL",
+          "away": "WWWLWL"
+        },
+        "h2h": {
+          "wins": {
+            "home": 1,
+            "away": 2
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "England - League One"
+      },
+      {
+        "matchId": "2476692",
+        "home": "Dundee",
+        "away": "St Mirren",
+        "league": "Sc1",
+        "leagueName": "Premiership",
+        "country": "Scotland",
+        "time": "",
+        "probs": {
+          "home": 36,
+          "draw": 27,
+          "away": 37
+        },
+        "predictionText": "2",
+        "avgGoals": 2.85,
+        "avgOdds": {
+          "home": 2.5,
+          "draw": 3.5,
+          "away": 2.62
+        },
+        "matchUrl": "dundee-st-mirren-2476692",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Dundee FC",
+          "away": "St Mirren FC",
+          "league": "Scotland - Premiership",
+          "country": "Scotland",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "16:00",
+          "odds": {
+            "1": 2.59,
+            "2": 2.68,
+            "X": 3.55
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "LLWLLL",
+            "awayForm": "DWLWLL",
+            "homeRecently": 17,
+            "awayRecently": 33
+          },
+          "h2h": {
+            "wins": {
+              "home": 2,
+              "away": 2
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "home",
+        "team": "Dundee",
+        "teamScoreProb": 75.6,
+        "winProb": null,
+        "mustScore": 50,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 0,
+          "h2h": 10
+        },
+        "locked": false,
+        "estimatedOdd": 1.32,
+        "confidence": 76,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 1.41,
+          "away": 1.44
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 75.6,
+            "estimatedOdd": 1.32
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 76.3,
+            "estimatedOdd": 1.31
+          }
+        ],
+        "hsh": {
+          "pick": "1H",
+          "label": "1st Half",
+          "prob": 0.574,
+          "margin": 0.374,
+          "firstHalfShare": 0.65,
+          "firstHalfExp": 1.85,
+          "secondHalfExp": 1,
+          "p1": 0.574,
+          "p2": 0.2,
+          "tie": 0.226,
+          "fitErr": 0.00822,
+          "totalExp": 2.85,
+          "referenceFirstHalfProb": 0.29,
+          "referenceDrawProb": 0.3,
+          "referenceSecondHalfProb": 0.42,
+          "reason": "Expected 2.9 goals, split 1.9 in the 1st half vs 1.0 in the 2nd. The 1st half wins the half race 57% of the time, 37% clear of the other half."
+        },
+        "preview": null,
+        "form": {
+          "home": "LLWLLL",
+          "away": "DWLWLL"
+        },
+        "h2h": {
+          "wins": {
+            "home": 2,
+            "away": 2
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "Scotland - Premiership"
       }
     ],
-    "2026-12-24": [],
-    "2026-12-25": []
+    "2026-12-27": [
+      {
+        "matchId": "2490276",
+        "home": "Racing Genk",
+        "away": "Lommel United",
+        "league": "Be1",
+        "leagueName": "Jupiler Pro League",
+        "country": "Belgium",
+        "time": "",
+        "probs": {
+          "home": 50,
+          "draw": 39,
+          "away": 11
+        },
+        "predictionText": "1",
+        "avgGoals": 3.83,
+        "avgOdds": {
+          "home": 1.38,
+          "draw": 4.75,
+          "away": 7
+        },
+        "matchUrl": "racing-genk-lommel-united-2490276",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Genk",
+          "away": "Lommel SK",
+          "league": "Belgium - Pro League",
+          "country": "Belgium",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "16:00",
+          "odds": {
+            "1": 1.4,
+            "2": 7,
+            "X": 5.46
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "WLWDWL",
+            "awayForm": "DDLLDW",
+            "homeRecently": 50,
+            "awayRecently": 17
+          },
+          "h2h": {
+            "wins": {
+              "home": 3,
+              "away": 0
+            },
+            "meets": 3
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "home",
+        "team": "Racing Genk",
+        "teamScoreProb": 95.7,
+        "winProb": null,
+        "mustScore": 65,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 10,
+          "h2h": 15
+        },
+        "locked": false,
+        "estimatedOdd": 1.05,
+        "confidence": 96,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 3.14,
+          "away": 0.69
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 95.7,
+            "estimatedOdd": 1.05
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 49.8,
+            "estimatedOdd": 2.01
+          }
+        ],
+        "hsh": null,
+        "preview": null,
+        "form": {
+          "home": "WLWDWL",
+          "away": "DDLLDW"
+        },
+        "h2h": {
+          "wins": {
+            "home": 3,
+            "away": 0
+          },
+          "meets": 3
+        },
+        "sportybetLeague": "Belgium - Pro League"
+      },
+      {
+        "matchId": "2495713",
+        "home": "Crystal Palace",
+        "away": "Arsenal",
+        "league": "EPL",
+        "leagueName": "Premier League",
+        "country": "England",
+        "time": "",
+        "probs": {
+          "home": 11,
+          "draw": 29,
+          "away": 60
+        },
+        "predictionText": "2",
+        "avgGoals": 2.8,
+        "avgOdds": {
+          "home": 8,
+          "draw": 5,
+          "away": 1.4
+        },
+        "matchUrl": "crystal-palace-arsenal-2495713",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Crystal Palace",
+          "away": "Arsenal",
+          "league": "England - Premier League",
+          "country": "England",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "20:00",
+          "odds": {
+            "1": 7.52,
+            "2": 1.43,
+            "X": 5.33
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "DWWDDL",
+            "awayForm": "WWLDDD",
+            "homeRecently": 33,
+            "awayRecently": 33
+          },
+          "h2h": {
+            "wins": {
+              "home": 0,
+              "away": 3
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "away",
+        "team": "Arsenal",
+        "teamScoreProb": 90.7,
+        "winProb": null,
+        "mustScore": 55,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 0,
+          "h2h": 15
+        },
+        "locked": false,
+        "estimatedOdd": 1.1,
+        "confidence": 91,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 0.43,
+          "away": 2.37
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 34.9,
+            "estimatedOdd": 2.86
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 90.7,
+            "estimatedOdd": 1.1
+          }
+        ],
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.491,
+          "margin": 0.226,
+          "firstHalfShare": 0.41,
+          "firstHalfExp": 1.15,
+          "secondHalfExp": 1.65,
+          "p1": 0.265,
+          "p2": 0.491,
+          "tie": 0.244,
+          "fitErr": 0.02679,
+          "totalExp": 2.8,
+          "referenceFirstHalfProb": 0.2,
+          "referenceDrawProb": 0.31,
+          "referenceSecondHalfProb": 0.49,
+          "reason": "Expected 2.8 goals, split 1.1 in the 1st half vs 1.7 in the 2nd. The 2nd half wins the half race 49% of the time, 23% clear of the other half."
+        },
+        "preview": null,
+        "form": {
+          "home": "DWWDDL",
+          "away": "WWLDDD"
+        },
+        "h2h": {
+          "wins": {
+            "home": 0,
+            "away": 3
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "England - Premier League"
+      },
+      {
+        "matchId": "2490275",
+        "home": "Gent",
+        "away": "Royal Antwerp",
+        "league": "Be1",
+        "leagueName": "Jupiler Pro League",
+        "country": "Belgium",
+        "time": "",
+        "probs": {
+          "home": 48,
+          "draw": 34,
+          "away": 18
+        },
+        "predictionText": "1",
+        "avgGoals": 3.18,
+        "avgOdds": {
+          "home": 1.61,
+          "draw": 3.9,
+          "away": 4.75
+        },
+        "matchUrl": "gent-royal-antwerp-2490275",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Gent",
+          "away": "Royal Antwerp FC",
+          "league": "Belgium - Pro League",
+          "country": "Belgium",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "18:30",
+          "odds": {
+            "1": 1.67,
+            "2": 5.08,
+            "X": 4.11
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "LWDWLD",
+            "awayForm": "WDLLDD",
+            "homeRecently": 33,
+            "awayRecently": 17
+          },
+          "h2h": {
+            "wins": {
+              "home": 3,
+              "away": 2
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "home",
+        "team": "Gent",
+        "teamScoreProb": 90.1,
+        "winProb": null,
+        "mustScore": 55,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 0,
+          "h2h": 15
+        },
+        "locked": false,
+        "estimatedOdd": 1.11,
+        "confidence": 90,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 2.31,
+          "away": 0.87
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 90.1,
+            "estimatedOdd": 1.11
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 58.1,
+            "estimatedOdd": 1.72
+          }
+        ],
+        "hsh": null,
+        "preview": null,
+        "form": {
+          "home": "LWDWLD",
+          "away": "WDLLDD"
+        },
+        "h2h": {
+          "wins": {
+            "home": 3,
+            "away": 2
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "Belgium - Pro League"
+      },
+      {
+        "matchId": "2495714",
+        "home": "Coventry City",
+        "away": "Chelsea",
+        "league": "EPL",
+        "leagueName": "Premier League",
+        "country": "England",
+        "time": "",
+        "probs": {
+          "home": 28,
+          "draw": 29,
+          "away": 43
+        },
+        "predictionText": "2",
+        "avgGoals": 3.83,
+        "avgOdds": {
+          "home": 4.5,
+          "draw": 4.33,
+          "away": 1.66
+        },
+        "matchUrl": "coventry-city-chelsea-2495714",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Coventry City",
+          "away": "Chelsea",
+          "league": "England - Premier League",
+          "country": "England",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "15:00",
+          "odds": {
+            "1": 4.86,
+            "2": 1.7,
+            "X": 4.44
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "DLLWLW",
+            "awayForm": "LDWWLL",
+            "homeRecently": 33,
+            "awayRecently": 33
+          },
+          "h2h": {
+            "wins": {
+              "home": 0,
+              "away": 2
+            },
+            "meets": 3
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "away",
+        "team": "Chelsea",
+        "teamScoreProb": 90.2,
+        "winProb": null,
+        "mustScore": 50,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 0,
+          "h2h": 10
+        },
+        "locked": false,
+        "estimatedOdd": 1.11,
+        "confidence": 90,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 1.51,
+          "away": 2.32
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 77.9,
+            "estimatedOdd": 1.28
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 90.2,
+            "estimatedOdd": 1.11
+          }
+        ],
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.64,
+          "margin": 0.459,
+          "firstHalfShare": 0.34,
+          "firstHalfExp": 1.3,
+          "secondHalfExp": 2.53,
+          "p1": 0.181,
+          "p2": 0.64,
+          "tie": 0.179,
+          "fitErr": 0.01054,
+          "totalExp": 3.83,
+          "referenceFirstHalfProb": 0.3,
+          "referenceDrawProb": 0.37,
+          "referenceSecondHalfProb": 0.33,
+          "reason": "Expected 3.8 goals, split 1.3 in the 1st half vs 2.5 in the 2nd. The 2nd half wins the half race 64% of the time, 46% clear of the other half."
+        },
+        "preview": null,
+        "form": {
+          "home": "DLLWLW",
+          "away": "LDWWLL"
+        },
+        "h2h": {
+          "wins": {
+            "home": 0,
+            "away": 2
+          },
+          "meets": 3
+        },
+        "sportybetLeague": "England - Premier League"
+      },
+      {
+        "matchId": "2521467",
+        "home": "Mantova FC",
+        "away": "Padova Calcio",
+        "league": "It2",
+        "leagueName": "Serie B",
+        "country": "Italy",
+        "time": "",
+        "probs": {
+          "home": 49,
+          "draw": 28,
+          "away": 23
+        },
+        "predictionText": "1",
+        "avgGoals": 2.98,
+        "avgOdds": {
+          "home": 1.5,
+          "draw": 4.1,
+          "away": 6.5
+        },
+        "matchUrl": "mantova-fc-padova-calcio-2521467",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Mantova 1911",
+          "away": "Calcio Padova",
+          "league": "Italy - Serie B",
+          "country": "Italy",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "15:00",
+          "odds": {
+            "1": 1.52,
+            "2": 5.8,
+            "X": 4.4
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "WDWDWW",
+            "awayForm": "WLLDLL",
+            "homeRecently": 67,
+            "awayRecently": 17
+          },
+          "h2h": {
+            "wins": {
+              "home": 3,
+              "away": 1
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "home",
+        "team": "Mantova FC",
+        "teamScoreProb": 86.9,
+        "winProb": null,
+        "mustScore": 82,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 27,
+          "h2h": 15
+        },
+        "locked": false,
+        "estimatedOdd": 1.15,
+        "confidence": 87,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 2.03,
+          "away": 0.95
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 86.9,
+            "estimatedOdd": 1.15
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 61.3,
+            "estimatedOdd": 1.63
+          }
+        ],
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.7,
+          "margin": 0.583,
+          "firstHalfShare": 0.26,
+          "firstHalfExp": 0.77,
+          "secondHalfExp": 2.21,
+          "p1": 0.117,
+          "p2": 0.7,
+          "tie": 0.182,
+          "fitErr": 0.00162,
+          "totalExp": 2.98,
+          "referenceFirstHalfProb": 0.32,
+          "referenceDrawProb": 0.51,
+          "referenceSecondHalfProb": 0.17,
+          "reason": "Expected 3.0 goals, split 0.8 in the 1st half vs 2.2 in the 2nd. The 2nd half wins the half race 70% of the time, 58% clear of the other half."
+        },
+        "preview": null,
+        "form": {
+          "home": "WDWDWW",
+          "away": "WLLDLL"
+        },
+        "h2h": {
+          "wins": {
+            "home": 3,
+            "away": 1
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "Italy - Serie B"
+      },
+      {
+        "matchId": "2521470",
+        "home": "Catanzaro",
+        "away": "Empoli",
+        "league": "It2",
+        "leagueName": "Serie B",
+        "country": "Italy",
+        "time": "",
+        "probs": {
+          "home": 36,
+          "draw": 33,
+          "away": 31
+        },
+        "predictionText": "1",
+        "avgGoals": 3.68,
+        "avgOdds": {
+          "home": 1.8,
+          "draw": 3.6,
+          "away": 4.5
+        },
+        "matchUrl": "catanzaro-empoli-2521470",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "US Catanzaro",
+          "away": "Empoli",
+          "league": "Italy - Serie B",
+          "country": "Italy",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "15:00",
+          "odds": {
+            "1": 1.83,
+            "2": 4.2,
+            "X": 3.7
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "DLWDWW",
+            "awayForm": "WLLDDL",
+            "homeRecently": 50,
+            "awayRecently": 17
+          },
+          "h2h": {
+            "wins": {
+              "home": 1,
+              "away": 4
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "away",
+        "team": "Empoli",
+        "teamScoreProb": 81.7,
+        "winProb": null,
+        "mustScore": 60,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 0,
+          "h2h": 20
+        },
+        "locked": false,
+        "estimatedOdd": 1.22,
+        "confidence": 82,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 1.98,
+          "away": 1.7
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 86.2,
+            "estimatedOdd": 1.16
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 81.7,
+            "estimatedOdd": 1.22
+          }
+        ],
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.758,
+          "margin": 0.659,
+          "firstHalfShare": 0.25,
+          "firstHalfExp": 0.92,
+          "secondHalfExp": 2.76,
+          "p1": 0.099,
+          "p2": 0.758,
+          "tie": 0.143,
+          "fitErr": 0.0152,
+          "totalExp": 3.68,
+          "referenceFirstHalfProb": 0.19,
+          "referenceDrawProb": 0.57,
+          "referenceSecondHalfProb": 0.24,
+          "reason": "Expected 3.7 goals, split 0.9 in the 1st half vs 2.8 in the 2nd. The 2nd half wins the half race 76% of the time, 66% clear of the other half."
+        },
+        "preview": null,
+        "form": {
+          "home": "DLWDWW",
+          "away": "WLLDDL"
+        },
+        "h2h": {
+          "wins": {
+            "home": 1,
+            "away": 4
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "Italy - Serie B"
+      },
+      {
+        "matchId": "2521465",
+        "home": "Sampdoria",
+        "away": "Verona",
+        "league": "It2",
+        "leagueName": "Serie B",
+        "country": "Italy",
+        "time": "",
+        "probs": {
+          "home": 39,
+          "draw": 43,
+          "away": 19
+        },
+        "predictionText": "X",
+        "avgGoals": 2.27,
+        "avgOdds": {
+          "home": 2.9,
+          "draw": 3,
+          "away": 2.55
+        },
+        "matchUrl": "sampdoria-verona-2521465",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Sampdoria Genoa",
+          "away": "Hellas Verona",
+          "league": "Italy - Serie B",
+          "country": "Italy",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "19:30",
+          "odds": {
+            "1": 2.85,
+            "2": 2.55,
+            "X": 3.2
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "LWWLLW",
+            "awayForm": "DLWDDL",
+            "homeRecently": 50,
+            "awayRecently": 17
+          },
+          "h2h": {
+            "wins": {
+              "home": 3,
+              "away": 1
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "home",
+        "team": "Sampdoria",
+        "teamScoreProb": 78.3,
+        "winProb": null,
+        "mustScore": 65,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 10,
+          "h2h": 15
+        },
+        "locked": false,
+        "estimatedOdd": 1.28,
+        "confidence": 78,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 1.53,
+          "away": 0.74
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 78.3,
+            "estimatedOdd": 1.28
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 52.3,
+            "estimatedOdd": 1.91
+          }
+        ],
+        "hsh": {
+          "pick": "1H",
+          "label": "1st Half",
+          "prob": 0.414,
+          "margin": 0.113,
+          "firstHalfShare": 0.55,
+          "firstHalfExp": 1.25,
+          "secondHalfExp": 1.02,
+          "p1": 0.414,
+          "p2": 0.302,
+          "tie": 0.284,
+          "fitErr": 0.00268,
+          "totalExp": 2.27,
+          "referenceFirstHalfProb": 0.41,
+          "referenceDrawProb": 0.38,
+          "referenceSecondHalfProb": 0.21,
+          "reason": "Expected 2.3 goals, split 1.2 in the 1st half vs 1.0 in the 2nd. The 1st half wins the half race 41% of the time, 11% clear of the other half."
+        },
+        "preview": null,
+        "form": {
+          "home": "LWWLLW",
+          "away": "DLWDDL"
+        },
+        "h2h": {
+          "wins": {
+            "home": 3,
+            "away": 1
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "Italy - Serie B"
+      },
+      {
+        "matchId": "2521463",
+        "home": "Virtus Entella",
+        "away": "Benevento Calcio",
+        "league": "It2",
+        "leagueName": "Serie B",
+        "country": "Italy",
+        "time": "",
+        "probs": {
+          "home": 25,
+          "draw": 36,
+          "away": 39
+        },
+        "predictionText": "2",
+        "avgGoals": 2.5,
+        "avgOdds": {
+          "home": 3.6,
+          "draw": 3.1,
+          "away": 2.15
+        },
+        "matchUrl": "virtus-entella-benevento-calcio-2521463",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Virtus Entella",
+          "away": "Benevento Calcio",
+          "league": "Italy - Serie B",
+          "country": "Italy",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "15:00",
+          "odds": {
+            "1": 3.4,
+            "2": 2.2,
+            "X": 3.2
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "LLLDLW",
+            "awayForm": "WDWLLW",
+            "homeRecently": 17,
+            "awayRecently": 50
+          },
+          "h2h": {
+            "wins": {
+              "home": 1,
+              "away": 1
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "away",
+        "team": "Benevento Calcio",
+        "teamScoreProb": 78.1,
+        "winProb": null,
+        "mustScore": 55,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 10,
+          "h2h": 5
+        },
+        "locked": false,
+        "estimatedOdd": 1.28,
+        "confidence": 78,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 0.98,
+          "away": 1.52
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 62.5,
+            "estimatedOdd": 1.6
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 78.1,
+            "estimatedOdd": 1.28
+          }
+        ],
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.588,
+          "margin": 0.414,
+          "firstHalfShare": 0.32,
+          "firstHalfExp": 0.8,
+          "secondHalfExp": 1.7,
+          "p1": 0.174,
+          "p2": 0.588,
+          "tie": 0.238,
+          "fitErr": 0.00166,
+          "totalExp": 2.5,
+          "referenceFirstHalfProb": 0.15,
+          "referenceDrawProb": 0.53,
+          "referenceSecondHalfProb": 0.33,
+          "reason": "Expected 2.5 goals, split 0.8 in the 1st half vs 1.7 in the 2nd. The 2nd half wins the half race 59% of the time, 41% clear of the other half."
+        },
+        "preview": null,
+        "form": {
+          "home": "LLLDLW",
+          "away": "WDWLLW"
+        },
+        "h2h": {
+          "wins": {
+            "home": 1,
+            "away": 1
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "Italy - Serie B"
+      },
+      {
+        "matchId": "2559755",
+        "home": "Melbourne City",
+        "away": "Auckland",
+        "league": "Au1",
+        "leagueName": "A-League",
+        "country": "Australia",
+        "time": "",
+        "probs": {
+          "home": 28,
+          "draw": 39,
+          "away": 33
+        },
+        "predictionText": "X",
+        "avgGoals": 3.08,
+        "avgOdds": {
+          "home": 1.95,
+          "draw": 3.6,
+          "away": 3.6
+        },
+        "matchUrl": "melbourne-city-auckland-2559755",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Melbourne City FC",
+          "away": "Auckland FC",
+          "league": "Australia - A-League",
+          "country": "Australia",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "08:00",
+          "odds": {
+            "1": 2,
+            "2": 3.7,
+            "X": 3.6
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "DWLWWD",
+            "awayForm": "WLWDDD",
+            "homeRecently": 50,
+            "awayRecently": 33
+          },
+          "h2h": {
+            "wins": {
+              "home": 1,
+              "away": 3
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "home",
+        "team": "Melbourne City",
+        "teamScoreProb": 75.6,
+        "winProb": null,
+        "mustScore": 55,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 10,
+          "h2h": 5
+        },
+        "locked": false,
+        "estimatedOdd": 1.32,
+        "confidence": 76,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 1.41,
+          "away": 1.67
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 75.6,
+            "estimatedOdd": 1.32
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 81.2,
+            "estimatedOdd": 1.23
+          }
+        ],
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.655,
+          "margin": 0.506,
+          "firstHalfShare": 0.3,
+          "firstHalfExp": 0.92,
+          "secondHalfExp": 2.16,
+          "p1": 0.15,
+          "p2": 0.655,
+          "tie": 0.195,
+          "fitErr": 0.0259,
+          "totalExp": 3.08,
+          "referenceFirstHalfProb": 0.11,
+          "referenceDrawProb": 0.5,
+          "referenceSecondHalfProb": 0.39,
+          "reason": "Expected 3.1 goals, split 0.9 in the 1st half vs 2.2 in the 2nd. The 2nd half wins the half race 66% of the time, 51% clear of the other half."
+        },
+        "preview": null,
+        "form": {
+          "home": "DWLWWD",
+          "away": "WLWDDD"
+        },
+        "h2h": {
+          "wins": {
+            "home": 1,
+            "away": 3
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "Australia - A-League"
+      },
+      {
+        "matchId": "2490271",
+        "home": "KV Mechelen",
+        "away": "Zulte Waregem",
+        "league": "Be1",
+        "leagueName": "Jupiler Pro League",
+        "country": "Belgium",
+        "time": "",
+        "probs": {
+          "home": 26,
+          "draw": 33,
+          "away": 41
+        },
+        "predictionText": "2",
+        "avgGoals": 3.61,
+        "avgOdds": {
+          "home": 2.8,
+          "draw": 3.5,
+          "away": 2.3
+        },
+        "matchUrl": "kv-mechelen-zulte-waregem-2490271",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Yellow-Red KV Mechelen",
+          "away": "SV Zulte Waregem",
+          "league": "Belgium - Pro League",
+          "country": "Belgium",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "19:15",
+          "odds": {
+            "1": 2.99,
+            "2": 2.36,
+            "X": 3.54
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "DLLLLL",
+            "awayForm": "DWWWDL",
+            "homeRecently": 0,
+            "awayRecently": 50
+          },
+          "h2h": {
+            "wins": {
+              "home": 3,
+              "away": 1
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "home",
+        "team": "KV Mechelen",
+        "teamScoreProb": 75.3,
+        "winProb": null,
+        "mustScore": 55,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 0,
+          "h2h": 15
+        },
+        "locked": false,
+        "estimatedOdd": 1.33,
+        "confidence": 75,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 1.4,
+          "away": 2.21
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 75.3,
+            "estimatedOdd": 1.33
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 89,
+            "estimatedOdd": 1.12
+          }
+        ],
+        "hsh": null,
+        "preview": null,
+        "form": {
+          "home": "DLLLLL",
+          "away": "DWWWDL"
+        },
+        "h2h": {
+          "wins": {
+            "home": 3,
+            "away": 1
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "Belgium - Pro League"
+      },
+      {
+        "matchId": "2521464",
+        "home": "FC Südtirol",
+        "away": "Carrarese Calcio",
+        "league": "It2",
+        "leagueName": "Serie B",
+        "country": "Italy",
+        "time": "",
+        "probs": {
+          "home": 22,
+          "draw": 48,
+          "away": 29
+        },
+        "predictionText": "X",
+        "avgGoals": 2.17,
+        "avgOdds": {
+          "home": 2.75,
+          "draw": 3.1,
+          "away": 2.62
+        },
+        "matchUrl": "fc-südtirol-carrarese-calcio-2521464",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "FC Sudtirol Bolzano",
+          "away": "Carrarese Calcio",
+          "league": "Italy - Serie B",
+          "country": "Italy",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "15:00",
+          "odds": {
+            "1": 2.85,
+            "2": 2.65,
+            "X": 3
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "WWWDLL",
+            "awayForm": "DDWWWW",
+            "homeRecently": 50,
+            "awayRecently": 67
+          },
+          "h2h": {
+            "wins": {
+              "home": 1,
+              "away": 1
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "away",
+        "team": "Carrarese Calcio",
+        "teamScoreProb": 70.8,
+        "winProb": null,
+        "mustScore": 72,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 27,
+          "h2h": 5
+        },
+        "locked": false,
+        "estimatedOdd": 1.41,
+        "confidence": 71,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 0.94,
+          "away": 1.23
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 60.9,
+            "estimatedOdd": 1.64
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 70.8,
+            "estimatedOdd": 1.41
+          }
+        ],
+        "hsh": {
+          "pick": "1H",
+          "label": "1st Half",
+          "prob": 0.525,
+          "margin": 0.323,
+          "firstHalfShare": 0.65,
+          "firstHalfExp": 1.41,
+          "secondHalfExp": 0.76,
+          "p1": 0.525,
+          "p2": 0.202,
+          "tie": 0.273,
+          "fitErr": 0.00174,
+          "totalExp": 2.17,
+          "referenceFirstHalfProb": 0.23,
+          "referenceDrawProb": 0.37,
+          "referenceSecondHalfProb": 0.4,
+          "reason": "Expected 2.2 goals, split 1.4 in the 1st half vs 0.8 in the 2nd. The 1st half wins the half race 52% of the time, 32% clear of the other half."
+        },
+        "preview": null,
+        "form": {
+          "home": "WWWDLL",
+          "away": "DDWWWW"
+        },
+        "h2h": {
+          "wins": {
+            "home": 1,
+            "away": 1
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "Italy - Serie B"
+      },
+      {
+        "matchId": "2521469",
+        "home": "Cesena",
+        "away": "AC Pisa",
+        "league": "It2",
+        "leagueName": "Serie B",
+        "country": "Italy",
+        "time": "",
+        "probs": {
+          "home": 36,
+          "draw": 37,
+          "away": 27
+        },
+        "predictionText": "X",
+        "avgGoals": 2.14,
+        "avgOdds": {
+          "home": 3.3,
+          "draw": 3.3,
+          "away": 2.2
+        },
+        "matchUrl": "cesena-ac-pisa-2521469",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Cesena FC",
+          "away": "SC Pisa",
+          "league": "Italy - Serie B",
+          "country": "Italy",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "17:15",
+          "odds": {
+            "1": 3.25,
+            "2": 2.15,
+            "X": 3.4
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "LLLLDW",
+            "awayForm": "LDLWLD",
+            "homeRecently": 17,
+            "awayRecently": 17
+          },
+          "h2h": {
+            "wins": {
+              "home": 2,
+              "away": 1
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "home",
+        "team": "Cesena",
+        "teamScoreProb": 70.5,
+        "winProb": null,
+        "mustScore": 50,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 0,
+          "h2h": 10
+        },
+        "locked": false,
+        "estimatedOdd": 1.42,
+        "confidence": 71,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 1.22,
+          "away": 0.92
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 70.5,
+            "estimatedOdd": 1.42
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 60.1,
+            "estimatedOdd": 1.66
+          }
+        ],
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.43,
+          "margin": 0.152,
+          "firstHalfShare": 0.43,
+          "firstHalfExp": 0.92,
+          "secondHalfExp": 1.22,
+          "p1": 0.278,
+          "p2": 0.43,
+          "tie": 0.292,
+          "fitErr": 0.00025,
+          "totalExp": 2.14,
+          "referenceFirstHalfProb": 0.31,
+          "referenceDrawProb": 0.49,
+          "referenceSecondHalfProb": 0.2,
+          "reason": "Expected 2.1 goals, split 0.9 in the 1st half vs 1.2 in the 2nd. The 2nd half wins the half race 43% of the time, 15% clear of the other half."
+        },
+        "preview": null,
+        "form": {
+          "home": "LLLLDW",
+          "away": "LDLWLD"
+        },
+        "h2h": {
+          "wins": {
+            "home": 2,
+            "away": 1
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "Italy - Serie B"
+      },
+      {
+        "matchId": "2521466",
+        "home": "Modena FC",
+        "away": "Palermo",
+        "league": "It2",
+        "leagueName": "Serie B",
+        "country": "Italy",
+        "time": "",
+        "probs": {
+          "home": 23,
+          "draw": 42,
+          "away": 34
+        },
+        "predictionText": "X",
+        "avgGoals": 2.47,
+        "avgOdds": {
+          "home": 2.25,
+          "draw": 3.3,
+          "away": 3
+        },
+        "matchUrl": "modena-fc-palermo-2521466",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Modena FC",
+          "away": "Palermo FC",
+          "league": "Italy - Serie B",
+          "country": "Italy",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "12:30",
+          "odds": {
+            "1": 2.25,
+            "2": 3.2,
+            "X": 3.3
+          }
+        },
+        "detail": {
+          "books": [],
+          "previewText": "",
+          "form": {
+            "homeForm": "WWLWWD",
+            "awayForm": "WDWDDW",
+            "homeRecently": 67,
+            "awayRecently": 50
+          },
+          "h2h": {
+            "wins": {
+              "home": 0,
+              "away": 2
+            },
+            "meets": 5
+          },
+          "expGoals": null
+        },
+        "market": "team-to-score",
+        "pick": "home",
+        "team": "Modena FC",
+        "teamScoreProb": 63.2,
+        "winProb": null,
+        "mustScore": 60,
+        "mustScoreBreakdown": {
+          "model": 33,
+          "form": 27,
+          "h2h": 0
+        },
+        "locked": false,
+        "estimatedOdd": 1.58,
+        "confidence": 63,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 1,
+          "away": 1.47
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 63.2,
+            "estimatedOdd": 1.58
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 77,
+            "estimatedOdd": 1.3
+          }
+        ],
+        "hsh": {
+          "pick": "1H",
+          "label": "1st Half",
+          "prob": 0.549,
+          "margin": 0.347,
+          "firstHalfShare": 0.65,
+          "firstHalfExp": 1.61,
+          "secondHalfExp": 0.86,
+          "p1": 0.549,
+          "p2": 0.202,
+          "tie": 0.25,
+          "fitErr": 0.0093,
+          "totalExp": 2.47,
+          "referenceFirstHalfProb": 0.17,
+          "referenceDrawProb": 0.35,
+          "referenceSecondHalfProb": 0.48,
+          "reason": "Expected 2.5 goals, split 1.6 in the 1st half vs 0.9 in the 2nd. The 1st half wins the half race 55% of the time, 35% clear of the other half."
+        },
+        "preview": null,
+        "form": {
+          "home": "WWLWWD",
+          "away": "WDWDDW"
+        },
+        "h2h": {
+          "wins": {
+            "home": 0,
+            "away": 2
+          },
+          "meets": 5
+        },
+        "sportybetLeague": "Italy - Serie B"
+      }
+    ],
+    "2026-12-28": [
+      {
+        "matchId": "2494388",
+        "home": "Marítimo",
+        "away": "Sporting Braga",
+        "league": "Pt1",
+        "leagueName": "Liga Portugal",
+        "country": "Portugal",
+        "time": "",
+        "probs": {
+          "home": 22,
+          "draw": 25,
+          "away": 54
+        },
+        "predictionText": "2",
+        "avgGoals": 2.91,
+        "avgOdds": {
+          "home": 5,
+          "draw": 3.8,
+          "away": 1.65
+        },
+        "matchUrl": "marítimo-sporting-braga-2494388",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Maritimo Madeira",
+          "away": "Braga",
+          "league": "Portugal - Liga Portugal",
+          "country": "Portugal",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "19:00",
+          "odds": {
+            "1": 5.2,
+            "2": 1.66,
+            "X": 3.9
+          }
+        },
+        "detail": null,
+        "detailOverBudget": true,
+        "market": "team-to-score",
+        "pick": "away",
+        "team": "Sporting Braga",
+        "teamScoreProb": 87.4,
+        "winProb": null,
+        "mustScore": 40,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 0,
+          "h2h": 0
+        },
+        "locked": false,
+        "estimatedOdd": 1.14,
+        "confidence": 87,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 0.84,
+          "away": 2.07
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 56.8,
+            "estimatedOdd": 1.76
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 87.4,
+            "estimatedOdd": 1.14
+          }
+        ],
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.564,
+          "margin": 0.354,
+          "firstHalfShare": 0.36,
+          "firstHalfExp": 1.05,
+          "secondHalfExp": 1.86,
+          "p1": 0.21,
+          "p2": 0.564,
+          "tie": 0.225,
+          "fitErr": 0.01923,
+          "totalExp": 2.91,
+          "referenceFirstHalfProb": 0.25,
+          "referenceDrawProb": 0.39,
+          "referenceSecondHalfProb": 0.36,
+          "reason": "Expected 2.9 goals, split 1.0 in the 1st half vs 1.9 in the 2nd. The 2nd half wins the half race 56% of the time, 35% clear of the other half."
+        },
+        "preview": null,
+        "form": null,
+        "h2h": null,
+        "sportybetLeague": "Portugal - Liga Portugal"
+      },
+      {
+        "matchId": "2494386",
+        "home": "Porto",
+        "away": "Nacional Madeira",
+        "league": "Pt1",
+        "leagueName": "Liga Portugal",
+        "country": "Portugal",
+        "time": "",
+        "probs": {
+          "home": 60,
+          "draw": 18,
+          "away": 22
+        },
+        "predictionText": "1",
+        "avgGoals": 2.81,
+        "avgOdds": {
+          "home": 1.09,
+          "draw": 11,
+          "away": 19
+        },
+        "matchUrl": "porto-nacional-madeira-2494386",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Porto",
+          "away": "Nacional da Madeira",
+          "league": "Portugal - Liga Portugal",
+          "country": "Portugal",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "21:45",
+          "odds": {
+            "1": 1.1,
+            "2": 22.62,
+            "X": 10.2
+          }
+        },
+        "detail": null,
+        "detailOverBudget": true,
+        "market": "team-to-score",
+        "pick": "home",
+        "team": "Porto",
+        "teamScoreProb": 87.3,
+        "winProb": null,
+        "mustScore": 40,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 0,
+          "h2h": 0
+        },
+        "locked": false,
+        "estimatedOdd": 1.15,
+        "confidence": 87,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 2.06,
+          "away": 0.75
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 87.3,
+            "estimatedOdd": 1.15
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 52.8,
+            "estimatedOdd": 1.9
+          }
+        ],
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.452,
+          "margin": 0.152,
+          "firstHalfShare": 0.44,
+          "firstHalfExp": 1.24,
+          "secondHalfExp": 1.57,
+          "p1": 0.3,
+          "p2": 0.452,
+          "tie": 0.248,
+          "fitErr": 0.0054,
+          "totalExp": 2.81,
+          "referenceFirstHalfProb": 0.45,
+          "referenceDrawProb": 0.36,
+          "referenceSecondHalfProb": 0.19,
+          "reason": "Expected 2.8 goals, split 1.2 in the 1st half vs 1.6 in the 2nd. The 2nd half wins the half race 45% of the time, 15% clear of the other half."
+        },
+        "preview": null,
+        "form": null,
+        "h2h": null,
+        "sportybetLeague": "Portugal - Liga Portugal"
+      },
+      {
+        "matchId": "2494389",
+        "home": "Gil Vicente",
+        "away": "FC Arouca",
+        "league": "Pt1",
+        "leagueName": "Liga Portugal",
+        "country": "Portugal",
+        "time": "",
+        "probs": {
+          "home": 26,
+          "draw": 50,
+          "away": 24
+        },
+        "predictionText": "X",
+        "avgGoals": 3.37,
+        "avgOdds": {
+          "home": 2.05,
+          "draw": 3.4,
+          "away": 3.6
+        },
+        "matchUrl": "gil-vicente-fc-arouca-2494389",
+        "sportybetAvailable": true,
+        "sportybet": {
+          "home": "Gil Vicente Barcelos",
+          "away": "FC Arouca",
+          "league": "Portugal - Liga Portugal",
+          "country": "Portugal",
+          "womens": false,
+          "homeLevel": "",
+          "awayLevel": "",
+          "time": "19:45",
+          "odds": {
+            "1": 2.09,
+            "2": 3.65,
+            "X": 3.37
+          }
+        },
+        "detail": null,
+        "detailOverBudget": true,
+        "market": "team-to-score",
+        "pick": "home",
+        "team": "Gil Vicente",
+        "teamScoreProb": 82.6,
+        "winProb": null,
+        "mustScore": 40,
+        "mustScoreBreakdown": {
+          "model": 40,
+          "form": 0,
+          "h2h": 0
+        },
+        "locked": false,
+        "estimatedOdd": 1.21,
+        "confidence": 83,
+        "edge": null,
+        "bestOdds": null,
+        "marketPick": null,
+        "margin": null,
+        "passesGate": true,
+        "expGoals": {
+          "home": 1.75,
+          "away": 1.62
+        },
+        "teamScoreProps": [
+          {
+            "market": "team-to-score",
+            "side": "home",
+            "team": "home",
+            "prob": 82.6,
+            "estimatedOdd": 1.21
+          },
+          {
+            "market": "team-to-score",
+            "side": "away",
+            "team": "away",
+            "prob": 80.2,
+            "estimatedOdd": 1.25
+          }
+        ],
+        "hsh": {
+          "pick": "2H",
+          "label": "2nd Half",
+          "prob": 0.739,
+          "margin": 0.636,
+          "firstHalfShare": 0.25,
+          "firstHalfExp": 0.84,
+          "secondHalfExp": 2.53,
+          "p1": 0.103,
+          "p2": 0.739,
+          "tie": 0.157,
+          "fitErr": 0.00599,
+          "totalExp": 3.37,
+          "referenceFirstHalfProb": 0.19,
+          "referenceDrawProb": 0.54,
+          "referenceSecondHalfProb": 0.26,
+          "reason": "Expected 3.4 goals, split 0.8 in the 1st half vs 2.5 in the 2nd. The 2nd half wins the half race 74% of the time, 64% clear of the other half."
+        },
+        "preview": null,
+        "form": null,
+        "h2h": null,
+        "sportybetLeague": "Portugal - Liga Portugal"
+      }
+    ]
   },
-  "lastFetch": "2026-12-24T09:52:46.165Z",
+  "lastFetch": "2026-12-26T09:32:29.929Z",
   "meta": {
     "markets": [
       "match-winner",
@@ -271,65 +3768,67 @@
     "perfectH2hPct": 0.8
   },
   "perfectDates": {
-    "2026-12-23": [
+    "2026-12-25": [],
+    "2026-12-26": [
       {
-        "matchId": "2568745",
-        "home": "Reyady Abaseya",
-        "away": "Al Ansar Club",
-        "league": "Premier League",
-        "country": "Lebanon",
-        "time": "13:15",
-        "matchUrl": "reyady-abaseya-al-ansar-club-2568745",
-        "form": {
-          "homeForm": "WWLDDD",
-          "awayForm": "LWWWWW"
-        },
-        "sportybetAvailable": true
-      },
-      {
-        "matchId": "2513379",
-        "home": "Al Jabalain",
-        "away": "Al Adalah",
-        "league": "1st Division",
-        "country": "Saudi Arabia",
-        "time": "13:25",
-        "matchUrl": "al-jabalain-al-adalah-2513379",
-        "form": {
-          "homeForm": "LWWWWW",
-          "awayForm": "WLDLDD"
-        },
-        "sportybetAvailable": true
-      },
-      {
-        "matchId": "2568575",
-        "home": "Violette AC",
-        "away": "Racing Club Haitien",
-        "league": "Championnat National",
-        "country": "Haiti",
+        "matchId": "2558796",
+        "home": "New Taipei City W",
+        "away": "Taichung Blue Whale W",
+        "league": "Mulan Football League Women",
+        "country": "Taiwan",
         "time": "",
-        "matchUrl": "violette-ac-racing-club-haitien-2568575",
+        "matchUrl": "new-taipei-city-w-taichung-blue-whale-w-2558796",
         "form": {
           "homeForm": "WWWWWW",
-          "awayForm": "LLDWLD"
+          "awayForm": "WWWWWL"
         },
         "sportybetAvailable": false
       },
       {
-        "matchId": "2567974",
-        "home": "Ajman Club",
-        "away": "Wasl Dubai",
-        "league": "Football League",
-        "country": "UAE",
-        "time": "",
-        "matchUrl": "ajman-club-wasl-dubai-2567974",
+        "matchId": "2476689",
+        "home": "Kilmarnock",
+        "away": "Rangers",
+        "league": "Premiership",
+        "country": "Scotland",
+        "time": "18:45",
+        "matchUrl": "kilmarnock-rangers-2476689",
         "form": {
-          "homeForm": "WDLLDL",
-          "awayForm": "DWWWWW"
+          "homeForm": "LWWLWL",
+          "awayForm": "WWWWWW"
+        },
+        "sportybetAvailable": true
+      }
+    ],
+    "2026-12-27": [
+      {
+        "matchId": "2476690",
+        "home": "Hearts",
+        "away": "Hibernian",
+        "league": "Premiership",
+        "country": "Scotland",
+        "time": "",
+        "matchUrl": "hearts-hibernian-2476690",
+        "form": {
+          "homeForm": "LWWWWW",
+          "awayForm": "DLLWLW"
+        },
+        "sportybetAvailable": false
+      },
+      {
+        "matchId": "2549667",
+        "home": "Al Nassr",
+        "away": "Wasl Dubai",
+        "league": "Asian Champions League",
+        "country": "",
+        "time": "",
+        "matchUrl": "al-nassr-wasl-dubai-2549667",
+        "form": {
+          "homeForm": "WWWWWW",
+          "awayForm": "DDWWWW"
         },
         "sportybetAvailable": false
       }
     ],
-    "2026-12-24": [],
-    "2026-12-25": []
+    "2026-12-28": []
   }
 }
